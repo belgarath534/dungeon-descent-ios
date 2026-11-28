@@ -68,7 +68,12 @@ jobs:
           if [ "${{ matrix.device }}" = "duo" ]; then
             # iPhone Duo: what Xcode offers, then the first Duo simulator (made if missing).
             xcrun simctl list devicetypes | grep -i -E "duo|fold" || true
-            xcrun simctl help 2>&1 | grep -i -E "fold|posture|hinge" || true
+            echo "──── simctl commands ────"; xcrun simctl help 2>&1 | sed -n '/Subcommands/,$p' || true
+            echo "──── simctl io ────"; xcrun simctl io help 2>&1 | head -40 || true
+            echo "──── fold / posture in XCTest and the simulator frameworks ────"
+            grep -rhoE "[A-Za-z]*([Pp]osture|[Ff]old(ed|able|State)|[Hh]inge)[A-Za-z]*" \
+              "$(xcode-select -p)/Platforms/iPhoneOS.platform/Developer/Library/Frameworks/XCTest.framework" \
+              "$(xcode-select -p)/Platforms/iPhoneSimulator.platform/Developer/SDKs" 2>/dev/null | sort | uniq -c | sort -rn | head -40 || true
             UDID=$(xcrun simctl list devices available | grep -i "duo" | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
             if [ -z "$UDID" ]; then
               TYPE=$(xcrun simctl list devicetypes | grep -i "duo" | head -1 | sed -E 's/.*\((com\.apple[^)]*)\).*/\1/')

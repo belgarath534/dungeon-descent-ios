@@ -93,8 +93,14 @@ final class ScreenTour: XCTestCase {
 
     /// The tab bar's own button (Play, Modes, Multiplayer, More, Settings).
     private func openTab(_ tab: String) {
-        let t = app.tabBars.buttons[tab]
-        if t.exists && t.isHittable { t.tap(); sleep(1) }
+        // The bottom tab bar, or (iPhone Duo, iPad sidebar) any button named
+        // like the tab: on the Duo the bar stands on the side, icons only.
+        let candidates = [app.tabBars.buttons[tab],
+                          app.buttons.matching(NSPredicate(format: "label ==[c] %@ OR identifier ==[c] %@", tab, tab)).firstMatch]
+        for t in candidates where t.exists && t.isHittable {
+            t.tap(); sleep(1); return
+        }
+        auditReport.append("[Tabs] No \"\(tab)\" tab button found.")
     }
 
     private func settings() {
