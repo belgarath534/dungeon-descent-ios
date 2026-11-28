@@ -136071,6 +136071,336 @@
           }
         }
       }
+    },
+    "Classes (26 total)": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Classes (26 no total)"
+          }
+        }
+      }
+    },
+    "Warrior — high HP, reliable damage, defensive skills. Best for beginners. Monk — fast attacks, SP regeneration, zen-based skills. Assassin — high crit chance, stealth skills, burst damage. Paladin — divine magic, healing, shields, undead resistance. Naturalist — poison, entangle, animal companions, nature healing. Sorcerer — highest damage in game, fragile, mana-based spells. Necromancer — raises dead, life drain, undead synergies. Berserker — rage-based skills, damage scales with low HP. Bard — songs that buff you and debuff enemies. Alchemist — potions, bombs, transmutation skills. Blood Knight — bleeds enemies, heals from damage dealt. Druid — shapeshifting, nature spells, strong healing. Warlock — soul drain, dark pacts, powerful but costly skills. Death Knight — survives one killing blow, undead aura, death magic. Ranger — swift hunter. First hit every combat deals 75% bonus damage. High flee chance. Sentinel — unbreakable wall. Highest HP of any class. Takes 25% less damage from all sources. Cleric — sacred healer, triple potion strength, holy relics. Wizard — arcane scholar, highest SP, lowest HP. Reveals enemy stats at combat start. 15 unique spells including Time Warp, Meteor, and Arcane Singularity. Elementalist — elemental master. Deals bonus damage to enemies weak to your chosen element. VoidWalker — void entity. Phases through attacks and strikes from the void. ShadowMage — shadow caster. Magic damage drawn from the darkness. TimeMage — temporal mage. Manipulates time in combat. Shaman — spirit caller. Summons ancestral spirits in combat. Arcanist — pure arcane power. Highest magic damage in the game. Plague Doctor — the cure is worse. Poisons enemies and cures itself. Takes half damage from poison, and enemies it has poisoned deal 15% less damage. Artificer — built not born. Turrets, shock gauntlets, a flamethrower and repair kits. Starts with a turret already built.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guerreiro — muito HP, dano confiável, habilidades defensivas. Melhor para iniciantes. Monge — ataques rápidos, regeneração de SP, habilidades zen. Assassino — alta chance de crítico, furtividade, dano explosivo. Paladino — magia divina, cura, escudos, resistência a mortos-vivos. Naturalista — veneno, enredar, companheiros animais, cura da natureza. Feiticeiro — o maior dano do jogo, frágil, magias de mana. Necromante — ergue os mortos, drena vida. Berserker — habilidades de fúria, o dano cresce com pouco HP. Bardo — canções que te fortalecem e enfraquecem inimigos. Alquimista — poções, bombas e transmutação. Cavaleiro de Sangue — faz inimigos sangrarem e se cura com o dano causado. Druida — muda de forma, magias da natureza, cura forte. Bruxo — drena almas, pactos sombrios, habilidades poderosas mas caras. Cavaleiro da Morte — sobrevive a um golpe fatal, aura de morto-vivo. Patrulheiro — caçador veloz, o primeiro golpe de cada combate causa 75% de dano extra. Sentinela — muralha inquebrável, o maior HP de todas as classes, recebe 25% menos dano. Clérigo — curandeiro sagrado, poções três vezes mais fortes. Mago — estudioso arcano, o maior SP e o menor HP, revela os atributos do inimigo. Elementalista — mestre dos elementos. Andarilho do Vazio — atravessa ataques e golpeia do vazio. Mago das Sombras — magia tirada da escuridão. Mago do Tempo — manipula o tempo em combate. Xamã — invoca espíritos ancestrais. Arcanista — poder arcano puro, o maior dano mágico do jogo. Médico da Peste — a cura é pior. Envenena inimigos e se cura. Recebe metade do dano de veneno, e inimigos envenenados por ele causam 15% menos dano. Artífice — construído, não nascido. Torretas, manoplas de choque, um lança-chamas e kits de reparo. Começa com uma torreta já pronta."
+          }
+        }
+      }
+    },
+    "Races (17 total)": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raças (17 no total)"
+          }
+        }
+      }
+    },
+    "Human — adaptable, a small bonus to every stat. Elf — graceful, bonus agility and intelligence. Dwarf — unyielding, bonus strength and defense. Orc — savage, a massive strength bonus but reduced defense. Tiefling — infernal, bonus luck and intelligence. Shade — ethereal, bonus agility and luck. Vampire — drains 5 HP per kill, but starts with 20% less max HP. Goblin — +25% gold from everything, starts with bonus gold. Angel — one extra life, heals 15 HP on every level up. Demon — deals and takes 15% more damage. Golem — +5 defense, immune to poison and freeze. Halfling — lucky, big luck bonus but reduced strength, 15% dodge chance. Dragonborn — 10% chance to deal bonus burn damage each hit, scales with floor depth. Gnome — arcane trickster, plus INT and LCK, all skills cost 2 less SP every combat. Merfolk — aquatic, plus AGI, potions heal 20% more, bonus HP and ATK in the Sunken Archives. Aarakocra — bird-folk. Glides with no fall damage, 8% dodge chance, 10% less health. Goliath — giant-folk. 15% more health, once a fight a heavy hit is halved, and the wind can't move them.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Humano — adaptável, um pequeno bônus em todos os atributos. Elfo — gracioso, bônus de agilidade e inteligência. Anão — inabalável, bônus de força e defesa. Orc — selvagem, muita força mas menos defesa. Tiefling — infernal, bônus de sorte e inteligência. Sombra — etéreo, bônus de agilidade e sorte. Vampiro — drena 5 HP por abate, mas começa com 20% menos HP. Goblin — +25% de ouro de tudo. Anjo — uma vida extra, cura 15 HP a cada nível. Demônio — causa e recebe 15% mais dano. Golem — +5 de defesa, imune a veneno e congelamento. Halfling — sortudo, muita sorte mas menos força, 15% de esquiva. Draconato — 10% de chance de causar queimadura extra. Gnomo — trapaceiro arcano, todas as habilidades custam 2 SP a menos. Tritão — aquático, poções curam 20% mais, bônus nos Arquivos Submersos. Aarakocra — povo-pássaro. Plana sem dano de queda, 8% de esquiva, 10% menos vida. Golias — povo-gigante. 15% mais vida, uma vez por luta um golpe pesado é reduzido à metade, e o vento não consegue movê-lo."
+          }
+        }
+      }
+    },
+    "The Sky Ruins — Dungeon 10": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As Ruínas do Céu — Masmorra 10"
+          }
+        }
+      }
+    },
+    "A kingdom torn out of the earth and left floating in the sky. Its gardens never stopped growing. Unlocked by clearing The Shadow World. 19 new enemies, mostly plants and things of the wind, and at the top Queen Verdana, the Undying Bloom. Four things make it different. Poison stacks up to 5 times, 2 damage a turn per stack for 4 turns; health potions don't cure it, Antidotes do. Killer plants wait in some rooms: strangling ivy, spore clouds and thorn walls. Wind can carry you to the next room or throw you off the edge to the floor below. And the garden grows: every 8 turns of a fight its enemies get 10% more health, so fights you drag out get harder. It resets on each new floor.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um reino arrancado da terra e deixado flutuando no céu. Seus jardins nunca pararam de crescer. Desbloqueada ao vencer o Mundo das Sombras. 19 inimigos novos, quase todos plantas e criaturas do vento, e no topo a Rainha Verdana, a Flor Imortal. Quatro coisas a tornam diferente. O veneno acumula até 5 vezes, 2 de dano por turno por acúmulo durante 4 turnos; poções de vida não curam, Antídotos sim. Plantas assassinas esperam em algumas salas: hera estranguladora, nuvens de esporos e muralhas de espinhos. O vento pode te levar para a próxima sala ou te jogar da beirada para o andar de baixo. E o jardim cresce: a cada 8 turnos de uma luta os inimigos ganham 10% mais vida, então lutas longas ficam mais difíceis. Ele volta ao normal a cada andar novo."
+          }
+        }
+      }
+    },
+    "Wanderer — 3 lives, normal damage. Recommended for new players. Ironblood — 1 life, 10 percent more enemy damage. Condemned — 1 life, 25 percent more damage, no shops. Forsaken — 1 life, maximum brutality, +50% enemy damage, enemies have more HP. Most never return. Nightmare — 1 life, hardest possible, elite enemy variants everywhere. Insane — 1 life plus a sanity bar. The dungeon affects your mind. At zero sanity the dungeon absorbs you. Impossible — one life, no revives. Enemies have 80 percent more health and 60 percent more attack, potions heal half, and the Seed of the Undying won't save you. Double gold and experience. On iPhone and iPad it has its own Game Center leaderboard.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andarilho — 3 vidas, dano normal. Recomendado para novos jogadores. Sangue de Ferro — 1 vida, 10 por cento mais dano dos inimigos. Condenado — 1 vida, 25 por cento mais dano, sem lojas. Abandonado — 1 vida, brutalidade máxima, +50% de dano dos inimigos, inimigos com mais HP. A maioria nunca volta. Pesadelo — 1 vida, o mais difícil possível, variantes de elite em todo lugar. Insano — 1 vida mais uma barra de sanidade. A masmorra afeta sua mente. Com sanidade zero a masmorra te absorve. Impossível — uma vida, sem reviver. Inimigos com 80 por cento mais vida e 60 por cento mais ataque, poções curam metade, e a Semente dos Imortais não te salva. Ouro e experiência em dobro. No iPhone e no iPad tem seu próprio placar no Game Center."
+          }
+        }
+      }
+    },
+    "Queen Verdana — The Sky Ruins Boss": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rainha Verdana — Chefe das Ruínas do Céu"
+          }
+        }
+      }
+    },
+    "Queen Verdana, the Undying Bloom, waits on floor 10 of the Sky Ruins. Every hit she lands poisons you. At two thirds of her health she raises a thorn wall that takes your next hit for her. Below a third she regrows 20 health every turn, and she will not stop until her roots are burned. Use a Root Torch from your items to burn them: floor 9 gives you one, so save it for her. She warns you before she starts to regrow. Beat her and she leaves behind the Seed of the Undying, which saves you once from a killing blow.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Rainha Verdana, a Flor Imortal, espera no andar 10 das Ruínas do Céu. Cada golpe dela te envenena. Com dois terços da vida ela ergue uma muralha de espinhos que recebe o seu próximo golpe. Abaixo de um terço ela regenera 20 de vida por turno, e não para até as raízes dela serem queimadas. Use uma Tocha de Raízes dos seus itens para queimá-las: o andar 9 te dá uma, então guarde para ela. Ela avisa antes de começar a regenerar. Vença-a e ela deixa a Semente dos Imortais, que te salva uma vez de um golpe fatal."
+          }
+        }
+      }
+    },
+    "🔥 Damage Types and Weaknesses": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🔥 Tipos de Dano e Fraquezas"
+          }
+        }
+      }
+    },
+    "Every attack and skill has a damage type: Physical, Fire, Ice, Storm, Poison, Holy, Arcane or Corruption. Your basic attacks are Physical. Skills take their type from what they are, so a Fireball is Fire and Smite is Holy. Enemies can be weak to a type and take much more damage, resist it and take less, or be immune. Void creatures even drink in Corruption and heal from it. The game never tells you a hit was effective: watch the numbers. A skill that usually hits for 300 and suddenly hits for 900 found a weakness. The Bestiary remembers every weakness you discover.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo ataque e habilidade tem um tipo de dano: Físico, Fogo, Gelo, Tempestade, Veneno, Sagrado, Arcano ou Corrupção. Seus ataques básicos são Físicos. As habilidades têm o tipo do que são, então uma Bola de Fogo é Fogo e Golpe Sagrado é Sagrado. Inimigos podem ser fracos a um tipo e receber muito mais dano, resistir e receber menos, ou ser imunes. Criaturas do vazio chegam a absorver Corrupção e se curar com ela. O jogo nunca diz que um golpe foi eficaz: preste atenção nos números. Uma habilidade que costuma causar 300 e de repente causa 900 encontrou uma fraqueza. O Bestiário lembra cada fraqueza que você descobre."
+          }
+        }
+      }
+    },
+    "🎄 Advent Calendar": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎄 Calendário do Advento"
+          }
+        }
+      }
+    },
+    "Every December a new button appears on the Play tab: the Advent Calendar. From December 1 to 25 a new door opens every day, each with a prize: gold, Greater Potions, Antidotes, Root Torches, Mystery Coins, Soul Fragments or trophies. The Christmas door holds the Starfall Blade, a weapon forged from a fallen star. Missed a day? Doors stay open until December 31, so you can catch up any time. The button shows how many doors are ready.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo dezembro um botão novo aparece na aba Jogar: o Calendário do Advento. De 1 a 25 de dezembro uma porta nova abre por dia, cada uma com um prêmio: ouro, Poções Maiores, Antídotos, Tochas de Raízes, Moedas Misteriosas, Fragmentos de Alma ou troféus. A porta do Natal guarda a Lâmina Estelar, uma arma forjada de uma estrela cadente. Perdeu um dia? As portas ficam abertas até 31 de dezembro, então você pode recuperar quando quiser. O botão mostra quantas portas estão prontas."
+          }
+        }
+      }
+    },
+    "👥 Unlimited Character Slots": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "👥 Vagas de Personagem Ilimitadas"
+          }
+        }
+      }
+    },
+    "There is no limit on characters: make as many as you like, one for every class, race and difficulty. If you use a cloud account, the game warns you when your save gets close to the cloud's size limit.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não há limite de personagens: crie quantos quiser, um para cada classe, raça e dificuldade. Se você usa uma conta na nuvem, o jogo avisa quando seu progresso está perto do limite de tamanho da nuvem."
+          }
+        }
+      }
+    },
+    "🌿 Sky Ruins Strategies": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🌿 Estratégias para as Ruínas do Céu"
+          }
+        }
+      }
+    },
+    "Buy Antidotes before you go: poison is the biggest danger, and health potions won't cure it. Finish fights fast, because the garden makes enemies stronger the longer a fight lasts. Save the Root Torch from floor 9 for Queen Verdana, and burn her roots as soon as she warns you. The Plague Doctor takes half damage from poison, the Artificer can't be held by strangling ivy, and a Goliath can't be moved by the wind.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compre Antídotos antes de ir: o veneno é o maior perigo, e poções de vida não o curam. Termine as lutas rápido, porque o jardim deixa os inimigos mais fortes quanto mais a luta dura. Guarde a Tocha de Raízes do andar 9 para a Rainha Verdana, e queime as raízes dela assim que ela avisar. O Médico da Peste recebe metade do dano de veneno, o Artífice não fica preso na hera estranguladora, e um Golias não é movido pelo vento."
+          }
+        }
+      }
+    },
+    "💀 Impossible Mode Tips": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "💀 Dicas para o Modo Impossível"
+          }
+        }
+      }
+    },
+    "You get one life and potions heal half, so every turn matters. Start Impossible with a class you already know well, in the first dungeon. Defend when the enemy is about to hit hard, and use your best skills early in boss fights. Gold and experience are doubled, so every floor you survive makes you much stronger.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você tem uma vida e as poções curam metade, então cada turno importa. Comece o Impossível com uma classe que você já conhece bem, na primeira masmorra. Defenda quando o inimigo estiver prestes a bater forte, e use suas melhores habilidades cedo nas lutas contra chefes. Ouro e experiência são dobrados, então cada andar que você sobrevive te deixa muito mais forte."
+          }
+        }
+      }
+    },
+    "Found in The Chronicles under the Music tab. Browse all 80 tracks in the game grouped by dungeon, including the Sky Ruins, the Spire, the Mine and the tavern songs. Select any track and press Play — the music player uses its own audio system separate from the game so it works from the menu without needing to enter a dungeon first. Press Stop to stop playback.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encontrado nas Crônicas na aba Música. Navegue por todas as 80 faixas do jogo agrupadas por masmorra, incluindo as Ruínas do Céu, a Torre, a Mina e as músicas da taverna. Selecione qualquer faixa e pressione Tocar — o player de música usa seu próprio sistema de áudio separado do jogo então funciona pelo menu sem precisar entrar em uma masmorra primeiro. Pressione Parar para parar a reprodução."
+          }
+        }
+      }
+    },
+    "The Shadow World lore": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lore do Mundo das Sombras"
+          }
+        }
+      }
+    },
+    "🌑 The Shadow World": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🌑 O Mundo das Sombras"
+          }
+        }
+      }
+    },
+    "Three thousand years before the first stone of Malachar's crypt was laid, a forest stood where the cursed woods stand now. Something lived beneath it. It had no shape of its own, so it borrowed them: the shape of a tree, of a wolf, of a child lost among the roots. It learned that the best way to be feared was to be familiar.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Três mil anos antes da primeira pedra da cripta de Malachar ser colocada, uma floresta existia onde hoje está o bosque amaldiçoado. Algo vivia embaixo dela. Não tinha forma própria, então pegava emprestadas: a forma de uma árvore, de um lobo, de uma criança perdida entre as raízes. Aprendeu que o melhor jeito de ser temido era ser familiar."
+          }
+        }
+      }
+    },
+    "The Shadow World is not a place that was built. It is a place that copies. Every enemy you kill there leaves an echo, and the echoes remember you. The corruption it puts in you is not a curse. It is the dungeon learning your shape.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Mundo das Sombras não é um lugar que foi construído. É um lugar que copia. Cada inimigo que você mata lá deixa um eco, e os ecos se lembram de você. A corrupção que ele coloca em você não é uma maldição. É a masmorra aprendendo a sua forma."
+          }
+        }
+      }
+    },
+    "At the bottom waits The Echo, and behind it the thing that taught the Echo everything: The Shapeshifter. It carries your weapon. It has your exact strength, your exact wounds. Those who reach it describe the same thing. It does not look like a monster. It looks like someone who has been waiting a very long time to become you.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No fundo espera O Eco, e atrás dele a coisa que ensinou tudo ao Eco: O Metamorfo. Ele carrega a sua arma. Tem exatamente a sua força, exatamente os seus ferimentos. Quem chega até ele descreve a mesma coisa. Ele não parece um monstro. Parece alguém que esperou muito tempo para se tornar você."
+          }
+        }
+      }
+    },
+    "The Sky Ruins lore": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lore das Ruínas do Céu"
+          }
+        }
+      }
+    },
+    "☁️ The Sky Ruins": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "☁️ As Ruínas do Céu"
+          }
+        }
+      }
+    },
+    "Long before Malachar, a kingdom lived above the clouds. Its gardeners grew plants that could heal any wound, and the kingdom was proud of them the way other kingdoms are proud of their armies. The greatest of the gardeners was Verdana. She wanted to grow a flower that could not die.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muito antes de Malachar, um reino vivia acima das nuvens. Seus jardineiros cultivavam plantas que curavam qualquer ferida, e o reino se orgulhava deles do jeito que outros reinos se orgulham de seus exércitos. A maior de todas as jardineiras era Verdana. Ela queria cultivar uma flor que não pudesse morrer."
+          }
+        }
+      }
+    },
+    "She succeeded. The flower spread. It strangled the towers, poisoned the wells, and when the roots had nowhere left to go, they pulled. They tore the whole kingdom out of the earth, foundations and all, and lifted it into the sky. The gardeners became the garden. Verdana became its queen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ela conseguiu. A flor se espalhou. Estrangulou as torres, envenenou os poços, e quando as raízes não tinham mais para onde ir, elas puxaram. Arrancaram o reino inteiro da terra, com alicerces e tudo, e o ergueram ao céu. Os jardineiros viraram o jardim. Verdana virou sua rainha."
+          }
+        }
+      }
+    },
+    "Now the ruins float above the dungeons, and the garden is still growing. It wants new soil. Climbers who return speak of air that smells sweet and burns a little when you breathe, of ivy that moves when no wind is blowing, and of a voice among the thorns that is always, politely, welcoming them home.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agora as ruínas flutuam acima das masmorras, e o jardim ainda está crescendo. Ele quer solo novo. Os escaladores que voltam falam de um ar com cheiro doce que queima um pouco ao respirar, de heras que se movem quando não há vento, e de uma voz entre os espinhos que está sempre, educadamente, dando as boas-vindas de volta para casa."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

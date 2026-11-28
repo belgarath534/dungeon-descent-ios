@@ -41,12 +41,12 @@
     "label": "🧙 Characters",
     "entries": [
      {
-      "title": "Classes (24 total)",
-      "body": "Warrior — high HP, reliable damage, defensive skills. Best for beginners. Monk — fast attacks, SP regeneration, zen-based skills. Assassin — high crit chance, stealth skills, burst damage. Paladin — divine magic, healing, shields, undead resistance. Naturalist — poison, entangle, animal companions, nature healing. Sorcerer — highest damage in game, fragile, mana-based spells. Necromancer — raises dead, life drain, undead synergies. Berserker — rage-based skills, damage scales with low HP. Bard — songs that buff you and debuff enemies. Alchemist — potions, bombs, transmutation skills. Blood Knight — bleeds enemies, heals from damage dealt. Druid — shapeshifting, nature spells, strong healing. Warlock — soul drain, dark pacts, powerful but costly skills. Death Knight — survives one killing blow, undead aura, death magic. Ranger — swift hunter. First hit every combat deals 75% bonus damage. High flee chance. Sentinel — unbreakable wall. Highest HP of any class. Takes 25% less damage from all sources. Cleric — sacred healer, triple potion strength, holy relics. Wizard — arcane scholar, highest SP, lowest HP. Reveals enemy stats at combat start. 15 unique spells including Time Warp, Meteor, and Arcane Singularity. Elementalist — elemental master. Deals bonus damage to enemies weak to your chosen element. VoidWalker — void entity. Phases through attacks and strikes from the void. ShadowMage — shadow caster. Magic damage drawn from the darkness. TimeMage — temporal mage. Manipulates time in combat. Shaman — spirit caller. Summons ancestral spirits in combat. Arcanist — pure arcane power. Highest magic damage in the game."
+      "title": "Classes (26 total)",
+      "body": "Warrior — high HP, reliable damage, defensive skills. Best for beginners. Monk — fast attacks, SP regeneration, zen-based skills. Assassin — high crit chance, stealth skills, burst damage. Paladin — divine magic, healing, shields, undead resistance. Naturalist — poison, entangle, animal companions, nature healing. Sorcerer — highest damage in game, fragile, mana-based spells. Necromancer — raises dead, life drain, undead synergies. Berserker — rage-based skills, damage scales with low HP. Bard — songs that buff you and debuff enemies. Alchemist — potions, bombs, transmutation skills. Blood Knight — bleeds enemies, heals from damage dealt. Druid — shapeshifting, nature spells, strong healing. Warlock — soul drain, dark pacts, powerful but costly skills. Death Knight — survives one killing blow, undead aura, death magic. Ranger — swift hunter. First hit every combat deals 75% bonus damage. High flee chance. Sentinel — unbreakable wall. Highest HP of any class. Takes 25% less damage from all sources. Cleric — sacred healer, triple potion strength, holy relics. Wizard — arcane scholar, highest SP, lowest HP. Reveals enemy stats at combat start. 15 unique spells including Time Warp, Meteor, and Arcane Singularity. Elementalist — elemental master. Deals bonus damage to enemies weak to your chosen element. VoidWalker — void entity. Phases through attacks and strikes from the void. ShadowMage — shadow caster. Magic damage drawn from the darkness. TimeMage — temporal mage. Manipulates time in combat. Shaman — spirit caller. Summons ancestral spirits in combat. Arcanist — pure arcane power. Highest magic damage in the game. Plague Doctor — the cure is worse. Poisons enemies and cures itself. Takes half damage from poison, and enemies it has poisoned deal 15% less damage. Artificer — built not born. Turrets, shock gauntlets, a flamethrower and repair kits. Starts with a turret already built."
      },
      {
-      "title": "Races (15 total)",
-      "body": "Human — adaptable, a small bonus to every stat. Elf — graceful, bonus agility and intelligence. Dwarf — unyielding, bonus strength and defense. Orc — savage, a massive strength bonus but reduced defense. Tiefling — infernal, bonus luck and intelligence. Shade — ethereal, bonus agility and luck. Vampire — drains 5 HP per kill, but starts with 20% less max HP. Goblin — +25% gold from everything, starts with bonus gold. Angel — one extra life, heals 15 HP on every level up. Demon — deals and takes 15% more damage. Golem — +5 defense, immune to poison and freeze. Halfling — lucky, big luck bonus but reduced strength, 15% dodge chance. Dragonborn — 10% chance to deal bonus burn damage each hit, scales with floor depth. Gnome — arcane trickster, plus INT and LCK, all skills cost 2 less SP every combat. Merfolk — aquatic, plus AGI, potions heal 20% more, bonus HP and ATK in the Sunken Archives."
+      "title": "Races (17 total)",
+      "body": "Human — adaptable, a small bonus to every stat. Elf — graceful, bonus agility and intelligence. Dwarf — unyielding, bonus strength and defense. Orc — savage, a massive strength bonus but reduced defense. Tiefling — infernal, bonus luck and intelligence. Shade — ethereal, bonus agility and luck. Vampire — drains 5 HP per kill, but starts with 20% less max HP. Goblin — +25% gold from everything, starts with bonus gold. Angel — one extra life, heals 15 HP on every level up. Demon — deals and takes 15% more damage. Golem — +5 defense, immune to poison and freeze. Halfling — lucky, big luck bonus but reduced strength, 15% dodge chance. Dragonborn — 10% chance to deal bonus burn damage each hit, scales with floor depth. Gnome — arcane trickster, plus INT and LCK, all skills cost 2 less SP every combat. Merfolk — aquatic, plus AGI, potions heal 20% more, bonus HP and ATK in the Sunken Archives. Aarakocra — bird-folk. Glides with no fall damage, 8% dodge chance, 10% less health. Goliath — giant-folk. 15% more health, once a fight a heavy hit is halved, and the wind can't move them."
      },
      {
       "title": "Professions (11 total)",
@@ -107,6 +107,10 @@
       "body": "A secret dungeon that has existed for 3000 years beneath a cursed forest. 14 enemies with unique mechanics, including The Mimic, The Lurker, The Reflection, and Shadow Archon. Shadow Corruption builds per hit you take — at 3 stacks your damage is halved, so spend the 4 SP on Purge before it gets there. Shadow Ambush encounters bring back echoes of enemies you already killed this run, each adding more corruption on hit. The Echo always spawns first as the floor 10 boss; defeating it auto-triggers a dramatic fight against The Shapeshifter, a 4-phase boss that copies your weapon damage, matches your exact HP, and corrupts you on every hit — widely considered the hardest boss in the game. A Security Room event can also appear: watch 4 camera feeds for the Darkness Swallower and escape the opposite direction, by sight or by its growl, before a 15-second timer runs out."
      },
      {
+      "title": "The Sky Ruins — Dungeon 10",
+      "body": "A kingdom torn out of the earth and left floating in the sky. Its gardens never stopped growing. Unlocked by clearing The Shadow World. 19 new enemies, mostly plants and things of the wind, and at the top Queen Verdana, the Undying Bloom. Four things make it different. Poison stacks up to 5 times, 2 damage a turn per stack for 4 turns; health potions don't cure it, Antidotes do. Killer plants wait in some rooms: strangling ivy, spore clouds and thorn walls. Wind can carry you to the next room or throw you off the edge to the floor below. And the garden grows: every 8 turns of a fight its enemies get 10% more health, so fights you drag out get harder. It resets on each new floor."
+     },
+     {
       "title": "Dungeon Weather System",
       "body": "Every dungeon run rolls a random weather condition at the start. Each dungeon has its own weather pool. Effects include enemy ATK multipliers, gold boosts, HP loss per room, SP discounts, and healing per kill. The condition is announced by the screen reader and shown in the weather banner at the top of the dungeon screen."
      },
@@ -116,7 +120,7 @@
      },
      {
       "title": "Difficulty Levels",
-      "body": "Wanderer — 3 lives, normal damage. Recommended for new players. Ironblood — 1 life, 10 percent more enemy damage. Condemned — 1 life, 25 percent more damage, no shops. Forsaken — 1 life, 50 percent more damage, enemies have more HP. Forsaken — 1 life, maximum brutality, +50% enemy damage. Most never return. Nightmare — 1 life, hardest possible, elite enemy variants everywhere. Insane — 1 life plus a sanity bar. The dungeon affects your mind. At zero sanity the dungeon absorbs you."
+      "body": "Wanderer — 3 lives, normal damage. Recommended for new players. Ironblood — 1 life, 10 percent more enemy damage. Condemned — 1 life, 25 percent more damage, no shops. Forsaken — 1 life, maximum brutality, +50% enemy damage, enemies have more HP. Most never return. Nightmare — 1 life, hardest possible, elite enemy variants everywhere. Insane — 1 life plus a sanity bar. The dungeon affects your mind. At zero sanity the dungeon absorbs you. Impossible — one life, no revives. Enemies have 80 percent more health and 60 percent more attack, potions heal half, and the Seed of the Undying won't save you. Double gold and experience. On iPhone and iPad it has its own Game Center leaderboard."
      },
      {
       "title": "New Game Plus",
@@ -149,8 +153,16 @@
       "body": "Attack — always hits, deals standard damage. 10 percent chance to crit for 1.8x damage. Heavy Strike — deals 1.7x damage but 30 percent chance to miss completely. Defend — reduces damage this turn and deals a small counter hit. Use Skill — activates one of your unlocked class skills. Costs SP. Soul Trap — appears in combat when you have a Soul Trap in your inventory. Captures the current enemy as a permanent minion. Cannot be used on bosses. Flee — attempt to escape combat. Success chance depends on your race and profession."
      },
      {
+      "title": "🔥 Damage Types and Weaknesses",
+      "body": "Every attack and skill has a damage type: Physical, Fire, Ice, Storm, Poison, Holy, Arcane or Corruption. Your basic attacks are Physical. Skills take their type from what they are, so a Fireball is Fire and Smite is Holy. Enemies can be weak to a type and take much more damage, resist it and take less, or be immune. Void creatures even drink in Corruption and heal from it. The game never tells you a hit was effective: watch the numbers. A skill that usually hits for 300 and suddenly hits for 900 found a weakness. The Bestiary remembers every weakness you discover."
+     },
+     {
       "title": "Elites and Bosses",
       "body": "Elite enemies appear on floors 4 and above. They have much higher HP and special abilities. Each dungeon has its own elite enemies. The boss appears on floor 10 and has 3 phases — each phase changes its attack pattern and gets stronger. The Secret Boss (DDDI) has a 2 percent spawn chance on floor 10 of any dungeon."
+     },
+     {
+      "title": "Queen Verdana — The Sky Ruins Boss",
+      "body": "Queen Verdana, the Undying Bloom, waits on floor 10 of the Sky Ruins. Every hit she lands poisons you. At two thirds of her health she raises a thorn wall that takes your next hit for her. Below a third she regrows 20 health every turn, and she will not stop until her roots are burned. Use a Root Torch from your items to burn them: floor 9 gives you one, so save it for her. She warns you before she starts to regrow. Beat her and she leaves behind the Seed of the Undying, which saves you once from a killing blow."
      },
      {
       "title": "Insane Mode Enemies",
@@ -174,6 +186,14 @@
     "id": "features",
     "label": "✨ Features",
     "entries": [
+     {
+      "title": "🎄 Advent Calendar",
+      "body": "Every December a new button appears on the Play tab: the Advent Calendar. From December 1 to 25 a new door opens every day, each with a prize: gold, Greater Potions, Antidotes, Root Torches, Mystery Coins, Soul Fragments or trophies. The Christmas door holds the Starfall Blade, a weapon forged from a fallen star. Missed a day? Doors stay open until December 31, so you can catch up any time. The button shows how many doors are ready."
+     },
+     {
+      "title": "👥 Unlimited Character Slots",
+      "body": "There is no limit on characters: make as many as you like, one for every class, race and difficulty. If you use a cloud account, the game warns you when your save gets close to the cloud's size limit."
+     },
      {
       "title": "Your Guide — Companion System",
       "body": "When you create a new character you are asked to name your guide at Step 9 — a companion who walks with you through every dungeon. She speaks during boss fights, level ups, low HP moments, achievements, hunter encounters, and death. Her portrait appears at the bottom of the screen whenever she has something to say. Tap the X button to dismiss her message. She stays consistent throughout every run."
@@ -469,6 +489,14 @@
      {
       "title": "🏆 Road to Dungeon Master",
       "body": "To unlock The True Ending you need to clear all 8 dungeons — progress is saved across all characters. A smart route: start with Crypt of Malachar on Wanderer to learn the basics. Then Ashbound Wastes, Frosthold Abyss, Sunken Archives in any order. The Hollow is the hardest mid-game dungeon — do it last in the first half. Save The Infernal Descent and The Abyssal Deep for when your characters are experienced. The True Ending rewards patience, not speed."
+     },
+     {
+      "title": "🌿 Sky Ruins Strategies",
+      "body": "Buy Antidotes before you go: poison is the biggest danger, and health potions won't cure it. Finish fights fast, because the garden makes enemies stronger the longer a fight lasts. Save the Root Torch from floor 9 for Queen Verdana, and burn her roots as soon as she warns you. The Plague Doctor takes half damage from poison, the Artificer can't be held by strangling ivy, and a Goliath can't be moved by the wind."
+     },
+     {
+      "title": "💀 Impossible Mode Tips",
+      "body": "You get one life and potions heal half, so every turn matters. Start Impossible with a class you already know well, in the first dungeon. Defend when the enemy is about to hit hard, and use your best skills early in boss fights. Gold and experience are doubled, so every floor you survive makes you much stronger."
      }
     ]
    },
@@ -510,7 +538,7 @@
      },
      {
       "title": "Music Player",
-      "body": "Found in The Chronicles under the Music tab. Browse all 29 tracks in the game grouped by dungeon. Select any track and press Play — the music player uses its own audio system separate from the game so it works from the menu without needing to enter a dungeon first. Press Stop to stop playback. The player also tells you which audio files are missing if you have not added them yet."
+      "body": "Found in The Chronicles under the Music tab. Browse all 80 tracks in the game grouped by dungeon, including the Sky Ruins, the Spire, the Mine and the tavern songs. Select any track and press Play — the music player uses its own audio system separate from the game so it works from the menu without needing to enter a dungeon first. Press Stop to stop playback."
      },
      {
       "title": "Reduced Motion",
