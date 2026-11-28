@@ -1,0 +1,400 @@
+2026-11-28 23:30:06.650 Df DungeonDescent[63989:2a08d] [com.apple.dt.xctest:Default] [Match All] applied transformer `Descendant with identity binding to AX element pid: 63989, elementOrHash.elementID: 4962330144.117` to input {(
+    Application, pid: 63989
+)}, found {(
+    StaticText
+)}
+2026-11-28 23:30:06.650 Df DungeonDescent[63989:2a08d] [com.apple.dt.xctest:Default] [Match All] setting out related elements {(
+)}
+2026-11-28 23:30:06.651 Df DungeonDescent[63989:2a08d] [com.apple.dt.xctest:Default] Current tree:
+Application, 0x10947a1c0, pid: 63989 <App element pid: 63989>
+  Window (Main), 0x109478000 <AX element pid: 63989, elementOrHash.elementID: 4365484032.4>
+    Other, 0x10947ae40 <AX element pid: 63989, elementOrHash.elementID: 4376076416.6>
+      Other, 0x10947a940 <AX element pid: 63989, elementOrHash.elementID: 4376077696.7>
+        Other, 0x1094783c0 <AX element pid: 63989, elementOrHash.elementID: 4365208064.8>
+          Other, 0x10947b340 <AX element pid: 63989, elementOrHash.elementID: 4962320384.9>
+            ScrollView, 0x10947b0c0 <AX element pid: 63989, elementOrHash.elementID: 4456513536.97>
+              Other, 0x1094797c0 <AX element pid: 63989, elementOrHash.elementID: 4961921664.111>
+                Button, 0x1094792c0 <AX element pid: 63989, elementOrHash.elementID: 4962329504.113>
+                Button, 0x109478f00 <AX element pid: 63989, elementOrHash.elementID: 4962329664.114>
+                StaticText, 0x109479680 <AX element pid: 63989, elementOrHash.elementID: 4962329824.115>
+                StaticText, 0x109479f40 <AX element pid: 63989, elementOrHash.elementID: 4962329984.116>
+                StaticText, 0x10947be80 <AX element pid: 63989, elementOrHash.elementID: 4962330144.117>
+                Button, 0x109478280 <AX element pid: 63989, elementOrHash.elementID: 4962330304.118>
+                Button, 0x109479a40 <AX element pid: 63989, elementOrHash.elementID: 4962330464.119>
+                Button, 0x109479e00 <AX element pid: 63989, elementOrHash.elementID: 4962331104.120>
+                  StaticText, 0x109479b80 <AX element pid: 63989, elementOrHash.elementID: 4962330784.122>
+                  StaticText, 0x10947abc0 <AX element pid: 63989, elementOrHash.elementID: 4962330624.123>
+                  StaticText, 0x10947b200 <AX element pid: 63989, elementOrHash.elementID: 4962330944.124>
+              Other, 0x10947a6c0 <AX element pid: 63989, elementOrHash.elementID: 4375806464.112>
+                Other, 0x109479540 <AX element pid: 63989, elementOrHash.elementID: 4450626944.121>
+              Other, 0x109478dc0 <AX element pid: 63989, elementOrHash.elementID: 4375806464.112>
+                Other, 0x109478c80 <AX element pid: 63989, elementOrHash.elementID: 4450626944.121>
+            Other, 0x109479180 <AX element pid: 63989, elementOrHash.elementID: 4962331424.98>
+            Other, 0x10947a440 <AX element pid: 63989, elementOrHash.elementID: 4962329344.99>
+            Button, 0x10947a080 <AX element pid: 63989, elementOrHash.elementID: 4962324864.100>
+            Button, 0x109478500 <AX element pid: 63989, elementOrHash.elementID: 4962323104.101>
+            Button, 0x109478b40 <AX element pid: 63989, elementOrHash.elementID: 4962320864.102>
+            Button, 0x10947a300 <AX element pid: 63989, elementOrHash.elementID: 4962320704.103>
+            Button, 0x109478140 <AX element pid: 63989, elementOrHash.elementID: 4962320544.104>
+            Button, 0x10947af80 <AX element pid: 63989, elementOrHash.elementID: 4962325184.105>
+            Button, 0x1094788c0 <AX element pid: 63989, elementOrHash.elementID: 4962328544.106>
+            Button, 0x10944f5c0 <AX element pid: 63989, elementOrHash.elementID: 4962328704.107>
+            Button, 0x10944de00 <AX element pid: 63989, elementOrHash.elementID: 4962328864.108>
+            Button, 0x10944ebc0 <AX element pid: 63989, elementOrHash.elementID: 4962329024.109>
+            Button, 0x10944e580 <AX element pid: 63989, elementOrHash.elementID: 4962329184.110>
+2026-11-28 23:30:06.653 Df DungeonDescent[63989:2a08d] [com.apple.dt.xctest:Default] Query ↪︎ Descendant with identity binding to AX element pid: 63989, elementOrHash.elementID: 4962330144.117 found matching snapshots: {(
+    StaticText
+)} (error: (null))
+2026-11-28 23:30:06.653 Df DungeonDescent[63989:2a08d] [com.apple.dt.xctest:Default] Replying to query ↪︎ Descendant with identity binding to AX element pid: 63989, elementOrHash.elementID: 4962330144.117 with results: <XCTElementQueryResults: 0x104e3a1c0> (error: (null))
+2026-11-28 23:30:06.656 Df DungeonDescent[63989:2a08d] [com.apple.dt.xctest:Default] Received request to fetch matches for query: ↪︎ Descendant with identity binding to AX element pid: 63989, elementOrHash.elementID: 4962330784.122
+2026-11-28 23:30:06.658 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Evaluating query:
+ ↪︎ Descendant with identity binding to AX element pid: 63989, elementOrHash.elementID: 4962330784.122
+2026-11-28 23:30:06.658 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-11-28 23:30:06.658 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 63989 for query ↪︎ Descendant with identity binding to AX element pid: 63989, elementOrHash.elementID: 4962330784.122
+2026-11-28 23:30:06.658 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes .
+2026-11-28 23:30:06.658 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-11-28 23:30:06.658 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-11-28 23:30:06.658 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-11-28 23:30:06.660 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-11-28 23:30:06.660 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-11-28 23:30:06.661 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x127c54cc0> {pid=63989} {uid=[ID:4 hash:0x104340000]}
+2026-11-28 23:30:06.661 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits
+2026-11-28 23:30:06.661 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5003,
+        5004,
+        5002,
+        5019,
+        5058,
+        2004
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-11-28 23:30:06.661 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-11-28 23:30:06.686 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x1098355f0> {pid=63989} {uid=[ID:1 hash:0x0]}
+2026-11-28 23:30:06.686 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Got app orientation 0
+2026-11-28 23:30:06.686 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.03s
+2026-11-28 23:30:06.686 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Found main window: Window
+2026-11-28 23:30:06.686 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] ScrollView is not actually a child of Other, including at this point anyway (rdar://problem/20738636)
+2026-11-28 23:30:06.687 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-11-28 23:30:06.687 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-11-28 23:30:06.687 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-11-28 23:30:06.688 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-11-28 23:30:06.688 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-11-28 23:30:06.688 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTElementQuery: set data source for rootElementSnapshot to <XCTAutomationSession: 0x104d33c60>
+2026-11-28 23:30:06.688 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Finding all matches with input Application, pid: 63989 using transformers 
+↪︎ Descendant with identity binding to AX element pid: 63989, elementOrHash.elementID: 4962330784.122
+2026-11-28 23:30:06.688 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] [Match All] applied transformer `Descendant with identity binding to AX element pid: 63989, elementOrHash.elementID: 4962330784.122` to input {(
+    Application, pid: 63989
+)}, found {(
+    StaticText
+)}
+2026-11-28 23:30:06.688 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] [Match All] setting out related elements {(
+)}
+2026-11-28 23:30:06.689 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Current tree:
+Application, 0x10944f5c0, pid: 63989 <App element pid: 63989>
+  Window (Main), 0x10944de00 <AX element pid: 63989, elementOrHash.elementID: 4365484032.4>
+    Other, 0x10944ebc0 <AX element pid: 63989, elementOrHash.elementID: 4376076416.6>
+      Other, 0x10944e580 <AX element pid: 63989, elementOrHash.elementID: 4376077696.7>
+        Other, 0x10944c140 <AX element pid: 63989, elementOrHash.elementID: 4365208064.8>
+          Other, 0x10944cdc0 <AX element pid: 63989, elementOrHash.elementID: 4962320384.9>
+            ScrollView, 0x10944d180 <AX element pid: 63989, elementOrHash.elementID: 4456513536.97>
+              Other, 0x10944e440 <AX element pid: 63989, elementOrHash.elementID: 4961921664.111>
+                Button, 0x10944cc80 <AX element pid: 63989, elementOrHash.elementID: 4962329504.113>
+                Button, 0x10944f0c0 <AX element pid: 63989, elementOrHash.elementID: 4962329664.114>
+                StaticText, 0x10944d400 <AX element pid: 63989, elementOrHash.elementID: 4962329824.115>
+                StaticText, 0x10944ee40 <AX element pid: 63989, elementOrHash.elementID: 4962329984.116>
+                StaticText, 0x10944ef80 <AX element pid: 63989, elementOrHash.elementID: 4962330144.117>
+                Button, 0x10944f200 <AX element pid: 63989, elementOrHash.elementID: 4962330304.118>
+                Button, 0x10944ed00 <AX element pid: 63989, elementOrHash.elementID: 4962330464.119>
+                Button, 0x10944f840 <AX element pid: 63989, elementOrHash.elementID: 4962331104.120>
+                  StaticText, 0x10944da40 <AX element pid: 63989, elementOrHash.elementID: 4962330784.122>
+                  StaticText, 0x10944e300 <AX element pid: 63989, elementOrHash.elementID: 4962330624.123>
+                  StaticText, 0x10944d680 <AX element pid: 63989, elementOrHash.elementID: 4962330944.124>
+              Other, 0x10944f980 <AX element pid: 63989, elementOrHash.elementID: 4375806464.112>
+                Other, 0x10944d7c0 <AX element pid: 63989, elementOrHash.elementID: 4450626944.121>
+              Other, 0x10944cf00 <AX element pid: 63989, elementOrHash.elementID: 4375806464.112>
+                Other, 0x10944cb40 <AX element pid: 63989, elementOrHash.elementID: 4450626944.121>
+            Other, 0x10944e800 <AX element pid: 63989, elementOrHash.elementID: 4962331424.98>
+            Other, 0x10944e940 <AX element pid: 63989, elementOrHash.elementID: 4962329344.99>
+            Button, 0x10944c3c0 <AX element pid: 63989, elementOrHash.elementID: 4962324864.100>
+            Button, 0x10944e6c0 <AX element pid: 63989, elementOrHash.elementID: 4962323104.101>
+            Button, 0x10944d900 <AX element pid: 63989, elementOrHash.elementID: 4962320864.102>
+            Button, 0x10944d540 <AX element pid: 63989, elementOrHash.elementID: 4962320704.103>
+            Button, 0x10944d040 <AX element pid: 63989, elementOrHash.elementID: 4962320544.104>
+            Button, 0x10944ea80 <AX element pid: 63989, elementOrHash.elementID: 4962325184.105>
+            Button, 0x10944d2c0 <AX element pid: 63989, elementOrHash.elementID: 4962328544.106>
+            Button, 0x10944c780 <AX element pid: 63989, elementOrHash.elementID: 4962328704.107>
+            Button, 0x10944e080 <AX element pid: 63989, elementOrHash.elementID: 4962328864.108>
+            Button, 0x10944e1c0 <AX element pid: 63989, elementOrHash.elementID: 4962329024.109>
+            Button, 0x10944f480 <AX element pid: 63989, elementOrHash.elementID: 4962329184.110>
+2026-11-28 23:30:06.690 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Query ↪︎ Descendant with identity binding to AX element pid: 63989, elementOrHash.elementID: 4962330784.122 found matching snapshots: {(
+    StaticText
+)} (error: (null))
+2026-11-28 23:30:06.690 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Replying to query ↪︎ Descendant with identity binding to AX element pid: 63989, elementOrHash.elementID: 4962330784.122 with results: <XCTElementQueryResults: 0x104e3aca0> (error: (null))
+2026-11-28 23:30:06.692 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Received attributes request for element: AX element pid: 63989, elementOrHash.elementID: 4962330784.122. Attributes: (
+    "XC_kAXXCAttributeLabel"
+)
+2026-11-28 23:30:06.692 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-11-28 23:30:06.693 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-11-28 23:30:06.693 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-11-28 23:30:06.693 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-11-28 23:30:06.693 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-11-28 23:30:06.693 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeLabel for AX element pid: 63989, elementOrHash.elementID: 4962330784.122
+2026-11-28 23:30:06.696 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-28 23:30:06.696 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Checking 'CREATE NEW CHARACTER' for privileged AX value slot attributes
+2026-11-28 23:30:06.696 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Replying with attribute values: {
+    "XC_kAXXCAttributeLabel" = "CREATE NEW CHARACTER";
+}
+2026-11-28 23:30:06.697 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Received attributes request for element: AX element pid: 63989, elementOrHash.elementID: 4962330784.122. Attributes: (
+    "XC_kAXXCAttributeValue"
+)
+2026-11-28 23:30:06.697 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-11-28 23:30:06.697 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-11-28 23:30:06.697 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-11-28 23:30:06.697 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-11-28 23:30:06.697 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-11-28 23:30:06.697 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeValue for AX element pid: 63989, elementOrHash.elementID: 4962330784.122
+2026-11-28 23:30:06.699 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-28 23:30:06.699 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Replying with attribute values: {
+}
+2026-11-28 23:30:06.700 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Received attributes request for element: AX element pid: 63989, elementOrHash.elementID: 4962330784.122. Attributes: (
+    "XC_kAXXCAttributePlaceholderValue"
+)
+2026-11-28 23:30:06.700 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-11-28 23:30:06.700 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-11-28 23:30:06.700 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-11-28 23:30:06.700 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-11-28 23:30:06.700 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-11-28 23:30:06.702 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributePlaceholderValue for AX element pid: 63989, elementOrHash.elementID: 4962330784.122
+2026-11-28 23:30:06.702 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-28 23:30:06.702 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Replying with attribute values: {
+}
+2026-11-28 23:30:06.704 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Received request to fetch matches for query: ↪︎ Descendant with identity binding to AX element pid: 63989, elementOrHash.elementID: 4962330784.122
+2026-11-28 23:30:06.704 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Evaluating query:
+ ↪︎ Descendant with identity binding to AX element pid: 63989, elementOrHash.elementID: 4962330784.122
+2026-11-28 23:30:06.707 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-11-28 23:30:06.707 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 63989 for query ↪︎ Descendant with identity binding to AX element pid: 63989, elementOrHash.elementID: 4962330784.122
+2026-11-28 23:30:06.707 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes .
+2026-11-28 23:30:06.707 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-11-28 23:30:06.707 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-11-28 23:30:06.707 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-11-28 23:30:06.707 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-11-28 23:30:06.707 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-11-28 23:30:06.710 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x127c56550> {pid=63989} {uid=[ID:4 hash:0x104340000]}
+2026-11-28 23:30:06.710 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits
+2026-11-28 23:30:06.710 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5003,
+        5004,
+        5002,
+        5019,
+        5058,
+        2004
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-11-28 23:30:06.710 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-11-28 23:30:06.738 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x1098355f0> {pid=63989} {uid=[ID:1 hash:0x0]}
+2026-11-28 23:30:06.738 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Got app orientation 0
+2026-11-28 23:30:06.738 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.03s
+2026-11-28 23:30:06.738 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Found main window: Window
+2026-11-28 23:30:06.738 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] ScrollView is not actually a child of Other, including at this point anyway (rdar://problem/20738636)
+2026-11-28 23:30:06.738 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-11-28 23:30:06.739 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-11-28 23:30:06.739 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-11-28 23:30:06.739 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-11-28 23:30:06.739 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-11-28 23:30:06.739 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTElementQuery: set data source for rootElementSnapshot to <XCTAutomationSession: 0x104d33c60>
+2026-11-28 23:30:06.740 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Finding all matches with input Application, pid: 63989 using transformers 
+↪︎ Descendant with identity binding to AX element pid: 63989, elementOrHash.elementID: 4962330784.122
+2026-11-28 23:30:06.740 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] [Match All] applied transformer `Descendant with identity binding to AX element pid: 63989, elementOrHash.elementID: 4962330784.122` to input {(
+    Application, pid: 63989
+)}, found {(
+    StaticText
+)}
+2026-11-28 23:30:06.740 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] [Match All] setting out related elements {(
+)}
+2026-11-28 23:30:06.742 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Current tree:
+Application, 0x109478f00, pid: 63989 <App element pid: 63989>
+  Window (Main), 0x1094792c0 <AX element pid: 63989, elementOrHash.elementID: 4365484032.4>
+    Other, 0x109479f40 <AX element pid: 63989, elementOrHash.elementID: 4376076416.6>
+      Other, 0x109479680 <AX element pid: 63989, elementOrHash.elementID: 4376077696.7>
+        Other, 0x10947be80 <AX element pid: 63989, elementOrHash.elementID: 4365208064.8>
+          Other, 0x109478280 <AX element pid: 63989, elementOrHash.elementID: 4962320384.9>
+            ScrollView, 0x109479a40 <AX element pid: 63989, elementOrHash.elementID: 4456513536.97>
+              Other, 0x109479b80 <AX element pid: 63989, elementOrHash.elementID: 4961921664.111>
+                Button, 0x10947abc0 <AX element pid: 63989, elementOrHash.elementID: 4962329504.113>
+                Button, 0x10947b200 <AX element pid: 63989, elementOrHash.elementID: 4962329664.114>
+                StaticText, 0x109479e00 <AX element pid: 63989, elementOrHash.elementID: 4962329824.115>
+                StaticText, 0x1094797c0 <AX element pid: 63989, elementOrHash.elementID: 4962329984.116>
+                StaticText, 0x109479540 <AX element pid: 63989, elementOrHash.elementID: 4962330144.117>
+                Button, 0x10947a6c0 <AX element pid: 63989, elementOrHash.elementID: 4962330304.118>
+                Button, 0x109478c80 <AX element pid: 63989, elementOrHash.elementID: 4962330464.119>
+                Button, 0x109478dc0 <AX element pid: 63989, elementOrHash.elementID: 4962331104.120>
+                  StaticText, 0x10947b0c0 <AX element pid: 63989, elementOrHash.elementID: 4962330784.122>
+                  StaticText, 0x109479180 <AX element pid: 63989, elementOrHash.elementID: 4962330624.123>
+                  StaticText, 0x10947a440 <AX element pid: 63989, elementOrHash.elementID: 4962330944.124>
+              Other, 0x10947a080 <AX element pid: 63989, elementOrHash.elementID: 4375806464.112>
+                Other, 0x109478500 <AX element pid: 63989, elementOrHash.elementID: 4450626944.121>
+              Other, 0x109478b40 <AX element pid: 63989, elementOrHash.elementID: 4375806464.112>
+                Other, 0x10947a300 <AX element pid: 63989, elementOrHash.elementID: 4450626944.121>
+            Other, 0x109478140 <AX element pid: 63989, elementOrHash.elementID: 4962331424.98>
+            Other, 0x10947af80 <AX element pid: 63989, elementOrHash.elementID: 4962329344.99>
+            Button, 0x1094788c0 <AX element pid: 63989, elementOrHash.elementID: 4962324864.100>
+            Button, 0x10947b340 <AX element pid: 63989, elementOrHash.elementID: 4962323104.101>
+            Button, 0x1094783c0 <AX element pid: 63989, elementOrHash.elementID: 4962320864.102>
+            Button, 0x10947a940 <AX element pid: 63989, elementOrHash.elementID: 4962320704.103>
+            Button, 0x10947ae40 <AX element pid: 63989, elementOrHash.elementID: 4962320544.104>
+            Button, 0x109478000 <AX element pid: 63989, elementOrHash.elementID: 4962325184.105>
+            Button, 0x10947a1c0 <AX element pid: 63989, elementOrHash.elementID: 4962328544.106>
+            Button, 0x10944cc80 <AX element pid: 63989, elementOrHash.elementID: 4962328704.107>
+            Button, 0x10944f0c0 <AX element pid: 63989, elementOrHash.elementID: 4962328864.108>
+            Button, 0x10944d400 <AX element pid: 63989, elementOrHash.elementID: 4962329024.109>
+            Button, 0x10944ee40 <AX element pid: 63989, elementOrHash.elementID: 4962329184.110>
+2026-11-28 23:30:06.743 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Query ↪︎ Descendant with identity binding to AX element pid: 63989, elementOrHash.elementID: 4962330784.122 found matching snapshots: {(
+    StaticText
+)} (error: (null))
+2026-11-28 23:30:06.743 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Replying to query ↪︎ Descendant with identity binding to AX element pid: 63989, elementOrHash.elementID: 4962330784.122 with results: <XCTElementQueryResults: 0x104e39c50> (error: (null))
+2026-11-28 23:30:06.745 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Received attributes request for element: AX element pid: 63989, elementOrHash.elementID: 4962330784.122. Attributes: (
+    "XC_kAXXCAttributeLabel"
+)
+2026-11-28 23:30:06.746 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-11-28 23:30:06.746 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-11-28 23:30:06.746 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-11-28 23:30:06.746 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-11-28 23:30:06.746 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-11-28 23:30:06.746 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeLabel for AX element pid: 63989, elementOrHash.elementID: 4962330784.122
+2026-11-28 23:30:06.748 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-28 23:30:06.749 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Checking 'CREATE NEW CHARACTER' for privileged AX value slot attributes
+2026-11-28 23:30:06.749 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Replying with attribute values: {
+    "XC_kAXXCAttributeLabel" = "CREATE NEW CHARACTER";
+}
+2026-11-28 23:30:06.750 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Received attributes request for element: AX element pid: 63989, elementOrHash.elementID: 4962330784.122. Attributes: (
+    "XC_kAXXCAttributeValue"
+)
+2026-11-28 23:30:06.750 Df DungeonDescent[63989:2a084] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-11-28 23:30:06.750 Df DungeonDescent[63989:2a084] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-11-28 23:30:06.750 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-11-28 23:30:06.752 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-11-28 23:30:06.752 Df DungeonDescent[63989:2a084] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-11-28 23:30:06.752 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeValue for AX element pid: 63989, elementOrHash.elementID: 4962330784.122
+2026-11-28 23:30:06.752 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-28 23:30:06.753 Df DungeonDescent[63989:2a084] [com.apple.dt.xctest:Default] Replying with attribute values: {
+}
+2026-11-28 23:30:06.754 Df DungeonDescent[63989:2a084] [com.apple.dt.xctest:Default] Received attributes request for element: AX element pid: 63989, elementOrHash.elementID: 4962330784.122. Attributes: (
+    "XC_kAXXCAttributePlaceholderValue"
+)
+2026-11-28 23:30:06.754 Df DungeonDescent[63989:2a084] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-11-28 23:30:06.755 Df DungeonDescent[63989:2a084] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-11-28 23:30:06.755 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-11-28 23:30:06.755 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-11-28 23:30:06.755 Df DungeonDescent[63989:2a084] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-11-28 23:30:06.756 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributePlaceholderValue for AX element pid: 63989, elementOrHash.elementID: 4962330784.122
+2026-11-28 23:30:06.756 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-28 23:30:06.756 Df DungeonDescent[63989:2a084] [com.apple.dt.xctest:Default] Replying with attribute values: {
+}
+2026-11-28 23:30:06.758 Df DungeonDescent[63989:2a084] [com.apple.dt.xctest:Default] Received request to fetch matches for query: ↪︎ Descendant with identity binding to AX element pid: 63989, elementOrHash.elementID: 4962330784.122
+2026-11-28 23:30:06.759 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Evaluating query:
+ ↪︎ Descendant with identity binding to AX element pid: 63989, elementOrHash.elementID: 4962330784.122
+2026-11-28 23:30:06.759 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-11-28 23:30:06.759 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 63989 for query ↪︎ Descendant with identity binding to AX element pid: 63989, elementOrHash.elementID: 4962330784.122
+2026-11-28 23:30:06.759 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes .
+2026-11-28 23:30:06.759 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-11-28 23:30:06.761 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-11-28 23:30:06.761 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-11-28 23:30:06.761 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-11-28 23:30:06.761 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-11-28 23:30:06.762 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x127c573f0> {pid=63989} {uid=[ID:4 hash:0x104340000]}
+2026-11-28 23:30:06.762 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits
+2026-11-28 23:30:06.762 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+    attributes =     (
+        5003,
+        5004,
+        5002,
+        5019,
+        5058,
+        2004
+    );
+    maxArrayCount = 2147483647;
+    maxChildren = 2147483647;
+    maxDepth = 2147483647;
+    snapshotKeyHonorModalViews = 0;
+    traverseFromParentsToChildren = 1;
+}
+2026-11-28 23:30:06.763 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-11-28 23:30:06.799 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x1098355f0> {pid=63989} {uid=[ID:1 hash:0x0]}
+2026-11-28 23:30:06.800 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Got app orientation 0
+2026-11-28 23:30:06.800 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.04s
+2026-11-28 23:30:06.800 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Found main window: Window
+2026-11-28 23:30:06.800 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] ScrollView is not actually a child of Other, including at this point anyway (rdar://problem/20738636)
+2026-11-28 23:30:06.800 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-11-28 23:30:06.800 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-11-28 23:30:06.800 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-11-28 23:30:06.809 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-11-28 23:30:06.809 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-11-28 23:30:06.810 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] XCTElementQuery: set data source for rootElementSnapshot to <XCTAutomationSession: 0x104d33c60>
+2026-11-28 23:30:06.810 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Finding all matches with input Application, pid: 63989 using transformers 
+↪︎ Descendant with identity binding to AX element pid: 63989, elementOrHash.elementID: 4962330784.122
+2026-11-28 23:30:06.810 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] [Match All] applied transformer `Descendant with identity binding to AX element pid: 63989, elementOrHash.elementID: 4962330784.122` to input {(
+    Application, pid: 63989
+)}, found {(
+    StaticText
+)}
+2026-11-28 23:30:06.810 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] [Match All] setting out related elements {(
+)}
+2026-11-28 23:30:06.813 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Current tree:
+Application, 0x10944cc80, pid: 63989 <App element pid: 63989>
+  Window (Main), 0x10944f0c0 <AX element pid: 63989, elementOrHash.elementID: 4365484032.4>
+    Other, 0x10944d400 <AX element pid: 63989, elementOrHash.elementID: 4376076416.6>
+      Other, 0x10944ee40 <AX element pid: 63989, elementOrHash.elementID: 4376077696.7>
+        Other, 0x10944ef80 <AX element pid: 63989, elementOrHash.elementID: 4365208064.8>
+          Other, 0x10944f980 <AX element pid: 63989, elementOrHash.elementID: 4962320384.9>
+            ScrollView, 0x10944d7c0 <AX element pid: 63989, elementOrHash.elementID: 4456513536.97>
+              Other, 0x10944e440 <AX element pid: 63989, elementOrHash.elementID: 4961921664.111>
+                Button, 0x10944f840 <AX element pid: 63989, elementOrHash.elementID: 4962329504.113>
+                Button, 0x10944d680 <AX element pid: 63989, elementOrHash.elementID: 4962329664.114>
+                StaticText, 0x10944e300 <AX element pid: 63989, elementOrHash.elementID: 4962329824.115>
+                StaticText, 0x10944da40 <AX element pid: 63989, elementOrHash.elementID: 4962329984.116>
+                StaticText, 0x10944ed00 <AX element pid: 63989, elementOrHash.elementID: 4962330144.117>
+                Button, 0x10944f200 <AX element pid: 63989, elementOrHash.elementID: 4962330304.118>
+                Button, 0x10944cf00 <AX element pid: 63989, elementOrHash.elementID: 4962330464.119>
+                Button, 0x10944cb40 <AX element pid: 63989, elementOrHash.elementID: 4962331104.120>
+                  StaticText, 0x10944d180 <AX element pid: 63989, elementOrHash.elementID: 4962330784.122>
+                  StaticText, 0x10944e800 <AX element pid: 63989, elementOrHash.elementID: 4962330624.123>
+                  StaticText, 0x10944e940 <AX element pid: 63989, elementOrHash.elementID: 4962330944.124>
+              Other, 0x10944c3c0 <AX element pid: 63989, elementOrHash.elementID: 4375806464.112>
+                Other, 0x10944e6c0 <AX element pid: 63989, elementOrHash.elementID: 4450626944.121>
+              Other, 0x10944d900 <AX element pid: 63989, elementOrHash.elementID: 4375806464.112>
+                Other, 0x10944d540 <AX element pid: 63989, elementOrHash.elementID: 4450626944.121>
+            Other, 0x10944d040 <AX element pid: 63989, elementOrHash.elementID: 4962331424.98>
+            Other, 0x10944ea80 <AX element pid: 63989, elementOrHash.elementID: 4962329344.99>
+            Button, 0x10944d2c0 <AX element pid: 63989, elementOrHash.elementID: 4962324864.100>
+            Button, 0x10944c780 <AX element pid: 63989, elementOrHash.elementID: 4962323104.101>
+            Button, 0x10944e080 <AX element pid: 63989, elementOrHash.elementID: 4962320864.102>
+            Button, 0x10944e1c0 <AX element pid: 63989, elementOrHash.elementID: 4962320704.103>
+            Button, 0x10944f480 <AX element pid: 63989, elementOrHash.elementID: 4962320544.104>
+            Button, 0x10944cdc0 <AX element pid: 63989, elementOrHash.elementID: 4962325184.105>
+            Button, 0x10944c140 <AX element pid: 63989, elementOrHash.elementID: 4962328544.106>
+            Button, 0x10944e580 <AX element pid: 63989, elementOrHash.elementID: 4962328704.107>
+            Button, 0x10944ebc0 <AX element pid: 63989, elementOrHash.elementID: 4962328864.108>
+            Button, 0x10944de00 <AX element pid: 63989, elementOrHash.elementID: 4962329024.109>
+            Button, 0x10944f5c0 <AX element pid: 63989, elementOrHash.elementID: 4962329184.110>
+2026-11-28 23:30:06.814 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Query ↪︎ Descendant with identity binding to AX element pid: 63989, elementOrHash.elementID: 4962330784.122 found matching snapshots: {(
+    StaticText
+)} (error: (null))
+2026-11-28 23:30:06.814 Df DungeonDescent[63989:2a06d] [com.apple.dt.xctest:Default] Replying to query ↪︎ Descendant with identity binding to AX element pid: 63989, elementOrHash.elementID: 4962330784.122 with results: <XCTElementQueryResults: 0x104e38d50> (error: (null))
+2026-11-28 23:30:06.844 Df DungeonDescent[63989:2a084] [com.apple.dt.xctest:Default] Received request to notify when the main run loop is idle
+2026-11-28 23:30:06.844 Df DungeonDescent[63989:2a084] [com.apple.dt.xctest:Default] Idle notifier finished setting up run loop observer
+2026-11-28 23:30:06.844 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Idle notifier run loop observer fired
+2026-11-28 23:30:06.844 Df DungeonDescent[63989:29c6c] [com.apple.dt.xctest:Default] Sending main run loop idle reply
+2026-11-28 23:30:06.844 Df DungeonDescent[63989:2a084] [com.apple.dt.xctest:Default] Received request to notify when animations are idle
+2026-11-28 23:30:06.844 Df DungeonDescent[63989:2a084] [com.apple.dt.xctest:Default] Sending animations idle reply with error: (null)
