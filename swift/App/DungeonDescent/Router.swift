@@ -50,6 +50,8 @@ final class Router: ObservableObject {
         case seasonalshop
         /// 12.3: the Advent Calendar (December).
         case advent
+        /// 12.4
+        case sanctum
         case whatsnew
         case quit
         /// The secret Shadow Realm, open once the Shadow World is cleared.
@@ -242,6 +244,7 @@ struct RootView: View {
             case .spellbook: MenuSpellsScreen(showingBook: true)
             case .seasonalshop: SeasonalShopView()
             case .advent: AdventView()
+            case .sanctum: SanctumView()
             case .whatsnew: WhatsNewView()
             case .quit: QuitScreen()
             }

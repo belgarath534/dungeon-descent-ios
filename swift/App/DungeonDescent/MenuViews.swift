@@ -74,6 +74,7 @@ struct MainMenuView: View {
               color: Color(hex: 0xff8866), border: Color(hex: 0x883322), action: .go(.worldBoss)),
         Entry(id: "challenges", text: "🔥 Challenges", label: "Challenges — The Gauntlet and Daily Dungeon", action: .go(.challenges)),
         Entry(id: "blacksmith", text: "⚒ Blacksmith", label: "Blacksmith — upgrade and buy weapons using your global gold", action: .go(.blacksmith)),
+        Entry(id: "sanctum", text: "🔮 Enchanter's Sanctum", label: "Enchanter's Sanctum — enchant your weapons and armor with gold, diamonds or Rubies", action: .go(.sanctum)),
         Entry(id: "mine", text: "⛏ The Mine", label: "The Mine — dig for diamonds, gun parts, and rare loot",
               color: Color(hex: 0xc8a832), border: Color(hex: 0x8b6914), action: .go(.mine)),
         Entry(id: "bossrush", text: "👑 Boss Rush", label: "Boss Rush, fight all nine bosses back to back", action: .go(.bossrush)),
@@ -305,10 +306,10 @@ struct MainMenuView: View {
                 .accessibilityLabel("Your familiar — press to view its bond level")
                 .accessibilityValue(familiar)
             // Your wealth, near the top so it's never out of reach.
-            Text("💰 \(game.gold)   💎 \(game.diamonds)   🪙 \(game.mysteryCoins)" as String)
+            Text("💰 \(game.gold)   💎 \(game.diamonds)   ♦️ \(game.rubies)   🪙 \(game.mysteryCoins)" as String)
                 .font(Theme.cinzel(11.5)).foregroundStyle(Color(hex: 0xffdd44))
                 .padding(.vertical, 4)
-                .accessibilityLabel("Your gold, \(game.gold). Diamonds, \(game.diamonds). Mystery Coins, \(game.mysteryCoins)." as String)
+                .accessibilityLabel("Your gold, \(game.gold). Diamonds, \(game.diamonds). Rubies, \(game.rubies). Mystery Coins, \(game.mysteryCoins)." as String)
             // #seasonal-currency-display
             if let cur = Events.current()?.currency {
                 let n = Events.currency(cur.key, store: game.store)

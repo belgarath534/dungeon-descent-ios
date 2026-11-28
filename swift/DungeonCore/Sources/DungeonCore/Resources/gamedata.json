@@ -11287,6 +11287,84 @@
     "stat": "beyondImpossible",
     "min": 1
    }
+  },
+  {
+   "id": "ach-consumed",
+   "name": "Consumed",
+   "icon": "💀",
+   "desc": "Its mind gave way before its body did.",
+   "hint": "Consume an enemy with corruption.",
+   "gold": 400,
+   "trophies": 5,
+   "condition": {
+    "stat": "consumedKills",
+    "min": 1
+   }
+  },
+  {
+   "id": "ach-into-the-abyss",
+   "name": "Into the Abyss",
+   "icon": "🌑",
+   "desc": "You let the darkness all the way in. It let you go. This time.",
+   "hint": "Let your Darkness reach 100.",
+   "gold": 400,
+   "trophies": 5,
+   "condition": {
+    "stat": "peakDarkness",
+    "min": 100
+   }
+  },
+  {
+   "id": "ach-clear-mind",
+   "name": "Clear Mind",
+   "icon": "🧘",
+   "desc": "Power without losing yourself.",
+   "hint": "Win a dungeon using Corruption without your Darkness ever passing 25.",
+   "gold": 600,
+   "trophies": 8,
+   "condition": {
+    "stat": "clearMindWins",
+    "min": 1
+   }
+  },
+  {
+   "id": "ach-elemental-scholar",
+   "name": "Elemental Scholar",
+   "icon": "📚",
+   "desc": "You know what every monster fears.",
+   "hint": "Discover the weakness of 50 different enemies.",
+   "gold": 800,
+   "trophies": 10,
+   "condition": {
+    "stat": "weaknessesLearned",
+    "min": 50
+   }
+  },
+  {
+   "id": "ach-spellforged",
+   "name": "Spellforged",
+   "icon": "🔮",
+   "desc": "Three enchantments, one item, endless trouble for your enemies.",
+   "hint": "Put 3 enchantments on one item.",
+   "gold": 500,
+   "trophies": 6,
+   "condition": {
+    "stat": "enchantmentsOnOneItem",
+    "min": 3
+   }
+  },
+  {
+   "id": "ach-ruby-hoard",
+   "name": "Ruby Hoard",
+   "icon": "♦️",
+   "desc": "A dragon would be jealous.",
+   "hint": "Hold 50 Rubies at once.",
+   "gold": 500,
+   "trophies": 6,
+   "condition": {
+    "stat": "rubiesHeld",
+    "min": 50
+   }
   }
  ],
  "dailyQuests": [

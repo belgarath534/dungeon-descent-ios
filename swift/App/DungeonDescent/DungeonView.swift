@@ -62,6 +62,7 @@ struct DungeonView: View {
                     if let c = run.corruption, c > 0 { corruptionBar(c) }
                     if WhisperingForest.here(run) { forestBar(run.forestCorruption) }
                     if Sanity.active(run) { sanityBar(Sanity.value(run)) }
+                    if CorruptionDamage.darkness(run) > 0 { darknessBar(CorruptionDamage.darkness(run)) }
                     if let b = model.bountyBanner {
                         Text(b).font(Theme.cinzel(10.4)).foregroundStyle(Color(hex: 0x44ff88))
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -651,6 +652,9 @@ struct DungeonView: View {
         if e.cursedTurns > 0 { c.append("Cursed (\(e.cursedTurns))") }
         if e.stunTurns > 0 { c.append("Stunned") }
         if e.dotTurns > 0 { c.append("Burning \(e.dotDamage)/turn (\(e.dotTurns))") }
+        // 12.4: its corruption meter and madness.
+        if let m = e.corruptionMeter, m > 0 { c.append("Corruption \(m)" + (CorruptionDamage.stage(m).map { ", \($0)" } ?? "")) }
+        else if (e.maddenedTurns ?? 0) > 0 { c.append("Maddened") }
         return c.joined(separator: " · ")
     }
 
@@ -706,6 +710,9 @@ struct DungeonView: View {
         if let d = e.desc, !d.isEmpty { lines.append(RunModel.sentence(d)) }
         if e.isBoss { lines.append("Boss. Phase \(run.bossPhase) of 3.") }
         if e.isElite { lines.append("Elite enemy.") }
+        // 12.4: what you've learned about it, and its corruption.
+        if let w = DamageTypes.bestiaryLine(e.name, store: game.store) { lines.append(w + ".") }
+        if let m = e.corruptionMeter, m > 0 { lines.append("Corruption \(m)" + (CorruptionDamage.stage(m).map { ", \($0)." } ?? ".")) }
         Sound.sfx("sfx-select")
         Feedback.announce(lines.joined(separator: " "))
     }
@@ -989,7 +996,7 @@ struct DungeonView: View {
             HStack(spacing: 6) {
                 Text(shown).font(Theme.cinzel(11.5)).foregroundStyle(item.rarityColor.flatMap(webColor) ?? Theme.textSecondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .accessibilityLabel("\(item.name)\(stat)\(count > 1 ? " You have \(count)." : ""). \(item.desc)\(action)" as String)
+                    .accessibilityLabel("\(item.name)\(stat)\(count > 1 ? " You have \(count)." : ""). \(Enchantments.describe(item).map { $0 + ". " } ?? "")\(item.desc)\(action)" as String)
                 if !item.desc.isEmpty {
                     Button(openDetails.contains(key) ? "▲" : "?") {
                         if openDetails.contains(key) { openDetails.remove(key) } else {
@@ -1111,6 +1118,20 @@ struct DungeonView: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Corruption: \(c) percent." as String)
+    }
+
+    /// 12.4: your Darkness from dealing Corruption (any potion clears it).
+    private func darknessBar(_ d: Int) -> some View {
+        let color = Color(hex: 0x5a3a8a)
+        let bonus = Int(((CorruptionDamage.damageBonus(run) - 1) * 100).rounded())
+        return VStack(alignment: .leading, spacing: 4) {
+            Text("🌑 Darkness: \(d)" + (bonus > 0 ? " (+\(bonus)% damage)" : "") as String)
+                .font(Theme.cinzel(10.4)).foregroundStyle(Color(hex: 0x9a7ad0))
+            Bar(value: Double(d) / 100, colors: [color, Color(hex: 0x8a5ad0)], track: color.opacity(0.15), height: 4)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Darkness \(d) of 100." + (bonus > 0 ? " You deal \(bonus) percent more damage." : "")
+            + (d >= 50 ? " It may turn on you. A potion clears it." : "") as String)
     }
 
     /// #sanity-bar-wrap (Insane Mode).

@@ -2155,6 +2155,14 @@ final class RunModel: ObservableObject {
     }
 
     private func enemyDefeated(_ e: Enemy, spoken: String, result: TurnResult? = nil) {
+        // 12.4: Rubies to the wallet, discovered weaknesses to the Bestiary,
+        // and the corruption achievements.
+        if let n = result?.rubiesGained, n > 0 { game.wallet.addRubies(n) }
+        DamageTypes.remember(run, store: game.store)
+        achievements.setGlobalMax("consumedKills", Double(run.consumedKills ?? 0))
+        achievements.setGlobalMax("peakDarkness", Double(run.peakDarkness ?? 0))
+        achievements.setGlobalMax("weaknessesLearned", Double(DamageTypes.learned(game.store).values.filter { $0.values.contains { $0 > 1 } }.count))
+        achievements.setGlobalMax("rubiesHeld", Double(game.wallet.rubies))
         // 12.3: Sky Ruins achievements (stats in dd_ach_stats).
         if let earned = result?.achievements, !earned.isEmpty {
             earned.forEach { achievements.increment($0) }
@@ -2957,6 +2965,8 @@ final class RunModel: ObservableObject {
         game.checkLegends(run)
         game.recordFirstClear(run)
         // 12.3: The Impossible and Beyond Impossible, and the Impossible leaderboard.
+        // 12.4: Clear Mind — used Corruption, never past 25 Darkness.
+        if let peak = run.peakDarkness, peak > 0, peak <= 25 { achievements.increment("clearMindWins") }
         if run.difficulty == .impossible {
             achievements.increment("impossibleWins")
             if run.dungeon == SkyRuins.name { achievements.increment("beyondImpossible") }

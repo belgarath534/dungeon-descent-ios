@@ -31,6 +31,8 @@ struct BestiaryData: Decodable {
               let b = try? JSONDecoder().decode(BestiaryData.self, from: data) else {
             return BestiaryData(entries: [], nameToId: [:], milestones: [:])
         }
+        // 12.4: creature types (undead, spirit, beast, demon) for the damage rules.
+        DamageTypes.creatureTypes = Dictionary(b.entries.compactMap { e in e.enemyType.map { (e.name, $0) } }) { a, _ in a }
         return b
     }()
 }

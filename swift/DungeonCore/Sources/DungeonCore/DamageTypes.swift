@@ -259,4 +259,30 @@ public enum DamageTypes {
         if !a.isEmpty { parts.append("Absorbs " + a.joined(separator: ", ")) }
         return parts.joined(separator: " · ")
     }
+
+    // MARK: The Bestiary's memory
+
+    static let learnedKey = "dd_learned_affinities"
+
+    /// Everything learned so far, for every enemy (name → type → multiplier).
+    public static func learned(_ store: GameStore) -> [String: [String: Double]] {
+        guard let s = store.getItem(learnedKey), let d = s.data(using: .utf8),
+              let v = try? JSONDecoder().decode([String: [String: Double]].self, from: d) else { return [:] }
+        return v
+    }
+
+    /// Adds what this run learned to the saved Bestiary memory.
+    public static func remember(_ run: Run, store: GameStore) {
+        guard let new = run.learnedAffinities, !new.isEmpty else { return }
+        var all = learned(store)
+        for (name, types) in new { all[name, default: [:]].merge(types) { old, _ in old } }
+        if let d = try? JSONEncoder().encode(all), let s = String(data: d, encoding: .utf8) { store.setItem(learnedKey, s) }
+    }
+
+    /// "Weak to 🔥 Fire · Resists ❄️ Ice" for the Bestiary, or nil if nothing's known yet.
+    public static func bestiaryLine(_ name: String, store: GameStore) -> String? {
+        let l = learned(store)[baseName(name)] ?? [:]
+        let text = describe(l)
+        return text.isEmpty ? nil : text
+    }
 }

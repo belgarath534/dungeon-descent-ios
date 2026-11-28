@@ -117,6 +117,8 @@ public enum Inventory {
                 run.forestCorruption = max(0, run.forestCorruption - WhisperingForest.potionCleanse)
                 out.message += " The forest's corruption recedes to \(run.forestCorruption) percent."
             }
+        case "enchanted-tome":
+            return Outcome(message: "Take the Enchanted Tome to the Enchanter's Sanctum on the main menu, More tab, for a free enchantment.", used: false)
         case "insanity":
             out.message = Sanity.drink(&run, dice: &dice)
         case "wishing-coin", "sheet-music":
@@ -546,7 +548,7 @@ public struct GlobalInventory {
     public init(store: GameStore) { self.store = store }
 
     /// Item types that carry over to the next run after a victory (saveProgress).
-    public static let keepTypes: Set<String> = ["enchanter", "soul-trap", "music-player", "skill-orb", "rune", "scroll", "sp-potion"]
+    public static let keepTypes: Set<String> = ["enchanter", "soul-trap", "music-player", "skill-orb", "rune", "scroll", "sp-potion", "enchanted-tome"]
 
     public var items: [Item] {
         guard let s = store.getItem("dd_global_inv"), let d = s.data(using: .utf8) else { return [] }

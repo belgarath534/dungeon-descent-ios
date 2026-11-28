@@ -20,6 +20,8 @@ final class GameModel: ObservableObject {
     @Published private(set) var characters: [PlayerCharacter] = []
     @Published private(set) var gold = 0
     @Published private(set) var diamonds = 0
+    /// 12.4
+    @Published private(set) var rubies = 0
 
     init() {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -32,6 +34,8 @@ final class GameModel: ObservableObject {
         achievements = AchievementBook(store: store, wallet: wallet)
         dailyQuests = DailyQuests(store: store)
         wallet.onChange = { [weak self] in self?.refresh() }
+        // 12.4: creature types for the damage rules, from the Bestiary data.
+        _ = BestiaryData.shared
         achievements.onUnlock = { [store] list in
             HighScore.add("achievements", 250 * list.count, store: store)
             GameModel.announce(list)
@@ -72,6 +76,7 @@ final class GameModel: ObservableObject {
         if characters != c { characters = c }
         if gold != wallet.gold { gold = wallet.gold }
         if diamonds != wallet.diamonds { diamonds = wallet.diamonds }
+        if rubies != wallet.rubies { rubies = wallet.rubies }
     }
 
     var isRosterFull: Bool { roster.isFull }

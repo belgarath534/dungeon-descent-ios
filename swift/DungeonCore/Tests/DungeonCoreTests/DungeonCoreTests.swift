@@ -1040,7 +1040,7 @@ final class AchievementTests: XCTestCase {
     }
 
     func testAllAchievementsLoadWithGameCenterIDs() {
-        XCTAssertEqual(AchievementBook.all.count, 123) // 12.3: six Sky Ruins and two Impossible achievements (no Game Center IDs yet)
+        XCTAssertEqual(AchievementBook.all.count, 129) // 12.3: Sky Ruins and Impossible; 12.4: six corruption and enchanting achievements
         XCTAssertEqual(AchievementBook.all.filter { $0.gcId != nil }.count, 100)
     }
 

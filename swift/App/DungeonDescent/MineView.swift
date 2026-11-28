@@ -190,6 +190,7 @@ final class MineModel: ObservableObject {
         let h = Mine.surface(m, defeated: defeated)
         if h.gold > 0 { game.wallet.addGold(h.gold) }
         if h.diamonds > 0 { game.wallet.addDiamonds(h.diamonds) }
+        if h.rubies > 0 { game.wallet.addRubies(h.rubies) }
         if h.coins > 0 { game.addMysteryCoins(h.coins) }
         h.potions.forEach { game.globalInventory.add($0) }
         Mine.storeParts(h, store: game.store)
@@ -204,6 +205,7 @@ final class MineModel: ObservableObject {
         var said = (defeated ? "Defeated in the mine. " : "Surfaced from the mine. ") + "Depth reached: \(h.depth). "
         if h.gold > 0 { said += "\(h.gold) gold. " }
         if h.diamonds > 0 { said += "\(h.diamonds) diamonds. " }
+        if h.rubies > 0 { said += "\(h.rubies) Rub\(h.rubies == 1 ? "y" : "ies"). " }
         if h.coins > 0 { said += "\(h.coins) Mystery Coins. " }
         if !h.potions.isEmpty { said += "\(h.potions.count) potions saved to your items. " }
         for (p, n) in h.parts.sorted(by: { $0.key < $1.key }) { said += "\(Mine.partNames[p] ?? p): \(n). " }
@@ -459,6 +461,7 @@ private struct MineScreens: View {
             VStack(alignment: .leading, spacing: 6) {
                 if h.gold > 0 { row("💰 Gold", "+\(h.gold)") }
                 if h.diamonds > 0 { row("💎 Diamonds", "+\(h.diamonds)") }
+                if h.rubies > 0 { row("♦️ Rubies", "+\(h.rubies)") }
                 if h.coins > 0 { row("🪙 Mystery Coins", "+\(h.coins)") }
                 if !h.potions.isEmpty { row("🧪 Potions → Items", "+\(h.potions.count)") }
                 ForEach(h.parts.sorted(by: { $0.key < $1.key }), id: \.key) { p, n in row("🔩 \(Mine.partNames[p] ?? p)", "+\(n)") }

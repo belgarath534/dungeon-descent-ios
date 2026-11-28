@@ -89,3 +89,16 @@ final class DamageTypesTests: XCTestCase {
         XCTAssertEqual(v.hp, 100, "it drinks in the corruption")
     }
 }
+
+final class BestiaryMemoryTests: XCTestCase {
+    func testTheBestiaryRemembersWeaknesses() {
+        let store = MemoryStore()
+        var r = Run(character: PlayerCharacter(name: "T", cls: "Warrior", race: "Human", prof: "Thief", dungeon: "Frosthold Abyss", difficulty: .wanderer))
+        r.learnedAffinities = ["Frost Wraith": ["fire": 1.75]]
+        DamageTypes.remember(r, store: store)
+        r.learnedAffinities = ["Frost Wraith": ["ice": 0]]
+        DamageTypes.remember(r, store: store)
+        XCTAssertEqual(DamageTypes.bestiaryLine("Frost Wraith", store: store), "Weak to 🔥 Fire · Immune to ❄️ Ice")
+        XCTAssertNil(DamageTypes.bestiaryLine("Grave Rat", store: store))
+    }
+}

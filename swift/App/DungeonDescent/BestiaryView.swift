@@ -150,6 +150,9 @@ struct BestiaryView: View {
             Text(e.tier).font(Theme.cinzel(9.9)).tracking(1.5).textCase(.uppercase).foregroundStyle(Theme.goldDim).padding(.bottom, 5)
             Text(desc).font(Theme.crimson(12.8, italic: revealed)).foregroundStyle(revealed ? Theme.textSecondary : Theme.textDim)
                 .lineSpacing(2).padding(.bottom, 6)
+            if revealed, let w = DamageTypes.bestiaryLine(e.name, store: game.store) {
+                Text(w).font(Theme.cinzel(10.4)).foregroundStyle(Color(hex: 0xd0a060)).padding(.bottom, 4)
+            }
             Text(revealed ? "Defeated: \(kills) time\(kills != 1 ? "s" : "")" : "Not yet encountered")
                 .font(Theme.cinzel(10.9)).tracking(1).foregroundStyle(revealed ? Theme.bloodBright : Theme.textDim)
             if revealed, let m = milestone {
@@ -172,7 +175,7 @@ struct BestiaryView: View {
         .opacity(revealed ? 1 : 0.45)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(revealed
-            ? "\(e.name). \(e.tier). \(e.desc) Defeated \(kills) time\(kills != 1 ? "s" : "").\(milestone.map { " Milestone: \($0.reward) \(min(kills, $0.kills)) of \($0.kills)." } ?? "")"
+            ? "\(e.name). \(e.tier). \(e.desc) \(DamageTypes.bestiaryLine(e.name, store: game.store).map { $0 + ". " } ?? "")Defeated \(kills) time\(kills != 1 ? "s" : "").\(milestone.map { " Milestone: \($0.reward) \(min(kills, $0.kills)) of \($0.kills)." } ?? "")"
             : "\(name). \(e.tier). \(desc)")
     }
 
