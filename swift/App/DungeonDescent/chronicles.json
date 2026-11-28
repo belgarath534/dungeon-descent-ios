@@ -1949,6 +1949,11 @@
    "dungeon": "Special"
   },
   {
+   "key": "sanctum",
+   "label": "The Magic Box — The Enchanter's Sanctum",
+   "dungeon": "Special"
+  },
+  {
    "key": "graveyard",
    "label": "Where the Fallen Rest — The Graveyard",
    "dungeon": "Special"
