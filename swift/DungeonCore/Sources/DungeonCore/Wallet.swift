@@ -67,4 +67,29 @@ public final class Wallet {
         setDiamonds(diamonds - amount)
         return true
     }
+
+    // MARK: Rubies (12.4)
+
+    /// Rubies: found in dungeons and the Mine, never sold; the Enchanter's
+    /// Sanctum takes them for its strongest enchantments.
+    public var rubies: Int {
+        max(0, jsParseInt(store.getItem("dd_rubies") ?? "0") ?? 0)
+    }
+
+    public func setRubies(_ amount: Int) {
+        store.setItem("dd_rubies", String(max(0, amount)))
+        onChange()
+    }
+
+    public func addRubies(_ amount: Int) {
+        guard amount > 0 else { return }
+        setRubies(rubies + amount)
+    }
+
+    @discardableResult
+    public func spendRubies(_ amount: Int) -> Bool {
+        guard rubies >= amount else { return false }
+        setRubies(rubies - amount)
+        return true
+    }
 }

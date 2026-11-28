@@ -22,6 +22,8 @@ public struct TurnResult: Equatable, Sendable {
     /// A cowardly enemy ran away, dropping this much gold.
     public var enemyFled = false
     public var goldGained = 0
+    /// 12.4: Rubies from this turn's kill (the app adds them to the wallet).
+    public var rubiesGained = 0
     /// The enemy this turn killed (the target), and any ambusher that fell to
     /// reflected damage on its own turn.
     public var defeated: Enemy? = nil
@@ -378,10 +380,14 @@ public enum Combat {
         }
         r.playerDamage = EnemyAbilities.onPlayerHit(&run, r.playerDamage, basic: true, dice: &dice, log: &r.log)
         r.playerDamage = ShadowWorld.onHit(&run, r.playerDamage, basic: true, heavy: action == .heavy, log: &r.log)
+        if action == .attack || action == .heavy {
+            r.playerDamage = Enchantments.beforeHit(&run, r.playerDamage, dice: &dice, log: &r.log)
+        }
         dealDamage(&run, r.playerDamage, log: &r.log)
         Alchemy.corrupt(&run, log: &r.log)
         if action == .attack || action == .heavy {
             Alchemy.leech(&run, r.playerDamage, log: &r.log)
+            Enchantments.afterHit(&run, r.playerDamage, dice: &dice, log: &r.log)
             afterGearHit(&run, r.playerDamage, dice: &dice, log: &r.log)
             Subclasses.onHit(&run, r.playerDamage, dice: &dice, log: &r.log)
         }
@@ -732,6 +738,7 @@ public enum Combat {
         if let e = run.enemy { HolidayFoes.onKill(&run, e, log: &r.log) }
         Mountainbreaker.onKill(&run, log: &r.log)
         if let e = run.enemy { var d = SystemDice(); Spells.onKill(&run, e, dice: &d, log: &r.log) }
+        if let e = run.enemy { var d = SystemDice(); r.rubiesGained += Enchantments.onKill(&run, e, dice: &d, log: &r.log) }
         r.announcement = "\(run.enemy?.name ?? "The enemy") defeated."
         return r
     }
@@ -917,6 +924,7 @@ public enum Combat {
         taken = CustomSpirits.incoming(run, taken)
         taken = BossRelics.incoming(run, taken)
         taken = SkyRuins.incoming(&run, taken, dice: &dice, log: &log)
+        taken = Enchantments.incoming(&run, taken, log: &log)
         if taken == 0 || Spirits.guards(&run, dice: &dice, log: &log) || ShadowWorld.armorAvoids(&run, dice: &dice, log: &log) { return 0 }
         if run.fight.shield > 0 {
             let absorbed = min(run.fight.shield, taken)
@@ -930,6 +938,7 @@ public enum Combat {
             log.append("\(e.name) attacks for \(taken) damage.")
         }
         run.hp = max(0, run.hp - taken)
+        Enchantments.afterHurt(&run, taken, log: &log)
         if run.hp <= 0 && run.fight.gravePact > 0 {
             run.hp = 1
             log.append("⚰️ The Grave Pact holds. You cannot die.")

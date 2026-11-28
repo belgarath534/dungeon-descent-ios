@@ -65,6 +65,8 @@ public struct Run: Codable, Sendable {
     public var peakDarkness: Int? = nil
     public var darknessPeaks: Int? = nil
     public var consumedKills: Int? = nil
+    /// 12.4: Rubies found this run (already in the wallet; for the summary).
+    public var rubiesFound: Int? = nil
     /// Shadow Corruption stacks (The Shadow World).
     public var shadowCorruption = 0
     /// The rest of an ambush: enemies fighting alongside `enemy`, your target.
@@ -411,6 +413,9 @@ public struct FightEffects: Codable, Sendable {
     public var quakeHits: Int? = nil
     /// The boss already asked its riddle this fight.
     public var riddleAsked = false
+    /// 12.4: Sundering hits this fight, and Second Wind used this fight.
+    public var sunderStacks: Int? = nil
+    public var secondWindUsed: Bool? = nil
     /// Ranger's Opening Shot and Assassin's First Blood, still to come this fight.
     public var openingShot = false
     public var firstBlood = false

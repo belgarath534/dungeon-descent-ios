@@ -122,6 +122,7 @@ public enum Mine {
             i("Mystery Coins ×2", "🪙", "mine-coin", v: 2, w: 20), i("Diamond Shard", "💎", "mine-diamond", v: 1, w: 15),
             i("Gun Barrel", "🔩", "gun-part", part: "barrel", w: 20), i("Potion Ingredient", "🌿", "mine-ingredient", w: 15),
             i("Health Potion", "🧪", "mine-potion", heal: 40, w: 18), i("Strong Potion", "🧪", "mine-potion", heal: 70, w: 8),
+            i("Ruby Shard", "♦️", "mine-ruby", v: 1, w: 6),
         ]),
         (5...99, [
             i("Diamond", "💎", "mine-diamond", v: 2, w: 20), i("Large Gold Vein", "🏆", "mine-gold", v: 80, w: 20),
@@ -130,6 +131,7 @@ public enum Mine {
             i("Alchemy Herb", "🌿", "mine-ingredient", w: 10), i("Treasure Cache", "📦", "mine-gold", v: 120, w: 5),
             i("Health Potion", "🧪", "mine-potion", heal: 40, w: 12), i("Strong Potion", "🧪", "mine-potion", heal: 70, w: 10),
             i("Mega Potion", "🧪", "mine-potion", heal: 120, w: 4),
+            i("Ruby", "♦️", "mine-ruby", v: 1, w: 10), i("Rubies ×3", "♦️", "mine-ruby", v: 3, w: 3),
         ]),
     ]
 
@@ -530,6 +532,8 @@ public enum Mine {
     public struct Haul: Equatable, Sendable {
         public var gold = 0
         public var diamonds = 0
+        /// 12.4
+        public var rubies = 0
         public var coins = 0
         public var potions: [Item] = []
         public var parts: [String: Int] = [:]
@@ -538,7 +542,7 @@ public enum Mine {
         public var heartstones = 0
         public var depth = 1
         public var defeated = false
-        public var isEmpty: Bool { gold == 0 && diamonds == 0 && coins == 0 && potions.isEmpty && parts.isEmpty && herbs == 0 && heartstones == 0 }
+        public var isEmpty: Bool { gold == 0 && diamonds == 0 && rubies == 0 && coins == 0 && potions.isEmpty && parts.isEmpty && herbs == 0 && heartstones == 0 }
     }
 
     public static let partNames = ["barrel": "Gun Barrel", "mechanism": "Firing Mechanism", "stock": "Gun Stock", "trigger": "Trigger Assembly"]
@@ -551,6 +555,7 @@ public enum Mine {
             switch it.type {
             case "mine-gold": h.gold += it.value
             case "mine-diamond": h.diamonds += it.value
+            case "mine-ruby": h.rubies += it.value
             case "mine-coin": h.coins += it.value
             case "mine-potion":
                 var p = Item(name: it.name, icon: it.icon, type: "potion", desc: "Restores \(it.heal) HP. Found in the Mine.", heal: it.heal)
