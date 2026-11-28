@@ -51,6 +51,19 @@ final class ScreenTour: XCTestCase {
         visit(prefix: "What's New", tab: "More", name: "12-whats-new", screen: "What's New")
         visit(prefix: "Help", tab: "More", name: "13-help", screen: "Help")
         settings()
+
+        // Sideways (an open iPhone Duo is often held this way; iPad too):
+        // the menu and the character list, then back upright.
+        #if os(iOS)
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(2)
+        launch()
+        shot("20-landscape-menu")
+        visit(prefix: "Play,", name: "21-landscape-characters", screen: "Character list, sideways")
+        XCUIDevice.shared.orientation = .portrait
+        sleep(1)
+        XCTAssertEqual(app.state, .runningForeground, "The game closed when turned sideways")
+        #endif
     }
 
     // MARK: Helpers

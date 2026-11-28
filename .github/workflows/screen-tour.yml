@@ -25,7 +25,8 @@ on:
   push:
     # ipad-create-test: the character creation test on an iPad (an iPad
     # player's game closed before creation finished).
-    branches: [swift-rewrite, ipad-create-test]
+    # duo-test: the screen tour on an iPhone Duo simulator (Xcode 27.1).
+    branches: [swift-rewrite, ipad-create-test, duo-test]
     paths:
       - 'swift/App/UITests/**'
       - '.github/workflows/screen-tour.yml'
@@ -42,16 +43,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        device: ${{ fromJSON(github.ref_name == 'ipad-create-test' && '["ipad"]' || (inputs.device == '' || inputs.device == 'all' || inputs.device == null) && '["iphone","mac","vision"]' || format('["{0}"]', inputs.device)) }}
-    runs-on: macos-15
+        device: ${{ fromJSON(github.ref_name == 'duo-test' && '["duo"]' || github.ref_name == 'ipad-create-test' && '["ipad"]' || (inputs.device == '' || inputs.device == 'all' || inputs.device == null) && '["iphone","mac","vision"]' || format('["{0}"]', inputs.device)) }}
+    # The iPhone Duo simulator comes with Xcode 27.1 (the TestFlight machines).
+    runs-on: ${{ matrix.device == 'duo' && 'xcode-27' || 'macos-15' }}
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
       - name: Pick the newest Xcode
         run: |
-          XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
-          sudo xcode-select -s "$XCODE"
+          if [ "${{ matrix.device }}" = "duo" ]; then sudo xcode-select -s /Applications/Xcode.app
+          else XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1); sudo xcode-select -s "$XCODE"; fi
           xcodebuild -version
 
       - name: Generate the Xcode project
@@ -63,7 +65,24 @@ jobs:
       - name: Choose where it runs
         id: dest
         run: |
-          if [ "${{ matrix.device }}" = "iphone" ] || [ "${{ matrix.device }}" = "ipad" ]; then
+          if [ "${{ matrix.device }}" = "duo" ]; then
+            # iPhone Duo: what Xcode offers, then the first Duo simulator (made if missing).
+            xcrun simctl list devicetypes | grep -i -E "duo|fold" || true
+            xcrun simctl help 2>&1 | grep -i -E "fold|posture|hinge" || true
+            UDID=$(xcrun simctl list devices available | grep -i "duo" | head -1 | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+            if [ -z "$UDID" ]; then
+              TYPE=$(xcrun simctl list devicetypes | grep -i "duo" | head -1 | sed -E 's/.*\((com\.apple[^)]*)\).*/\1/')
+              RT=$(xcrun simctl list runtimes | grep -i "iOS" | tail -1 | sed -E 's/.* - (com\.apple[^ ]*).*/\1/')
+              echo "Making an iPhone Duo: $TYPE on $RT"
+              UDID=$(xcrun simctl create "iPhone Duo" "$TYPE" "$RT")
+            fi
+            echo "iPhone Duo simulator: $UDID"
+            [ -n "$UDID" ] || { echo "No iPhone Duo simulator on this machine"; xcrun simctl list devicetypes; exit 1; }
+            echo "SIM_UDID=$UDID" >> "$GITHUB_ENV"
+            xcrun simctl boot "$UDID" || true
+            echo "destination=id=$UDID" >> "$GITHUB_OUTPUT"
+            echo "signing=CODE_SIGNING_ALLOWED=NO" >> "$GITHUB_OUTPUT"
+          elif [ "${{ matrix.device }}" = "iphone" ] || [ "${{ matrix.device }}" = "ipad" ]; then
             # iPad: the iOS 26 one when it's installed (the player's iPad runs
             # iOS 26.7), else the newest.
             KIND=$([ "${{ matrix.device }}" = "ipad" ] && echo iPad || echo iPhone)
