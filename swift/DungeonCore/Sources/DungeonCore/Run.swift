@@ -59,6 +59,12 @@ public struct Run: Codable, Sendable {
     /// 12.4: what the player has learned about each enemy's weaknesses this
     /// run (name → type → multiplier); the app adds it to the Bestiary.
     public var learnedAffinities: [String: [String: Double]]? = nil
+    /// 12.4: your Darkness (0–100) from dealing Corruption, its highest this
+    /// run, times it broke out, and enemies Consumed (achievements).
+    public var darkness: Int? = nil
+    public var peakDarkness: Int? = nil
+    public var darknessPeaks: Int? = nil
+    public var consumedKills: Int? = nil
     /// Shadow Corruption stacks (The Shadow World).
     public var shadowCorruption = 0
     /// The rest of an ambush: enemies fighting alongside `enemy`, your target.

@@ -312,7 +312,7 @@ public enum Combat {
                 dmg = gearDamage(&run, dmg, log: &r.log)
                 r.playerDamage = ClassTraits.attack(&run, Races.attack(run, scaleDamage(run, dmg), dice: &dice, log: &r.log), dice: &dice, log: &r.log)
                 r.playerDamage = Mountainbreaker.onHit(&run, r.playerDamage, log: &r.log)
-                r.playerDamage = typed(&run, r.playerDamage, log: &r.log)
+                r.playerDamage = typed(&run, r.playerDamage, dice: &dice, log: &r.log)
                 r.log.append(r.crit ? "CRITICAL HIT! You strike for \(r.playerDamage)\(attackWord(run)) damage!"
                                     : "You attack for \(r.playerDamage)\(attackWord(run)) damage.")
             case .heavy:
@@ -325,7 +325,7 @@ public enum Combat {
                     dmg = gearDamage(&run, dmg, log: &r.log)
                     r.playerDamage = ClassTraits.attack(&run, Races.attack(run, scaleDamage(run, dmg), dice: &dice, log: &r.log), dice: &dice, log: &r.log)
                     r.playerDamage = Mountainbreaker.onHit(&run, r.playerDamage, log: &r.log)
-                    r.playerDamage = typed(&run, r.playerDamage, log: &r.log)
+                    r.playerDamage = typed(&run, r.playerDamage, dice: &dice, log: &r.log)
                     r.log.append("Heavy strike lands for \(r.playerDamage)\(attackWord(run)) damage!")
                 }
             case .defend:
@@ -486,9 +486,9 @@ public enum Combat {
         return t == .physical ? "" : " \(t.rawValue)"
     }
     /// Your attack after the enemy's weakness or resistance.
-    static func typed(_ run: inout Run, _ dmg: Int, log: inout [String]) -> Int {
+    static func typed(_ run: inout Run, _ dmg: Int, dice: inout some Dice, log: inout [String]) -> Int {
         guard dmg > 0, var e = run.enemy else { return dmg }
-        let d = DamageTypes.apply(dmg, attackType(run), enemy: &e, run: &run, log: &log)
+        let d = DamageTypes.apply(dmg, attackType(run), enemy: &e, run: &run, dice: &dice, log: &log)
         run.enemy = e
         return d
     }
@@ -840,6 +840,8 @@ public enum Combat {
             log.append("\(e.name) is lost in a nightmare and strikes itself for \(selfHit)!")
             return 0
         }
+        // 12.4: Unsettled and Maddened enemies.
+        if CorruptionDamage.enemyActs(&run, dice: &dice, log: &log) { return 0 }
 
         if run.armorEffect == "regenerating" && run.hp > 0 {
             run.hp = min(run.maxHp, run.hp + 3)

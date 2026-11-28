@@ -78,13 +78,14 @@ final class DamageTypesTests: XCTestCase {
                                                dungeon: "Frosthold Abyss", difficulty: .wanderer))
         var e = enemy("Frost Wraith")
         var log: [String] = []
-        XCTAssertEqual(DamageTypes.apply(100, .fire, enemy: &e, run: &r, log: &log), 175)
-        XCTAssertEqual(DamageTypes.apply(100, .ice, enemy: &e, run: &r, log: &log), 1, "immune still takes 1")
+        var dice = SeededDice(seed: 1)
+        XCTAssertEqual(DamageTypes.apply(100, .fire, enemy: &e, run: &r, dice: &dice, log: &log), 175)
+        XCTAssertEqual(DamageTypes.apply(100, .ice, enemy: &e, run: &r, dice: &dice, log: &log), 1, "immune still takes 1")
         XCTAssertEqual(r.learnedAffinities?["Frost Wraith"]?["fire"], 1.75)
         XCTAssertEqual(DamageTypes.describe(r.learnedAffinities?["Frost Wraith"] ?? [:]), "Weak to 🔥 Fire · Immune to ❄️ Ice")
         var v = enemy("Void Crawler")
         v.hp = 50
-        XCTAssertEqual(DamageTypes.apply(100, .corruption, enemy: &v, run: &r, log: &log), 0)
+        XCTAssertEqual(DamageTypes.apply(100, .corruption, enemy: &v, run: &r, dice: &dice, log: &log), 0)
         XCTAssertEqual(v.hp, 100, "it drinks in the corruption")
     }
 }

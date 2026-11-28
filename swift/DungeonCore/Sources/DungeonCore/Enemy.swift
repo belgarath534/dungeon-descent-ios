@@ -65,6 +65,9 @@ public struct Enemy: Codable, Equatable, Sendable {
     public var cursedTurns = 0
     /// Turns the enemy loses (stuns, sleep, frozen).
     public var stunTurns = 0
+    /// 12.4: corruption from Corruption hits (0–100), and turns of boss madness.
+    public var corruptionMeter: Int? = nil
+    public var maddenedTurns: Int? = nil
     /// Damage over time on the enemy (poison, bleeding, burning).
     public var dotDamage = 0
     public var dotTurns = 0

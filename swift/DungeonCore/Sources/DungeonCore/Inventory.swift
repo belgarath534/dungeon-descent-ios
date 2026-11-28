@@ -91,7 +91,8 @@ public enum Inventory {
         switch item.type {
         case "potion":
             let cleanses = item.name == "Null Potion" && run.shadowCorruption > 0
-            guard run.hp < run.maxHp || cleanses || Alchemy.hasEffect(item) else { return Outcome(message: "Your health is already full.", used: false) }
+            let clearsDarkness = CorruptionDamage.darkness(run) > 0
+            guard run.hp < run.maxHp || cleanses || clearsDarkness || Alchemy.hasEffect(item) else { return Outcome(message: "Your health is already full.", used: false) }
             if Alchemy.effect(item) == "life-steal" && !run.inCombat {
                 return Outcome(message: "No enemy to drain. Use this in combat.", used: false)
             }
@@ -111,6 +112,7 @@ public enum Inventory {
                 run.shadowCorruption = 0
                 out.message += " All corruption removed."
             }
+            if let clear = CorruptionDamage.clear(&run) { out.message += " " + clear }
             if WhisperingForest.here(run) && run.forestCorruption > 0 {
                 run.forestCorruption = max(0, run.forestCorruption - WhisperingForest.potionCleanse)
                 out.message += " The forest's corruption recedes to \(run.forestCorruption) percent."

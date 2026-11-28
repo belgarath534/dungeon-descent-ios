@@ -210,7 +210,7 @@ public enum Skills {
             }
             // 12.4: the skill's damage type, and the enemy's weakness to it.
             let type = DamageTypes.of(skill)
-            dmg = DamageTypes.apply(dmg, type, enemy: &e, run: &run, log: &r.log)
+            dmg = DamageTypes.apply(dmg, type, enemy: &e, run: &run, sp: skill.spCost, dice: &dice, log: &r.log)
             if dmg > 0 {
                 let w = type == .physical ? "" : " \(type.rawValue)"
                 msg += spec.hits > 1 ? " \(spec.hits) hits for \(dmg)\(w) damage." : " \(dmg)\(w) damage."

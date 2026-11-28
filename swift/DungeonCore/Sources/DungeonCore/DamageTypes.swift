@@ -208,7 +208,8 @@ public enum DamageTypes {
     /// The damage after the enemy's weakness or resistance. Absorbing heals
     /// the enemy (returns 0). Immune still takes 1, so a hit always counts.
     /// Records what the player has learned about this enemy (the Bestiary).
-    public static func apply(_ dmg: Int, _ type: DamageType, enemy e: inout Enemy, run: inout Run, log: inout [String]) -> Int {
+    public static func apply(_ dmg: Int, _ type: DamageType, enemy e: inout Enemy, run: inout Run,
+                             sp: Int? = nil, dice: inout some Dice, log: inout [String]) -> Int {
         guard dmg > 0 else { return dmg }
         let m = multiplier(type, against: e, dungeon: run.dungeon)
         learn(&run, enemy: e.name, type: type, m: m)
@@ -218,8 +219,16 @@ public enum DamageTypes {
             log.append("\(type.icon) \(e.name) drinks in the \(type.rawValue). It heals \(heal) HP.")
             return 0
         }
-        if m == 1 { return dmg }
-        return max(1, jsRound(Double(dmg) * m))
+        // Your Darkness makes every hit harder.
+        var d = dmg
+        let bonus = CorruptionDamage.damageBonus(run)
+        if bonus != 1 { d = jsRound(Double(d) * bonus) }
+        if m != 1 { d = max(1, jsRound(Double(d) * m)) }
+        if type == .corruption {
+            CorruptionDamage.onHit(&run, enemy: &e, dealt: d, sp: sp, veryWeak: m >= veryWeak, log: &log)
+        }
+        CorruptionDamage.loseControl(&run, dice: &dice, log: &log)
+        return d
     }
 
     /// The Bestiary remembers each type you've hit an enemy with, and how it
