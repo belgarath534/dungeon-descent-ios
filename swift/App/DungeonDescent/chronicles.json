@@ -1919,7 +1919,7 @@
    "dungeon": "The Mine"
   },
   {
-   "key": "mine",
+   "key": "mine-ambient",
    "label": "Echoes in the Stone — The Mine",
    "dungeon": "The Mine"
   },
@@ -1939,8 +1939,28 @@
    "dungeon": "Special"
   },
   {
-   "key": "tavern",
-   "label": "The Tavern Songs — Co-op, Friends and the Bounty Board",
+   "key": "tavern1",
+   "label": "The Tavern Songs I — Co-op, Friends and the Bounty Board",
+   "dungeon": "Special"
+  },
+  {
+   "key": "tavern2",
+   "label": "The Tavern Songs II — Co-op, Friends and the Bounty Board",
+   "dungeon": "Special"
+  },
+  {
+   "key": "tavern3",
+   "label": "The Tavern Songs III — Co-op, Friends and the Bounty Board",
+   "dungeon": "Special"
+  },
+  {
+   "key": "tavern4",
+   "label": "The Tavern Songs IV — Co-op, Friends and the Bounty Board",
+   "dungeon": "Special"
+  },
+  {
+   "key": "tavern5",
+   "label": "The Tavern Songs V — Co-op, Friends and the Bounty Board",
    "dungeon": "Special"
   },
   {
