@@ -1,19 +1,13 @@
 [Main menu] Hit area is too small — "" (1). The size of this SwiftUI.AccessibilityNode is too small for user to interact.
-[Main menu] Dynamic Type font sizes are partially unsupported — "🦃 Thanksgiving · ACTIVE · 1h remaining" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
+[Main menu] Dynamic Type font sizes are partially unsupported — "🌑 The Void Stirs — 97% awakened. 1 day until it wakes (Nov 29)." (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
+[Main menu] Dynamic Type font sizes are partially unsupported — "⚡ XP Weekend · ACTIVE · 1d 0h remaining" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
 [Main menu] Dynamic Type font sizes are partially unsupported — "by Leo Productions" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
-[Main menu] Dynamic Type font sizes are partially unsupported — "⚡ XP Weekend · ACTIVE · 25h remaining" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
-[Main menu] Dynamic Type font sizes are partially unsupported — "🌑 The Void Stirs — 96% awakened. 1 day until it wakes (Nov 29)." (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
-[Main menu] Text clipped — "⚡ XP Weekend · ACTIVE · 25h remaining" (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
-[Main menu] Text clipped — "🦃 Thanksgiving · ACTIVE · 1h remaining" (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
-[Main menu] Text clipped — "🌽 0 Harvest Tokens" (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
-[Main menu] Text clipped — "🌑 The Void Stirs — 96% awakened. 1 day until it wakes (Nov 29)." (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+[Main menu] Text clipped — "🌑 The Void Stirs — 97% awakened. 1 day until it wakes (Nov 29)." (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
 [Main menu] Element has no description — "" (1). This SwiftUI.AccessibilityNode is missing useful accessibility information.
 [Main menu] Contrast failed — "by Leo Productions" (48). Contrast failed for SwiftUI.AccessibilityNode
-[Main menu] Contrast failed — "🌽 0 Harvest Tokens" (48). Contrast failed for SwiftUI.AccessibilityNode
 [Main menu] Contrast failed — ""Not all who enter are lost — most are."" (48). Contrast failed for SwiftUI.AccessibilityNode
-[Main menu] Contrast failed — "🌑 The Void Stirs — 96% awakened. 1 day until it wakes (Nov 29)." (48). Contrast failed for SwiftUI.AccessibilityNode
-[Main menu] Contrast failed — "🦃 Thanksgiving · ACTIVE · 1h remaining" (48). Contrast failed for SwiftUI.AccessibilityNode
-[Main menu] Contrast failed — "⚡ XP Weekend · ACTIVE · 25h remaining" (48). Contrast failed for SwiftUI.AccessibilityNode
+[Main menu] Contrast failed — "🌑 The Void Stirs — 97% awakened. 1 day until it wakes (Nov 29)." (48). Contrast failed for SwiftUI.AccessibilityNode
+[Main menu] Contrast failed — "⚡ XP Weekend · ACTIVE · 1d 0h remaining" (48). Contrast failed for SwiftUI.AccessibilityNode
 [Character list] Hit area is too small — "" (1). The size of this SwiftUI.AccessibilityNode is too small for user to interact.
 [Character list] Dynamic Type font sizes are partially unsupported — "Choose a warrior to continue, or forge a new legend." (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
 [Character list] Element has no description — "" (1). This SwiftUI.AccessibilityNode is missing useful accessibility information.
@@ -22,15 +16,15 @@
 [Character list] Contrast failed — "No champions yet. Create your first character." (48). Contrast failed for SwiftUI.AccessibilityNode
 [Character list] Contrast failed — "CREATE NEW CHARACTER" (48). Contrast failed for SwiftUI.AccessibilityNode
 [Endless Descent] Hit area is too small — "" (1). The size of this SwiftUI.AccessibilityNode is too small for user to interact.
-[Endless Descent] Dynamic Type font sizes are partially unsupported — "Available to spend" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
-[Endless Descent] Dynamic Type font sizes are partially unsupported — "🎯 Daily: Earn 500 descent points. — +150 pts" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
-[Endless Descent] Dynamic Type font sizes are partially unsupported — "0" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
-[Endless Descent] Dynamic Type font sizes are partially unsupported — "The dungeon has no end. Leave it running. See how far you fall." (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
 [Endless Descent] Dynamic Type font sizes are partially unsupported — "DESCENT POINTS" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
-[Endless Descent] Dynamic Type font sizes are partially unsupported — "It keeps descending when you leave the app. Your Lock Screen shows the run." (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
+[Endless Descent] Dynamic Type font sizes are partially unsupported — "The dungeon has no end. Leave it running. See how far you fall." (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
+[Endless Descent] Dynamic Type font sizes are partially unsupported — "🎯 Daily: Reach floor 20. — +50 pts" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
+[Endless Descent] Dynamic Type font sizes are partially unsupported — "0" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
 [Endless Descent] Dynamic Type font sizes are partially unsupported — "CHOOSE YOUR CHAMPION" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
 [Endless Descent] Dynamic Type font sizes are partially unsupported — "DAILY CHALLENGE" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
-[Endless Descent] Text clipped — "🎯 Daily: Earn 500 descent points. — +150 pts" (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+[Endless Descent] Dynamic Type font sizes are partially unsupported — "Available to spend" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
+[Endless Descent] Dynamic Type font sizes are partially unsupported — "It keeps descending when you leave the app. Your Lock Screen shows the run." (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
+[Endless Descent] Text clipped — "🎯 Daily: Reach floor 20. — +50 pts" (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
 [Endless Descent] Element has no description — "" (1). This SwiftUI.AccessibilityNode is missing useful accessibility information.
 [Endless Descent] Element has no description — "" (1). This SwiftUI.AccessibilityNode is missing useful accessibility information.
 [Endless Descent] Contrast failed — "The dungeon has no end. Leave it running. See how far you fall." (48). Contrast failed for SwiftUI.AccessibilityNode
@@ -40,11 +34,11 @@
 [Endless Descent] Contrast failed — "DESCENT POINTS" (48). Contrast failed for SwiftUI.AccessibilityNode
 [Challenges] Hit area is too small — "" (1). The size of this SwiftUI.AccessibilityNode is too small for user to interact.
 [Challenges] Dynamic Type font sizes are partially unsupported — "🎮 CHALLENGE A FRIEND" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
-[Challenges] Dynamic Type font sizes are partially unsupported — "Reward: The Gauntlet Champion title and exclusive achievement." (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
 [Challenges] Dynamic Type font sizes are partially unsupported — "No characters. Create one first." (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
+[Challenges] Dynamic Type font sizes are partially unsupported — "Reward: The Gauntlet Champion title and exclusive achievement." (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
 [Challenges] Dynamic Type font sizes are partially unsupported — "Enter the Gauntlet and face all six dungeons back to back without rest. No healing between dungeons. No second chances. Clear all 60 floors or fall trying." (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
-[Challenges] Text clipped — "🎮 CHALLENGE A FRIEND" (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
 [Challenges] Text clipped — "🔥 Challenges" (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+[Challenges] Text clipped — "🎮 CHALLENGE A FRIEND" (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
 [Challenges] Element has no description — "" (1). This SwiftUI.AccessibilityNode is missing useful accessibility information.
 [Challenges] Contrast failed — "Only the strongest survive." (48). Contrast failed for SwiftUI.AccessibilityNode
 [Challenges] Contrast failed — "🎮 CHALLENGE A FRIEND" (48). Contrast failed for SwiftUI.AccessibilityNode
@@ -56,14 +50,14 @@
 [Battle Pass] Hit area is too small — "Defeat 3 bosses. 0 of 3." (1). The size of this SwiftUI.AccessibilityNode is too small for user to interact.
 [Battle Pass] Hit area is too small — "Clear 2 dungeons. 0 of 2." (1). The size of this SwiftUI.AccessibilityNode is too small for user to interact.
 [Battle Pass] Dynamic Type font sizes are partially unsupported — "📜 THIS WEEK'S QUESTS" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
-[Battle Pass] Dynamic Type font sizes are partially unsupported — "HOW TO EARN PASS XP" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
 [Battle Pass] Dynamic Type font sizes are partially unsupported — "0 / 500 XP to tier 1" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
-[Battle Pass] Text clipped — "🎁 EVERY TIER'S REWARD" (9). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+[Battle Pass] Dynamic Type font sizes are partially unsupported — "HOW TO EARN PASS XP" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
 [Battle Pass] Text clipped — "🏆 Battle Pass" (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
 [Battle Pass] Text clipped — "📜 THIS WEEK'S QUESTS" (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+[Battle Pass] Text clipped — "🎁 EVERY TIER'S REWARD" (9). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
 [Battle Pass] Element has no description — "" (1). This SwiftUI.AccessibilityNode is missing useful accessibility information.
 [Battle Pass] Element has no description — "" (1). This SwiftUI.AccessibilityNode is missing useful accessibility information.
-[Battle Pass] Contrast failed — "Season 1 · 51 days left · earned by playing, never bought" (48). Contrast failed for SwiftUI.AccessibilityNode
+[Battle Pass] Contrast failed — "Season 1 · 50 days left · earned by playing, never bought" (48). Contrast failed for SwiftUI.AccessibilityNode
 [Battle Pass] Contrast failed — "📜 THIS WEEK'S QUESTS" (48). Contrast failed for SwiftUI.AccessibilityNode
 [Battle Pass] Contrast failed — "HOW TO EARN PASS XP" (48). Contrast failed for SwiftUI.AccessibilityNode
 [Battle Pass] Contrast failed — "Enemies 5, elites 15, bosses 60 · each new floor 10 · clearing a dungeon 150 · World Boss strike 10 · Weekly Ladder run 100 · Endless Descent floor 2 · Spire floor 5 · daily quest 50." (48). Contrast failed for SwiftUI.AccessibilityNode
@@ -83,33 +77,48 @@
 [Battle Pass] Contrast failed — "0 / 3" (48). Contrast failed for SwiftUI.AccessibilityNode
 [Battle Pass] Contrast failed — "Clear 2 dungeons" (48). Contrast failed for SwiftUI.AccessibilityNode
 [Quests] Couldn't find a button starting with "Quests".
-[The Spire] Couldn't find a button starting with "The Spire".
+[The Spire] Hit area is too small — "" (1). The size of this SwiftUI.AccessibilityNode is too small for user to interact.
+[The Spire] Dynamic Type font sizes are partially unsupported — "Floor 1 of 1800" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
+[The Spire] Dynamic Type font sizes are partially unsupported — "YOUR HIGHEST FLOOR" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
+[The Spire] Text clipped — "YOUR HIGHEST FLOOR" (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+[The Spire] Element has no description — "" (1). This SwiftUI.AccessibilityNode is missing useful accessibility information.
+[The Spire] Element has no description — "" (1). This SwiftUI.AccessibilityNode is missing useful accessibility information.
+[The Spire] Element has no description — "" (1). This SwiftUI.AccessibilityNode is missing useful accessibility information.
+[The Spire] Contrast failed — "Your progress is never lost. Death only sends you back one floor." (48). Contrast failed for SwiftUI.AccessibilityNode
+[The Spire] Contrast failed — "Choose Your Champion" (48). Contrast failed for SwiftUI.AccessibilityNode
+[The Spire] Contrast failed — "Create a character first to enter The Spire." (48). Contrast failed for SwiftUI.AccessibilityNode
+[Tabs] No "Multiplayer" tab button found.
 [Co-op] Couldn't find a button starting with "Co-op".
+[Tabs] No "More" tab button found.
 [Bestiary] Couldn't find a button starting with "Bestiary".
+[Tabs] No "More" tab button found.
 [Coin Shop] Couldn't find a button starting with "Mystery Coin Shop".
+[Tabs] No "More" tab button found.
 [Chronicles] Couldn't find a button starting with "The Chronicles".
+[Tabs] No "More" tab button found.
 [What's New] Couldn't find a button starting with "What's New".
+[Tabs] No "More" tab button found.
 [Help] Couldn't find a button starting with "Help".
+[Tabs] No "Settings" tab button found.
 [Settings] Hit area is too small — "" (1). The size of this SwiftUI.AccessibilityNode is too small for user to interact.
-[Settings] Dynamic Type font sizes are partially unsupported — "🦃 Thanksgiving · ACTIVE · 1h remaining" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
-[Settings] Dynamic Type font sizes are partially unsupported — "by Leo Productions" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
-[Settings] Dynamic Type font sizes are partially unsupported — "🌑 The Void Stirs — 96% awakened. 1 day until it wakes (Nov 29)." (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
-[Settings] Dynamic Type font sizes are partially unsupported — "⚡ XP Weekend · ACTIVE · 25h remaining" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
-[Settings] Text clipped — "🌑 The Void Stirs — 96% awakened. 1 day until it wakes (Nov 29)." (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
-[Settings] Text clipped — "⚡ XP Weekend · ACTIVE · 25h remaining" (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
-[Settings] Text clipped — "🌽 0 Harvest Tokens" (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
-[Settings] Text clipped — "🦃 Thanksgiving · ACTIVE · 1h remaining" (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+[Settings] Dynamic Type font sizes are partially unsupported — "📍 The Abyssal Deep" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
+[Settings] Dynamic Type font sizes are partially unsupported — "Reward: 175g + 1 🏆" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
+[Settings] Dynamic Type font sizes are partially unsupported — "📍 The Infernal Descent" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
+[Settings] Dynamic Type font sizes are partially unsupported — "📍 The Ashbound Wastes" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
+[Settings] Dynamic Type font sizes are partially unsupported — "Reward: 225g + 2 🏆" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
+[Settings] Dynamic Type font sizes are partially unsupported — "Reward: 300g + 2 🏆" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
+[Settings] Dynamic Type font sizes are partially unsupported — "5 refreshes remaining today" (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
+[Settings] Text clipped — "🔥 Scorched Remains" (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+[Settings] Text clipped — "5 refreshes remaining today" (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+[Settings] Text clipped — "📍 The Abyssal Deep" (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+[Settings] Text clipped — "Reward: 175g + 1 🏆" (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+[Settings] Text clipped — "😈 Void Wraith Hunter" (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+[Settings] Text clipped — "📍 The Infernal Descent" (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+[Settings] Text clipped — "📍 The Ashbound Wastes" (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+[Settings] Text clipped — "Reward: 225g + 2 🏆" (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+[Settings] Text clipped — "Reward: 300g + 2 🏆" (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
+[Settings] Text clipped — "🌊 Tide Wraith Slayer" (48). Text of this SwiftUI.AccessibilityNode may be clipped at larger Dynamic Type sizes.
 [Settings] Element has no description — "" (1). This SwiftUI.AccessibilityNode is missing useful accessibility information.
-[Settings] Contrast failed — "by Leo Productions" (48). Contrast failed for SwiftUI.AccessibilityNode
-[Settings] Contrast failed — "🌽 0 Harvest Tokens" (48). Contrast failed for SwiftUI.AccessibilityNode
-[Settings] Contrast failed — ""Not all who enter are lost — most are."" (48). Contrast failed for SwiftUI.AccessibilityNode
-[Settings] Contrast failed — "🌑 The Void Stirs — 96% awakened. 1 day until it wakes (Nov 29)." (48). Contrast failed for SwiftUI.AccessibilityNode
-[Settings] Contrast failed — "🦃 Thanksgiving · ACTIVE · 1h remaining" (48). Contrast failed for SwiftUI.AccessibilityNode
-[Settings] Contrast failed — "⚡ XP Weekend · ACTIVE · 25h remaining" (48). Contrast failed for SwiftUI.AccessibilityNode
-[Character list, sideways] Hit area is too small — "" (1). The size of this SwiftUI.AccessibilityNode is too small for user to interact.
-[Character list, sideways] Dynamic Type font sizes are partially unsupported — "Choose a warrior to continue, or forge a new legend." (48). User will not be able to change the font size of this SwiftUI.AccessibilityNode
-[Character list, sideways] Element has no description — "" (1). This SwiftUI.AccessibilityNode is missing useful accessibility information.
-[Character list, sideways] Element has no description — "" (1). This SwiftUI.AccessibilityNode is missing useful accessibility information.
-[Character list, sideways] Contrast failed — "Choose a warrior to continue, or forge a new legend." (48). Contrast failed for SwiftUI.AccessibilityNode
-[Character list, sideways] Contrast failed — "No champions yet. Create your first character." (48). Contrast failed for SwiftUI.AccessibilityNode
-[Character list, sideways] Contrast failed — "CREATE NEW CHARACTER" (48). Contrast failed for SwiftUI.AccessibilityNode
+[Settings] Element has no description — "" (1). This SwiftUI.AccessibilityNode is missing useful accessibility information.
+[Settings] Contrast failed — "5 refreshes remaining today" (48). Contrast failed for SwiftUI.AccessibilityNode
+[Character list, sideways] Couldn't find a button starting with "Play,".
