@@ -105,10 +105,9 @@ final class SanctumModel: ObservableObject {
 struct SanctumView: View {
     @EnvironmentObject var game: GameModel
     @EnvironmentObject var router: Router
-    @StateObject private var holder = Holder()
-
-    /// Keeps the model across redraws (made once the game is available).
-    final class Holder: ObservableObject { var model: SanctumModel? }
+    /// Made once the game is available (like MenuBlacksmithScreen). It must
+    /// be @State: a plain property never redraws, and the screen stayed black.
+    @State private var model: SanctumModel?
 
     static let greetings = [
         "Fire remembers being a star. Be gentle with it.",
@@ -120,10 +119,10 @@ struct SanctumView: View {
     var body: some View {
         ZStack {
             WebBackground()
-            if let m = holder.model { SanctumScreen(model: m) { Sound.track("menu"); router.goTo(.menu) } }
+            if let model { SanctumScreen(model: model) { Sound.track("menu"); router.goTo(.menu) } }
         }
         .onAppear {
-            if holder.model == nil { holder.model = SanctumModel(game: game) }
+            if model == nil { model = SanctumModel(game: game) }
             Sound.track("sanctum")
             let line = Self.greetings.randomElement() ?? Self.greetings[0]
             Feedback.announce("The Enchanter's Sanctum. Morwen looks up from the candles. \"\(line)\" "
