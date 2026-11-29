@@ -521,6 +521,10 @@
       "body": "Dozens of named vibration patterns for specific moments — mimic reveals, undead rising, boss phase transitions, 3D Mode wall bumps, echo-location pulses, hunter proximity, and more — each with its own distinct feel, and each respecting its own stated duration instead of every buzz being the same fixed-length tap."
      },
      {
+      "title": "🎮 Game Controllers",
+      "body": "Play with an Xbox, PlayStation, Switch Pro or other controller: connect it in your device's Bluetooth settings and the game tells you it's ready. In the dungeon, move with the D-pad or the left stick, A searches the room, Y plays the audio map and X sends out Echo-Location in 3D Mode. In a fight: A attacks, X is a heavy strike, B defends, Y drinks a potion, the right trigger fires your gun, the D-pad uses your first four skills (up, right, down, left), the left bumper examines the enemy and the left trigger flees. Anywhere in a run, the right bumper reads your status, the Options button opens your inventory and the Menu button pauses. On a cleared floor, A descends. Every hit, crit, wound and boss has its own rumble, on the controller and on the phone (Settings → Vibration turns it off)."
+     },
+     {
       "title": "First Launch Prompt",
       "body": "On first launch the game asks if you are using a screen reader. Pressing Yes enables all accessibility features at once — Verbose Mode, Screen Reader Headings, Combat Announcements, Reduced Motion, and Screen Reader Mode. You can also enable or disable each feature individually in Settings under Accessibility."
      },

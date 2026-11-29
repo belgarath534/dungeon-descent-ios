@@ -88,6 +88,11 @@ struct DungeonView: View {
         .accessibilityAction(.magicTap) {
             if model.threeD && model.phase == .exploring && run.stalker == nil { model.echoLocate() } else { model.recap() }
         }
+        // 12.4: game controllers, and a rumble when a boss appears.
+        .onReceive(Gamepad.shared.pressed) { padPressed($0) }
+        .onChange(of: run.enemy?.isBoss == true ? run.enemy?.name : nil) { _, boss in
+            if boss != nil { Feedback.boss() }
+        }
         .onAppear {
             let m = model
             ShakeDetector.shared.onShake = { [weak m] hard in m?.shakeAttack(hard: hard) }
@@ -1235,6 +1240,55 @@ struct DungeonView: View {
         .opacity(0)
         .frame(width: 0, height: 0)
         .accessibilityHidden(true)
+    }
+
+    /// 12.4: a controller button, as the matching on-screen button would act.
+    private func padPressed(_ b: PadButton) {
+        switch b {
+        case .menu: openPause(); return
+        case .options: toggleInventory(); return
+        case .rb:
+            Feedback.announce("Floor \(run.floor). \(run.dungeon). HP \(run.hp) of \(run.maxHp). SP \(run.sp). Gold \(run.gold)."
+                + (run.enemy.map { e in " Fighting \(e.name), \(e.hp) HP." } ?? ""))
+            return
+        default: break
+        }
+        switch model.phase {
+        case .fighting:
+            guard !model.clockTicking else { Feedback.announce("Wait for the clock."); return }
+            switch b {
+            case .a: model.act(.attack)
+            case .x: model.act(.heavy)
+            case .b: model.act(.defend)
+            case .y: drinkPotion()
+            case .rt:
+                if let g = model.gun { model.shoot(g) } else { Feedback.announce("You don't have a gun equipped.") }
+            case .lb: examine()
+            case .lt:
+                if run.enemy?.isBoss == true { Feedback.announce("You can't flee from a boss.") } else { model.act(.flee) }
+            case .up, .right, .down, .left:
+                let i = [PadButton.up, .right, .down, .left].firstIndex(of: b) ?? 0
+                guard model.skills.indices.contains(i) else { Feedback.announce("No skill in slot \(i + 1)."); return }
+                let sk = model.skills[i]
+                if model.skillCost(sk) > run.sp { Feedback.announce("Not enough SP for \(sk.name).") } else { model.useSkill(sk.effect) }
+            default: break
+            }
+        case .exploring:
+            switch b {
+            case .up: model.move("north")
+            case .down: model.move("south")
+            case .left: model.move("west")
+            case .right: model.move("east")
+            case .a: model.search()
+            case .y: model.audioMap()
+            case .x: if model.threeD { model.echoLocate() }
+            default: break
+            }
+        case .floorCleared:
+            if b == .a { model.descend() }
+        default:
+            if b == .a { Feedback.announce("Use the screen to choose here.") }
+        }
     }
 
     private func openPause() {

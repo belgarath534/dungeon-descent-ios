@@ -112,6 +112,10 @@ targets:
         CFBundleLocalizations: [en, pt-BR]
         LSApplicationCategoryType: public.app-category.role-playing-games
         GCSupportsGameMode: true
+        # 12.4: game controllers (Gamepad.swift).
+        GCSupportsControllerUserInteraction: true
+        GCSupportedGameControllers:
+          - ProfileName: ExtendedGamepad
         ITSAppUsesNonExemptEncryption: false
         LSRequiresIPhoneOS: true
         UIBackgroundModes:

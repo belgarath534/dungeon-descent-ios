@@ -295,6 +295,7 @@ enum Feedback {
 
     static func hit(heavy: Bool = false) {
         guard AppSettings.haptics else { return }
+        if Haptics.shared.play(heavy ? .crit : .hit) { return }
         #if !os(visionOS)
         UIImpactFeedbackGenerator(style: heavy ? .heavy : .medium).impactOccurred()
         #endif
@@ -302,6 +303,7 @@ enum Feedback {
 
     static func tap() {
         guard AppSettings.haptics else { return }
+        if Haptics.shared.play(.tap) { return }
         #if !os(visionOS)
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
         #endif
@@ -309,6 +311,7 @@ enum Feedback {
 
     static func success() {
         guard AppSettings.haptics else { return }
+        if Haptics.shared.play(.success) { return }
         #if !os(visionOS)
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         #endif
@@ -317,6 +320,7 @@ enum Feedback {
     /// 12.1: one heartbeat on the phone — a strong thump, then a softer one.
     static func heartbeat() {
         guard AppSettings.haptics else { return }
+        if Haptics.shared.play(.heartbeat) { return }
         #if !os(visionOS)
         UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.14) {
@@ -325,8 +329,22 @@ enum Feedback {
         #endif
     }
 
+    /// 12.4: taking a hit, stronger the bigger a share of your HP it took.
+    static func hurt(_ taken: Int, of maxHp: Int) {
+        guard AppSettings.haptics, taken > 0 else { return }
+        Haptics.shared.play(.hurt(Double(taken) / Double(max(1, maxHp))))
+    }
+
+    /// 12.4: a boss arrives, or changes phase.
+    static func boss() {
+        guard AppSettings.haptics else { return }
+        if Haptics.shared.play(.boss) { return }
+        hit(heavy: true)
+    }
+
     static func warning() {
         guard AppSettings.haptics else { return }
+        if Haptics.shared.play(.warning) { return }
         #if !os(visionOS)
         UINotificationFeedbackGenerator().notificationOccurred(.error)
         #endif

@@ -16,6 +16,8 @@ struct DungeonDescentApp: App {
         CloudAccount.configure()
         WatchBridge.shared.activate()
         KeyboardDone.install()
+        // 12.4: game controllers, from the start (they're announced when they connect).
+        Gamepad.shared.start()
     }
 
     var body: some Scene {

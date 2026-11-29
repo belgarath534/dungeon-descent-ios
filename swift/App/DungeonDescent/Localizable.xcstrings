@@ -136193,6 +136193,28 @@
         }
       }
     },
+    "🎮 Game Controllers": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎮 Controles de Jogo"
+          }
+        }
+      }
+    },
+    "Play with an Xbox, PlayStation, Switch Pro or other controller: connect it in your device's Bluetooth settings and the game tells you it's ready. In the dungeon, move with the D-pad or the left stick, A searches the room, Y plays the audio map and X sends out Echo-Location in 3D Mode. In a fight: A attacks, X is a heavy strike, B defends, Y drinks a potion, the right trigger fires your gun, the D-pad uses your first four skills (up, right, down, left), the left bumper examines the enemy and the left trigger flees. Anywhere in a run, the right bumper reads your status, the Options button opens your inventory and the Menu button pauses. On a cleared floor, A descends. Every hit, crit, wound and boss has its own rumble, on the controller and on the phone (Settings → Vibration turns it off).": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jogue com um controle Xbox, PlayStation, Switch Pro ou outro: conecte-o nos ajustes de Bluetooth do seu aparelho e o jogo avisa quando estiver pronto. Na masmorra, mova-se com o direcional ou o analógico esquerdo, A vasculha a sala, Y toca o mapa sonoro e X envia a Ecolocalização no Modo 3D. Em uma luta: A ataca, X é um golpe pesado, B defende, Y bebe uma poção, o gatilho direito dispara sua arma de fogo, o direcional usa suas quatro primeiras habilidades (cima, direita, baixo, esquerda), o botão de ombro esquerdo examina o inimigo e o gatilho esquerdo foge. Em qualquer momento da jornada, o botão de ombro direito lê seu status, o botão Options abre seu inventário e o botão Menu pausa. Em um andar concluído, A desce. Cada golpe, crítico, ferimento e chefe tem sua própria vibração, no controle e no telefone (Ajustes → Vibração desliga)."
+          }
+        }
+      }
+    },
     "🔥 Damage Types and Weaknesses": {
       "extractionState": "manual",
       "localizations": {

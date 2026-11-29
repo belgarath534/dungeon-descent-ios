@@ -1417,13 +1417,13 @@ final class RunModel: ObservableObject {
         case .defend: Sound.sfx("sfx-select")
         case .flee: break
         }
-        if (result.enemyDamage ?? 0) > 0 { Sound.sfx("sfx-hurt") }
+        if let taken = result.enemyDamage, taken > 0 { Sound.sfx("sfx-hurt"); Feedback.hurt(taken, of: r.maxHp) }
 
         var spoken = result.log.first ?? ""
         spoken += rewardFallen(result.alsoDefeated, &r, &d)
         if result.bossPhaseMessage != nil {
             spoken = result.log.joined(separator: " ")
-            Feedback.hit(heavy: true)
+            Feedback.boss()
             run = r
             playMusic()
         }
