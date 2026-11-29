@@ -16,6 +16,9 @@ struct DungeonView: View {
     @State private var showInventory = false
     @State private var showStats = false
     @State private var showRunLog = false
+    /// 12.4: Ask your Guide (GuideChat.swift); kept for the run so the talk goes on.
+    @State private var guideChat: GuideChat?
+    @State private var askingGuide = false
     @State private var askingFlee = false
     @State private var paused = false
     @State private var showSettings = false
@@ -160,6 +163,7 @@ struct DungeonView: View {
             StatsOverlay(run: run, deaths: game.characters.first { $0.name == run.name }?.deaths ?? []) { showStats = false }
         }
         if showRunLog { runLogOverlay }
+        if askingGuide, let chat = guideChat { GuideChatView(chat: chat) { askingGuide = false } }
         // 12.1: an event covers the whole screen until you choose, so the
         // direction buttons can't look like they stopped working.
         if model.phase == .event, let ev = model.pendingEvent { eventOverlay(ev) }
@@ -618,6 +622,8 @@ struct DungeonView: View {
                     .accessibilityLabel("Examine enemy to learn their weakness and abilities")
                 Button("🎒 Inventory") { toggleInventory() }.buttonStyle(DungeonButtonStyle(kind: .combat))
                     .accessibilityLabel("Open inventory during combat")
+                Button("💬 Ask \(Guide.name(model.game.store))") { openGuide() }.buttonStyle(DungeonButtonStyle(kind: .skill))
+                    .accessibilityLabel("Ask your guide about this fight")
                 ForEach(Array(model.skills.enumerated()), id: \.element.effect) { i, s in
                     let cost = model.skillCost(s)
                     Button("\(s.icon) \(s.name) (\(cost))" as String) { model.useSkill(s.effect) }
@@ -794,6 +800,7 @@ struct DungeonView: View {
                 act("📖 Skills", "Open skill book, view and reorder your unlocked skills") { showSkillBook() }
                 act("⚙ Settings", "Settings") { showSettings = true }
                 act("📜 Run Log", "Open run log, see everything that happened this run") { showRunLog = true }
+                act("💬 Ask \(Guide.name(model.game.store))", "Ask your guide a question about the game, your character, an enemy or an item") { openGuide() }
                 act("💾 Save", "Save your progress right now") { model.manualSave() }
                 act("⚒ Blacksmith", "Open blacksmith — upgrade your equipped weapon or armor") { model.openBlacksmith() }
                 act("✨ Arcane Shop", "Open Arcane Shop — buy spell scrolls") { Sound.sfx("sfx-select"); spellScreen = false }
@@ -1235,11 +1242,49 @@ struct DungeonView: View {
                 else if showStats { showStats = false }
                 else if showInventory { toggleInventory() }
                 else if showRunLog { showRunLog = false }
+                else if askingGuide { askingGuide = false }
             }.keyboardShortcut(.escape, modifiers: [])
         }
         .opacity(0)
         .frame(width: 0, height: 0)
         .accessibilityHidden(true)
+    }
+
+    /// 12.4: Ask your Guide, with the run as it is right now.
+    private func openGuide() {
+        Sound.sfx("sfx-select")
+        if guideChat == nil {
+            let m = model
+            guideChat = GuideChat(name: Guide.name(m.game.store), personality: m.run.guide ?? "encouraging") { [weak m] in
+                guard let m else { return "" }
+                return Self.situation(m)
+            }
+        }
+        askingGuide = true
+    }
+
+    /// The run in plain words, for the Guide.
+    static func situation(_ m: RunModel) -> String {
+        let r = m.run
+        var out = ["\(r.name), a level \(r.level) \(r.race) \(r.cls), on floor \(r.floor) of \(r.dungeon) (\(r.difficulty.rawValue)).",
+                   "HP \(r.hp) of \(r.maxHp), SP \(r.sp) of \(r.maxSp), \(r.gold) gold, \(r.lives) lives left."]
+        if let w = r.equippedWeapon { out.append("Weapon: \(w.name)" + (Enchantments.describe(w).map { " (\($0))" } ?? "") + ".") }
+        if let a = r.equippedArmor { out.append("Armor: \(a.name)" + (Enchantments.describe(a).map { " (\($0))" } ?? "") + ".") }
+        let potions = r.inventory.filter { $0.type == "potion" }.count
+        out.append("Potions: \(potions). Items carried: \(r.inventory.prefix(12).map(\.name).joined(separator: ", ")).")
+        let skills = m.skills.map { "\($0.name) (\(m.skillCost($0)) SP): \($0.desc)" }
+        if !skills.isEmpty { out.append("Skills: " + skills.prefix(6).joined(separator: " | ")) }
+        if let d = r.darkness, d > 0 { out.append("The player's Darkness (corruption) is \(d) of 100.") }
+        if let e = r.enemy, m.phase == .fighting {
+            var line = "Fighting \(e.name)\(e.isBoss ? " (the boss)" : e.isElite ? " (an elite)" : ""), \(e.hp) of \(e.maxHp) HP, hits for \(e.atk.lowerBound) to \(e.atk.upperBound)."
+            if let desc = e.desc { line += " \(desc)" }
+            if let known = DamageTypes.bestiaryLine(e.name, store: m.game.store) { line += " What the player has learned: \(known)." }
+            else { line += " The player hasn't learned its weaknesses yet; trying different damage types finds them." }
+            out.append(line)
+        } else {
+            out.append("Not in a fight right now.")
+        }
+        return out.joined(separator: "\n")
     }
 
     /// 12.4: a controller button, as the matching on-screen button would act.

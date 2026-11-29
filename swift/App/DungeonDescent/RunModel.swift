@@ -59,7 +59,7 @@ final class RunModel: ObservableObject {
     @Published private(set) var floorSummary = FloorStats()
     private var movePrefix = ""
 
-    private let game: GameModel
+    let game: GameModel
     private let characterIndex: Int
     private let startCharacter: PlayerCharacter
     private var dice = SystemDice()
