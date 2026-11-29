@@ -95,10 +95,12 @@ final class ScreenTour: XCTestCase {
     private func openTab(_ tab: String) {
         // The bottom tab bar, or (iPhone Duo, iPad sidebar) any button named
         // like the tab: on the Duo the bar stands on the side, icons only.
-        let candidates = [app.tabBars.buttons[tab],
-                          app.buttons.matching(NSPredicate(format: "label ==[c] %@ OR identifier ==[c] %@", tab, tab)).firstMatch]
-        for t in candidates where t.exists && t.isHittable {
-            t.tap(); sleep(1); return
+        // Several elements can share the name; the visible one is tapped.
+        let named = app.buttons.matching(NSPredicate(format: "label ==[c] %@ OR identifier ==[c] %@", tab, tab))
+        let all = [app.tabBars.buttons[tab]] + named.allElementsBoundByIndex
+        if let t = all.first(where: { $0.exists && $0.isHittable }) { t.tap(); sleep(1); return }
+        if let t = all.first(where: { $0.exists && !$0.frame.isEmpty }) {
+            t.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap(); sleep(1); return
         }
         auditReport.append("[Tabs] No \"\(tab)\" tab button found.")
     }
@@ -113,7 +115,8 @@ final class ScreenTour: XCTestCase {
     private func visit(prefix: String, tab: String? = nil, name: String, screen: String) {
         launch()
         if let tab { openTab(tab) }
-        let button = app.buttons.matching(NSPredicate(format: "label BEGINSWITH[c] %@", prefix)).firstMatch
+        let matches = app.buttons.matching(NSPredicate(format: "label BEGINSWITH[c] %@", prefix))
+        let button = matches.allElementsBoundByIndex.first { $0.exists && $0.isHittable } ?? matches.firstMatch
         guard scrollTo(button) else {
             auditReport.append("[\(screen)] Couldn't find a button starting with \"\(prefix)\".")
             shot(name + "-not-found")
