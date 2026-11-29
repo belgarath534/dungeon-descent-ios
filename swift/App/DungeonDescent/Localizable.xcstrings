@@ -136171,6 +136171,28 @@
         }
       }
     },
+    "💎 Diamonds and Rubies — can't be bought": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "💎 Diamantes e Rubis — não podem ser comprados"
+          }
+        }
+      }
+    },
+    "Dungeon Descent is free, and nothing in it is for sale. There's no store for Diamonds or Rubies: you earn them by playing. Diamonds come from the Mine (deeper levels have more, and the Mine's milestone bosses drop 3), from bosses (a 20% chance), rare chests and Raid rewards. Rubies are rarer: any enemy has a small chance to drop one, elites more, bosses always drop some (more on harder difficulties), and the Mine has Ruby Shards from level 3 and Rubies from level 5. Spend Diamonds on guns at the Blacksmith and enchantments at the Sanctum, and Rubies on the Sanctum's strongest enchantments.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dungeon Descent é gratuito, e nada nele está à venda. Não há loja de Diamantes nem de Rubis: você os ganha jogando. Diamantes vêm da Mina (níveis mais fundos têm mais, e os chefes marcos da Mina dão 3), de chefes (20% de chance), baús raros e recompensas de Raid. Rubis são mais raros: qualquer inimigo tem uma pequena chance de dar um, elites mais, chefes sempre dão alguns (mais nas dificuldades difíceis), e a Mina tem Fragmentos de Rubi a partir do nível 3 e Rubis a partir do nível 5. Gaste Diamantes em armas de fogo no Ferreiro e em encantamentos no Santuário, e Rubis nos encantamentos mais fortes do Santuário."
+          }
+        }
+      }
+    },
     "🔥 Damage Types and Weaknesses": {
       "extractionState": "manual",
       "localizations": {
