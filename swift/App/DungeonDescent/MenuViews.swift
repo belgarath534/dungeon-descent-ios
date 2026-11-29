@@ -221,6 +221,7 @@ struct MainMenuView: View {
                 Sound.sfx("sfx-victory")
                 Feedback.announce("The Void Reaper has fallen! You struck it this cycle: \(gold) gold and \(coins) Mystery Coins are yours.")
             }
+            reaper.onLegend = { [weak game] e, info in game?.postLegend(e, info) }
             reaper.start(store: game.store)
         }
         .webImportAlerts(webImport, game: game)

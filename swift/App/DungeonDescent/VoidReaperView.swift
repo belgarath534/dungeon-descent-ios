@@ -18,6 +18,13 @@ final class VoidReaperLive: ObservableObject {
     private var dice = SystemDice()
     private var seeding = false
     private var advancing = false
+    /// DD Chat's #hall-of-legends (set from the menu to GameModel.postLegend);
+    /// the chat's server checks the record and posts each one once.
+    var onLegend: ((String, [String: Any]) -> Void)?
+
+    private func legend(_ p: VoidReaper.Post, cycle: Double) {
+        onLegend?("voidreaper", ["kind": p.rawValue, "cycle": cycle])
+    }
 
     private var ref: DatabaseReference { Database.database().reference(withPath: "void_reaper") }
     static var now: Double { (Date().timeIntervalSince1970 * 1000).rounded() }
@@ -80,7 +87,7 @@ final class VoidReaperLive: ObservableObject {
         guard !advancing else { return }
         advancing = true
         let by = Self.platform
-        final class Box: @unchecked Sendable { var did = VoidReaper.Transition.none; var hp = 0 }
+        final class Box: @unchecked Sendable { var did = VoidReaper.Transition.none; var hp = 0; var cycle = 0.0 }
         let box = Box()
         ref.runTransactionBlock({ data in
             guard let d = data.value as? [String: Any] else { return .success(withValue: data) }
@@ -90,7 +97,9 @@ final class VoidReaperLive: ObservableObject {
                 return .abort()
             }
             box.did = did
-            box.hp = VoidReaper.State(rec).totalHp
+            let after = VoidReaper.State(rec)
+            box.hp = after.totalHp
+            box.cycle = did == .expire ? after.windowExpiredAt : after.countdownStart
             data.value = rec
             return .success(withValue: data)
         }, andCompletionBlock: { [weak self] error, committed, _ in
@@ -99,8 +108,12 @@ final class VoidReaperLive: ObservableObject {
                 self.advancing = false
                 guard error == nil, committed else { return }
                 switch box.did {
-                case .wake: self.systemChat(VoidReaper.message(.awake, hp: box.hp))
-                case .expire: self.systemChat(VoidReaper.message(.cursed))
+                case .wake:
+                    self.systemChat(VoidReaper.message(.awake, hp: box.hp))
+                    self.legend(.awake, cycle: box.cycle)
+                case .expire:
+                    self.systemChat(VoidReaper.message(.cursed))
+                    self.legend(.cursed, cycle: box.cycle)
                 default: break
                 }
             }
@@ -204,6 +217,7 @@ final class VoidReaperLive: ObservableObject {
                     let s = VoidReaper.State((snap?.value as? [String: Any]) ?? [:])
                     for p in box.posts {
                         self.systemChat(VoidReaper.message(p, hp: s.currentHp, killer: username))
+                        self.legend(p, cycle: cycle)
                     }
                     cont.resume(returning: box.killed ? .killingBlow : .hit(newHp: s.currentHp, posts: box.posts))
                 }
