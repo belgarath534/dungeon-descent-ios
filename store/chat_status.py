@@ -31,6 +31,8 @@ subs = get(f"/apps/{app['id']}/reviewSubmissions", limit=10)
 for s in (subs or {}).get("data", []):
     a = s["attributes"]
     print(f"Review submission {s['id']}: state={a.get('state')} platform={a.get('platform')} submitted={a.get('submittedDate')}")
+print("Price schedule:", (get(f"/apps/{app['id']}/appPriceSchedule") or {}).get("data", {}).get("id"))
+print("Old availability (v1):", (get(f"/apps/{app['id']}/availableTerritories", limit=5) or {}).get("meta"))
 av = get(f"/apps/{app['id']}/appAvailabilityV2")
 if av:
     print("Availability:", av["data"]["attributes"])
