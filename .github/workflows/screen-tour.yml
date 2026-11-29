@@ -193,6 +193,19 @@ jobs:
           echo "──── Accessibility audit ────"
           cat "$OUT"/accessibility-audit* 2>/dev/null || echo "(none)"
 
+      - name: iPhone Duo, both displays
+        # The Duo has two built-in screens (LCD and LCD-1): the game on each.
+        if: always() && matrix.device == 'duo' && env.SIM_UDID != ''
+        working-directory: swift/App
+        run: |
+          OUT=results/duo; mkdir -p "$OUT"
+          xcrun simctl launch "$SIM_UDID" com.dungeon.descent -skipLoading || true
+          sleep 12
+          for d in primary primary-1; do
+            xcrun simctl io "$SIM_UDID" screenshot --display="$d" "$OUT/display-$d.png" 2>&1 || echo "no screenshot of $d"
+          done
+          ls -la "$OUT" | grep display || true
+
       - name: Vision Pro screenshots from the simulator
         # The test tool's screenshots come out blank on Apple Vision Pro, so
         # the simulator itself takes them, with the game opened on each screen.

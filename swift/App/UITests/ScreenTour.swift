@@ -102,6 +102,15 @@ final class ScreenTour: XCTestCase {
         if let t = all.first(where: { $0.exists && !$0.frame.isEmpty }) {
             t.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap(); sleep(1); return
         }
+        // iPhone Duo's side bar (icons only, not found by name): tap where its
+        // icons are, from the screenshots: right edge, Play to Settings.
+        let side: [String: CGFloat] = ["Play": 0.624, "Modes": 0.698, "Multiplayer": 0.770, "More": 0.845, "Settings": 0.919]
+        if app.tabBars.count == 0, let dy = side[tab] {
+            app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.897, dy: dy)).tap()
+            sleep(1)
+            auditReport.append("[Tabs] \"\(tab)\": tapped the side bar by position.")
+            return
+        }
         auditReport.append("[Tabs] No \"\(tab)\" tab button found.")
     }
 
