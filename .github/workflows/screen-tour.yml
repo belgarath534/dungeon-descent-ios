@@ -82,6 +82,13 @@ jobs:
               UDID=$(xcrun simctl create "iPhone Duo" "$TYPE" "$RT")
             fi
             echo "iPhone Duo simulator: $UDID"
+            echo "──── its displays ────"; xcrun simctl boot "$UDID" 2>/dev/null || true; xcrun simctl io "$UDID" enumerate 2>&1 | grep -i -E "display|screen|name|power|internal|hinge|fold" | head -40 || true
+            echo "──── simctl ui ────"; xcrun simctl ui "$UDID" 2>&1 | head -30 || true
+            echo "──── hinge / fold in XCTest only ────"
+            grep -rhoE "[A-Za-z]*([Hh]inge|[Pp]osture|[Ff]old(ed|able))[A-Za-z]*" \
+              "$(xcode-select -p)/Platforms/iPhoneOS.platform/Developer/Library/Frameworks/XCTest.framework" \
+              "$(xcode-select -p)/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework" \
+              "$(xcode-select -p)/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework" 2>/dev/null | sort | uniq -c | sort -rn | head -30 || true
             [ -n "$UDID" ] || { echo "No iPhone Duo simulator on this machine"; xcrun simctl list devicetypes; exit 1; }
             echo "SIM_UDID=$UDID" >> "$GITHUB_ENV"
             xcrun simctl boot "$UDID" || true
