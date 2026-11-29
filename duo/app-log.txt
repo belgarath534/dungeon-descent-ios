@@ -1,338 +1,336 @@
-2026-11-29 01:45:50.574 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] StaticText (AX element pid: 84001, elementOrHash.elementID: 4928917728.107) faulted in {
-    "XC_kAXXCAttributeChildren" =     (
     );
 }: (no error) for children using XC_kAXXCAttributeChildren
-2026-11-29 01:45:50.574 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 84001, elementOrHash.elementID: 4928918528.108
-2026-11-29 01:45:50.574 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.574 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Other (AX element pid: 84001, elementOrHash.elementID: 4928918528.108) faulted in {
+2026-11-29 02:29:34.267 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 80179, elementOrHash.elementID: 4936636352.108
+2026-11-29 02:29:34.267 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.268 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Other (AX element pid: 80179, elementOrHash.elementID: 4936636352.108) faulted in {
     "XC_kAXXCAttributeChildren" =     (
-        "AX element pid: 84001, elementOrHash.elementID: 4928917888.118",
-        "AX element pid: 84001, elementOrHash.elementID: 4928918048.119",
-        "AX element pid: 84001, elementOrHash.elementID: 4928918208.120",
-        "AX element pid: 84001, elementOrHash.elementID: 4928918368.121"
+        "AX element pid: 80179, elementOrHash.elementID: 4936635712.118",
+        "AX element pid: 80179, elementOrHash.elementID: 4936635872.119",
+        "AX element pid: 80179, elementOrHash.elementID: 4936636032.120",
+        "AX element pid: 80179, elementOrHash.elementID: 4936636192.121"
     );
 }: (no error) for children using XC_kAXXCAttributeChildren
-2026-11-29 01:45:50.574 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 84001, elementOrHash.elementID: 4928917888.118
-2026-11-29 01:45:50.574 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.575 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] AX element pid: 84001, elementOrHash.elementID: 4928917888.118 (AX element pid: 84001, elementOrHash.elementID: 4928917888.118) faulted in {
+2026-11-29 02:29:34.268 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 80179, elementOrHash.elementID: 4936635712.118
+2026-11-29 02:29:34.268 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.268 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] AX element pid: 80179, elementOrHash.elementID: 4936635712.118 (AX element pid: 80179, elementOrHash.elementID: 4936635712.118) faulted in {
     "XC_kAXXCAttributeAutomationType" = 48;
     "XC_kAXXCAttributeElementBaseType" = NSObject;
     "XC_kAXXCAttributeElementType" = "SwiftUI.AccessibilityNode";
     "XC_kAXXCAttributeTraits" = 8589934656;
 }: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
-2026-11-29 01:45:50.575 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Computed elementType StaticText.
-2026-11-29 01:45:50.575 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 84001, elementOrHash.elementID: 4928918048.119
-2026-11-29 01:45:50.575 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.575 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] AX element pid: 84001, elementOrHash.elementID: 4928918048.119 (AX element pid: 84001, elementOrHash.elementID: 4928918048.119) faulted in {
+2026-11-29 02:29:34.268 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Computed elementType StaticText.
+2026-11-29 02:29:34.268 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 80179, elementOrHash.elementID: 4936635872.119
+2026-11-29 02:29:34.269 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.269 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] AX element pid: 80179, elementOrHash.elementID: 4936635872.119 (AX element pid: 80179, elementOrHash.elementID: 4936635872.119) faulted in {
     "XC_kAXXCAttributeAutomationType" = 48;
     "XC_kAXXCAttributeElementBaseType" = NSObject;
     "XC_kAXXCAttributeElementType" = "SwiftUI.AccessibilityNode";
     "XC_kAXXCAttributeTraits" = 8589934656;
 }: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
-2026-11-29 01:45:50.575 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Computed elementType StaticText.
-2026-11-29 01:45:50.575 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 84001, elementOrHash.elementID: 4928918208.120
-2026-11-29 01:45:50.575 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.576 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] AX element pid: 84001, elementOrHash.elementID: 4928918208.120 (AX element pid: 84001, elementOrHash.elementID: 4928918208.120) faulted in {
+2026-11-29 02:29:34.269 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Computed elementType StaticText.
+2026-11-29 02:29:34.269 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 80179, elementOrHash.elementID: 4936636032.120
+2026-11-29 02:29:34.269 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.270 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] AX element pid: 80179, elementOrHash.elementID: 4936636032.120 (AX element pid: 80179, elementOrHash.elementID: 4936636032.120) faulted in {
     "XC_kAXXCAttributeAutomationType" = 48;
     "XC_kAXXCAttributeElementBaseType" = NSObject;
     "XC_kAXXCAttributeElementType" = "SwiftUI.AccessibilityNode";
     "XC_kAXXCAttributeTraits" = 8589934656;
 }: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
-2026-11-29 01:45:50.576 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Computed elementType StaticText.
-2026-11-29 01:45:50.576 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 84001, elementOrHash.elementID: 4928918368.121
-2026-11-29 01:45:50.576 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.576 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] AX element pid: 84001, elementOrHash.elementID: 4928918368.121 (AX element pid: 84001, elementOrHash.elementID: 4928918368.121) faulted in {
+2026-11-29 02:29:34.270 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Computed elementType StaticText.
+2026-11-29 02:29:34.270 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 80179, elementOrHash.elementID: 4936636192.121
+2026-11-29 02:29:34.270 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.270 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] AX element pid: 80179, elementOrHash.elementID: 4936636192.121 (AX element pid: 80179, elementOrHash.elementID: 4936636192.121) faulted in {
     "XC_kAXXCAttributeAutomationType" = 48;
     "XC_kAXXCAttributeElementBaseType" = NSObject;
     "XC_kAXXCAttributeElementType" = "SwiftUI.AccessibilityNode";
     "XC_kAXXCAttributeTraits" = 8589934656;
 }: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
-2026-11-29 01:45:50.576 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Computed elementType StaticText.
-2026-11-29 01:45:50.576 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 84001, elementOrHash.elementID: 4928918688.109
-2026-11-29 01:45:50.576 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.577 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Button, label: 'Register for Infernal Sealed' (AX element pid: 84001, elementOrHash.elementID: 4928918688.109) faulted in {
+2026-11-29 02:29:34.270 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Computed elementType StaticText.
+2026-11-29 02:29:34.271 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 80179, elementOrHash.elementID: 4936636512.109
+2026-11-29 02:29:34.271 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.271 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Button, label: 'Register for Crypt Cleansed' (AX element pid: 80179, elementOrHash.elementID: 4936636512.109) faulted in {
     "XC_kAXXCAttributeChildren" =     (
     );
 }: (no error) for children using XC_kAXXCAttributeChildren
-2026-11-29 01:45:50.577 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 84001, elementOrHash.elementID: 4928919488.110
-2026-11-29 01:45:50.577 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.577 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Other (AX element pid: 84001, elementOrHash.elementID: 4928919488.110) faulted in {
+2026-11-29 02:29:34.271 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 80179, elementOrHash.elementID: 4936637312.110
+2026-11-29 02:29:34.271 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.272 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Other (AX element pid: 80179, elementOrHash.elementID: 4936637312.110) faulted in {
     "XC_kAXXCAttributeChildren" =     (
-        "AX element pid: 84001, elementOrHash.elementID: 4928918848.122",
-        "AX element pid: 84001, elementOrHash.elementID: 4928919008.123",
-        "AX element pid: 84001, elementOrHash.elementID: 4928919168.124",
-        "AX element pid: 84001, elementOrHash.elementID: 4928919328.125"
+        "AX element pid: 80179, elementOrHash.elementID: 4936636672.122",
+        "AX element pid: 80179, elementOrHash.elementID: 4936636832.123",
+        "AX element pid: 80179, elementOrHash.elementID: 4936636992.124",
+        "AX element pid: 80179, elementOrHash.elementID: 4936637152.125"
     );
 }: (no error) for children using XC_kAXXCAttributeChildren
-2026-11-29 01:45:50.578 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 84001, elementOrHash.elementID: 4928918848.122
-2026-11-29 01:45:50.578 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.578 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] AX element pid: 84001, elementOrHash.elementID: 4928918848.122 (AX element pid: 84001, elementOrHash.elementID: 4928918848.122) faulted in {
+2026-11-29 02:29:34.272 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 80179, elementOrHash.elementID: 4936636672.122
+2026-11-29 02:29:34.272 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.272 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] AX element pid: 80179, elementOrHash.elementID: 4936636672.122 (AX element pid: 80179, elementOrHash.elementID: 4936636672.122) faulted in {
     "XC_kAXXCAttributeAutomationType" = 48;
     "XC_kAXXCAttributeElementBaseType" = NSObject;
     "XC_kAXXCAttributeElementType" = "SwiftUI.AccessibilityNode";
     "XC_kAXXCAttributeTraits" = 8589934656;
 }: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
-2026-11-29 01:45:50.579 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Computed elementType StaticText.
-2026-11-29 01:45:50.579 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 84001, elementOrHash.elementID: 4928919008.123
-2026-11-29 01:45:50.579 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.579 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] AX element pid: 84001, elementOrHash.elementID: 4928919008.123 (AX element pid: 84001, elementOrHash.elementID: 4928919008.123) faulted in {
+2026-11-29 02:29:34.272 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Computed elementType StaticText.
+2026-11-29 02:29:34.272 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 80179, elementOrHash.elementID: 4936636832.123
+2026-11-29 02:29:34.272 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.273 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] AX element pid: 80179, elementOrHash.elementID: 4936636832.123 (AX element pid: 80179, elementOrHash.elementID: 4936636832.123) faulted in {
     "XC_kAXXCAttributeAutomationType" = 48;
     "XC_kAXXCAttributeElementBaseType" = NSObject;
     "XC_kAXXCAttributeElementType" = "SwiftUI.AccessibilityNode";
     "XC_kAXXCAttributeTraits" = 8589934656;
 }: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
-2026-11-29 01:45:50.579 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Computed elementType StaticText.
-2026-11-29 01:45:50.580 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 84001, elementOrHash.elementID: 4928919168.124
-2026-11-29 01:45:50.580 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.580 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] AX element pid: 84001, elementOrHash.elementID: 4928919168.124 (AX element pid: 84001, elementOrHash.elementID: 4928919168.124) faulted in {
+2026-11-29 02:29:34.273 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Computed elementType StaticText.
+2026-11-29 02:29:34.273 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 80179, elementOrHash.elementID: 4936636992.124
+2026-11-29 02:29:34.273 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.273 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] AX element pid: 80179, elementOrHash.elementID: 4936636992.124 (AX element pid: 80179, elementOrHash.elementID: 4936636992.124) faulted in {
     "XC_kAXXCAttributeAutomationType" = 48;
     "XC_kAXXCAttributeElementBaseType" = NSObject;
     "XC_kAXXCAttributeElementType" = "SwiftUI.AccessibilityNode";
     "XC_kAXXCAttributeTraits" = 8589934656;
 }: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
-2026-11-29 01:45:50.580 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Computed elementType StaticText.
-2026-11-29 01:45:50.580 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 84001, elementOrHash.elementID: 4928919328.125
-2026-11-29 01:45:50.580 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.580 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] AX element pid: 84001, elementOrHash.elementID: 4928919328.125 (AX element pid: 84001, elementOrHash.elementID: 4928919328.125) faulted in {
+2026-11-29 02:29:34.273 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Computed elementType StaticText.
+2026-11-29 02:29:34.273 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 80179, elementOrHash.elementID: 4936637152.125
+2026-11-29 02:29:34.274 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.274 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] AX element pid: 80179, elementOrHash.elementID: 4936637152.125 (AX element pid: 80179, elementOrHash.elementID: 4936637152.125) faulted in {
     "XC_kAXXCAttributeAutomationType" = 48;
     "XC_kAXXCAttributeElementBaseType" = NSObject;
     "XC_kAXXCAttributeElementType" = "SwiftUI.AccessibilityNode";
     "XC_kAXXCAttributeTraits" = 8589934656;
 }: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
-2026-11-29 01:45:50.581 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Computed elementType StaticText.
-2026-11-29 01:45:50.581 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 84001, elementOrHash.elementID: 4928919648.111
-2026-11-29 01:45:50.581 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.581 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Button, label: 'Register for Burn the Portraits' (AX element pid: 84001, elementOrHash.elementID: 4928919648.111) faulted in {
+2026-11-29 02:29:34.274 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Computed elementType StaticText.
+2026-11-29 02:29:34.274 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 80179, elementOrHash.elementID: 4936637472.111
+2026-11-29 02:29:34.274 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.274 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Button, label: 'Register for Burn the Portraits' (AX element pid: 80179, elementOrHash.elementID: 4936637472.111) faulted in {
     "XC_kAXXCAttributeChildren" =     (
     );
 }: (no error) for children using XC_kAXXCAttributeChildren
-2026-11-29 01:45:50.581 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 84001, elementOrHash.elementID: 4928920448.112
-2026-11-29 01:45:50.582 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.582 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Other (AX element pid: 84001, elementOrHash.elementID: 4928920448.112) faulted in {
+2026-11-29 02:29:34.275 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 80179, elementOrHash.elementID: 4936638272.112
+2026-11-29 02:29:34.276 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.276 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Other (AX element pid: 80179, elementOrHash.elementID: 4936638272.112) faulted in {
     "XC_kAXXCAttributeChildren" =     (
-        "AX element pid: 84001, elementOrHash.elementID: 4928919808.126",
-        "AX element pid: 84001, elementOrHash.elementID: 4928919968.127",
-        "AX element pid: 84001, elementOrHash.elementID: 4928920128.128",
-        "AX element pid: 84001, elementOrHash.elementID: 4928920288.129"
+        "AX element pid: 80179, elementOrHash.elementID: 4936637632.126",
+        "AX element pid: 80179, elementOrHash.elementID: 4936637792.127",
+        "AX element pid: 80179, elementOrHash.elementID: 4936637952.128",
+        "AX element pid: 80179, elementOrHash.elementID: 4936638112.129"
     );
 }: (no error) for children using XC_kAXXCAttributeChildren
-2026-11-29 01:45:50.582 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 84001, elementOrHash.elementID: 4928919808.126
-2026-11-29 01:45:50.582 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.582 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] AX element pid: 84001, elementOrHash.elementID: 4928919808.126 (AX element pid: 84001, elementOrHash.elementID: 4928919808.126) faulted in {
+2026-11-29 02:29:34.276 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 80179, elementOrHash.elementID: 4936637632.126
+2026-11-29 02:29:34.277 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.277 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] AX element pid: 80179, elementOrHash.elementID: 4936637632.126 (AX element pid: 80179, elementOrHash.elementID: 4936637632.126) faulted in {
     "XC_kAXXCAttributeAutomationType" = 48;
     "XC_kAXXCAttributeElementBaseType" = NSObject;
     "XC_kAXXCAttributeElementType" = "SwiftUI.AccessibilityNode";
     "XC_kAXXCAttributeTraits" = 8589934656;
 }: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
-2026-11-29 01:45:50.583 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Computed elementType StaticText.
-2026-11-29 01:45:50.583 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 84001, elementOrHash.elementID: 4928919968.127
-2026-11-29 01:45:50.583 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.583 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] AX element pid: 84001, elementOrHash.elementID: 4928919968.127 (AX element pid: 84001, elementOrHash.elementID: 4928919968.127) faulted in {
+2026-11-29 02:29:34.277 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Computed elementType StaticText.
+2026-11-29 02:29:34.277 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 80179, elementOrHash.elementID: 4936637792.127
+2026-11-29 02:29:34.278 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.278 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] AX element pid: 80179, elementOrHash.elementID: 4936637792.127 (AX element pid: 80179, elementOrHash.elementID: 4936637792.127) faulted in {
     "XC_kAXXCAttributeAutomationType" = 48;
     "XC_kAXXCAttributeElementBaseType" = NSObject;
     "XC_kAXXCAttributeElementType" = "SwiftUI.AccessibilityNode";
     "XC_kAXXCAttributeTraits" = 8589934656;
 }: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
-2026-11-29 01:45:50.583 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Computed elementType StaticText.
-2026-11-29 01:45:50.583 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 84001, elementOrHash.elementID: 4928920128.128
-2026-11-29 01:45:50.583 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.584 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] AX element pid: 84001, elementOrHash.elementID: 4928920128.128 (AX element pid: 84001, elementOrHash.elementID: 4928920128.128) faulted in {
+2026-11-29 02:29:34.278 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Computed elementType StaticText.
+2026-11-29 02:29:34.278 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 80179, elementOrHash.elementID: 4936637952.128
+2026-11-29 02:29:34.278 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.278 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] AX element pid: 80179, elementOrHash.elementID: 4936637952.128 (AX element pid: 80179, elementOrHash.elementID: 4936637952.128) faulted in {
     "XC_kAXXCAttributeAutomationType" = 48;
     "XC_kAXXCAttributeElementBaseType" = NSObject;
     "XC_kAXXCAttributeElementType" = "SwiftUI.AccessibilityNode";
     "XC_kAXXCAttributeTraits" = 8589934656;
 }: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
-2026-11-29 01:45:50.584 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Computed elementType StaticText.
-2026-11-29 01:45:50.584 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 84001, elementOrHash.elementID: 4928920288.129
-2026-11-29 01:45:50.584 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.584 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] AX element pid: 84001, elementOrHash.elementID: 4928920288.129 (AX element pid: 84001, elementOrHash.elementID: 4928920288.129) faulted in {
+2026-11-29 02:29:34.278 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Computed elementType StaticText.
+2026-11-29 02:29:34.279 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType for AX element pid: 80179, elementOrHash.elementID: 4936638112.129
+2026-11-29 02:29:34.279 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.279 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] AX element pid: 80179, elementOrHash.elementID: 4936638112.129 (AX element pid: 80179, elementOrHash.elementID: 4936638112.129) faulted in {
     "XC_kAXXCAttributeAutomationType" = 48;
     "XC_kAXXCAttributeElementBaseType" = NSObject;
     "XC_kAXXCAttributeElementType" = "SwiftUI.AccessibilityNode";
     "XC_kAXXCAttributeTraits" = 8589934656;
 }: (no error) for elementType using XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeTraits, XC_kAXXCAttributeAutomationType
-2026-11-29 01:45:50.584 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Computed elementType StaticText.
-2026-11-29 01:45:50.584 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 84001, elementOrHash.elementID: 4928920608.113
-2026-11-29 01:45:50.585 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.585 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Button, label: 'Register for Slaughter' (AX element pid: 84001, elementOrHash.elementID: 4928920608.113) faulted in {
+2026-11-29 02:29:34.279 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Computed elementType StaticText.
+2026-11-29 02:29:34.280 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 80179, elementOrHash.elementID: 4936638432.113
+2026-11-29 02:29:34.280 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.280 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Button, label: 'Register for The Drowned' (AX element pid: 80179, elementOrHash.elementID: 4936638432.113) faulted in {
     "XC_kAXXCAttributeChildren" =     (
     );
 }: (no error) for children using XC_kAXXCAttributeChildren
-2026-11-29 01:45:50.585 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 84001, elementOrHash.elementID: 4928920768.114
-2026-11-29 01:45:50.585 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.585 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Button, label: 'Refresh bounties. 5 refreshes remaining today.' (AX element pid: 84001, elementOrHash.elementID: 4928920768.114) faulted in {
+2026-11-29 02:29:34.280 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 80179, elementOrHash.elementID: 4936638592.114
+2026-11-29 02:29:34.280 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.281 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Button, label: 'Refresh bounties. 5 refreshes remaining today.' (AX element pid: 80179, elementOrHash.elementID: 4936638592.114) faulted in {
     "XC_kAXXCAttributeChildren" =     (
     );
 }: (no error) for children using XC_kAXXCAttributeChildren
-2026-11-29 01:45:50.586 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 84001, elementOrHash.elementID: 4928920928.115
-2026-11-29 01:45:50.587 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.587 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] StaticText (AX element pid: 84001, elementOrHash.elementID: 4928920928.115) faulted in {
+2026-11-29 02:29:34.281 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 80179, elementOrHash.elementID: 4936638752.115
+2026-11-29 02:29:34.284 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.284 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] StaticText (AX element pid: 80179, elementOrHash.elementID: 4936638752.115) faulted in {
     "XC_kAXXCAttributeChildren" =     (
     );
 }: (no error) for children using XC_kAXXCAttributeChildren
-2026-11-29 01:45:50.588 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 84001, elementOrHash.elementID: 4928921088.116
-2026-11-29 01:45:50.588 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.588 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Button, label: 'ENTER THE HUNTING GROUNDS — SEND YOUR CHARACTER ON AN AFK FOREST HUNT' (AX element pid: 84001, elementOrHash.elementID: 4928921088.116) faulted in {
+2026-11-29 02:29:34.284 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 80179, elementOrHash.elementID: 4936638912.116
+2026-11-29 02:29:34.285 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.285 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Button, label: 'ENTER THE HUNTING GROUNDS — SEND YOUR CHARACTER ON AN AFK FOREST HUNT' (AX element pid: 80179, elementOrHash.elementID: 4936638912.116) faulted in {
     "XC_kAXXCAttributeChildren" =     (
     );
 }: (no error) for children using XC_kAXXCAttributeChildren
-2026-11-29 01:45:50.588 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 84001, elementOrHash.elementID: 4408733952.117
-2026-11-29 01:45:50.588 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.588 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Other (AX element pid: 84001, elementOrHash.elementID: 4408733952.117) faulted in {
+2026-11-29 02:29:34.285 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 80179, elementOrHash.elementID: 4480266944.117
+2026-11-29 02:29:34.286 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.286 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Other (AX element pid: 80179, elementOrHash.elementID: 4480266944.117) faulted in {
     "XC_kAXXCAttributeChildren" =     (
     );
 }: (no error) for children using XC_kAXXCAttributeChildren
-2026-11-29 01:45:50.588 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 84001, elementOrHash.elementID: 4408733952.117
-2026-11-29 01:45:50.588 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.588 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Other (AX element pid: 84001, elementOrHash.elementID: 4408733952.117) faulted in {
+2026-11-29 02:29:34.286 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 80179, elementOrHash.elementID: 4480266944.117
+2026-11-29 02:29:34.286 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.286 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Other (AX element pid: 80179, elementOrHash.elementID: 4480266944.117) faulted in {
     "XC_kAXXCAttributeChildren" =     (
     );
 }: (no error) for children using XC_kAXXCAttributeChildren
-2026-11-29 01:45:50.589 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 84001, elementOrHash.elementID: 4928917888.118
-2026-11-29 01:45:50.589 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.590 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] StaticText (AX element pid: 84001, elementOrHash.elementID: 4928917888.118) faulted in {
+2026-11-29 02:29:34.287 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 80179, elementOrHash.elementID: 4936635712.118
+2026-11-29 02:29:34.288 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.288 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] StaticText (AX element pid: 80179, elementOrHash.elementID: 4936635712.118) faulted in {
     "XC_kAXXCAttributeChildren" =     (
     );
 }: (no error) for children using XC_kAXXCAttributeChildren
-2026-11-29 01:45:50.590 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 84001, elementOrHash.elementID: 4928918048.119
-2026-11-29 01:45:50.591 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.591 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] StaticText (AX element pid: 84001, elementOrHash.elementID: 4928918048.119) faulted in {
+2026-11-29 02:29:34.288 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 80179, elementOrHash.elementID: 4936635872.119
+2026-11-29 02:29:34.290 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.290 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] StaticText (AX element pid: 80179, elementOrHash.elementID: 4936635872.119) faulted in {
     "XC_kAXXCAttributeChildren" =     (
     );
 }: (no error) for children using XC_kAXXCAttributeChildren
-2026-11-29 01:45:50.591 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 84001, elementOrHash.elementID: 4928918208.120
-2026-11-29 01:45:50.594 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.594 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] StaticText (AX element pid: 84001, elementOrHash.elementID: 4928918208.120) faulted in {
+2026-11-29 02:29:34.290 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 80179, elementOrHash.elementID: 4936636032.120
+2026-11-29 02:29:34.293 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.293 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] StaticText (AX element pid: 80179, elementOrHash.elementID: 4936636032.120) faulted in {
     "XC_kAXXCAttributeChildren" =     (
     );
 }: (no error) for children using XC_kAXXCAttributeChildren
-2026-11-29 01:45:50.594 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 84001, elementOrHash.elementID: 4928918368.121
-2026-11-29 01:45:50.597 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.597 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] StaticText (AX element pid: 84001, elementOrHash.elementID: 4928918368.121) faulted in {
+2026-11-29 02:29:34.294 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 80179, elementOrHash.elementID: 4936636192.121
+2026-11-29 02:29:34.296 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.296 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] StaticText (AX element pid: 80179, elementOrHash.elementID: 4936636192.121) faulted in {
     "XC_kAXXCAttributeChildren" =     (
     );
 }: (no error) for children using XC_kAXXCAttributeChildren
-2026-11-29 01:45:50.598 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 84001, elementOrHash.elementID: 4928918848.122
-2026-11-29 01:45:50.599 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.599 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] StaticText (AX element pid: 84001, elementOrHash.elementID: 4928918848.122) faulted in {
+2026-11-29 02:29:34.296 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 80179, elementOrHash.elementID: 4936636672.122
+2026-11-29 02:29:34.298 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.298 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] StaticText (AX element pid: 80179, elementOrHash.elementID: 4936636672.122) faulted in {
     "XC_kAXXCAttributeChildren" =     (
     );
 }: (no error) for children using XC_kAXXCAttributeChildren
-2026-11-29 01:45:50.600 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 84001, elementOrHash.elementID: 4928919008.123
-2026-11-29 01:45:50.603 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.604 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] StaticText (AX element pid: 84001, elementOrHash.elementID: 4928919008.123) faulted in {
+2026-11-29 02:29:34.298 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 80179, elementOrHash.elementID: 4936636832.123
+2026-11-29 02:29:34.299 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.299 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] StaticText (AX element pid: 80179, elementOrHash.elementID: 4936636832.123) faulted in {
     "XC_kAXXCAttributeChildren" =     (
     );
 }: (no error) for children using XC_kAXXCAttributeChildren
-2026-11-29 01:45:50.604 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 84001, elementOrHash.elementID: 4928919168.124
-2026-11-29 01:45:50.606 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.607 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] StaticText (AX element pid: 84001, elementOrHash.elementID: 4928919168.124) faulted in {
+2026-11-29 02:29:34.299 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 80179, elementOrHash.elementID: 4936636992.124
+2026-11-29 02:29:34.300 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.300 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] StaticText (AX element pid: 80179, elementOrHash.elementID: 4936636992.124) faulted in {
     "XC_kAXXCAttributeChildren" =     (
     );
 }: (no error) for children using XC_kAXXCAttributeChildren
-2026-11-29 01:45:50.608 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 84001, elementOrHash.elementID: 4928919328.125
-2026-11-29 01:45:50.609 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.609 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] StaticText (AX element pid: 84001, elementOrHash.elementID: 4928919328.125) faulted in {
+2026-11-29 02:29:34.300 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 80179, elementOrHash.elementID: 4936637152.125
+2026-11-29 02:29:34.301 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.301 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] StaticText (AX element pid: 80179, elementOrHash.elementID: 4936637152.125) faulted in {
     "XC_kAXXCAttributeChildren" =     (
     );
 }: (no error) for children using XC_kAXXCAttributeChildren
-2026-11-29 01:45:50.609 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 84001, elementOrHash.elementID: 4928919808.126
-2026-11-29 01:45:50.610 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.610 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] StaticText (AX element pid: 84001, elementOrHash.elementID: 4928919808.126) faulted in {
+2026-11-29 02:29:34.301 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 80179, elementOrHash.elementID: 4936637632.126
+2026-11-29 02:29:34.302 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.302 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] StaticText (AX element pid: 80179, elementOrHash.elementID: 4936637632.126) faulted in {
     "XC_kAXXCAttributeChildren" =     (
     );
 }: (no error) for children using XC_kAXXCAttributeChildren
-2026-11-29 01:45:50.610 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 84001, elementOrHash.elementID: 4928919968.127
-2026-11-29 01:45:50.612 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.612 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] StaticText (AX element pid: 84001, elementOrHash.elementID: 4928919968.127) faulted in {
+2026-11-29 02:29:34.302 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 80179, elementOrHash.elementID: 4936637792.127
+2026-11-29 02:29:34.303 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.303 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] StaticText (AX element pid: 80179, elementOrHash.elementID: 4936637792.127) faulted in {
     "XC_kAXXCAttributeChildren" =     (
     );
 }: (no error) for children using XC_kAXXCAttributeChildren
-2026-11-29 01:45:50.612 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 84001, elementOrHash.elementID: 4928920128.128
-2026-11-29 01:45:50.613 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.613 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] StaticText (AX element pid: 84001, elementOrHash.elementID: 4928920128.128) faulted in {
+2026-11-29 02:29:34.303 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 80179, elementOrHash.elementID: 4936637952.128
+2026-11-29 02:29:34.304 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.304 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] StaticText (AX element pid: 80179, elementOrHash.elementID: 4936637952.128) faulted in {
     "XC_kAXXCAttributeChildren" =     (
     );
 }: (no error) for children using XC_kAXXCAttributeChildren
-2026-11-29 01:45:50.620 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 84001, elementOrHash.elementID: 4928920288.129
-2026-11-29 01:45:50.621 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.621 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] StaticText (AX element pid: 84001, elementOrHash.elementID: 4928920288.129) faulted in {
+2026-11-29 02:29:34.304 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeChildren for AX element pid: 80179, elementOrHash.elementID: 4936638112.129
+2026-11-29 02:29:34.305 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.305 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] StaticText (AX element pid: 80179, elementOrHash.elementID: 4936638112.129) faulted in {
     "XC_kAXXCAttributeChildren" =     (
     );
 }: (no error) for children using XC_kAXXCAttributeChildren
-2026-11-29 01:45:50.621 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] [First Match] no match found for transformer `Descendants matching type Button`
-2026-11-29 01:45:50.621 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] [First Match] no match found and no further inputs/transformers to explore in the current sequence, returning nil
-2026-11-29 01:45:50.621 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] [First Match] unioned related elements {(
+2026-11-29 02:29:34.305 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] [First Match] no match found for transformer `Descendants matching type Button`
+2026-11-29 02:29:34.305 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] [First Match] no match found and no further inputs/transformers to explore in the current sequence, returning nil
+2026-11-29 02:29:34.305 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] [First Match] unioned related elements {(
 )} from {(
 )}
-2026-11-29 01:45:50.625 Df DungeonDescent[84001:34780] [com.apple.dt.xctest:Default] Current tree:
-0x106c2c500 <App element pid: 84001>
-  Window, 0x106c2c640 <AX element pid: 84001, elementOrHash.elementID: 4336254976.4>
-    Other, 0x106c2df40 <AX element pid: 84001, elementOrHash.elementID: 4346830976.6>
-      Other, 0x106c2c140 <AX element pid: 84001, elementOrHash.elementID: 4346832256.7>
-        Other, 0x106c2d680 <AX element pid: 84001, elementOrHash.elementID: 4335929856.8>
-          Other, 0x106c2db80 <AX element pid: 84001, elementOrHash.elementID: 4334894240.9>
-            ScrollView, 0x106c2e940 <AX element pid: 84001, elementOrHash.elementID: 4930535424.89>
-              Other, 0x106c2e580 <AX element pid: 84001, elementOrHash.elementID: 4424286848.103>
-                Button, 0x106c2cb40, label: 'BACK TO MAIN MENU' <AX element pid: 84001, elementOrHash.elementID: 4928917408.105>
-                StaticText, 0x106c2f340 <AX element pid: 84001, elementOrHash.elementID: 4928917568.106>
-                StaticText, 0x106c2c280 <AX element pid: 84001, elementOrHash.elementID: 4928917728.107>
-                Other, 0x106c2d180 <AX element pid: 84001, elementOrHash.elementID: 4928918528.108>
-                  StaticText, 0x106c2f5c0 <AX element pid: 84001, elementOrHash.elementID: 4928917888.118>
-                  StaticText, 0x106c2fc00 <AX element pid: 84001, elementOrHash.elementID: 4928918048.119>
-                  StaticText, 0x106c64500 <AX element pid: 84001, elementOrHash.elementID: 4928918208.120>
-                  StaticText, 0x106c65f40 <AX element pid: 84001, elementOrHash.elementID: 4928918368.121>
-                Button, 0x106c2f0c0, label: 'Register for Infernal Sealed' <AX element pid: 84001, elementOrHash.elementID: 4928918688.109>
-                Other, 0x106c2ef80 <AX element pid: 84001, elementOrHash.elementID: 4928919488.110>
-                  StaticText, 0x106c67c00 <AX element pid: 84001, elementOrHash.elementID: 4928918848.122>
-                  StaticText, 0x106c643c0 <AX element pid: 84001, elementOrHash.elementID: 4928919008.123>
-                  StaticText, 0x106c64640 <AX element pid: 84001, elementOrHash.elementID: 4928919168.124>
-                  StaticText, 0x106c65a40 <AX element pid: 84001, elementOrHash.elementID: 4928919328.125>
-                Button, 0x106c2d900, label: 'Register for Burn the Portraits' <AX element pid: 84001, elementOrHash.elementID: 4928919648.111>
-                Other, 0x106c2fac0 <AX element pid: 84001, elementOrHash.elementID: 4928920448.112>
-                  StaticText, 0x106c65900 <AX element pid: 84001, elementOrHash.elementID: 4928919808.126>
-                  StaticText, 0x106c66940 <AX element pid: 84001, elementOrHash.elementID: 4928919968.127>
-                  StaticText, 0x106c66f80 <AX element pid: 84001, elementOrHash.elementID: 4928920128.128>
-                  StaticText, 0x106c66440 <AX element pid: 84001, elementOrHash.elementID: 4928920288.129>
-                Button, 0x106c2ca00, label: 'Register for Slaughter' <AX element pid: 84001, elementOrHash.elementID: 4928920608.113>
-                Button, 0x106c2c000, label: 'Refresh bounties. 5 refreshes remaining today.' <AX element pid: 84001, elementOrHash.elementID: 4928920768.114>
-                StaticText, 0x106c2ed00 <AX element pid: 84001, elementOrHash.elementID: 4928920928.115>
-                Button, 0x106c2e800, label: 'ENTER THE HUNTING GROUNDS — SEND YOUR CHARACTER ON AN AFK FOREST HUNT' <AX element pid: 84001, elementOrHash.elementID: 4928921088.116>
-              Other, 0x106c2ee40 <AX element pid: 84001, elementOrHash.elementID: 4346717184.104>
-                Other, 0x106c2f980 <AX element pid: 84001, elementOrHash.elementID: 4408733952.117>
-              Other, 0x106c2da40 <AX element pid: 84001, elementOrHash.elementID: 4346717184.104>
-                Other, 0x106c2fe80 <AX element pid: 84001, elementOrHash.elementID: 4408733952.117>
-            Other, 0x106c2d400 <AX element pid: 84001, elementOrHash.elementID: 4928921408.90>
-            Other, 0x106c2c8c0 <AX element pid: 84001, elementOrHash.elementID: 4928917248.91>
-            Button, 0x106c2e1c0, label: 'Main menu' <AX element pid: 84001, elementOrHash.elementID: 4928915488.92>
-            Button, 0x106c2de00, label: 'Character list' <AX element pid: 84001, elementOrHash.elementID: 4928915648.93>
-            Button, 0x106c2cc80, label: 'Bestiary' <AX element pid: 84001, elementOrHash.elementID: 4928915808.94>
-            Button, 0x106c2c780, label: 'Quests and achievements' <AX element pid: 84001, elementOrHash.elementID: 4928915968.95>
-            Button, 0x106c2e300, label: 'Events' <AX element pid: 84001, elementOrHash.elementID: 4928916128.96>
-            Button, 0x106c2cf00, label: 'Settings' <AX element pid: 84001, elementOrHash.elementID: 4928916288.97>
-            Button, 0x106c2d040, label: 'High score' <AX element pid: 84001, elementOrHash.elementID: 4928916448.98>
-            Button, 0x106c2fd40, label: 'Chronicles' <AX element pid: 84001, elementOrHash.elementID: 4928916608.99>
-            Button, 0x106c2f700, label: 'Spell book' <AX element pid: 84001, elementOrHash.elementID: 4928916768.100>
-            Button, 0x106c2f840, label: 'Arcane shop' <AX element pid: 84001, elementOrHash.elementID: 4928916928.101>
-            Button, 0x106c2e080, label: 'New character' <AX element pid: 84001, elementOrHash.elementID: 4928917088.102>
-2026-11-29 01:45:50.626 Df DungeonDescent[84001:34780] [com.apple.dt.xctest:Default] Query ↪︎ Descendants matching type Button
+2026-11-29 02:29:34.307 Df DungeonDescent[80179:32a50] [com.apple.dt.xctest:Default] Current tree:
+0x10b0a4f00 <App element pid: 80179>
+  Window, 0x10b0a5a40 <AX element pid: 80179, elementOrHash.elementID: 4399284224.4>
+    Other, 0x10b0a6800 <AX element pid: 80179, elementOrHash.elementID: 4409795328.6>
+      Other, 0x10b0a70c0 <AX element pid: 80179, elementOrHash.elementID: 4409796608.7>
+        Other, 0x10b0a7480 <AX element pid: 80179, elementOrHash.elementID: 4398926336.8>
+          Other, 0x10b0a7e80 <AX element pid: 80179, elementOrHash.elementID: 4480204800.9>
+            ScrollView, 0x10b0a4780 <AX element pid: 80179, elementOrHash.elementID: 4993712128.89>
+              Other, 0x10b0a4c80 <AX element pid: 80179, elementOrHash.elementID: 4936139392.103>
+                Button, 0x10b0a6300, label: 'BACK TO MAIN MENU' <AX element pid: 80179, elementOrHash.elementID: 4936635232.105>
+                StaticText, 0x10b0a5cc0 <AX element pid: 80179, elementOrHash.elementID: 4936635392.106>
+                StaticText, 0x10b0a7ac0 <AX element pid: 80179, elementOrHash.elementID: 4936635552.107>
+                Other, 0x10b0a6bc0 <AX element pid: 80179, elementOrHash.elementID: 4936636352.108>
+                  StaticText, 0x10b09c500 <AX element pid: 80179, elementOrHash.elementID: 4936635712.118>
+                  StaticText, 0x10b09cc80 <AX element pid: 80179, elementOrHash.elementID: 4936635872.119>
+                  StaticText, 0x10b09cb40 <AX element pid: 80179, elementOrHash.elementID: 4936636032.120>
+                  StaticText, 0x10b09f480 <AX element pid: 80179, elementOrHash.elementID: 4936636192.121>
+                Button, 0x10b0a4b40, label: 'Register for Crypt Cleansed' <AX element pid: 80179, elementOrHash.elementID: 4936636512.109>
+                Other, 0x10b0a7840 <AX element pid: 80179, elementOrHash.elementID: 4936637312.110>
+                  StaticText, 0x10b09ca00 <AX element pid: 80179, elementOrHash.elementID: 4936636672.122>
+                  StaticText, 0x10b09e800 <AX element pid: 80179, elementOrHash.elementID: 4936636832.123>
+                  StaticText, 0x10b09c3c0 <AX element pid: 80179, elementOrHash.elementID: 4936636992.124>
+                  StaticText, 0x10b09d400 <AX element pid: 80179, elementOrHash.elementID: 4936637152.125>
+                Button, 0x10b0a52c0, label: 'Register for Burn the Portraits' <AX element pid: 80179, elementOrHash.elementID: 4936637472.111>
+                Other, 0x10b0a7340 <AX element pid: 80179, elementOrHash.elementID: 4936638272.112>
+                  StaticText, 0x10b09f5c0 <AX element pid: 80179, elementOrHash.elementID: 4936637632.126>
+                  StaticText, 0x10b09d2c0 <AX element pid: 80179, elementOrHash.elementID: 4936637792.127>
+                  StaticText, 0x10b09d040 <AX element pid: 80179, elementOrHash.elementID: 4936637952.128>
+                  StaticText, 0x10b09f840 <AX element pid: 80179, elementOrHash.elementID: 4936638112.129>
+                Button, 0x10b0a5b80, label: 'Register for The Drowned' <AX element pid: 80179, elementOrHash.elementID: 4936638432.113>
+                Button, 0x10b0a5040, label: 'Refresh bounties. 5 refreshes remaining today.' <AX element pid: 80179, elementOrHash.elementID: 4936638592.114>
+                StaticText, 0x10b0a61c0 <AX element pid: 80179, elementOrHash.elementID: 4936638752.115>
+                Button, 0x10b0a7980, label: 'ENTER THE HUNTING GROUNDS — SEND YOUR CHARACTER ON AN AFK FOREST HUNT' <AX element pid: 80179, elementOrHash.elementID: 4936638912.116>
+              Other, 0x10b0a5f40 <AX element pid: 80179, elementOrHash.elementID: 4409462272.104>
+                Other, 0x10b0a6440 <AX element pid: 80179, elementOrHash.elementID: 4480266944.117>
+              Other, 0x10b0a6d00 <AX element pid: 80179, elementOrHash.elementID: 4409462272.104>
+                Other, 0x10b0a7c00 <AX element pid: 80179, elementOrHash.elementID: 4480266944.117>
+            Other, 0x10b0a6940 <AX element pid: 80179, elementOrHash.elementID: 4936639232.90>
+            Other, 0x10b0a5900 <AX element pid: 80179, elementOrHash.elementID: 4936635072.91>
+            Button, 0x10b0a6f80, label: 'Main menu' <AX element pid: 80179, elementOrHash.elementID: 4936633312.92>
+            Button, 0x10b0a6080, label: 'Character list' <AX element pid: 80179, elementOrHash.elementID: 4936633472.93>
+            Button, 0x10b0a5e00, label: 'Bestiary' <AX element pid: 80179, elementOrHash.elementID: 4936633632.94>
+            Button, 0x10b0a4500, label: 'Quests and achievements' <AX element pid: 80179, elementOrHash.elementID: 4936633792.95>
+            Button, 0x10b0a57c0, label: 'Events' <AX element pid: 80179, elementOrHash.elementID: 4936633952.96>
+            Button, 0x10b0a7d40, label: 'Settings' <AX element pid: 80179, elementOrHash.elementID: 4936634112.97>
+            Button, 0x10b0a5400, label: 'High score' <AX element pid: 80179, elementOrHash.elementID: 4936634272.98>
+            Button, 0x10b0a7700, label: 'Chronicles' <AX element pid: 80179, elementOrHash.elementID: 4936634432.99>
+            Button, 0x10b0a4dc0, label: 'Spell book' <AX element pid: 80179, elementOrHash.elementID: 4936634592.100>
+            Button, 0x10b0a5680, label: 'Arcane shop' <AX element pid: 80179, elementOrHash.elementID: 4936634752.101>
+            Button, 0x10b0a6a80, label: 'New character' <AX element pid: 80179, elementOrHash.elementID: 4936634912.102>
+2026-11-29 02:29:34.310 Df DungeonDescent[80179:32a50] [com.apple.dt.xctest:Default] Query ↪︎ Descendants matching type Button
     ↪︎ Elements matching predicate 'label BEGINSWITH[c] "Play,"' (First Match) found matching snapshots: {(
 )} (error: (null))
-2026-11-29 01:45:50.626 Df DungeonDescent[84001:34780] [com.apple.dt.xctest:Default] Replying to query ↪︎ Descendants matching type Button
-    ↪︎ Elements matching predicate 'label BEGINSWITH[c] "Play,"' (First Match) with results: <XCTElementQueryResults: 0x103228420> (error: (null))
-2026-11-29 01:45:50.631 Df DungeonDescent[84001:34780] [com.apple.dt.xctest:Default] Received request to fetch matches for query:
-2026-11-29 01:45:50.631 Df DungeonDescent[84001:34780] [com.apple.dt.xctest:Default] Evaluating query:
-2026-11-29 01:45:50.631 Df DungeonDescent[84001:34780] [com.apple.dt.xctest:Default] Getting root element snapshot
-2026-11-29 01:45:50.631 Df DungeonDescent[84001:34780] [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 84001 for query
-2026-11-29 01:45:50.631 Df DungeonDescent[84001:34780] [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes .
-2026-11-29 01:45:50.631 Df DungeonDescent[84001:34780] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
-2026-11-29 01:45:50.631 Df DungeonDescent[84001:34780] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
-2026-11-29 01:45:50.631 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
-2026-11-29 01:45:50.631 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
-2026-11-29 01:45:50.631 Df DungeonDescent[84001:34780] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
-2026-11-29 01:45:50.632 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x1031b69d0> {pid=84001} {uid=[ID:4 hash:0x102760000]}
-2026-11-29 01:45:50.632 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits
-2026-11-29 01:45:50.633 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
+2026-11-29 02:29:34.310 Df DungeonDescent[80179:32a50] [com.apple.dt.xctest:Default] Replying to query ↪︎ Descendants matching type Button
+    ↪︎ Elements matching predicate 'label BEGINSWITH[c] "Play,"' (First Match) with results: <XCTElementQueryResults: 0x106ea1050> (error: (null))
+2026-11-29 02:29:34.313 Df DungeonDescent[80179:32a50] [com.apple.dt.xctest:Default] Received request to fetch matches for query:
+2026-11-29 02:29:34.314 Df DungeonDescent[80179:32a60] [com.apple.dt.xctest:Default] Evaluating query:
+2026-11-29 02:29:34.314 Df DungeonDescent[80179:32a60] [com.apple.dt.xctest:Default] Getting root element snapshot
+2026-11-29 02:29:34.314 Df DungeonDescent[80179:32a60] [com.apple.dt.xctest:Default] Getting snapshot for App element pid: 80179 for query
+2026-11-29 02:29:34.314 Df DungeonDescent[80179:32a60] [com.apple.dt.xctest:Default] Query requires iOS snapshot attributes .
+2026-11-29 02:29:34.314 Df DungeonDescent[80179:32a60] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-11-29 02:29:34.314 Df DungeonDescent[80179:32a60] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-11-29 02:29:34.314 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-11-29 02:29:34.314 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-11-29 02:29:34.314 Df DungeonDescent[80179:32a60] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-11-29 02:29:34.316 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got main window <AXUIElementRef 0x106e21fb0> {pid=80179} {uid=[ID:4 hash:0x10637c000]}
+2026-11-29 02:29:34.316 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeTraits
+2026-11-29 02:29:34.316 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Capturing hierarchy with parameters {
     attributes =     (
         5003,
         5004,
@@ -347,54 +345,56 @@
     snapshotKeyHonorModalViews = 0;
     traverseFromParentsToChildren = 1;
 }
-2026-11-29 01:45:50.633 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
-2026-11-29 01:45:50.678 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x107bf3d20> {pid=84001} {uid=[ID:1 hash:0x0]}
-2026-11-29 01:45:50.678 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got app orientation 0
-2026-11-29 01:45:50.679 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.05s
-2026-11-29 01:45:50.679 Df DungeonDescent[84001:34780] [com.apple.dt.xctest:Default] Found main window: Window
-2026-11-29 01:45:50.679 Df DungeonDescent[84001:34780] [com.apple.dt.xctest:Default] ScrollView is not actually a child of Other, including at this point anyway (rdar://problem/20738636)
-2026-11-29 01:45:50.680 Df DungeonDescent[84001:34780] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
-    Application, pid: 84001
+2026-11-29 02:29:34.317 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Snapshot attributes 5003, 5004, 5002, 5019, 5058, 2004
+2026-11-29 02:29:34.367 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got snapshot for <AXUIElementRef 0x106e205d0> {pid=80179} {uid=[ID:1 hash:0x0]}
+2026-11-29 02:29:34.367 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got app orientation 0
+2026-11-29 02:29:34.367 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Captured accessibility snapshot data in 0.05s
+2026-11-29 02:29:34.367 Df DungeonDescent[80179:32a60] [com.apple.dt.xctest:Default] Found main window: Window
+2026-11-29 02:29:34.368 Df DungeonDescent[80179:32a60] [com.apple.dt.xctest:Default] ScrollView is not actually a child of Other, including at this point anyway (rdar://problem/20738636)
+2026-11-29 02:29:34.368 Df DungeonDescent[80179:32a60] [com.apple.dt.xctest:Default] Query  found matching snapshots: {(
+    Application, pid: 80179
 )} (error: (null))
-2026-11-29 01:45:50.680 Df DungeonDescent[84001:34780] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x103228d20> (error: (null))
-2026-11-29 01:45:50.682 Df DungeonDescent[84001:34780] [com.apple.dt.xctest:Default] Received attributes request for element: App element pid: 84001. Attributes: (
+2026-11-29 02:29:34.368 Df DungeonDescent[80179:32a60] [com.apple.dt.xctest:Default] Replying to query  with results: <XCTElementQueryResults: 0x106ea3ba0> (error: (null))
+2026-11-29 02:29:34.370 Df DungeonDescent[80179:32a60] [com.apple.dt.xctest:Default] Received attributes request for element: App element pid: 80179. Attributes: (
     "XC_kAXXCAttributeFrame",
     "XC_kAXXCAttributeWindowDisplayId",
     "XC_kAXXCAttributeWindowContextId"
 )
-2026-11-29 01:45:50.682 Df DungeonDescent[84001:3477e] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
-2026-11-29 01:45:50.682 Df DungeonDescent[84001:3477e] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
-2026-11-29 01:45:50.682 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
-2026-11-29 01:45:50.683 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
-2026-11-29 01:45:50.683 Df DungeonDescent[84001:3477e] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
-2026-11-29 01:45:50.683 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeFrame, XC_kAXXCAttributeWindowDisplayId, XC_kAXXCAttributeWindowContextId for App element pid: 84001
-2026-11-29 01:45:50.683 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.684 Df DungeonDescent[84001:3477e] [com.apple.dt.xctest:Default] Replying with attribute values: {
+2026-11-29 02:29:34.370 Df DungeonDescent[80179:32a60] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-11-29 02:29:34.370 Df DungeonDescent[80179:32a60] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-11-29 02:29:34.370 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-11-29 02:29:34.370 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-11-29 02:29:34.371 Df DungeonDescent[80179:32a60] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-11-29 02:29:34.371 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeFrame, XC_kAXXCAttributeWindowDisplayId, XC_kAXXCAttributeWindowContextId for App element pid: 80179
+2026-11-29 02:29:34.372 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.372 Df DungeonDescent[80179:32a60] [com.apple.dt.xctest:Default] Replying with attribute values: {
     "XC_kAXXCAttributeFrame" =     {
         Height = 678;
         Width = 466;
         X = 0;
         Y = 0;
     };
-    "XC_kAXXCAttributeWindowContextId" = 3620354124;
+    "XC_kAXXCAttributeWindowContextId" = 340266732;
     "XC_kAXXCAttributeWindowDisplayId" = 0;
 }
-2026-11-29 01:45:50.685 Df DungeonDescent[84001:3477e] [com.apple.dt.xctest:Default] Received attributes request for element: App element pid: 84001. Attributes: (
+2026-11-29 02:29:34.373 Df DungeonDescent[80179:32a60] [com.apple.dt.xctest:Default] Received attributes request for element: App element pid: 80179. Attributes: (
     "XC_kAXXCAttributeWindowDisplayId"
 )
-2026-11-29 01:45:50.685 Df DungeonDescent[84001:3477e] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
-2026-11-29 01:45:50.685 Df DungeonDescent[84001:3477e] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
-2026-11-29 01:45:50.685 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
-2026-11-29 01:45:50.685 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
-2026-11-29 01:45:50.685 Df DungeonDescent[84001:3477e] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
-2026-11-29 01:45:50.685 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeWindowDisplayId for App element pid: 84001
-2026-11-29 01:45:50.686 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
-2026-11-29 01:45:50.686 Df DungeonDescent[84001:3477e] [com.apple.dt.xctest:Default] Replying with attribute values: {
+2026-11-29 02:29:34.373 Df DungeonDescent[80179:32a60] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: about to CFRunLoopPerform
+2026-11-29 02:29:34.373 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: inside CFRunLoopPerform
+2026-11-29 02:29:34.373 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[MT]: MT responded in time (won the race to the busy flag)
+2026-11-29 02:29:34.373 Df DungeonDescent[80179:32a60] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting with 30.00s responsiveness timeout
+2026-11-29 02:29:34.378 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Fetching AX attributes XC_kAXXCAttributeWindowDisplayId for App element pid: 80179
+2026-11-29 02:29:34.378 Df DungeonDescent[80179:32a60] [com.apple.dt.xctest:Default] XCTPerformOnMainRunLoop[not MT]: waiting 60.00s for work to complete
+2026-11-29 02:29:34.379 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Got attributes, transferring to dictionary for return.
+2026-11-29 02:29:34.379 Df DungeonDescent[80179:32a60] [com.apple.dt.xctest:Default] Replying with attribute values: {
     "XC_kAXXCAttributeWindowDisplayId" = 0;
 }
-2026-11-29 01:45:50.886 Df DungeonDescent[84001:3477e] [com.apple.dt.xctest:Default] Received request to notify when the main run loop is idle
-2026-11-29 01:45:50.886 Df DungeonDescent[84001:3477e] [com.apple.dt.xctest:Default] Idle notifier finished setting up run loop observer
-2026-11-29 01:45:50.886 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Idle notifier run loop observer fired
-2026-11-29 01:45:50.887 Df DungeonDescent[84001:34426] [com.apple.dt.xctest:Default] Sending main run loop idle reply
-2026-11-29 01:45:50.887 Df DungeonDescent[84001:3477e] [com.apple.dt.xctest:Default] Received request to notify when animations are idle
-2026-11-29 01:45:50.887 Df DungeonDescent[84001:3477e] [com.apple.dt.xctest:Default] Sending animations idle reply with error: (null)
+2026-11-29 02:29:34.631 Df DungeonDescent[80179:32a60] [com.apple.dt.xctest:Default] Received request to notify when the main run loop is idle
+2026-11-29 02:29:34.631 Df DungeonDescent[80179:32a60] [com.apple.dt.xctest:Default] Idle notifier finished setting up run loop observer
+2026-11-29 02:29:34.631 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Idle notifier run loop observer fired
+2026-11-29 02:29:34.631 Df DungeonDescent[80179:32798] [com.apple.dt.xctest:Default] Sending main run loop idle reply
+2026-11-29 02:29:34.631 Df DungeonDescent[80179:32a60] [com.apple.dt.xctest:Default] Received request to notify when animations are idle
+2026-11-29 02:29:34.631 Df DungeonDescent[80179:32a60] [com.apple.dt.xctest:Default] Sending animations idle reply with error: (null)
+2026-11-29 02:29:37.272 E  DungeonDescent[80179:32a66] [com.google.firebase:[FirebaseCore]] 11.15.0 - [FirebaseCore][I-COR000003] The default Firebase app has not yet been configured. Add `FirebaseApp.configure()` to your application initialization. This can be done in in the App Delegate's application(_:didFinishLaunchingWithOptions:)` (or the `@main` struct's initializer in SwiftUI). Read more: https://firebase.google.com/docs/ios/setup#initialize_firebase_in_your_app
+2026-11-29 02:29:37.857 Df DungeonDescent[80179:32a50] [com.apple.CoreAnalytics:client] <compose failure [shared UUID]>
