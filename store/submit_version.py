@@ -183,6 +183,13 @@ print(f"Build {build['attributes']['version']} selected")
 sets = call("GET", f"/appStoreVersionLocalizations/{tl['id']}/appScreenshotSets")["data"] if tl else []
 count = sum(len(call("GET", f"/appScreenshotSets/{s['id']}/appScreenshots")["data"]) for s in sets)
 print(f"Screenshots: {count}")
+
+# An app with no countries is approved but "Removed from App Store": it's
+# sold nowhere (DD Chat 1.0, Nov 2026). Countries are set by hand once, in
+# App Store Connect → Pricing and Availability.
+if call("GET", f"/apps/{app}/appAvailabilityV2", ok404=True) is None:
+    sys.exit("This app has no countries (App Store Connect → Pricing and Availability → App Availability): "
+             "set them first, or it will be approved but on sale nowhere. Not submitting.")
 if count == 0:
     sys.exit("No screenshots yet: not submitting")
 
