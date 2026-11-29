@@ -93,7 +93,7 @@ struct DungeonView: View {
         }
         // 12.4: game controllers, and a rumble when a boss appears.
         .onReceive(Gamepad.shared.pressed) { padPressed($0) }
-        .onChange(of: run.enemy?.isBoss == true ? run.enemy?.name : nil) { _, boss in
+        .onChange(of: run.enemy?.isBoss == true ? run.enemy?.name : nil) { boss in
             if boss != nil { Feedback.boss() }
         }
         .onAppear {
