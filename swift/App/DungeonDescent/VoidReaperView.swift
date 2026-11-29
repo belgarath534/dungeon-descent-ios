@@ -27,10 +27,10 @@ final class VoidReaperLive: ObservableObject {
     }
 
     private var ref: DatabaseReference { Database.database().reference(withPath: "void_reaper") }
-    static var now: Double { (Date().timeIntervalSince1970 * 1000).rounded() }
+    nonisolated static var now: Double { (Date().timeIntervalSince1970 * 1000).rounded() }
 
     /// Who wrote a reset, for the note: "iOS 12.4", "Mac 12.4", "visionOS 12.4".
-    static var platform: String {
+    nonisolated static var platform: String {
         let v = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"
         #if os(visionOS)
         return "visionOS \(v)"
