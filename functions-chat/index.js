@@ -191,6 +191,7 @@ const SPIRE_TOP = 1800; // The Time Eater's floor (DungeonCore Spire.swift)
 
 async function legend(uid, b, res) {
   if (b.event === 'coop') return await coopRoom(uid, b, res);
+  if (b.event === 'voidreaper') return await voidReaper(uid, b, res);
   const memberDoc = await db.doc('chat_members/' + uid).get();
   if (!memberDoc.exists) { res.json({ posted: false, note: 'not a chat member' }); return; }
   const member = memberDoc.data();
@@ -241,6 +242,74 @@ async function legend(uid, b, res) {
     if (!p.token || p.hallPush === false) return;
     const body = id === uid ? mine : text;
     const payload = { aps: { alert: { title, body }, sound: soundFor(p, LEGEND_ROOM),
+                             'thread-id': 'channel:' + LEGEND_ROOM }, kind: 'channel', room: LEGEND_ROOM };
+    const out = await push(p.token, payload, p.env === 'sandbox', null);
+    if (out.status === 200) sent++;
+  }));
+  res.json({ posted: true, sent });
+}
+
+// ── The Void Reaper in #hall-of-legends ──
+//
+// The game that wrote the change (its transaction went in) calls /legend
+// with { event: "voidreaper", kind, cycle }. The post is checked against
+// the game's own record (void_reaper in the Realtime Database, readable by
+// anyone), so a kind that didn't happen is refused, and written once per
+// cycle and kind (a create-once document), however many games report it.
+// Any signed-in player can report it: the news isn't about them.
+const VR_DB = 'https://dungeon-descent-fbaf2-default-rtdb.firebaseio.com/void_reaper.json';
+const VR_KINDS = ['awake', 'phase2', 'phase3', 'defeated', 'cursed'];
+
+function voidReaperCheck(s, kind, cycle, now) {
+  if (!s || !VR_KINDS.includes(kind) || !Number.isFinite(cycle) || cycle <= 0) return null;
+  const posted = s.posted || {};
+  const hp = (n) => Number(n || 0).toLocaleString('en-US');
+  switch (kind) {
+    case 'awake':
+      if (!s.awake || s.countdownStart !== cycle || !posted.awake) return null;
+      return `🌑 THE VOID REAPER HAS AWAKENED. ${hp(s.totalHp)} HP and 48 hours. Every player fights it together. Open Dungeon Descent and strike!`;
+    case 'phase2':
+      if (s.countdownStart !== cycle || !posted.phase2) return null;
+      return `⚡ The Void Reaper enters Phase 2 — The Void Hungers. ${hp(s.currentHp)} HP left. Keep pushing!`;
+    case 'phase3':
+      if (s.countdownStart !== cycle || !posted.phase3) return null;
+      return `🔥 FINAL PHASE — The Void Reaper has ${hp(s.currentHp)} HP left. Finish it!`;
+    case 'defeated':
+      if (s.lastDefeatedCycle !== cycle) return null;
+      return '🌑👑 The Void Reaper has been defeated! Everyone who struck earns 2,000 gold and 50 Mystery Coins. The dungeons are safe. For now.';
+    case 'cursed':
+      if (s.windowExpiredAt !== cycle || !(s.punishmentUntil > now)) return null;
+      return '💀 The Void Reaper was not stopped. Every dungeon is cursed for 24 hours: enemies 50% stronger.';
+  }
+  return null;
+}
+
+async function voidReaper(uid, b, res) {
+  const kind = b.kind, cycle = Number(b.cycle);
+  let s = null;
+  try { s = await (await fetch(VR_DB)).json(); } catch (e) { res.status(502).json({ error: 'Void Reaper record unavailable' }); return; }
+  const text = voidReaperCheck(s, kind, cycle, Date.now());
+  if (!text) { res.json({ posted: false, note: 'not so' }); return; }
+  try {
+    await db.doc('chat_legend_once/voidreaper-' + cycle + '-' + kind).create({ uid, at: admin.firestore.FieldValue.serverTimestamp() });
+  } catch (e) {
+    res.json({ posted: false, note: 'already posted' });
+    return;
+  }
+  const chan = await db.doc('chat_channels/' + LEGEND_ROOM).get();
+  if (!chan.exists) { res.json({ posted: false, note: 'no hall-of-legends channel' }); return; }
+  await db.collection('chat_channels/' + LEGEND_ROOM + '/messages').add({
+    uid: 'hall-of-legends', username: 'Hall of Legends', text, ts: admin.firestore.FieldValue.serverTimestamp(), pushed: true });
+  // The wake, the kill and the curse notify everyone with Hall of Legends
+  // notifications on; the phases are only posted.
+  if (kind === 'phase2' || kind === 'phase3') { res.json({ posted: true, sent: 0 }); return; }
+  const docs = (await db.collectionGroup('private').get()).docs.filter((d) => d.id === 'push');
+  const title = '#' + (chan.get('name') || LEGEND_ROOM);
+  let sent = 0;
+  await Promise.all(docs.map(async (d) => {
+    const p = d.data();
+    if (!p.token || p.hallPush === false || p.legends === false) return;
+    const payload = { aps: { alert: { title, body: text }, sound: soundFor(p, LEGEND_ROOM),
                              'thread-id': 'channel:' + LEGEND_ROOM }, kind: 'channel', room: LEGEND_ROOM };
     const out = await push(p.token, payload, p.env === 'sandbox', null);
     if (out.status === 200) sent++;
