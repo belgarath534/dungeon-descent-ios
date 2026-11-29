@@ -50,6 +50,10 @@ final class ScreenTour: XCTestCase {
         visit(prefix: "The Chronicles", tab: "More", name: "11-chronicles", screen: "Chronicles")
         visit(prefix: "What's New", tab: "More", name: "12-whats-new", screen: "What's New")
         visit(prefix: "Help", tab: "More", name: "13-help", screen: "Help")
+        // 12.4: the Sanctum must draw (a build once opened it black, with no way back).
+        visit(prefix: "Enchanter's Sanctum", tab: "More", name: "15-sanctum", screen: "Enchanter's Sanctum")
+        XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH[c] %@", "Leave the Sanctum")).firstMatch.waitForExistence(timeout: 5),
+                      "The Sanctum opened without its back button (blank screen)")
         settings()
     }
 
