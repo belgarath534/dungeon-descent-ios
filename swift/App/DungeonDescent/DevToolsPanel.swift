@@ -32,6 +32,8 @@ struct DevToolsPanel: View {
     @FocusState private var focused: Bool
     @State private var modTarget = ""
     @State private var modResult = ""
+    @State private var reaperHp = ""
+    @State private var confirmReaperReset = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -152,9 +154,36 @@ struct DevToolsPanel: View {
             row("Void Reaper — Force Awaken", "Skip countdown, awaken immediately.", "Awaken", label: "Force awaken void reaper") {
                 Task { Feedback.announce(await VoidReaperLive.shared.devAwaken()) }
             }
-            row("Void Reaper — Reset", "Reset countdown back to 0%.", "Reset", label: "Reset void reaper") {
-                Task { Feedback.announce(await VoidReaperLive.shared.devReset()) }
+            row("Void Reaper — Reset", "Reset countdown back to 0% for every player. Asks first.", "Reset", label: "Reset void reaper") {
+                confirmReaperReset = true
             }
+            .confirmationDialog("Reset the Void Reaper for every player?", isPresented: $confirmReaperReset, titleVisibility: .visible) {
+                Button("Reset for Everyone", role: .destructive) {
+                    Task { Feedback.announce(await VoidReaperLive.shared.devReset()) }
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("It goes back to sleep for 7 to 20 days, and anyone fighting it now loses the fight. The reset is noted with this device's platform and version.")
+            }
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Void Reaper — HP").font(Theme.cinzel(13)).foregroundStyle(Theme.ashLight)
+                Text("Now \((VoidReaperLive.shared.state?.totalHp ?? VoidReaper.defaultHp).formatted()). Used for this cycle and every new one (\(VoidReaper.minHp.formatted()) to \(VoidReaper.maxHp.formatted())).\(VoidReaperLive.shared.state?.lastReset.map { " Last reset: \($0.why), by \($0.by), \(Date(timeIntervalSince1970: $0.at / 1000).formatted(date: .abbreviated, time: .shortened))." } ?? "")" as String)
+                    .font(Theme.crimson(12, italic: true)).foregroundStyle(Theme.textDim)
+                HStack {
+                    field("HP, for example 2000000", $reaperHp, label: "Void Reaper HP")
+                        .keyboardType(.numberPad)
+                    Button("Set HP") {
+                        guard let hp = Int(reaperHp.filter(\.isNumber)), hp > 0 else {
+                            Feedback.announce("Type the HP as a number, like 2000000.")
+                            return
+                        }
+                        Task { Feedback.announce(await VoidReaperLive.shared.devSetHp(hp)) }
+                    }
+                    .buttonStyle(WebButtonStyle(kind: .ghost)).accessibilityLabel("Set the Void Reaper's HP")
+                }
+            }
+            .padding(.vertical, 12)
+            .overlay(alignment: .bottom) { Rectangle().fill(Theme.borderDim).frame(height: 1) }
             row("Medusa — Force Spawn", "Forces Medusa to spawn next Hollow room.", "Spawn", label: "Force Medusa spawn") {
                 inRun { $0.devForce(medusa: true) }
             }

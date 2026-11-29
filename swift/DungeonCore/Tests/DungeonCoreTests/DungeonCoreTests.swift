@@ -2829,9 +2829,10 @@ final class VoidModeTests: XCTestCase {
 }
 
 final class VoidReaperTests: XCTestCase {
-    func testCycleAndFight() {
+    let now = 1_000_000_000_000.0
+
+    func testCycle() {
         var s = VoidReaper.State()
-        let now = 1_000_000_000_000.0
         s.countdownStart = now - 86_400_000
         s.targetWakeDate = now + 86_400_000
         XCTAssertEqual(s.pct(now: now), 50)
@@ -2841,24 +2842,156 @@ final class VoidReaperTests: XCTestCase {
         s.awake = true
         s.awakenedAt = now
         XCTAssertTrue(s.isAwake(now: now + 3_600_000))
-        XCTAssertEqual(s.hoursLeft(now: now + 3_600_000), 23)
-        XCTAssertEqual(VoidReaper.transition(s, now: now + 25 * 3_600_000), .expire)
-        s.currentHp = 20_000
+        XCTAssertEqual(s.hoursLeft(now: now + 3_600_000), 47, "48 hours now")
+        XCTAssertEqual(VoidReaper.transition(s, now: now + 25 * 3_600_000), .none)
+        XCTAssertEqual(VoidReaper.transition(s, now: now + 49 * 3_600_000), .expire)
+        s.currentHp = 1_000_000
         XCTAssertEqual(s.phase, 2)
         s.defeated = true
         XCTAssertEqual(VoidReaper.transition(s, now: now), .restart)
         let parsed = VoidReaper.State(["currentHp": NSNumber(value: 1234), "awake": true, "lastKiller": "Leo"])
         XCTAssertEqual(parsed.currentHp, 1234)
-        XCTAssertEqual(parsed.totalHp, VoidReaper.globalHp)
+        XCTAssertEqual(parsed.totalHp, 2_000_000)
+        XCTAssertEqual(VoidReaper.State(["totalHp": NSNumber(value: 500_000)]).currentHp, 500_000)
+    }
 
-        var f = VoidReaper.Fight(PlayerCharacter(name: "V", cls: "Warrior", race: "Human", prof: "Thief", dungeon: "Crypt of Malachar", difficulty: .wanderer))
-        var dice = SeededDice(seed: 2)
-        let full = f.hp
-        let hit = VoidReaper.counter(&f, .defend, phase: 1, dice: &dice)
-        XCTAssertLessThanOrEqual(hit, 12)
-        XCTAssertEqual(f.hp, full - hit)
-        XCTAssertNotNil(VoidReaper.heal(&f, phase: 3, dice: &dice))
+    func testConfiguredHpAndResetNote() {
+        var dice = SeededDice(seed: 1)
+        let d: [String: Any] = ["defeated": true, "configuredHp": NSNumber(value: 750_000), "countdownStart": NSNumber(value: now - 1)]
+        guard let (rec, did) = VoidReaper.advanced(d, now: now, by: "iOS 12.4", dice: &dice) else { return XCTFail() }
+        XCTAssertEqual(did, .restart)
+        let s = VoidReaper.State(rec)
+        XCTAssertEqual(s.totalHp, 750_000)
+        XCTAssertEqual(s.currentHp, 750_000)
+        XCTAssertFalse(s.defeated)
+        XCTAssertEqual(s.configuredHp, 750_000, "kept for the next cycle")
+        XCTAssertEqual(s.lastReset?.why, "defeated")
+        XCTAssertEqual(s.lastReset?.by, "iOS 12.4")
+        XCTAssertGreaterThanOrEqual(s.targetWakeDate, now + 7 * 86_400_000)
+        XCTAssertLessThanOrEqual(s.targetWakeDate, now + 20 * 86_400_000)
+        XCTAssertFalse(rec.values.contains { $0 is NSNull })
+        XCTAssertEqual(VoidReaper.State(["configuredHp": NSNumber(value: 5)]).configuredHp, VoidReaper.minHp)
+    }
+
+    /// The zombie: a client with an old copy must not wake or curse a boss
+    /// that was just killed. Inside the transaction it sees the kill.
+    func testNoWakeOrCurseAfterAKill() {
+        var dice = SeededDice(seed: 3)
+        var d: [String: Any] = ["awake": true, "awakenedAt": NSNumber(value: now - 3_600_000), "countdownStart": NSNumber(value: now - 10 * 86_400_000),
+                                "targetWakeDate": NSNumber(value: now - 3_600_000), "currentHp": NSNumber(value: 100), "totalHp": NSNumber(value: 2_000_000)]
+        guard case .write(let killed, let posts, true) = VoidReaper.struck(d, damage: 500, username: "Alden", now: now) else { return XCTFail() }
+        XCTAssertEqual(posts, [.defeated])
+        d = killed
+        // A late strike after the kill is refused.
+        XCTAssertEqual(VoidReaper.struck(d, damage: 500, username: "Late", now: now), .abort)
+        // The next transition is a restart, never a wake or a curse, even a day later.
+        guard let (rec, did) = VoidReaper.advanced(d, now: now + 86_400_000, by: "web", dice: &dice) else { return XCTFail() }
+        XCTAssertEqual(did, .restart)
+        XCTAssertNil(rec["punishmentUntil"])
+        let s = VoidReaper.State(rec)
+        XCTAssertFalse(s.awake)
+        XCTAssertEqual(VoidReaper.transition(s, now: now + 86_400_000), .none, "nothing more to do: no second wake")
+        XCTAssertNil(VoidReaper.advanced(rec, now: now + 86_400_000, by: "web", dice: &dice))
+    }
+
+    func testPostsOncePerCycle() {
+        var dice = SeededDice(seed: 4)
+        let sleeping: [String: Any] = ["targetWakeDate": NSNumber(value: now - 1), "countdownStart": NSNumber(value: now - 9 * 86_400_000), "totalHp": NSNumber(value: 900_000), "currentHp": NSNumber(value: 900_000)]
+        guard let (woke, did) = VoidReaper.advanced(sleeping, now: now, by: "iOS", dice: &dice) else { return XCTFail() }
+        XCTAssertEqual(did, .wake)
+        XCTAssertEqual(VoidReaper.State(woke).posted, ["awake"])
+        XCTAssertNil(VoidReaper.advanced(woke, now: now + 1, by: "iOS", dice: &dice), "a second client finds it awake")
+        guard case .write(let p2, let posts, false) = VoidReaper.struck(woke, damage: 400_000, username: "A", now: now) else { return XCTFail() }
+        XCTAssertEqual(posts, [.phase2])
+        guard case .write(_, let again, false) = VoidReaper.struck(p2, damage: 1, username: "B", now: now) else { return XCTFail() }
+        XCTAssertEqual(again, [])
+        // Corruption heals it, never above full.
+        guard case .write(let healed, _, false) = VoidReaper.struck(woke, damage: -50, username: "C", now: now) else { return XCTFail() }
+        XCTAssertEqual(VoidReaper.State(healed).currentHp, 900_000)
+    }
+
+    func testExpireCurses() {
+        var dice = SeededDice(seed: 5)
+        let d: [String: Any] = ["awake": true, "awakenedAt": NSNumber(value: now - 49 * 3_600_000), "currentHp": NSNumber(value: 5), "totalHp": NSNumber(value: 10)]
+        guard let (rec, did) = VoidReaper.advanced(d, now: now, by: "Android", dice: &dice) else { return XCTFail() }
+        XCTAssertEqual(did, .expire)
+        let s = VoidReaper.State(rec)
+        XCTAssertTrue(s.cursed(now: now + 23 * 3_600_000))
+        XCTAssertEqual(s.lastReset?.why, "window expired")
+        XCTAssertEqual(s.totalHp, VoidReaper.defaultHp)
+    }
+
+    func hero(level: Int, cls: String = "Warrior") -> Run {
+        var r = Run(character: PlayerCharacter(name: "V", cls: cls, race: "Human", prof: "Thief", dungeon: "Crypt of Malachar", difficulty: .wanderer))
+        r.level = level
+        return r
+    }
+
+    func testRealDamageAndAffinities() {
+        var dice = SeededDice(seed: 7)
+        var shared = VoidReaper.State()
+        shared.awake = true
+        var f = VoidReaper.Fight(run: hero(level: 1))
+        let plain = VoidReaper.strike(&f, .attack, shared: shared, dice: &dice)
+        XCTAssertGreaterThan(plain.damage, 0)
+        XCTAssertLessThan(plain.damage, 100, "a level-1 hit, not 500")
+        // Holy: weak (×1.75). Corruption: it heals.
+        var r = hero(level: 1)
+        r.atkBonus = 100
+        r.equippedWeapon = Item(name: "Iron Sword", icon: "🗡️", type: "weapon", desc: "")
+        var holy = 0, physical = 0
+        for i in 0..<40 {
+            var d1 = SeededDice(seed: UInt64(100 + i)), d2 = SeededDice(seed: UInt64(100 + i))
+            var a = VoidReaper.Fight(run: r)
+            physical += VoidReaper.strike(&a, .defend, shared: shared, dice: &d1).damage
+            var hr = r
+            hr.equippedWeapon?.extra["enchants"] = .array([.string("hallowed")])
+            var b = VoidReaper.Fight(run: hr)
+            XCTAssertEqual(b.attackType, .holy)
+            holy += VoidReaper.strike(&b, .defend, shared: shared, dice: &d2).damage
+        }
+        XCTAssertEqual(Double(holy) / Double(physical), 1.75, accuracy: 0.05)
+        var cr = r
+        cr.equippedWeapon?.extra["enchants"] = .array([.string("corrupting")])
+        var c = VoidReaper.Fight(run: cr)
+        let blow = VoidReaper.strike(&c, .defend, shared: shared, dice: &dice)
+        XCTAssertLessThan(blow.damage, 0, "it drinks in Corruption")
+    }
+
+    func testCounterScalesWithLevelAndDefense() {
+        func average(_ run: Run, defend: Bool = false) -> Double {
+            var total = 0
+            for i in 0..<200 {
+                var dice = SeededDice(seed: UInt64(i))
+                var f = VoidReaper.Fight(run: run)
+                f.run.defending = defend
+                var log: [String] = []
+                total += VoidReaper.counter(&f, phase: 1, dice: &dice, log: &log)
+            }
+            return Double(total) / 200
+        }
+        let low = average(hero(level: 1)), high = average(hero(level: 50))
+        XCTAssertGreaterThan(high, low * 4)
+        var armored = hero(level: 50)
+        armored.defBonus = 40
+        XCTAssertLessThan(average(armored), high)
+        XCTAssertLessThan(average(hero(level: 50), defend: true), high * 0.4)
+        var f = VoidReaper.Fight(run: hero(level: 50))
+        f.run.hp = 10
+        var dice = SeededDice(seed: 9)
+        guard let out = VoidReaper.heal(&f, phase: 3, dice: &dice) else { return XCTFail() }
         XCTAssertEqual(f.potions, 2)
+        XCTAssertGreaterThan(out.healed, 0)
+    }
+
+    func testGun() {
+        var dice = SeededDice(seed: 11)
+        var shared = VoidReaper.State()
+        shared.awake = true
+        var f = VoidReaper.Fight(run: hero(level: 10))
+        guard let g = Guns.all.first else { return XCTFail() }
+        let b = VoidReaper.strike(&f, .gun, shared: shared, gun: g, dice: &dice)
+        XCTAssertGreaterThan(b.damage, 0)
     }
 
     func testLaterDungeonsAreHarder() {
