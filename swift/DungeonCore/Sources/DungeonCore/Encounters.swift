@@ -169,6 +169,8 @@ public enum Encounters {
         MagicChamber.event,
         RareRooms.events[0],
         RareRooms.events[1],
+        Bargains.events[0],
+        Bargains.events[1],
         Event(id: "shrine", title: "Ancient Shrine",
               text: "A crumbling shrine stands here, still faintly warm. Something about it feels like an offer.",
               choices: ["Pray at the shrine", "Leave it alone"], weight: 3, dungeons: nil),
@@ -252,6 +254,7 @@ public enum Encounters {
         }
         if id == MagicChamber.id { return MagicChamber.choose(choice, &run, store: store) }
         if let o = RareRooms.choose(id, choice, &run, dice: &dice, wallet: wallet) { return o }
+        if let o = Bargains.choose(id, choice, &run) { return o }
         if id.hasPrefix("weeping-") { return HollowEvents.choose(id, choice, &run, dice: &dice, wallet: wallet) }
         if id.hasPrefix("shadow-") { return ShadowEvents.choose(id, choice, &run, dice: &dice, wallet: wallet) }
         if id.hasPrefix("sky-") {

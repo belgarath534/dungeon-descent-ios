@@ -36,7 +36,7 @@ enum MainTab: String, CaseIterable {
         case .modes: return ["spire", "bossrush", "raid", "siege", "mine", "bounty", "void", "shadowrealm",
                              "hideseek", "cdungeons", "creator", "command"]
         case .multiplayer: return ["coop", "friends", "guilds", "worldboss", "multiplayer", "tournament", "chat", "obituary"]
-        case .more: return ["blacksmith", "sanctum", "coinshop", "arcane", "spellbook", "bestiary", "codex", "chronicles",
+        case .more: return ["blacksmith", "sanctum", "character", "coinshop", "arcane", "spellbook", "bestiary", "codex", "chronicles",
                             "graveyard", "records", "highscore", "events", "whatsnew", "help", "credits", "leo", "quit"]
         case .settings: return []
         }

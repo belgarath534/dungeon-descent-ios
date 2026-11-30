@@ -74,6 +74,7 @@ struct MainMenuView: View {
               color: Color(hex: 0xff8866), border: Color(hex: 0x883322), action: .go(.worldBoss)),
         Entry(id: "challenges", text: "🔥 Challenges", label: "Challenges — The Gauntlet and Daily Dungeon", action: .go(.challenges)),
         Entry(id: "blacksmith", text: "⚒ Blacksmith", label: "Blacksmith — upgrade and buy weapons using your global gold", action: .go(.blacksmith)),
+        Entry(id: "character", text: "🧙 Character", label: "Character — reset your stats, change your difficulty or add a second class", action: .go(.character)),
         Entry(id: "sanctum", text: "🔮 Enchanter's Sanctum", label: "Enchanter's Sanctum — enchant your weapons and armor with gold, diamonds or Rubies", action: .go(.sanctum)),
         Entry(id: "mine", text: "⛏ The Mine", label: "The Mine — dig for diamonds, gun parts, and rare loot",
               color: Color(hex: 0xc8a832), border: Color(hex: 0x8b6914), action: .go(.mine)),

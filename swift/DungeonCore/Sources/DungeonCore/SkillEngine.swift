@@ -12,6 +12,8 @@ public enum Skills {
         // Street Rat's Smoke Bomb works for any class.
         all(for: cls).first { $0.effect == effect }
             ?? (effect == "smoke-bomb" ? all(for: "Assassin").first { $0.effect == effect } : nil)
+            // 12.4: a second class's skills (the Character menu).
+            ?? GameContent.shared.classSkills.values.lazy.compactMap { $0.first { $0.effect == effect } }.first
     }
 
     /// The skills this run has unlocked, in the order they were learned.
@@ -41,6 +43,7 @@ public enum Skills {
         // Bomb) are kept and left out of the pool.
         let kept = run.unlockedSkills
         var pool = all(for: run.cls).map(\.effect)
+        if let second = run.secondClass { pool += all(for: second).map(\.effect).filter { !pool.contains($0) } }
         for i in stride(from: pool.count - 1, to: 0, by: -1) {
             pool.swapAt(i, dice.roll(0...i))
         }

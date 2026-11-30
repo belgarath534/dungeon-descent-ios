@@ -31,6 +31,8 @@ public struct Run: Codable, Sendable {
     public var level = 1
     public var levelCap: Int
     public var levelPoints = 0
+    /// 12.4: a second class whose skills are mixed in (the Character menu).
+    public var secondClass: String? = nil
     public var sp = 20
     public var maxSp = 20
     public var kills = 0
@@ -318,6 +320,7 @@ public struct Run: Codable, Sendable {
         atk = info.atk
         def = info.def
         levelCap = ch.levelCap
+        secondClass = CharacterTuning.secondClass(ch)
         potionMult = ch.prof == "Herbalist" ? 2 : 1
         // The character's spirit, or the first starter (pickSpirit fallback).
         spirit = ch.lastSpirit.flatMap { Spirits.spirit($0)?.id } ?? "ember-fox"

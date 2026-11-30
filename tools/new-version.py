@@ -190,6 +190,8 @@ WHATS_NEW_12_4 = {
 • Corruption as a weapon: fill an enemy's meter until it goes mad and is Consumed. But it darkens you too, and any potion clears it.
 • The Enchanter's Sanctum: Morwen enchants your weapons and armor, with Enchanted Tomes dropping from elites and bosses.
 • Rubies, a new currency that can't be bought, and six new achievements.
+• A Character menu: reset your stats, change your difficulty, add a second class.
+• The Fairy's Bargain and the Relic Altar: rare rooms where power costs something.
 • The Void Reaper, rebuilt: fight it as your character, with your real gear.
 • Game controller support, and custom haptics on the phone and controller.
 • Ask your Guide: questions answered on your device with Apple Intelligence.
@@ -199,6 +201,8 @@ WHATS_NEW_12_4 = {
 • Corrupção como arma: encha o medidor de um inimigo até ele enlouquecer e ser Consumido. Mas ela também escurece você, e qualquer poção limpa isso.
 • O Santuário do Encantador: Morwen encanta suas armas e armaduras, com Tomos Encantados caindo de elites e chefes.
 • Rubis, uma moeda nova que não pode ser comprada, e seis conquistas novas.
+• Um menu de Personagem: redefina seus atributos, mude a dificuldade, adicione uma segunda classe.
+• A Barganha da Fada e o Altar de Relíquias: salas raras onde o poder tem um preço.
 • O Ceifador do Vazio, refeito: enfrente-o como seu personagem, com seu equipamento de verdade.
 • Suporte a controles de jogo e hápticos personalizados no celular e no controle.
 • Pergunte ao seu Guia: respostas no seu aparelho com Apple Intelligence.
