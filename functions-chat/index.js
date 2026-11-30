@@ -19,6 +19,8 @@ import http2 from 'node:http2';
 admin.initializeApp();
 const db = getFirestore(admin.app(), 'dungeon-descent');
 const TOPIC = process.env.APNS_TOPIC || 'com.dungeon.descent.chat';
+// Counts as "in the app" when it checked in this recently (ChatService.beat runs every 60 s while open).
+const ACTIVE_MS = 70 * 1000;
 
 let jwtCache = { token: '', at: 0 };
 function apnsJwt() {
@@ -158,6 +160,10 @@ http('chatPush', async (req, res) => {
       if (!wants) return;
       if ((await db.doc('chat_members/' + id + '/blocks/' + uid).get()).exists) return;
       if (!(await allowed(id))) return;
+      // In the app right now (it checks in every 60 seconds while open): they
+      // see the message there, so no banner or sound on top of it.
+      const seen = (await db.doc('chat_members/' + id).get()).get('lastSeen');
+      if (seen && typeof seen.toMillis === 'function' && Date.now() - seen.toMillis() < ACTIVE_MS) return;
       const body = kind === 'dm' ? text : from + ': ' + text;
       const where = whereName;
       const heading = isReply && kind !== 'dm' ? from + ' replied to you in ' + where : isMention ? from + ' mentioned you in ' + where : title;

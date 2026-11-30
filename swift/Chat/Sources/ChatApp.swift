@@ -33,9 +33,10 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         }
     }
 
-    // Show notifications even while the app is open (with their sound).
+    // While the app is open the message is already on screen, so no banner
+    // or sound on top of it (the push server skips most of these anyway).
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async
-        -> UNNotificationPresentationOptions { [.banner, .sound, .list] }
+        -> UNNotificationPresentationOptions { [] }
 }
 
 @main
