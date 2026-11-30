@@ -762,7 +762,25 @@
  },
  "whatsnew": [
   {
-   "num": "v12.3 — Latest",
+   "num": "v12.4 — Latest",
+   "date": "The Corruption Update",
+   "label": "Version 12.4",
+   "changes": [
+    "🔥 Damage types — Fire, Ice, Storm, Poison, Holy, Arcane, Corruption and Physical. Every skill has one, and every enemy is weak or strong against some. A hit that usually does 300 might do 900. Examine reads what you've learned, and the Bestiary remembers it.",
+    "🌑 Corruption as a weapon — Corruption hits fill an enemy's meter: Unsettled, Maddened (it may hit itself), then Consumed, and it dies at once. Bosses take a big bite and go mad instead.",
+    "😈 Your own Darkness — Corruption spells also darken you: more damage, but you can lose control and hurt yourself. Any potion clears it.",
+    "✨ The Enchanter's Sanctum — Morwen enchants weapons and armor: Emberbrand, Rimebite, Stormcall, Venomkiss, Hallowed, Bloodthirst, Executioner, Corrupting, Briarguard, Warding, Second Wind and more. Slots depend on rarity. Enchanted Tomes drop from elites and bosses.",
+    "♦️ Rubies — a new currency that can't be bought. Find them from enemies, elites, bosses and deep in the Mine.",
+    "🏆 Six new achievements, 129 in all.",
+    "👹 The Void Reaper, rebuilt — you now fight it as your character, with your real gear, enchantments and guns. It's weak to Holy and drinks in Corruption. It posts its wake-up, phases and defeat to #hall-of-legends in Dungeon Descent Chat.",
+    "🎮 Game controllers — Xbox, PlayStation, Switch Pro and MFi controllers work in the dungeon and in fights, announced when you connect one.",
+    "📳 Custom haptics — every moment has its own feel, on the phone and on the controller.",
+    "🧭 Ask your Guide — ask a question in the dungeon or a fight and get an answer on your device with Apple Intelligence, from your real run. Without it, the best Help page answers.",
+    "🎵 The Music Player plays every song, including the Mine's music, and the Sanctum has its own music. The Help pages cover Sky Ruins, Impossible and damage types."
+   ]
+  },
+  {
+   "num": "v12.3",
    "date": "The Sky Ruins Update",
    "label": "Version 12.3",
    "changes": [

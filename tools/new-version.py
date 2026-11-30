@@ -10,7 +10,7 @@ import jwt, requests
 
 API = "https://api.appstoreconnect.apple.com/v1"
 BUNDLE = "com.dungeon.descent"
-VERSION = os.environ.get("VERSION", "12.3")
+VERSION = os.environ.get("VERSION", "12.4")
 # Only these platforms (store-submit-ios: "IOS").
 PLATFORMS = os.environ.get("PLATFORMS", "IOS MAC_OS VISION_OS").split()
 
@@ -184,6 +184,26 @@ WHATS_NEW_12_2_1 = {
 • Corrigidas 25 habilidades que podiam ser usadas sem parar com uma arma Apocalipse para acumular esquivas, ataque, defesa, usos grátis ou dano sem fim. Esquivas e usos grátis agora se recarregam, e os outros bônus funcionam uma vez por luta.
 • Tudo da 12.2: Guildas com um Chefe semanal, cooperativo para cinco, uma Mina mais funda com um martelo lendário, quatro armas novas e mais.""",
 }
+WHATS_NEW_12_4 = {
+    "en-US": """New in 12.4, The Corruption Update:
+• Damage types: Fire, Ice, Storm, Poison, Holy, Arcane, Corruption and Physical. Enemies are weak or strong against them, so a hit that usually does 300 might do 900. The Bestiary remembers what you learn.
+• Corruption as a weapon: fill an enemy's meter until it goes mad and is Consumed. But it darkens you too, and any potion clears it.
+• The Enchanter's Sanctum: Morwen enchants your weapons and armor, with Enchanted Tomes dropping from elites and bosses.
+• Rubies, a new currency that can't be bought, and six new achievements.
+• The Void Reaper, rebuilt: fight it as your character, with your real gear.
+• Game controller support, and custom haptics on the phone and controller.
+• Ask your Guide: questions answered on your device with Apple Intelligence.
+• The Music Player plays every song.""",
+    "pt-BR": """Novo na 12.4, A Atualização da Corrupção:
+• Tipos de dano: Fogo, Gelo, Tempestade, Veneno, Sagrado, Arcano, Corrupção e Físico. Inimigos são fracos ou fortes contra eles, então um golpe de 300 pode causar 900. O Bestiário lembra o que você aprende.
+• Corrupção como arma: encha o medidor de um inimigo até ele enlouquecer e ser Consumido. Mas ela também escurece você, e qualquer poção limpa isso.
+• O Santuário do Encantador: Morwen encanta suas armas e armaduras, com Tomos Encantados caindo de elites e chefes.
+• Rubis, uma moeda nova que não pode ser comprada, e seis conquistas novas.
+• O Ceifador do Vazio, refeito: enfrente-o como seu personagem, com seu equipamento de verdade.
+• Suporte a controles de jogo e hápticos personalizados no celular e no controle.
+• Pergunte ao seu Guia: respostas no seu aparelho com Apple Intelligence.
+• O Player de Música toca todas as músicas.""",
+}
 WHATS_NEW_12_3 = {
     "en-US": """New in 12.3, The Sky Ruins Update:
 • The Sky Ruins: dungeon 10, unlocked by clearing The Shadow World. 19 new enemies and Queen Verdana, the Undying Bloom.
@@ -202,7 +222,7 @@ WHATS_NEW_12_3 = {
 • Vagas de personagem ilimitadas.
 • Música de chefe nova em todo lugar.""",
 }
-WHATS_NEW = {"12.3": WHATS_NEW_12_3, "12.2.1": WHATS_NEW_12_2_1, "12.2": WHATS_NEW_12_2, "12.1.1": WHATS_NEW_12_1_1, "12.1": WHATS_NEW_12_1, "12.0.2": WHATS_NEW_12_0_2, "12.0.1": WHATS_NEW_12_0_1}.get(VERSION, WHATS_NEW_12_0)
+WHATS_NEW = {"12.4": WHATS_NEW_12_4, "12.3": WHATS_NEW_12_3, "12.2.1": WHATS_NEW_12_2_1, "12.2": WHATS_NEW_12_2, "12.1.1": WHATS_NEW_12_1_1, "12.1": WHATS_NEW_12_1, "12.0.2": WHATS_NEW_12_0_2, "12.0.1": WHATS_NEW_12_0_1}.get(VERSION, WHATS_NEW_12_0)
 
 PROMO = {
     "en-US": "New in 12.2: Guilds with a weekly Guild Boss, co-op for five, a deeper Mine with a legendary hammer, and four new guns.",
