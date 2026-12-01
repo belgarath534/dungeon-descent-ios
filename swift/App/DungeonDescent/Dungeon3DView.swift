@@ -91,6 +91,7 @@ final class DungeonScene3D: NSObject {
     private var yaw: Float = 0
     private var at: (Int, Int)?
     private var flicker: Timer?
+    private var applied = false
     private var settings = ThreeDMode.Settings()
 
     func setup(_ v: ARView, dungeon: String) {
@@ -103,6 +104,14 @@ final class DungeonScene3D: NSObject {
         v.environment.background = .color(UIColor(hex: theme.fog))
         v.environment.lighting.intensityExponent = -2
         v.renderOptions.insert(.disableMotionBlur)
+        // Effects the room never uses, off so they cost nothing.
+        v.renderOptions.formUnion([.disableDepthOfField, .disableHDR, .disableCameraGrain, .disableGroundingShadows,
+                                   .disableAREnvironmentLighting, .disablePersonOcclusion, .disableFaceMesh])
+        // A room that barely moves doesn't need 120 frames a second (an
+        // iPhone 17's screen): that ran the graphics chip flat out and warmed
+        // the phone. 30 is smooth for the 0.6-second walk between rooms; with
+        // VoiceOver on, where the picture is mostly unseen, 20.
+        v.preferredFramesPerSecond = UIAccessibility.isVoiceOverRunning ? 20 : 30
         materials = (
             wall: SimpleMaterial(color: UIColor(hex: theme.wall), roughness: 0.9, isMetallic: false),
             floor: SimpleMaterial(color: UIColor(hex: theme.floor), roughness: 0.95, isMetallic: false),
@@ -125,6 +134,7 @@ final class DungeonScene3D: NSObject {
     func stop() {
         flicker?.invalidate()
         flicker = nil
+        applied = false
     }
 
     // MARK: Building rooms
@@ -177,7 +187,7 @@ final class DungeonScene3D: NSObject {
 
     func update(_ g: RoomGraph, settings s: ThreeDMode.Settings) {
         guard let v = view, root != nil else { return }
-        if s != settings || flicker == nil { apply(s, v) }
+        if s != settings || !applied { apply(s, v) }
         // A new floor reuses grid spots with different doors: start over.
         let stale = rooms.contains { entry in
             guard let c = g.cells[entry.key] else { return true }
@@ -212,14 +222,17 @@ final class DungeonScene3D: NSObject {
 
     private func apply(_ s: ThreeDMode.Settings, _ v: ARView) {
         settings = s
+        applied = true
         if s.fpsCounter { v.debugOptions.insert(.showStatistics) } else { v.debugOptions.remove(.showStatistics) }
         fill.shadow = s.shadows ? DirectionalLightComponent.Shadow(maximumDistance: 30, depthBias: 2) : nil
         flicker?.invalidate()
-        flicker = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in
-            Task { @MainActor in
-                guard let self else { return }
-                self.torch.light.intensity = self.settings.torchFlicker ? Float.random(in: 50000...68000) : 60000
-            }
+        flicker = nil
+        torch.light.intensity = 60000
+        // The flicker only runs when it's on (it used to run ten times a
+        // second either way), and not with VoiceOver, which can't see it.
+        guard s.torchFlicker, !UIAccessibility.isVoiceOverRunning else { return }
+        flicker = Timer.scheduledTimer(withTimeInterval: 0.15, repeats: true) { [weak self] _ in
+            Task { @MainActor in self?.torch.light.intensity = Float.random(in: 50000...68000) }
         }
     }
 
