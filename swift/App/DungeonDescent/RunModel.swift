@@ -3050,7 +3050,20 @@ final class RunModel: ObservableObject {
     // MARK: Boss timer
 
     /// Seconds left on the boss timer, while it runs.
-    @Published private(set) var bossTimerLeft: Int?
+    /// The boss timer's seconds tick in their own small object, so only the
+    /// clock redraws each second. The whole dungeon screen used to redraw
+    /// every second of a boss fight, which made VoiceOver lag.
+    let bossClock = BossClock()
+    /// Whole minutes left, for VoiceOver (changes once a minute).
+    @Published private(set) var bossTimerMinutes: Int?
+    private(set) var bossTimerLeft: Int? {
+        get { bossClock.left }
+        set {
+            bossClock.left = newValue
+            let m = newValue.map { $0 / 60 }
+            if m != bossTimerMinutes || (newValue == nil) != (bossTimerMinutes == nil) { bossTimerMinutes = m }
+        }
+    }
     private var bossTimer: Timer?
 
     /// startBossTimer, 1.5 seconds after the boss appears.
@@ -4210,4 +4223,10 @@ final class RunModel: ObservableObject {
         if log.count > 200 { log.removeLast() }
         if speak { Feedback.announce(text) }
     }
+}
+
+/// The boss timer's seconds (RunModel.bossClock).
+@MainActor
+final class BossClock: ObservableObject {
+    @Published var left: Int?
 }

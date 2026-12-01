@@ -17,6 +17,12 @@ final class SpatialAudio {
     private var nextVoice = 0
     private var loop: AVAudioPlayerNode?
     private var buffers: [String: AVAudioPCMBuffer] = [:]
+    /// The engine sleeps when nothing is playing. It used to start with the
+    /// first gunshot or trap ping and run for the rest of the session: 32
+    /// voices of HRTF and reverb rendering silence, which warmed the phone
+    /// and slowed VoiceOver down.
+    private var busyUntil = Date.distantPast
+    private var idleStop: DispatchWorkItem?
 
     /// Door cues: pitched up ahead, down behind, so front and back are easy
     /// to tell apart even where HRTF alone is subtle (ROOM3D_DOOR_AUDIO).
@@ -49,7 +55,25 @@ final class SpatialAudio {
     }
 
     private func restart() {
+        guard loop != nil || Date() < busyUntil else { return }
         if !engine.isRunning { try? engine.start() }
+    }
+
+    /// Keeps the engine running until `seconds` from now, then lets it sleep.
+    private func keepAwake(_ seconds: Double) {
+        let until = Date().addingTimeInterval(seconds)
+        if until > busyUntil { busyUntil = until }
+        idleStop?.cancel()
+        let w = DispatchWorkItem { [weak self] in Task { @MainActor in self?.sleepIfIdle() } }
+        idleStop = w
+        DispatchQueue.main.asyncAfter(deadline: .now() + max(0, busyUntil.timeIntervalSinceNow) + 2, execute: w)
+    }
+
+    private func sleepIfIdle() {
+        guard loop == nil, engine.isRunning else { return }
+        if Date() < busyUntil { keepAwake(0); return }
+        for v in voices { v.stop() }
+        engine.stop()
     }
 
     private func ready() -> Bool {
@@ -166,6 +190,7 @@ final class SpatialAudio {
         v.position = p
         v.volume = volume
         v.scheduleBuffer(b, at: nil, options: [], completionHandler: nil)
+        keepAwake(delay + Double(b.frameLength) / b.format.sampleRate)
         if delay > 0 {
             v.play(at: AVAudioTime(hostTime: mach_absolute_time() + AVAudioTime.hostTime(forSeconds: delay)))
         } else {
@@ -354,6 +379,7 @@ final class SpatialAudio {
         l.stop()
         engine.detach(l)
         loop = nil
+        keepAwake(0)
     }
 
     func caught() {

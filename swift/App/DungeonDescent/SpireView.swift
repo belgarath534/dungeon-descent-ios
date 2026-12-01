@@ -149,7 +149,7 @@ private struct SpireScreens: View {
                 if model.autoMode {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("AUTO ADVANCING...").font(Theme.cinzel(9.6)).tracking(2).foregroundStyle(Color(hex: 0x44aa44))
-                        bar(model.autoProgress, Color(hex: 0x44aa44))
+                        TimelineView(.periodic(from: .now, by: 0.25)) { _ in bar(model.autoProgress, Color(hex: 0x44aa44)) }
                     }
                     .accessibilityHidden(true)
                 }

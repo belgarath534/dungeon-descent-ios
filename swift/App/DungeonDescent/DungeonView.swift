@@ -431,10 +431,7 @@ struct DungeonView: View {
                     .foregroundStyle(Theme.bloodBright)
                 Spacer()
                 // #boss-timer-wrap
-                if let t = model.bossTimerLeft {
-                    Text("⏱ \(t / 60):\(String(format: "%02d", t % 60))" as String).font(Theme.cinzel(11.5, weight: .bold))
-                        .foregroundStyle(Color(hex: t <= 30 ? 0xff4444 : t <= 60 ? 0xffaa00 : 0xa0e0ff))
-                }
+                if model.bossTimerMinutes != nil { BossClockText(clock: model.bossClock) }
             }
             HStack(spacing: 6) {
                 ForEach(1...phases, id: \.self) { i in
@@ -448,7 +445,7 @@ struct DungeonView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(hex: 0x1a0808)).overlay(Rectangle().stroke(Theme.bloodBright))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Boss phase \(run.bossPhase) of \(phases)" + (model.bossTimerLeft.map { ". Boss timer: \($0 / 60) minutes \($0 % 60) seconds left" } ?? ""))
+        .accessibilityLabel("Boss phase \(run.bossPhase) of \(phases)" + (model.bossTimerMinutes.map { $0 > 0 ? ". Boss timer: about \($0 + 1) minutes left" : ". Boss timer: less than a minute left" } ?? ""))
     }
 
     // MARK: The room (.dg-room)
@@ -1761,5 +1758,17 @@ private struct BossPreviewOverlay: View {
             .padding(30)
         }
         .onAppear { DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { focus = true } }
+    }
+}
+
+/// The boss timer, the only part of the dungeon screen that redraws every second.
+private struct BossClockText: View {
+    @ObservedObject var clock: BossClock
+
+    var body: some View {
+        if let t = clock.left {
+            Text("⏱ \(t / 60):\(String(format: "%02d", t % 60))" as String).font(Theme.cinzel(11.5, weight: .bold))
+                .foregroundStyle(Color(hex: t <= 30 ? 0xff4444 : t <= 60 ? 0xffaa00 : 0xa0e0ff))
+        }
     }
 }

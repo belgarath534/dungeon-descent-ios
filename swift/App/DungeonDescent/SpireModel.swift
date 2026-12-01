@@ -14,7 +14,13 @@ final class SpireModel: ObservableObject {
     @Published var message = ""
     @Published var deathLine = ""
     /// Seconds until Auto Mode's next step (for the bar).
-    @Published var autoProgress = 1.0
+    /// How much of the auto-advance wait is left (1 to 0). Worked out when
+    /// it's drawn; it used to be published ten times a second, redrawing the
+    /// whole Spire screen (and VoiceOver's view of it) the whole climb.
+    var autoProgress: Double {
+        guard timer != nil else { return 1 }
+        return max(0, 1 - Date().timeIntervalSince(autoStarted) / Self.autoSeconds)
+    }
     @Published var blacksmith: BlacksmithModel?
 
     let game: GameModel
@@ -206,15 +212,13 @@ final class SpireModel: ObservableObject {
     private func scheduleAuto() {
         stopTimer()
         autoStarted = Date()
-        autoProgress = 1
-        timer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in
+        timer = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.tick() }
         }
     }
 
     private func tick() {
         let elapsed = Date().timeIntervalSince(autoStarted)
-        autoProgress = max(0, 1 - elapsed / Self.autoSeconds)
         guard elapsed >= Self.autoSeconds else { return }
         stopTimer()
         guard autoMode, stage == .climbing, blacksmith == nil, let r = run else { return }
@@ -228,7 +232,6 @@ final class SpireModel: ObservableObject {
     func stopTimer() {
         timer?.invalidate()
         timer = nil
-        autoProgress = 1
     }
 
     // MARK: Blacksmith

@@ -230,7 +230,7 @@ private struct AFKScreens: View {
             .overlay(RoundedRectangle(cornerRadius: 4).stroke(Color(hex: 0x1a1a1a)))
             .accessibilityLabel("AFK combat log")
 
-            TimelineView(.periodic(from: .now, by: 0.1)) { _ in
+            TimelineView(.periodic(from: .now, by: 0.25)) { _ in
                 let left = model.nextFightIn
                 bar(left / max(1, r?.fightSeconds ?? 15), height: 4, colors: [0x8888ff, 0x8888ff], border: 0x1a1a1a)
             }
