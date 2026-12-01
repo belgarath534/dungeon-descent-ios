@@ -9,6 +9,8 @@ import DungeonCore
 struct DungeonView: View {
     /// 12.1: the top bar and daily quest stack at the accessibility text sizes.
     @Environment(\.dynamicTypeSize) private var typeSize
+    /// Follows VoiceOver being turned on or off mid-game.
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @StateObject private var model: RunModel
     @EnvironmentObject var router: Router
     @EnvironmentObject var game: GameModel
@@ -733,14 +735,14 @@ struct DungeonView: View {
     private var view3D: some View {
         if model.threeD, let g = run.roomGraph {
             let settings = ThreeDMode.settings(game.store)
-            // Not drawn with VoiceOver on: rendering the room 60 times a
-            // second slowed VoiceOver down by seconds (a player's report).
-            // The spatial audio, Echo-Location and directions don't need it.
-            if !UIAccessibility.isVoiceOverRunning {
+            // Not drawn with VoiceOver on: 3D Mode is then its 3D audio,
+            // Echo-Location and directions. Turning VoiceOver on or off
+            // mid-game takes the room away or brings it back.
+            if !voiceOver {
             Dungeon3DView(graph: g, dungeon: run.dungeon, settings: settings)
                 .frame(height: 240)
                 .overlay(alignment: .topTrailing) {
-                    if settings.minimap && !UIAccessibility.isVoiceOverRunning { Minimap3D(graph: g).padding(6) }
+                    if settings.minimap && !voiceOver { Minimap3D(graph: g).padding(6) }
                 }
                 .overlay(Rectangle().stroke(Theme.borderDim))
                 .accessibilityHidden(true)

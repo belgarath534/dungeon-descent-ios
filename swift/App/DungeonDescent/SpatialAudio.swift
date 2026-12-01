@@ -15,6 +15,8 @@ final class SpatialAudio {
     private let format = AVAudioFormat(standardFormatWithSampleRate: 44100, channels: 1)!
     private var voices: [AVAudioPlayerNode] = []
     private var nextVoice = 0
+    /// Which sound each voice is playing now (see play()).
+    private var voiceGen = [Int](repeating: 0, count: 32)
     private var loop: AVAudioPlayerNode?
     private var buffers: [String: AVAudioPCMBuffer] = [:]
     /// The engine sleeps when nothing is playing. It used to start with the
@@ -184,12 +186,25 @@ final class SpatialAudio {
 
     private func play(_ b: AVAudioPCMBuffer?, at p: AVAudio3DPoint, volume: Float = 1, delay: Double = 0) {
         guard let b, ready() else { return }
-        let v = voices[nextVoice]
+        let i = nextVoice
+        let v = voices[i]
         nextVoice = (nextVoice + 1) % voices.count
+        voiceGen[i] += 1
+        let gen = voiceGen[i]
         v.stop()
         v.position = p
         v.volume = volume
-        v.scheduleBuffer(b, at: nil, options: [], completionHandler: nil)
+        // Stop the voice when its sound is done: a finished player node stays
+        // "playing" and runs silence through the HRTF filter, and with 32 of
+        // them that kept the phone busy (and warm) all through 3D Mode.
+        // (Only this sound's own end: v.stop() below also ends the voice's
+        // last sound, and that must not cut off the new one.)
+        v.scheduleBuffer(b, at: nil, options: [], completionCallbackType: .dataPlayedBack) { [weak self] _ in
+            Task { @MainActor in
+                guard let self, self.voiceGen[i] == gen else { return }
+                self.voices[i].stop()
+            }
+        }
         keepAwake(delay + Double(b.frameLength) / b.format.sampleRate)
         if delay > 0 {
             v.play(at: AVAudioTime(hostTime: mach_absolute_time() + AVAudioTime.hostTime(forSeconds: delay)))
