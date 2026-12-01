@@ -107,11 +107,6 @@ final class DungeonScene3D: NSObject {
         // Effects the room never uses, off so they cost nothing.
         v.renderOptions.formUnion([.disableDepthOfField, .disableHDR, .disableCameraGrain, .disableGroundingShadows,
                                    .disableAREnvironmentLighting, .disablePersonOcclusion, .disableFaceMesh])
-        // A room that barely moves doesn't need 120 frames a second (an
-        // iPhone 17's screen): that ran the graphics chip flat out and warmed
-        // the phone. 30 is smooth for the 0.6-second walk between rooms; with
-        // VoiceOver on, where the picture is mostly unseen, 20.
-        v.preferredFramesPerSecond = UIAccessibility.isVoiceOverRunning ? 20 : 30
         materials = (
             wall: SimpleMaterial(color: UIColor(hex: theme.wall), roughness: 0.9, isMetallic: false),
             floor: SimpleMaterial(color: UIColor(hex: theme.floor), roughness: 0.95, isMetallic: false),
