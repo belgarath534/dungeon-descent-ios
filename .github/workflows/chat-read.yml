@@ -1,0 +1,21 @@
+# Reads Dungeon Descent Chat's public channels for bug reports
+# (tools/chat-read.py). Read only; DMs and groups are never read.
+name: Chat read
+
+on:
+  push:
+    branches: [chat-read]
+  workflow_dispatch:
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the public channels
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          pip install --quiet google-auth requests
+          python3 tools/chat-read.py
