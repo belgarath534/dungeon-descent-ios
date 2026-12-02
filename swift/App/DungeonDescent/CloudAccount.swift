@@ -476,9 +476,11 @@ final class CloudAccount: NSObject, ObservableObject {
         if n.isEmpty { return "Enter a username." }
         if n.count < 3 { return "Username must be at least 3 characters." }
         if n.count > 20 { return "Username must be 20 characters or fewer." }
-        if !n.allSatisfy({ $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "_") }) {
-            return "Username can only contain letters, numbers, and underscores."
+        // 12.4.1: spaces between words too ("Dark Knight"), as in DD Chat.
+        if !n.allSatisfy({ $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "_" || $0 == " ") }) {
+            return "Username can only contain letters, numbers, underscores and spaces."
         }
+        if n.contains("  ") { return "Use one space between words." }
         return nil
     }
 
