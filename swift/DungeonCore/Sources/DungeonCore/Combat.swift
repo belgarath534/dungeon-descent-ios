@@ -959,8 +959,9 @@ public enum Combat {
             run.hp = 1
             log.append("Unstoppable! Death refused.")
         }
-        if run.hp <= 0 { _ = Subclasses.cheatDeath(&run, hpBefore: hpBefore, log: &log) }
-        if run.hp <= 0 { _ = ClassTraits.undying(&run, log: &log) }
+        // Impossible: no revives, not even a class's own.
+        if run.hp <= 0 && run.difficulty != .impossible { _ = Subclasses.cheatDeath(&run, hpBefore: hpBefore, log: &log) }
+        if run.hp <= 0 && run.difficulty != .impossible { _ = ClassTraits.undying(&run, log: &log) }
         if run.hp <= 0 { _ = SkyRuins.seedSaves(&run, log: &log) }
         run.fight.damageTaken += taken
         run.fight.recentHits.append(taken)

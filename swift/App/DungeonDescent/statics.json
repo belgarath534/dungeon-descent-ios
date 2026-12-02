@@ -120,7 +120,7 @@
      },
      {
       "title": "Difficulty Levels",
-      "body": "Wanderer — 3 lives, normal damage. Recommended for new players. Ironblood — 1 life, 10 percent more enemy damage. Condemned — 1 life, 25 percent more damage, no shops. Forsaken — 1 life, maximum brutality, +50% enemy damage, enemies have more HP. Most never return. Nightmare — 1 life, hardest possible, elite enemy variants everywhere. Insane — 1 life plus a sanity bar. The dungeon affects your mind. At zero sanity the dungeon absorbs you. Impossible — one life, no revives. Enemies have 120 percent more health and hit 2.2 times as hard, one hit can take up to 60 percent of your health, potions heal half, and the Seed of the Undying won't save you. Double gold and experience. On iPhone and iPad it has its own Game Center leaderboard."
+      "body": "Wanderer — 3 lives, normal damage. Recommended for new players. Ironblood — 1 life, 10 percent more enemy damage. Condemned — 1 life, 25 percent more damage, no shops. Forsaken — 1 life, maximum brutality, +50% enemy damage, enemies have more HP. Most never return. Nightmare — 1 life, hardest possible, elite enemy variants everywhere. Insane — 1 life plus a sanity bar. The dungeon affects your mind. At zero sanity the dungeon absorbs you. Impossible — one life, and nothing brings you back: no Phoenix Feather, Second Wind, Death's Bargain or Seed of the Undying. Enemies have 120 percent more health and hit 2.2 times as hard, and one hit can take up to 60 percent of your health. You can't drink potions in a fight, and they heal half. No merchant on floors 4 to 6. Double gold and experience. On iPhone and iPad it has its own Game Center leaderboard."
      },
      {
       "title": "New Game Plus",
@@ -508,7 +508,7 @@
      },
      {
       "title": "💀 Impossible Mode Tips",
-      "body": "You get one life and potions heal half, so every turn matters. Start Impossible with a class you already know well, in the first dungeon. Defend when the enemy is about to hit hard, and use your best skills early in boss fights. Gold and experience are doubled, so every floor you survive makes you much stronger."
+      "body": "You get one life, nothing revives you, and you can only drink potions between fights (they heal half), so heal up before every door. There's no merchant on floors 4 to 6: stock up on floor 3. Start Impossible with a class you already know well, in the first dungeon. Defend when the enemy is about to hit hard, and use your best skills early in boss fights. Gold and experience are doubled, so every floor you survive makes you much stronger."
      }
     ]
    },
@@ -786,6 +786,7 @@
     "🎛 Control Center and Lock Screen buttons: Play, Daily Reward, Endless Descent and The Void Reaper, one tap from anywhere (also for the Action button).",
     "🏷 Usernames can have spaces between words, like Dark Knight. Change yours in Dungeon Descent Chat.",
     "💀 Impossible is now truly the hardest: enemies have more than twice the health and hit 2.2 times as hard, and one hit can take up to 60% of your health.",
+    "💀 Impossible has no revives at all now (no Phoenix Feather, Second Wind or Death's Bargain), no potions during a fight, and no merchant on floors 4 to 6.",
     "🗿 The Relic Altar and other choices show their whole text instead of cutting it off.",
     "📖 Help explains what a Prestige star gives, and what Soul Fragments are for."
    ]

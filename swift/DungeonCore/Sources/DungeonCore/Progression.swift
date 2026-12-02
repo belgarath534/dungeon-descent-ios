@@ -223,6 +223,12 @@ public enum Progression {
             run.inCombat = false
             return .runOver
         }
+        // 12.4.1 Impossible: no revives of any kind. The first death is the last.
+        if run.difficulty == .impossible {
+            run.lives = 0
+            run.inCombat = false
+            return .runOver
+        }
         if !run.gearSavedThisFloor && (run.weaponEffect == "undying" || run.armorEffect == "sanctuary") {
             run.gearSavedThisFloor = true
             run.hp = 1

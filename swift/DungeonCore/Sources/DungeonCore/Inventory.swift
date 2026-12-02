@@ -86,6 +86,10 @@ public enum Inventory {
         if DailyChallenge.blocksPotions(run) && (item.type.contains("potion") || item.type == "elixir" || item.type == "heal") {
             return Outcome(message: "Cursed Day: potions cannot be used in combat.", used: false)
         }
+        // 12.4.1 Impossible: no healing in a fight. Drink between fights.
+        if Impossible.blocksPotion(run, item) {
+            return Outcome(message: Impossible.potionMessage, used: false)
+        }
         if let seasonal = SeasonalItems.use(&run, at: index) { return seasonal }
 
         switch item.type {

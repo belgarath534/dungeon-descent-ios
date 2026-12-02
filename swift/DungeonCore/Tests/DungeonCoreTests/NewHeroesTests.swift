@@ -49,6 +49,41 @@ final class NewHeroesTests: XCTestCase {
         XCTAssertFalse(SkyRuins.seedSaves(&fight, log: &log))
     }
 
+    /// 12.4.1: no revives, no healing in a fight, no merchant on floors 4 to 6.
+    func testImpossibleRules() {
+        var r = run("Warrior", .impossible)
+        // A Phoenix Feather, Second Wind and Death's Bargain don't save you.
+        r.inventory.append(Item(name: "Phoenix Feather", icon: "🪶", type: "phoenix-feather", desc: ""))
+        r.secondWind = true
+        r.deathsBargain = true
+        r.resurrection = true
+        r.inCombat = true
+        r.hp = 0
+        XCTAssertEqual(Progression.handleDeath(&r), .runOver)
+        XCTAssertEqual(r.lives, 0)
+        // The same on Wanderer: the feather burns.
+        var w = run("Warrior", .wanderer)
+        w.inventory.append(Item(name: "Phoenix Feather", icon: "🪶", type: "phoenix-feather", desc: ""))
+        w.inCombat = true
+        w.hp = 0
+        XCTAssertNotEqual(Progression.handleDeath(&w), .runOver)
+        // No potion in a fight; between fights it works.
+        var p = run("Warrior", .impossible)
+        p.inventory = [Item(name: "Health Potion", icon: "🧪", type: "potion", desc: "Restores 40 HP.", heal: 40)]
+        p.hp = 10
+        p.inCombat = true
+        let refused = Inventory.use(&p, at: 0)
+        XCTAssertFalse(refused.used)
+        XCTAssertEqual(refused.message, Impossible.potionMessage)
+        p.inCombat = false
+        XCTAssertTrue(Inventory.use(&p, at: 0).used)
+        XCTAssertGreaterThan(p.hp, 10)
+        // No merchant on floors 4 to 6.
+        XCTAssertTrue(Impossible.noMerchant(p, floor: 5))
+        XCTAssertFalse(Impossible.noMerchant(p, floor: 7))
+        XCTAssertFalse(Impossible.noMerchant(run("Warrior", .nightmare), floor: 5))
+    }
+
     func testBothNewClassesFightWithEverySkill() {
         let bots = makeCreationBots()
         for cls in ["PlagueDoctor", "Artificer"] {

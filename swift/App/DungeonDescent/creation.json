@@ -2762,7 +2762,7 @@
      "id": "",
      "kind": "diff-card",
      "key": "Impossible",
-     "label": "Impossible. One life, no revives. Enemies have 80 percent more health and 60 percent more attack. Potions heal half. Double gold and experience. Most players will not finish a single floor.",
+     "label": "Impossible. One life, no revives of any kind. Enemies have 120 percent more health and hit 2.2 times as hard. No potions in a fight, and potions heal half. No merchant on floors 4 to 6. Double gold and experience. Most players will not finish a single floor.",
      "disabled": false,
      "parts": [
       {
@@ -2785,7 +2785,7 @@
       },
       {
        "cls": "",
-       "text": "+80% enemy HP · +60% enemy attack · Potions heal half · Double gold and XP",
+       "text": "+120% enemy HP · 2.2× enemy damage · No potions in fights · No revives · Double gold and XP",
        "hidden": false,
        "color": "#882222"
       }

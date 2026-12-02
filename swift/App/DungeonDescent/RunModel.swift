@@ -3857,8 +3857,8 @@ final class RunModel: ObservableObject {
             + bounty(.floor(floor, dungeon: r.dungeon, diedThisRun: r.diedThisRun)) + hunterFloor
         Sound.sfx("sfx-stairs")
         Sound.track(CommunityDungeons.music(r) ?? Soundtrack.exploreTrack(dungeon: r.dungeon, floor: floor))
-        // Daily Dungeon's Stripped: no merchant on the stairs.
-        if Challenges.has(r, "no-shop") {
+        // Daily Dungeon's Stripped, and Impossible on floors 4 to 6: no merchant on the stairs.
+        if Challenges.has(r, "no-shop") || Impossible.noMerchant(r, floor: floor) {
             shop = []
             run = r
             dice = d

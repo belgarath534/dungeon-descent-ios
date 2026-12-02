@@ -135225,13 +135225,13 @@
         }
       }
     },
-    "+80% enemy HP · +60% enemy attack · Potions heal half · Double gold and XP": {
+    "+120% enemy HP · 2.2× enemy damage · No potions in fights · No revives · Double gold and XP": {
       "extractionState": "manual",
       "localizations": {
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "+80% de HP dos inimigos · +60% de ataque dos inimigos · Poções curam metade · Ouro e XP em dobro"
+            "value": "+120% de HP dos inimigos · Dano dos inimigos 2,2× · Sem poções na luta · Sem reviver · Ouro e XP em dobro"
           }
         }
       }
@@ -136138,13 +136138,13 @@
         }
       }
     },
-    "Wanderer — 3 lives, normal damage. Recommended for new players. Ironblood — 1 life, 10 percent more enemy damage. Condemned — 1 life, 25 percent more damage, no shops. Forsaken — 1 life, maximum brutality, +50% enemy damage, enemies have more HP. Most never return. Nightmare — 1 life, hardest possible, elite enemy variants everywhere. Insane — 1 life plus a sanity bar. The dungeon affects your mind. At zero sanity the dungeon absorbs you. Impossible — one life, no revives. Enemies have 120 percent more health and hit 2.2 times as hard, one hit can take up to 60 percent of your health, potions heal half, and the Seed of the Undying won't save you. Double gold and experience. On iPhone and iPad it has its own Game Center leaderboard.": {
+    "Wanderer — 3 lives, normal damage. Recommended for new players. Ironblood — 1 life, 10 percent more enemy damage. Condemned — 1 life, 25 percent more damage, no shops. Forsaken — 1 life, maximum brutality, +50% enemy damage, enemies have more HP. Most never return. Nightmare — 1 life, hardest possible, elite enemy variants everywhere. Insane — 1 life plus a sanity bar. The dungeon affects your mind. At zero sanity the dungeon absorbs you. Impossible — one life, and nothing brings you back: no Phoenix Feather, Second Wind, Death's Bargain or Seed of the Undying. Enemies have 120 percent more health and hit 2.2 times as hard, and one hit can take up to 60 percent of your health. You can't drink potions in a fight, and they heal half. No merchant on floors 4 to 6. Double gold and experience. On iPhone and iPad it has its own Game Center leaderboard.": {
       "extractionState": "manual",
       "localizations": {
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Andarilho — 3 vidas, dano normal. Recomendado para novos jogadores. Sangue de Ferro — 1 vida, 10 por cento mais dano dos inimigos. Condenado — 1 vida, 25 por cento mais dano, sem lojas. Abandonado — 1 vida, brutalidade máxima, +50% de dano dos inimigos, inimigos com mais HP. A maioria nunca volta. Pesadelo — 1 vida, o mais difícil possível, variantes de elite em todo lugar. Insano — 1 vida mais uma barra de sanidade. A masmorra afeta sua mente. Com sanidade zero a masmorra te absorve. Impossível — uma vida, sem reviver. Inimigos com 120 por cento mais vida e golpes 2,2 vezes mais fortes, um golpe pode tirar até 60 por cento da sua vida, poções curam metade, e a Semente dos Imortais não te salva. Ouro e experiência em dobro. No iPhone e no iPad tem seu próprio placar no Game Center."
+            "value": "Andarilho — 3 vidas, dano normal. Recomendado para novos jogadores. Sangue de Ferro — 1 vida, 10 por cento mais dano dos inimigos. Condenado — 1 vida, 25 por cento mais dano, sem lojas. Abandonado — 1 vida, brutalidade máxima, +50% de dano dos inimigos, inimigos com mais HP. A maioria nunca volta. Pesadelo — 1 vida, o mais difícil possível, variantes de elite em todo lugar. Insano — 1 vida mais uma barra de sanidade. A masmorra afeta sua mente. Com sanidade zero a masmorra te absorve. Impossível — uma vida, e nada te traz de volta: nem Pena de Fênix, Segundo Fôlego, Pacto da Morte ou Semente dos Imortais. Inimigos com 120 por cento mais vida e golpes 2,2 vezes mais fortes, e um golpe pode tirar até 60 por cento da sua vida. Você não pode beber poções durante a luta, e elas curam metade. Sem mercador nos andares 4 a 6. Ouro e experiência em dobro. No iPhone e no iPad tem seu próprio placar no Game Center."
           }
         }
       }
@@ -136314,13 +136314,13 @@
         }
       }
     },
-    "You get one life and potions heal half, so every turn matters. Start Impossible with a class you already know well, in the first dungeon. Defend when the enemy is about to hit hard, and use your best skills early in boss fights. Gold and experience are doubled, so every floor you survive makes you much stronger.": {
+    "You get one life, nothing revives you, and you can only drink potions between fights (they heal half), so heal up before every door. There's no merchant on floors 4 to 6: stock up on floor 3. Start Impossible with a class you already know well, in the first dungeon. Defend when the enemy is about to hit hard, and use your best skills early in boss fights. Gold and experience are doubled, so every floor you survive makes you much stronger.": {
       "extractionState": "manual",
       "localizations": {
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Você tem uma vida e as poções curam metade, então cada turno importa. Comece o Impossível com uma classe que você já conhece bem, na primeira masmorra. Defenda quando o inimigo estiver prestes a bater forte, e use suas melhores habilidades cedo nas lutas contra chefes. Ouro e experiência são dobrados, então cada andar que você sobrevive te deixa muito mais forte."
+            "value": "Você tem uma vida, nada te revive, e só pode beber poções entre as lutas (elas curam metade), então cure-se antes de cada porta. Não há mercador nos andares 4 a 6: abasteça-se no andar 3. Comece o Impossível com uma classe que você já conhece bem, na primeira masmorra. Defenda quando o inimigo estiver prestes a bater forte, e use suas melhores habilidades cedo nas lutas contra chefes. Ouro e experiência são dobrados, então cada andar que você sobrevive te deixa muito mais forte."
           }
         }
       }
