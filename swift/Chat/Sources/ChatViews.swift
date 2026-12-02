@@ -421,6 +421,13 @@ struct ConversationView: View {
                     .lineLimit(1...5)
                     .focused($typing)
                     .textFieldStyle(.roundedBorder)
+                    // The keyboard stayed up after sending (a player's report).
+                    .toolbar {
+                        ToolbarItemGroup(placement: .keyboard) {
+                            Spacer()
+                            Button("Hide keyboard") { typing = false }
+                        }
+                    }
                 Button("Send") {
                     let text = draft
                     let reply = replyTo?.id
@@ -430,6 +437,7 @@ struct ConversationView: View {
                             Speech.say(p)
                         } else {
                             draft = ""; replyTo = nil; problem = ""
+                            typing = false
                             Speech.say("Sent.")
                         }
                     }
