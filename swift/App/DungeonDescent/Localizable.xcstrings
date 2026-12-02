@@ -136215,6 +136215,28 @@
         }
       }
     },
+    "⬇ Endless Descent: Stances, Skills and Chests": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⬇ Descida Sem Fim: Posturas, Habilidades e Baús"
+          }
+        }
+      }
+    },
+    "Pick a stance any time during a run. Aggressive hits 25% harder and earns 20% more Descent Points, but takes 20% more damage and drinks potions late. Careful takes 20% less damage and drinks potions early, but hits 15% softer and earns 15% fewer points. Balanced changes nothing. Your champion opens every third fight with one of its class skills. Your weapon's enchantments and damage type work here too, so Emberbrand burns, Hallowed hurts the undead, and Corrupting heals void creatures. Rubies drop from enemies and every boss, and every 50 floors a milestone chest gives diamonds, Rubies and Descent Points. Coming back after time away, you hear what happened: floors, kills, bosses, levels and the best thing you found.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha uma postura a qualquer momento da jornada. Agressiva bate 25% mais forte e ganha 20% mais Pontos de Descida, mas recebe 20% mais dano e bebe poções tarde. Cuidadosa recebe 20% menos dano e bebe poções cedo, mas bate 15% mais fraco e ganha 15% menos pontos. Equilibrada não muda nada. Seu campeão abre cada terceira luta com uma das habilidades da sua classe. Os encantamentos e o tipo de dano da sua arma funcionam aqui também: Emberbrand queima, Hallowed fere os mortos-vivos e Corrupting cura as criaturas do vazio. Rubis caem de inimigos e de todo chefe, e a cada 50 andares um baú de marco dá diamantes, Rubis e Pontos de Descida. Ao voltar depois de um tempo fora, você ouve o que aconteceu: andares, abates, chefes, níveis e o melhor item encontrado."
+          }
+        }
+      }
+    },
     "🔥 Damage Types and Weaknesses": {
       "extractionState": "manual",
       "localizations": {

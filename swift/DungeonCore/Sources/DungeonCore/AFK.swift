@@ -55,6 +55,18 @@ public struct AFKRun: Codable, Sendable {
     public var lastFightAt: Double
     /// Newest first, at most 50 (afkLog).
     public var log: [Line] = []
+    // 12.4.1 (AFKPlus.swift); optional so older runs still load.
+    public var stance: String?
+    public var weaponEnchants: [String]?
+    public var armorEnchants: [String]?
+    public var fights: Int?
+    var sunder: Int?
+    public var rubiesFound: Int?
+    public var diamondsFound: Int?
+    public var chests: Int?
+    var chestFloor: Int?
+    public var bestFind: String?
+    var bestFindRank: Int?
 
     // MARK: Setup
 
@@ -123,6 +135,8 @@ public struct AFKRun: Codable, Sendable {
         luckyCharm = (up["afk-lucky-charm"] ?? 0) > 0
         deathWard = (up["afk-death-save"] ?? 0) > 0
         classPassive = Self.passives[ch.cls]
+        weaponEnchants = weapon.map { Enchantments.list($0) }
+        armorEnchants = armor.map { Enchantments.list($0) }
         startedAt = now
         lastFightAt = now
         switch classPassive {
@@ -145,6 +159,9 @@ public struct AFKRun: Codable, Sendable {
         /// Something worth waking the lock screen for: a boss, a level, the end.
         public var alert: String?
         public var leveledUp = false
+        /// 12.4.1: Rubies and diamonds for the wallet (the app adds them).
+        public var rubies = 0
+        public var diamonds = 0
     }
 
     mutating func add(_ text: String, _ color: UInt32 = 0x888888) {
@@ -197,6 +214,7 @@ public struct AFKRun: Codable, Sendable {
             xp += 20 + floor * 3
             levelUp(&s)
             floor += 1
+            milestoneChest(&s)
             add("🗡️ Assassin instinct — one-shot kill! +\(pts) pts. → Floor \(floor)", 0xff88ff)
             s.spoken.append("Assassin one-shot. Floor \(floor).")
             return s
@@ -206,6 +224,15 @@ public struct AFKRun: Codable, Sendable {
         var eHp = jsRound(Double(base.hp) * mult)
         var eAtk = jsRound(Double(base.atk.lowerBound) * mult)...max(jsRound(Double(base.atk.lowerBound) * mult), jsRound(Double(base.atk.upperBound) * mult))
         var dealt = 0, taken = 0, rounds = 0
+        // 12.4.1: the foe as the damage types see it, a class skill to open
+        // every third fight, the weapon's stagger or frost, Second Wind.
+        let foe = Self.foe(base.name, icon: base.icon, hp: eHp, atk: eAtk)
+        let eMax = eHp
+        sunder = 0
+        var stunned = false, windUsed = false
+        if let o = skillOpener(foe: foe, eMax: eMax, dice: &dice) {
+            eHp -= o.dmg; dealt += o.dmg; totalDmgDealt += o.dmg
+        }
 
         func exchange(maxRounds: Int) {
             while eHp > 0 && hp > 0 && rounds < maxRounds {
@@ -217,11 +244,19 @@ public struct AFKRun: Codable, Sendable {
                     eAtk = lo...max(lo, hi)
                 }
                 if battleScrollActive && rounds == 1 { pDmg *= 2; battleScrollActive = false }
-                eHp -= pDmg
-                dealt += pDmg
-                totalDmgDealt += pDmg
+                let h = hit(pDmg, foe: foe, eHp: eHp, eMax: eMax, dice: &dice)
+                if h.dmg < 0 {
+                    eHp = min(eMax, eHp - h.dmg)
+                } else {
+                    pDmg = h.dmg
+                    eHp -= pDmg
+                    dealt += pDmg
+                    totalDmgDealt += pDmg
+                }
+                if h.stun { stunned = true }
                 if eHp <= 0 { break }
                 var eDmg = max(1, dice.roll(eAtk) - def)
+                if stunned { stunned = false; eDmg = 0 }
                 if classPassive == "paladin" { eDmg = jsRound(Double(eDmg) * 0.85) }
                 if classPassive == "deathknight" { eDmg = jsRound(Double(eDmg) * 0.80) }
                 if classPassive == "monk" && dice.chance(0.10) { eDmg = 0 }
@@ -239,9 +274,13 @@ public struct AFKRun: Codable, Sendable {
                     eHp -= pDmg; dealt += pDmg; totalDmgDealt += pDmg
                     add("🧙 Arcane surge — spell doubles in power!", 0xaaaaff)
                 }
+                let hr = hurt(eDmg)
+                eDmg = hr.taken
+                eHp -= hr.thorns
                 hp = max(0, hp - eDmg)
                 totalDmgTaken += eDmg
                 taken += eDmg
+                secondWind(&windUsed)
             }
         }
 
@@ -256,10 +295,11 @@ public struct AFKRun: Codable, Sendable {
         }
 
         if eHp <= 0 {
-            let pts = 5 + floor / 2
+            let pts = stancePoints(5 + floor / 2)
             points += pts
             enemiesDefeated += 1
             rollLoot(&s, dice: &dice)
+            rubyDrop(boss: false, dice: &dice, &s)
             var xpGain = 20 + floor * 3
             if xpBoostFights > 0 {
                 xpGain = jsRound(Double(xpGain) * xpBoostMult)
@@ -275,12 +315,13 @@ public struct AFKRun: Codable, Sendable {
                 add("✝️ Cleric blessing — +\(h) HP.", 0xffffaa)
             }
             floor += 1
+            milestoneChest(&s)
             let color: UInt32 = Double(hp) > Double(maxHp) * 0.5 ? 0xa0e0ff : Double(hp) > Double(maxHp) * 0.25 ? 0xffaa44 : 0xff6666
             if classPassive == "necromancer" { hp = min(maxHp, hp + 5) }
             if bandages > 0 { hp = min(maxHp, hp + bandages * 8) }
             add("\(base.icon) \(base.name) defeated in \(rounds) rounds. Dealt \(dealt), took \(taken). +\(pts) pts +\(xpGain) xp. HP: \(hp)/\(maxHp)\(classPassive == "necromancer" ? " (+5 lifesteal)" : "")", color)
             s.spoken.append("\(base.name) defeated. Floor \(floor). Plus \(pts) descent points. HP: \(hp).")
-            if hp <= jsRound(Double(maxHp) * 0.30) && potions > 0 {
+            if hp <= jsRound(Double(maxHp) * currentStance.potionAt) && potions > 0 {
                 let heal = jsRound(Double(maxHp) * (classPassive == "alchemist" ? 0.60 : 0.45))
                 hp = min(maxHp, hp + heal)
                 potions -= 1
@@ -338,28 +379,41 @@ public struct AFKRun: Codable, Sendable {
         add(boss.msg, 0x555555)
         s.spoken.append("Boss floor \(floor). \(boss.name). \(boss.msg)")
         var dealt = 0, taken = 0, rounds = 0
+        let foe = Self.foe(boss.name, icon: boss.icon, hp: bHp, atk: bAtk)
+        let bMax = bHp
+        sunder = 0
+        var stunned = false, windUsed = false
+        if let o = skillOpener(foe: foe, eMax: bMax, dice: &dice) { bHp -= o.dmg; dealt += o.dmg }
         while bHp > 0 && hp > 0 && rounds < 40 {
             rounds += 1
             var p = max(1, dice.roll((atk - 2)...(atk + 8)))
             if classPassive == "warrior" { p = jsRound(Double(p) * 1.10) }
-            bHp -= p
-            dealt += p
+            let h = hit(p, foe: foe, eHp: bHp, eMax: bMax, dice: &dice)
+            if h.dmg < 0 { bHp = min(bMax, bHp - h.dmg) } else { p = h.dmg; bHp -= p; dealt += p }
+            if h.stun { stunned = true }
             if bHp <= 0 { break }
             var e = max(1, dice.roll(bAtk) - def)
+            if stunned { stunned = false; e = 0 }
             if luckyCharm && dice.chance(0.15) {
                 e = 0
                 add("🍀 Lucky Charm — boss attack dodged!", 0x44ff88)
             }
+            let hr = hurt(e)
+            e = hr.taken
+            bHp -= hr.thorns
             hp = max(0, hp - e)
             taken += e
+            secondWind(&windUsed)
         }
         if bHp <= 0 {
-            let bonus = boss.pts + floor / 5
+            let bonus = stancePoints(boss.pts + floor / 5)
             points += bonus
             let xpGain = 150 + floor * 5
             xp += xpGain
             levelUp(&s)
+            rubyDrop(boss: true, dice: &dice, &s)
             floor += 1
+            milestoneChest(&s)
             hp = maxHp
             if classPassive == "bloodknight" {
                 let h = jsRound(Double(maxHp) * 0.08)
@@ -447,6 +501,7 @@ public struct AFKRun: Codable, Sendable {
             if roll <= cum { picked = item; break }
         }
         func say(_ log: String, _ color: UInt32, _ spoken: String) { add(log, color); s.spoken.append(spoken) }
+        noteFind(picked.name, rank: Self.lootRank[picked.id] ?? 1)
         switch picked.id {
         case "potion":
             potions += 1

@@ -237,6 +237,29 @@ private struct AFKScreens: View {
             }
             .accessibilityHidden(true)
 
+            // 12.4.1: the stance, changeable any time.
+            VStack(alignment: .leading, spacing: 4) {
+                Text("STANCE").font(Theme.cinzel(9.6)).tracking(2).foregroundStyle(Color(hex: 0x909090))
+                    .accessibilityHidden(true)
+                HStack(spacing: 6) {
+                    ForEach(AFKRun.Stance.allCases, id: \.self) { st in
+                        let on = (r?.currentStance ?? .balanced) == st
+                        Button { model.setStance(st) } label: { Text(st.name).frame(maxWidth: .infinity) }
+                            .buttonStyle(MenuButtonStyle(primary: on))
+                            .accessibilityLabel("\(st.name) stance. \(st.summary)")
+                            .accessibilityAddTraits(on ? .isSelected : [])
+                    }
+                }
+                Text((r?.currentStance ?? .balanced).summary).font(Theme.crimson(11.5, italic: true)).foregroundStyle(Color(hex: 0x8888aa))
+                    .accessibilityHidden(true)
+                if let r, (r.rubiesFound ?? 0) + (r.diamondsFound ?? 0) > 0 || r.attackType != .physical {
+                    Text(([r.attackType != .physical ? "\(r.attackType.icon) Your attacks: \(r.attackType.rawValue)" : nil,
+                           (r.rubiesFound ?? 0) > 0 ? "♦️ \(r.rubiesFound ?? 0) Rubies" : nil,
+                           (r.diamondsFound ?? 0) > 0 ? "💎 \(r.diamondsFound ?? 0) diamonds" : nil].compactMap { $0 }).joined(separator: " · "))
+                        .font(Theme.cinzel(10.4)).foregroundStyle(Color(hex: 0xffaacc))
+                }
+            }
+
             HStack(spacing: 8) {
                 Button { model.usePotion() } label: { Text("🧪 Potion (\(r?.potions ?? 0))" as String).frame(maxWidth: .infinity) }
                     .buttonStyle(MenuButtonStyle())

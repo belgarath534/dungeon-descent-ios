@@ -196,6 +196,7 @@ WHATS_NEW_12_4_1 = {
 • Community enemies can regenerate.
 • Control Center and Lock Screen buttons: Play, Daily Reward, Endless Descent and The Void Reaper.
 • Usernames can have spaces between words, like Dark Knight.
+• Endless Descent, better: stances, class skills, enchantments, Rubies and a milestone chest every 50 floors.
 • Impossible is now truly the hardest: enemies much stronger, no revives at all, no potions in a fight, no merchant on floors 4 to 6.
 • The Relic Altar's choices show their whole text.""",
     "pt-BR": """Novo na 12.4.1, correções a partir das suas mensagens:
@@ -209,6 +210,7 @@ WHATS_NEW_12_4_1 = {
 • Inimigos da comunidade podem se regenerar.
 • Botões na Central de Controle e na Tela Bloqueada: Jogar, Recompensa Diária, Descida Sem Fim e O Ceifador do Vazio.
 • Nomes de usuário podem ter espaços entre as palavras, como Dark Knight.
+• Descida Sem Fim melhor: posturas, habilidades de classe, encantamentos, Rubis e um baú a cada 50 andares.
 • O Impossível agora é de verdade o mais difícil: inimigos muito mais fortes, nada te revive, sem poções na luta, sem mercador nos andares 4 a 6.
 • As escolhas do Altar de Relíquias mostram o texto inteiro.""",
 }

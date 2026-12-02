@@ -118,7 +118,9 @@ final class AFKModel: ObservableObject {
         guard var r = run, r.running else { return }
         let due = r.fightsDue(at: Date().timeIntervalSince1970)
         guard due > 0 else { return }
-        let floor0 = r.floor, points0 = r.points, level0 = r.level
+        let floor0 = r.floor
+        let before = r.tally
+        var rubies = 0, diamonds = 0
         var s = save
         var dice = SeededDice(seed: r.diceState ?? UInt64.random(in: 1...UInt64.max))
         var spoken: [String] = []
@@ -129,6 +131,8 @@ final class AFKModel: ObservableObject {
             let step = r.fight(dice: &dice, save: s, now: at)
             r.diceState = dice.state
             fought += 1
+            rubies += step.rubies
+            diamonds += step.diamonds
             spoken += step.spoken
             if let a = step.alert { alert = a }
             if let c = s.checkChallenge(&r) {
@@ -138,6 +142,9 @@ final class AFKModel: ObservableObject {
             if !r.running { break }
         }
         s.save(game.store)
+        // 12.4.1: Rubies and milestone-chest diamonds go to the wallet.
+        if rubies > 0 { game.wallet.addRubies(rubies) }
+        if diamonds > 0 { game.wallet.addDiamonds(diamonds) }
         run = r
         persist()
         // Battle Pass: each new floor of the descent.
@@ -146,9 +153,7 @@ final class AFKModel: ObservableObject {
             awayReport = nil
             if inForeground { Feedback.announce(spoken.joined(separator: " ")) }
         } else {
-            let report = "While you were away: \(fought) fights. Floor \(floor0) to \(r.floor)."
-                + (r.level > level0 ? " Level \(level0) to \(r.level)." : "")
-                + " Plus \(r.points - points0) points. HP \(r.hp) of \(r.maxHp)."
+            let report = r.report(since: before, fights: fought)
                 + (r.running ? "" : " " + (spoken.last ?? ""))
             awayReport = report
             if inForeground { Feedback.announce(report) }
@@ -183,6 +188,16 @@ final class AFKModel: ObservableObject {
             if !r.running { break }
         }
         return out
+    }
+
+    /// 12.4.1: Aggressive, Balanced or Careful, any time in a run.
+    func setStance(_ st: AFKRun.Stance) {
+        guard var r = run else { return }
+        let msg = r.setStance(st)
+        run = r
+        persist()
+        Sound.sfx("sfx-select")
+        Feedback.announce(msg)
     }
 
     /// afkUsePotion
