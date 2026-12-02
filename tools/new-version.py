@@ -193,7 +193,9 @@ WHATS_NEW_12_4_1 = {
 • A Narrator volume in Settings.
 • MAX LEVEL shown at the top level, with where to Prestige.
 • Event and boss times in your own time zone.
-• Community enemies can regenerate.""",
+• Community enemies can regenerate.
+• Control Center and Lock Screen buttons: Play, Daily Reward, Endless Descent and The Void Reaper.
+• Usernames can have spaces between words, like Dark Knight.""",
     "pt-BR": """Novo na 12.4.1, correções a partir das suas mensagens:
 • Mais leve e mais fluido: sem celular quente nem VoiceOver lento na masmorra. Com o VoiceOver ligado, o Modo 3D é só som.
 • Melhorias de habilidade agora fortalecem cura, SP, escudos e bônus também.
@@ -202,7 +204,9 @@ WHATS_NEW_12_4_1 = {
 • Volume do Narrador nos Ajustes.
 • NÍVEL MÁXIMO mostrado no nível mais alto, com onde fazer o Prestígio.
 • Horários de eventos e chefes no seu fuso horário.
-• Inimigos da comunidade podem se regenerar.""",
+• Inimigos da comunidade podem se regenerar.
+• Botões na Central de Controle e na Tela Bloqueada: Jogar, Recompensa Diária, Descida Sem Fim e O Ceifador do Vazio.
+• Nomes de usuário podem ter espaços entre as palavras, como Dark Knight.""",
 }
 WHATS_NEW_12_4 = {
     "en-US": """New in 12.4, The Corruption Update:
