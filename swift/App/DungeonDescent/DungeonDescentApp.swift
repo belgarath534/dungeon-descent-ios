@@ -75,6 +75,11 @@ struct DungeonDescentApp: App {
                     switch url.host {
                     case "afk": router.goTo(.afk)
                     case "play": router.goTo(.charlist)
+                    // DD Chat's co-op room posts: dungeondescent://coop/ABCD fills in the code.
+                    case "coop":
+                        let code = url.lastPathComponent.uppercased()
+                        if code.count == 4, code.allSatisfy({ $0.isLetter || $0.isNumber }) { Friends.shared.pendingJoin = code }
+                        router.goTo(.coop)
                     case "voidreaper": router.goTo(VoidReaperLive.shared.awake ? .voidreaper : .menu)
                         if !VoidReaperLive.shared.awake, let b = VoidReaperLive.shared.banner { Feedback.announce(b, after: 0.6) }
                     case "daily":
