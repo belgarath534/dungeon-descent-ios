@@ -386,13 +386,19 @@ struct DungeonView: View {
 
     private var xpRow: some View {
         let needed = Progression.xpNeeded(atLevel: run.level)
+        // At the level cap the bar read "190000/2500" and looked stuck (a
+        // one-star review). It says it's the top now, and how to go further.
+        let maxed = run.level >= run.levelCap
+        let maxNote = run.levelCap >= 50
+            ? "That's the highest level. Prestige from your Home to start over at level 1 for a permanent star."
+            : "That's the highest level for this run."
         return FlowRow(spacing: 10) {
             Text("Lv \(run.level)" as String).font(Theme.decorative(13.6)).foregroundStyle(Theme.gold)
             HStack(spacing: 6) {
                 Text("XP").font(Theme.cinzel(9.6)).tracking(1.4).foregroundStyle(Theme.textDim)
-                Bar(value: Double(run.xp) / Double(max(needed, 1)), colors: [Theme.goldDim, Theme.gold],
+                Bar(value: maxed ? 1 : Double(run.xp) / Double(max(needed, 1)), colors: [Theme.goldDim, Theme.gold],
                     track: Theme.gold.opacity(0.1), height: 6).frame(width: 90)
-                Text("\(run.xp)/\(needed)" as String).font(Theme.cinzel(9.9)).foregroundStyle(Theme.goldDim)
+                Text(maxed ? "MAX LEVEL" : "\(run.xp)/\(needed)" as String).font(Theme.cinzel(9.9)).foregroundStyle(Theme.goldDim)
             }
             HStack(spacing: 6) {
                 Text("SP").font(Theme.cinzel(9.6)).tracking(1.4).foregroundStyle(Color(hex: 0x7090c0))
@@ -405,7 +411,7 @@ struct DungeonView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Theme.bgDeep).overlay(Rectangle().stroke(Theme.borderDim))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Level \(run.level). XP \(run.xp) of \(needed). SP \(run.sp) of \(run.maxSp)." as String)
+        .accessibilityLabel((maxed ? "Level \(run.level). \(maxNote)" : "Level \(run.level). XP \(run.xp) of \(needed).") + " SP \(run.sp) of \(run.maxSp)." as String)
     }
 
     private var roomTracker: some View {

@@ -862,6 +862,7 @@ final class RunModel: ObservableObject {
         if r.level > levelBefore {
             Sound.sfx("sfx-levelup")
             add("Level up! You are now level \(r.level). You have \(r.levelPoints) level points to spend.")
+            if r.level >= r.levelCap { add(r.levelCap >= 50 ? "⭐ Level \(r.level) is the highest level. Prestige from your Home to start over at level 1 for a permanent star." : "⭐ Level \(r.level) is the highest level for this run.") }
             if r.skillChoices.isEmpty { Skills.offer(&r, dice: &d) }
             levelUp = r.level
         }
@@ -2258,6 +2259,7 @@ final class RunModel: ObservableObject {
         }
         if reward.levelsGained > 0 {
             add("Level up! You are now level \(r.level). You have \(r.levelPoints) level points to spend.")
+            if r.level >= r.levelCap { add(r.levelCap >= 50 ? "⭐ Level \(r.level) is the highest level. Prestige from your Home to start over at level 1 for a permanent star." : "⭐ Level \(r.level) is the highest level for this run.") }
             Sound.sfx("sfx-levelup")
             said += " Level up! You are now level \(r.level). You have \(r.levelPoints) Level Points. Spend them to increase your stats. Unspent points carry over."
             said += guideSays(.levelUp, r)
