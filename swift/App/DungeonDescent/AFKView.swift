@@ -193,14 +193,15 @@ private struct AFKScreens: View {
                 HStack {
                     Text("XP")
                     Spacer()
-                    Text("\(r?.xp ?? 0) / \(level >= 10 || need == nil ? "MAX" : "\(need!)")" as String)
+                    Text(need == nil ? "MAX LEVEL" : "\(r?.xp ?? 0) / \(need!)" as String)
                 }
                 .font(Theme.cinzel(9.6)).foregroundStyle(Color(hex: 0x909090))
-                bar(level >= 10 || need == nil ? 1 : min(1, Double(r?.xp ?? 0) / Double(need!)), height: 5,
+                // 12.4.1: MAX only at the real top (level 50); it said MAX from level 10.
+                bar(need == nil ? 1 : min(1, Double(r?.xp ?? 0) / Double(need!)), height: 5,
                     colors: [0x446644, 0x88ff88], border: 0x1a1a1a)
             }
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(level >= 10 || need == nil ? "Experience: max level" : "Experience \(r?.xp ?? 0) of \(need!)")
+            .accessibilityLabel(need == nil ? "Experience: max level" : "Experience \(r?.xp ?? 0) of \(need!)")
 
             if let report = model.awayReport {
                 Text(report).font(Theme.cinzel(11.2)).foregroundStyle(Color(hex: 0xaaaaff))
