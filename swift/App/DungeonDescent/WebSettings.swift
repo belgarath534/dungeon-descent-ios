@@ -24,6 +24,7 @@ struct WebSettingsView: View {
     @AppStorage("swift_ambient_on") private var ambientOn = true
     @AppStorage("swift_music_volume") private var musicVolume = 0.7
     @AppStorage("swift_sfx_volume") private var sfxVolume = 0.8
+    @AppStorage("swift_narrator_volume") private var narratorVolume = 1.0
     @AppStorage("swift_ambient_volume") private var ambientVolume = 0.35
     @AppStorage("swift_verbose_rooms") private var verboseRooms = true
     @AppStorage("swift_combat_announcements") private var combatAnnouncements = true
@@ -202,6 +203,19 @@ struct WebSettingsView: View {
             volumeRow("Sound Effects", on: $sfxOn, volume: $sfxVolume, toggleLabel: "Sound effects toggle", volumeLabel: "Sound effects volume")
             divider
             volumeRow("Ambient Sound", on: $ambientOn, volume: $ambientVolume, toggleLabel: "Ambient sound toggle", volumeLabel: "Ambient volume")
+            divider
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Narrator").font(Theme.cinzel(11.2)).tracking(3.4).textCase(.uppercase).foregroundStyle(Theme.goldDim)
+                    .accessibilityHidden(true)
+                HStack(spacing: 12) {
+                    Text("VOL").font(Theme.cinzel(10.4)).foregroundStyle(Theme.textDim).accessibilityHidden(true)
+                    VolumeSlider(label: "Narrator volume, for Lewis and the Hunting Grounds narrator", value: $narratorVolume)
+                        .tint(Theme.gold)
+                    Text("\(Int((narratorVolume * 100).rounded()))" as String).font(Theme.cinzel(11.2)).foregroundStyle(Theme.ash)
+                        .frame(width: 30, alignment: .trailing).accessibilityHidden(true)
+                }
+            }
+            .padding(.bottom, 4)
             divider
             toggleRow("Vibration", isOn: $haptics, label: "Vibration toggle")
             divider

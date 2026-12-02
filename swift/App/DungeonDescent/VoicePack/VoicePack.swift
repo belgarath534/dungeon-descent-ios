@@ -297,7 +297,7 @@ final class LiveVoice {
         let gen = generation
         let parts = Self.sentences(clean)
         pending += parts.count
-        let vol = Float(min(1, AppSettings.effectsVolume * 1.2))
+        let vol = Float(AppSettings.narratorVolume)
         worker.run { [weak self] in
             for p in parts {
                 guard let self else { return }

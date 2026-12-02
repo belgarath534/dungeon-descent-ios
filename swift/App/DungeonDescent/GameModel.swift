@@ -369,6 +369,9 @@ enum AppSettings {
     static var musicVolume: Double { level("swift_music_volume", 0.7) }
     static var effectsVolume: Double { level("swift_sfx_volume", 0.8) }
     static var ambientVolume: Double { level("swift_ambient_volume", 0.35) }
+    /// 12.4.1: the narrators (Lewis and the hunt narrator) have their own
+    /// volume; they followed the sound effects and were lost under the music.
+    static var narratorVolume: Double { level("swift_narrator_volume", 1.0) }
     // Accessibility panel
     static var verboseRooms: Bool { flag("swift_verbose_rooms") }
     static var combatAnnouncements: Bool { flag("swift_combat_announcements") }

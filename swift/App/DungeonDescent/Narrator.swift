@@ -64,7 +64,7 @@ final class Narrator: NSObject, AVAudioPlayerDelegate {
         let item = queue.removeFirst()
         if !item.hasPrefix("text:"), AppSettings.effectsOn, let u = url(item), let p = try? AVAudioPlayer(contentsOf: u) {
             p.delegate = self
-            p.volume = Float(min(1, AppSettings.effectsVolume * 1.2))
+            p.volume = Float(AppSettings.narratorVolume)
             player = p
             if p.play() { return }
         }
