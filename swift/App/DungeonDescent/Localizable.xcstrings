@@ -136259,6 +136259,16 @@
         }
       }
     },
+    "🔨 Fixed: a weapon you'd upgraded could come back at a lower level after you equipped something else (an old copy with the same name took its place). Your best copy is always kept now. Sorry: 50% off weapon upgrades and weapons at the Blacksmith for 4 days, from the first time you open this version." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🔨 Corrigido: uma arma que você melhorou podia voltar a um nível menor depois de equipar outra (uma cópia antiga com o mesmo nome tomava o lugar dela). Agora a sua melhor cópia é sempre guardada. Desculpa: 50% de desconto em melhorias de armas e armas no Ferreiro por 4 dias, a partir da primeira vez que você abrir esta versão."
+          }
+        }
+      }
+    },
     "🔥 Damage Types and Weaknesses": {
       "extractionState": "manual",
       "localizations": {

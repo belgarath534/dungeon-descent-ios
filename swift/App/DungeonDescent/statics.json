@@ -782,6 +782,7 @@
    "date": "The Fixes From You",
    "label": "Version 12.4.1",
    "changes": [
+    "🔨 Fixed: a weapon you'd upgraded could come back at a lower level after you equipped something else (an old copy with the same name took its place). Your best copy is always kept now. Sorry: 50% off weapon upgrades and weapons at the Blacksmith for 4 days, from the first time you open this version.",
     "🌡 Cooler and smoother: the 3D sound engine now rests when it's quiet (it ran all game, warming phones and slowing VoiceOver), each 3D sound stops when it ends, and boss fights and the Spire's Auto Mode no longer redraw the whole screen every moment. With VoiceOver on, 3D Mode is sound only.",
     "🧙 Skill upgrades now make healing, SP, shields and buffs stronger too, not only damage, so upgrading skills like Shadow Meld does something. A second class's skills now work exactly as they do for that class.",
     "🛡 No more one-shots: one enemy hit can take at most part of your max health, more on harder difficulties: 35% on Wanderer, 40% Ironblood, 45% Condemned, 50% Forsaken, 55% Nightmare and Insane, 60% Impossible. Bosses still hit hard: reset your stats in the Character menu for more defense if one is too much.",
