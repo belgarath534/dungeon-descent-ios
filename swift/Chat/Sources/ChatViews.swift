@@ -202,6 +202,7 @@ struct ChannelEditor: View {
 
 /// One room's messages, newest at the bottom, with a box to write in.
 struct ConversationView: View {
+    @Environment(\.openURL) private var openURL
     @EnvironmentObject var chat: ChatService
     let room: Room
     /// A message to jump to and read out when it opens.
@@ -351,6 +352,10 @@ struct ConversationView: View {
             }
             Text(m.text).fontWeight(mentionsMe(m) ? .bold : .regular)
             if !m.reactions.isEmpty { Text(m.reactionSummary).font(.caption) }
+            if let link = GameLink.of(m) {
+                Button(link.title) { GameLink.open(link.url, with: openURL) }
+                    .buttonStyle(.bordered).font(.caption).padding(.top, 2)
+            }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel((reply.map { "Replying to \($0.username). " } ?? "") + "\(m.username): \(m.text)"
@@ -366,6 +371,7 @@ struct ConversationView: View {
     }
 
     @ViewBuilder private func actions(_ m: ChatMessage) -> some View {
+        if let link = GameLink.of(m) { Button(link.title) { GameLink.open(link.url, with: openURL) } }
         if room.canPost && !chat.banned { Button("Reply") { replyTo = m; typing = true } }
         if !chat.banned { Button("React") { reacting = m } }
         if m.uid != "hall-of-legends" { Button("View \(m.uid == myUID ? "your" : m.username + "'s") profile") { profileUID = ProfileTarget(id: m.uid) } }
