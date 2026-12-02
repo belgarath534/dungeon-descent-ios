@@ -51,6 +51,8 @@ final class GameModel: ObservableObject {
             }
         }
         achievements.payOutstandingRewards()
+        // 12.4.2: 4 days of 50% off at the Blacksmith, to make up for weapons that lost levels.
+        Blacksmith.grantSorry(store)
         refresh()
     }
 

@@ -47,3 +47,19 @@ final class GearKeepTests: XCTestCase {
         XCTAssertEqual(r.inventory.map { $0.level }, [50])
     }
 }
+
+final class SorrySaleTests: XCTestCase {
+    func testFourDaysHalfOffOnceWithoutTouchingABirthdayDiscount() {
+        let s = MountainbreakerTests.Mem()
+        s.setItem("dd_blacksmith_discount", #"{"pct":0.15,"source":"Birthday 2025"}"#)
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        XCTAssertTrue(Blacksmith.grantSorry(s, now: now))
+        XCTAssertFalse(Blacksmith.grantSorry(s, now: now.addingTimeInterval(86400)))
+        XCTAssertEqual(Blacksmith.discount(s, now: now.addingTimeInterval(3 * 86400)).pct, 0.5)
+        XCTAssertEqual(Blacksmith.discount(s, now: now.addingTimeInterval(3 * 86400)).source, "Apology")
+        XCTAssertEqual(Blacksmith.upgradeCost(level: 5, prof: nil, store: s, now: now) * 2,
+                       Blacksmith.upgradeCost(level: 5, prof: nil, store: MountainbreakerTests.Mem(), now: now), accuracy: 1)
+        // After 4 days the birthday discount is still there.
+        XCTAssertEqual(Blacksmith.discount(s, now: now.addingTimeInterval(4 * 86400 + 1)).pct, 0.15)
+    }
+}

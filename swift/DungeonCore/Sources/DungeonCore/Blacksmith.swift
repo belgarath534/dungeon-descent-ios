@@ -35,6 +35,40 @@ public enum Blacksmith {
 
     /// dd_blacksmith_discount: a seasonal shop, birthday code or reward.
     public static func discount(_ store: GameStore, now: Date = Date()) -> (pct: Double, source: String) {
+        let stored = storedDiscount(store, now: now)
+        if let sorry = sorryDiscount(store, now: now), sorry.pct > stored.pct { return sorry }
+        return stored
+    }
+
+    // MARK: 12.4.2 apology
+
+    /// 12.4.2: an upgraded weapon could come back at an old copy's level
+    /// (fixed in GlobalInventory). To make up for it: 50% off upgrades and
+    /// weapons for 4 days, from the first time the game opens with the fix.
+    /// Kept apart from dd_blacksmith_discount so it never replaces a lasting
+    /// discount (a birthday code's has no end).
+    public static let sorryPct = 0.5
+    public static let sorryDays = 4.0
+    static let sorryKey = "dd_sorry_discount"
+
+    /// Starts the apology sale once. True the one time it starts.
+    @discardableResult
+    public static func grantSorry(_ store: GameStore, now: Date = Date()) -> Bool {
+        guard store.getItem(sorryKey) == nil else { return false }
+        let exp = Int((now.timeIntervalSince1970 + sorryDays * 86400) * 1000)
+        store.setItem(sorryKey, "{\"pct\":\(sorryPct),\"expires\":\(exp),\"source\":\"Apology\"}")
+        return true
+    }
+
+    static func sorryDiscount(_ store: GameStore, now: Date) -> (pct: Double, source: String)? {
+        guard let raw = store.getItem(sorryKey), let d = raw.data(using: .utf8),
+              let v = try? JSONDecoder().decode([String: JSONValue].self, from: d),
+              case .number(let exp)? = v["expires"], exp > now.timeIntervalSince1970 * 1000,
+              case .number(let p)? = v["pct"] else { return nil }
+        return (p, "Apology")
+    }
+
+    static func storedDiscount(_ store: GameStore, now: Date) -> (pct: Double, source: String) {
         guard let raw = store.getItem("dd_blacksmith_discount") else { return (0, "") }
         if let n = Double(raw) { return (n, store.getItem("dd_blacksmith_discount_source") ?? "Promo") }
         guard let d = raw.data(using: .utf8), let v = try? JSONDecoder().decode([String: JSONValue].self, from: d) else { return (0, "") }
