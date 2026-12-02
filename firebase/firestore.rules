@@ -73,7 +73,10 @@ service cloud.firestore {
                     || isDev()
                     || (signedIn() && resource.data.get('ownerUid', '') == request.auth.uid
                         && onlyChanges(['name', 'desc', 'type', 'icon', 'hp', 'atk', 'def', 'editedAt',
-                                        'approved', 'deletedByOwner', 'moderatedAt'])
+                                        'approved', 'deletedByOwner', 'moderatedAt', 'regen'])
+                        // 12.4.1: regeneration is one of three choices (none, slow, fast).
+                        && request.resource.data.get('regen', 0) is int
+                        && request.resource.data.get('regen', 0) >= 0 && request.resource.data.get('regen', 0) <= 2
                         && (request.resource.data.approved == false || resource.data.approved == true)
                         && request.resource.data.name is string && request.resource.data.name.size() <= 30
                         && request.resource.data.desc is string && request.resource.data.desc.size() <= 200
