@@ -113,6 +113,13 @@ await t('as someone else', post('newbie', 'chat_channels/general', 'I am Alice',
 await t('without updating lastPostAt', setDoc(doc(db('tess'), 'chat_channels/general/messages/x1'), { uid: 'tess', username: 'Tess', text: 'hi', ts: serverTimestamp() }), false);
 await t('empty message', say('tess', 'chat_channels/general', ''), false);
 await t('too long', say('tess', 'chat_channels/general', 'a'.repeat(1001)), false);
+// 1.1: voice messages (resetting tess's rate limit between posts).
+const resetTess = () => env.withSecurityRulesDisabled(c => updateDoc(doc(c.firestore(), 'chat_members/tess'), { lastPostAt: old }));
+await t('voice message', (async () => { await resetTess(); return say('tess', 'chat_channels/general', '🎤 Voice message (12 s)', { voice: 'AAAA', voiceSecs: 12 }); })(), true);
+await t('voice too long', (async () => { await resetTess(); return say('tess', 'chat_channels/general', '🎤 Voice message', { voice: 'AAAA', voiceSecs: 61 }); })(), false);
+await t('voice too big', (async () => { await resetTess(); return say('tess', 'chat_channels/general', '🎤 Voice message', { voice: 'A'.repeat(300001), voiceSecs: 30 }); })(), false);
+await t('voice without its length', (async () => { await resetTess(); return say('tess', 'chat_channels/general', '🎤 Voice message', { voice: 'AAAA' }); })(), false);
+await resetTess();
 await t('extra field', say('tess', 'chat_channels/general', 'hi', { pinned: true }), false);
 await t('banned player posts', say('banned', 'chat_channels/general', 'hello'), false);
 await t('not agreed yet', say('carol', 'chat_channels/general', 'hello'), false);

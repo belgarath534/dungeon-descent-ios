@@ -175,6 +175,13 @@ service cloud.firestore {
     // A username: 3 to 20 letters, numbers or underscores, with single
     // spaces between words ("Dark Knight"), the same as the game.
     function goodUsername(n) { return n is string && n.size() >= 3 && n.size() <= 20 && n.matches('[A-Za-z0-9_]+( [A-Za-z0-9_]+)*'); }
+    // 1.1: a voice message: up to 60 seconds of compressed audio (base64,
+    // at most 300,000 characters) and its length, or none.
+    function goodVoice() {
+      return !('voice' in request.resource.data)
+          || (request.resource.data.voice is string && request.resource.data.voice.size() <= 300000
+              && request.resource.data.voiceSecs is int && request.resource.data.voiceSecs >= 1 && request.resource.data.voiceSecs <= 60);
+    }
     // Nobody may pose as staff.
     function reservedName(n) {
       return n.lower().matches('.*(admin|moderator|developer|dungeondescent|official|staff|support).*') || n.lower() in ['dev', 'mod', 'leonardo'];
@@ -271,7 +278,8 @@ service cloud.firestore {
         allow read: if signedIn() && (get(/databases/$(database)/documents/chat_channels/$(cid)).data.get('testersOnly', false) != true
                                       || chatTester());
         allow create: if canPost()
-                      && request.resource.data.keys().hasOnly(['uid', 'username', 'text', 'ts', 'replyTo'])
+                      && request.resource.data.keys().hasOnly(['uid', 'username', 'text', 'ts', 'replyTo', 'voice', 'voiceSecs'])
+                      && goodVoice()
                       && (get(/databases/$(database)/documents/chat_channels/$(cid)).data.get('modsPost', false) != true || chatMod())
                       && (get(/databases/$(database)/documents/chat_channels/$(cid)).data.get('testersOnly', false) != true || chatTester());
         // Reacting (anyone who can read it), or pinning (moderators).
@@ -313,7 +321,8 @@ service cloud.firestore {
       match /messages/{mid} {
         allow read: if signedIn() && request.auth.uid in dmPair(pid);
         allow create: if canPost() && dmAllowed(dmPair(pid))
-                      && request.resource.data.keys().hasOnly(['uid', 'username', 'text', 'ts', 'replyTo']);
+                      && request.resource.data.keys().hasOnly(['uid', 'username', 'text', 'ts', 'replyTo', 'voice', 'voiceSecs'])
+                      && goodVoice();
         allow update: if reactionOnly() && request.auth.uid in dmPair(pid);
         allow delete: if signedIn() && resource.data.uid == request.auth.uid;
       }
@@ -364,7 +373,8 @@ service cloud.firestore {
       match /messages/{mid} {
         allow read: if inGroup(gid);
         allow create: if canPost() && inGroup(gid)
-                      && request.resource.data.keys().hasOnly(['uid', 'username', 'text', 'ts', 'replyTo']);
+                      && request.resource.data.keys().hasOnly(['uid', 'username', 'text', 'ts', 'replyTo', 'voice', 'voiceSecs'])
+                      && goodVoice();
         allow update: if reactionOnly() && inGroup(gid);
         allow delete: if signedIn() && resource.data.uid == request.auth.uid;
       }
