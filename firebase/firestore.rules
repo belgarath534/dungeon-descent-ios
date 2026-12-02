@@ -170,7 +170,11 @@ service cloud.firestore {
     function cleanText(t) {
       return !t.lower().matches('(?s).*\\b(fuck\\w*|motherfuck\\w*|shit|shits|shitty|shitting|bullshit|bitch\\w*|cunt\\w*|nigg\\w*|fag|fags|faggot\\w*|retard\\w*|whore\\w*|slut\\w*|dick|dicks|cock|cocks|pussy|pussies|ass|asshole\\w*|bastard\\w*|piss|pissed|pissing)\\b.*');
     }
-    function goodText(t) { return t is string && t.size() >= 1 && t.size() <= 1000 && cleanText(t); }
+    // Up to 1000 characters; the developer's announcements up to 20,000.
+    function goodText(t) { return t is string && t.size() >= 1 && t.size() <= (isDev() ? 20000 : 1000) && cleanText(t); }
+    // A username: 3 to 20 letters, numbers or underscores, with single
+    // spaces between words ("Dark Knight"), the same as the game.
+    function goodUsername(n) { return n is string && n.size() >= 3 && n.size() <= 20 && n.matches('[A-Za-z0-9_]+( [A-Za-z0-9_]+)*'); }
     // Nobody may pose as staff.
     function reservedName(n) {
       return n.lower().matches('.*(admin|moderator|developer|dungeondescent|official|staff|support).*') || n.lower() in ['dev', 'mod', 'leonardo'];
@@ -201,8 +205,7 @@ service cloud.firestore {
       allow read: if signedIn();
       allow create: if isMe(uid)
                     && request.resource.data.keys().hasOnly(['username', 'createdAt', 'lastPostAt', 'agreedAt', 'dmOff'])
-                    && request.resource.data.username is string
-                    && request.resource.data.username.matches('[A-Za-z0-9_]{3,20}')
+                    && goodUsername(request.resource.data.username)
                     && (!reservedName(request.resource.data.username) || isDev())
                     && getAfter(/databases/$(database)/documents/usernames/$(request.resource.data.username.lower())).data.uid == uid
                     && request.resource.data.createdAt == request.time
@@ -210,6 +213,16 @@ service cloud.firestore {
       // You: agreeing to the rules, private messages off/on, and lastPostAt
       // (only to now, which canPost checks). Moderators: tester. The
       // developer: moderator and trusted (private messages right away).
+      // Changing your username: one you hold in "usernames" (the same
+      // batch claims it), clean, not staff, at most once every 7 days.
+      allow update: if (isMe(uid) && onlyChanges(['username', 'usernameChangedAt'])
+                        && goodUsername(request.resource.data.username)
+                        && (!reservedName(request.resource.data.username) || isDev())
+                        && cleanText(request.resource.data.username)
+                        && getAfter(/databases/$(database)/documents/usernames/$(request.resource.data.username.lower())).data.uid == uid
+                        && request.resource.data.usernameChangedAt == request.time
+                        && (!('usernameChangedAt' in resource.data) || isDev()
+                            || request.time > resource.data.usernameChangedAt + duration.value(7, 'd')));
       allow update: if (isMe(uid) && onlyChanges(['agreedAt', 'dmOff', 'lastPostAt', 'lastSeen', 'bio', 'favClass'])
                         // Profile: a short "about me" (clean words, up to 160
                         // characters) and a favorite class from the game's list.

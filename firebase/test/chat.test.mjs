@@ -73,6 +73,30 @@ await t('signed out reads members', getDoc(doc(db(), 'chat_members/alice')), fal
 await t('zed agrees to the rules', updateDoc(doc(db('zed'), 'chat_members/zed'), { agreedAt: serverTimestamp() }), true);
 await t('zed makes himself mod', updateDoc(doc(db('zed'), 'chat_members/zed'), { mod: true }), false);
 await t('zed renames himself', updateDoc(doc(db('zed'), 'chat_members/zed'), { username: 'Alice' }), false);
+// Usernames with spaces, and changing yours (once every 7 days).
+await t('join with a spaced username', (() => {
+  const d = db('ivy'); const b = writeBatch(d);
+  b.set(doc(d, 'usernames/dark knight'), { uid: 'ivy', username: 'Dark Knight' });
+  b.set(doc(d, 'chat_members/ivy'), { username: 'Dark Knight', createdAt: serverTimestamp(), lastPostAt: serverTimestamp() });
+  return b.commit();
+})(), true);
+await t('join with a double space', (() => {
+  const d = db('jim'); const b = writeBatch(d);
+  b.set(doc(d, 'usernames/dark  lord'), { uid: 'jim', username: 'Dark  Lord' });
+  b.set(doc(d, 'chat_members/jim'), { username: 'Dark  Lord', createdAt: serverTimestamp(), lastPostAt: serverTimestamp() });
+  return b.commit();
+})(), false);
+function rename(u, oldName, name) {
+  const d = db(u); const b = writeBatch(d);
+  b.set(doc(d, 'usernames/' + name.toLowerCase()), { uid: u, username: name });
+  b.delete(doc(d, 'usernames/' + oldName.toLowerCase()));
+  b.update(doc(d, 'chat_members/' + u), { username: name, usernameChangedAt: serverTimestamp() });
+  return b.commit();
+}
+await t('change username', rename('ivy', 'Dark Knight', 'Night Owl'), true);
+await t('change again within 7 days', rename('ivy', 'Night Owl', 'Day Owl'), false);
+await t('change to a staff name', rename('zed', 'Zed', 'Zed Admin'), false);
+await t('change to a name you do not hold', updateDoc(doc(db('zed'), 'chat_members/zed'), { username: 'Alice', usernameChangedAt: serverTimestamp() }), false);
 await t('zed sets lastPostAt to the past', updateDoc(doc(db('zed'), 'chat_members/zed'), { lastPostAt: old }), false);
 await t('zed is online (lastSeen now)', updateDoc(doc(db('zed'), 'chat_members/zed'), { lastSeen: serverTimestamp() }), true);
 await t('zed fakes lastSeen in the future', updateDoc(doc(db('zed'), 'chat_members/zed'), { lastSeen: Timestamp.fromMillis(Date.now() + 864e5) }), false);
@@ -97,6 +121,10 @@ await t('moderator posts announcement', say('mod1', 'chat_channels/announcements
 await t('developer posts announcement', (async () => {
   await env.withSecurityRulesDisabled(c => setDoc(doc(c.firestore(), 'chat_members/' + DEV), { username: 'Leonardo', createdAt: old, lastPostAt: old, agreedAt: old }));
   return say(DEV, 'chat_channels/announcements', 'Welcome to Dungeon Descent Chat!');
+})(), true);
+await t('developer posts a long announcement', (async () => {
+  await env.withSecurityRulesDisabled(c => updateDoc(doc(c.firestore(), 'chat_members/' + DEV), { lastPostAt: old }));
+  return say(DEV, 'chat_channels/announcements', 'a'.repeat(5000));
 })(), true);
 await t('reply', say('newbie', 'chat_channels/general', 'Me!', { replyTo: 'm1' }), true);
 await t('edit a message', (async () => {
