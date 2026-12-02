@@ -10,7 +10,7 @@ import jwt, requests
 
 API = "https://api.appstoreconnect.apple.com/v1"
 BUNDLE = "com.dungeon.descent"
-VERSION = os.environ.get("VERSION", "12.4")
+VERSION = os.environ.get("VERSION", "12.4.1")
 # Only these platforms (store-submit-ios: "IOS").
 PLATFORMS = os.environ.get("PLATFORMS", "IOS MAC_OS VISION_OS").split()
 
@@ -184,6 +184,26 @@ WHATS_NEW_12_2_1 = {
 • Corrigidas 25 habilidades que podiam ser usadas sem parar com uma arma Apocalipse para acumular esquivas, ataque, defesa, usos grátis ou dano sem fim. Esquivas e usos grátis agora se recarregam, e os outros bônus funcionam uma vez por luta.
 • Tudo da 12.2: Guildas com um Chefe semanal, cooperativo para cinco, uma Mina mais funda com um martelo lendário, quatro armas novas e mais.""",
 }
+WHATS_NEW_12_4_1 = {
+    "en-US": """New in 12.4.1, fixes from your messages:
+• Cooler and smoother: no more warm phones or VoiceOver lag in the dungeon. With VoiceOver on, 3D Mode is sound only.
+• Skill upgrades now strengthen healing, SP, shields and buffs too.
+• No more one-shots: one hit takes at most 35% of your health.
+• Gentler weapon growth, so defense matters again. Armor upgrades without end.
+• A Narrator volume in Settings.
+• MAX LEVEL shown at the top level, with where to Prestige.
+• Event and boss times in your own time zone.
+• Community enemies can regenerate.""",
+    "pt-BR": """Novo na 12.4.1, correções a partir das suas mensagens:
+• Mais leve e mais fluido: sem celular quente nem VoiceOver lento na masmorra. Com o VoiceOver ligado, o Modo 3D é só som.
+• Melhorias de habilidade agora fortalecem cura, SP, escudos e bônus também.
+• Sem golpes fatais de uma vez: um golpe tira no máximo 35% da sua vida.
+• Crescimento das armas mais suave, para a defesa voltar a importar. Armaduras melhoram sem limite.
+• Volume do Narrador nos Ajustes.
+• NÍVEL MÁXIMO mostrado no nível mais alto, com onde fazer o Prestígio.
+• Horários de eventos e chefes no seu fuso horário.
+• Inimigos da comunidade podem se regenerar.""",
+}
 WHATS_NEW_12_4 = {
     "en-US": """New in 12.4, The Corruption Update:
 • Damage types: Fire, Ice, Storm, Poison, Holy, Arcane, Corruption and Physical. Enemies are weak or strong against them, so a hit that usually does 300 might do 900. The Bestiary remembers what you learn.
@@ -226,7 +246,7 @@ WHATS_NEW_12_3 = {
 • Vagas de personagem ilimitadas.
 • Música de chefe nova em todo lugar.""",
 }
-WHATS_NEW = {"12.4": WHATS_NEW_12_4, "12.3": WHATS_NEW_12_3, "12.2.1": WHATS_NEW_12_2_1, "12.2": WHATS_NEW_12_2, "12.1.1": WHATS_NEW_12_1_1, "12.1": WHATS_NEW_12_1, "12.0.2": WHATS_NEW_12_0_2, "12.0.1": WHATS_NEW_12_0_1}.get(VERSION, WHATS_NEW_12_0)
+WHATS_NEW = {"12.4.1": WHATS_NEW_12_4_1, "12.4": WHATS_NEW_12_4, "12.3": WHATS_NEW_12_3, "12.2.1": WHATS_NEW_12_2_1, "12.2": WHATS_NEW_12_2, "12.1.1": WHATS_NEW_12_1_1, "12.1": WHATS_NEW_12_1, "12.0.2": WHATS_NEW_12_0_2, "12.0.1": WHATS_NEW_12_0_1}.get(VERSION, WHATS_NEW_12_0)
 
 PROMO = {
     "en-US": "New in 12.2: Guilds with a weekly Guild Boss, co-op for five, a deeper Mine with a legendary hammer, and four new guns.",

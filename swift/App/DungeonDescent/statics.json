@@ -770,7 +770,24 @@
  },
  "whatsnew": [
   {
-   "num": "v12.4 — Latest",
+   "num": "v12.4.1 — Latest",
+   "date": "The Fixes From You",
+   "label": "Version 12.4.1",
+   "changes": [
+    "🌡 Cooler and smoother: the 3D sound engine now rests when it's quiet (it ran all game, warming phones and slowing VoiceOver), each 3D sound stops when it ends, and boss fights and the Spire's Auto Mode no longer redraw the whole screen every moment. With VoiceOver on, 3D Mode is sound only.",
+    "🧙 Skill upgrades now make healing, SP, shields and buffs stronger too, not only damage, so upgrading skills like Shadow Meld does something. A second class's skills now work exactly as they do for that class.",
+    "🛡 No more one-shots: one enemy hit can take at most 35% of your max health.",
+    "⚔️ Weapon growth is gentler: enemies hit only 1% harder for each weapon level past 10, never more than 40%, so defense matters again. They still get 4% more health a level. Bosses hit a little softer too.",
+    "🛡 Armor can be upgraded without end, like weapons.",
+    "🔊 A Narrator volume in Settings, Audio, for Lewis and the Hunting Grounds narrator.",
+    "⭐ At the highest level the XP bar says MAX LEVEL and tells you where to Prestige.",
+    "🕗 The Eclipse, the World Boss and the Guild Boss show their times in your own time zone.",
+    "👾 Community enemies can regenerate: pick None, Slow or Fast when you make or edit one.",
+    "📖 Help explains what a Prestige star gives, and what Soul Fragments are for."
+   ]
+  },
+  {
+   "num": "v12.4",
    "date": "The Corruption Update",
    "label": "Version 12.4",
    "changes": [
