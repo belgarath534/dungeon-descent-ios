@@ -665,6 +665,10 @@ final class RunModel: ObservableObject {
                 enemyCue(Soundtrack.enemyCue(dungeon: r.dungeon, boss: false))
                 Sound.track(Soundtrack.battleTrack(dungeon: r.dungeon))
                 finish(r, d, phase: .fighting, spoken: said + " \(enemy.hp) HP." + thirdEye(r))
+            } else if out.openShop && Impossible.noMerchant(r, floor: r.floor) {
+                // 12.4.1 Impossible: no merchant on floors 4 to 6, not even a wandering one.
+                add("💀 Impossible: the merchant is gone before you reach them.")
+                finish(r, d, phase: .exploring, spoken: said + " Impossible: no merchant on floors 4 to 6.")
             } else if out.openShop {
                 shop = withMusicPlayer(Inventory.shopStock(for: r, dice: &d), r)
                 finish(r, d, phase: .shopping, spoken: said + " You have \(r.gold) gold.")
