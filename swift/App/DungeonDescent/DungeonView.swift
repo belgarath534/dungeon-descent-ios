@@ -390,7 +390,7 @@ struct DungeonView: View {
         // one-star review). It says it's the top now, and how to go further.
         let maxed = run.level >= run.levelCap
         let maxNote = run.levelCap >= 50
-            ? "That's the highest level. Prestige from your Home to start over at level 1 for a permanent star."
+            ? "That's the highest level. Prestige from Your Champions, on this character's card, to start over at level 1 for a permanent star."
             : "That's the highest level for this run."
         return FlowRow(spacing: 10) {
             Text("Lv \(run.level)" as String).font(Theme.decorative(13.6)).foregroundStyle(Theme.gold)
