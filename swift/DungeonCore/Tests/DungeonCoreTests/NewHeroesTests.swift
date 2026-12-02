@@ -35,7 +35,12 @@ final class NewHeroesTests: XCTestCase {
         XCTAssertEqual(GameData.Difficulty.impossible.enemyDamageMultiplier, 2.2)
         XCTAssertGreaterThan(GameData.Difficulty.impossible.enemyDamageMultiplier, GameData.Difficulty.nightmare.enemyDamageMultiplier, "the hardest")
         XCTAssertEqual(Combat.maxHitShare(r), 0.60)
-        XCTAssertEqual(Combat.maxHitShare(run("Warrior", .nightmare)), 0.35)
+        XCTAssertEqual(Combat.maxHitShare(run("Warrior", .nightmare)), 0.55)
+        XCTAssertEqual(Combat.maxHitShare(.wanderer), 0.35)
+        XCTAssertEqual(Combat.maxHitShare(.forsaken), 0.50)
+        // Each difficulty's cap is at least the one before.
+        let order: [GameData.Difficulty] = [.wanderer, .ironblood, .condemned, .forsaken, .nightmare, .insane, .impossible]
+        XCTAssertEqual(order.map { Combat.maxHitShare($0) }, order.map { Combat.maxHitShare($0) }.sorted())
         XCTAssertEqual(Races.potionHeal(r, 40), 20)
         var fight = r
         var dice = SeededDice(seed: 4)

@@ -40,11 +40,22 @@ public struct TurnResult: Equatable, Sendable {
 /// turn. Weapon rarity effects, spirits and enemy special abilities are not
 /// ported yet.
 public enum Combat {
-    /// The most of your max HP one enemy hit can take (12.4.1): 35%, and 60%
-    /// on Impossible (two hits can kill there, one still can't).
+    /// The most of your max HP one enemy hit can take (12.4.1), by difficulty:
+    /// 35% on Wanderer up to 60% on Impossible. Bosses stay strong, but no
+    /// single hit takes you from full health to nothing.
     public static let maxHitShare = 0.35
     public static let impossibleHitShare = 0.60
-    public static func maxHitShare(_ run: Run) -> Double { run.difficulty == .impossible ? impossibleHitShare : maxHitShare }
+    public static func maxHitShare(_ difficulty: GameData.Difficulty) -> Double {
+        switch difficulty {
+        case .ironblood: return 0.40
+        case .condemned: return 0.45
+        case .forsaken: return 0.50
+        case .nightmare, .insane: return 0.55
+        case .impossible: return impossibleHitShare
+        default: return maxHitShare
+        }
+    }
+    public static func maxHitShare(_ run: Run) -> Double { maxHitShare(run.difficulty) }
 
     public struct Options: Sendable {
         /// Accessibility setting "class traits" (on by default in the web version).

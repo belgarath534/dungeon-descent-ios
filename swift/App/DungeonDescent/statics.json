@@ -776,7 +776,7 @@
    "changes": [
     "🌡 Cooler and smoother: the 3D sound engine now rests when it's quiet (it ran all game, warming phones and slowing VoiceOver), each 3D sound stops when it ends, and boss fights and the Spire's Auto Mode no longer redraw the whole screen every moment. With VoiceOver on, 3D Mode is sound only.",
     "🧙 Skill upgrades now make healing, SP, shields and buffs stronger too, not only damage, so upgrading skills like Shadow Meld does something. A second class's skills now work exactly as they do for that class.",
-    "🛡 No more one-shots: one enemy hit can take at most 35% of your max health.",
+    "🛡 No more one-shots: one enemy hit can take at most part of your max health, more on harder difficulties: 35% on Wanderer, 40% Ironblood, 45% Condemned, 50% Forsaken, 55% Nightmare and Insane, 60% Impossible. Bosses still hit hard: reset your stats in the Character menu for more defense if one is too much.",
     "⚔️ Weapon growth is gentler: enemies hit only 1% harder for each weapon level past 10, never more than 40%, so defense matters again. They still get 4% more health a level. Bosses hit a little softer too.",
     "🛡 Armor can be upgraded without end, like weapons.",
     "🔊 A Narrator volume in Settings, Audio, for Lewis and the Hunting Grounds narrator.",
@@ -785,8 +785,8 @@
     "👾 Community enemies can regenerate: pick None, Slow or Fast when you make or edit one.",
     "🎛 Control Center and Lock Screen buttons: Play, Daily Reward, Endless Descent and The Void Reaper, one tap from anywhere (also for the Action button).",
     "🏷 Usernames can have spaces between words, like Dark Knight. Change yours in Dungeon Descent Chat.",
-    "💀 Impossible is now truly the hardest: enemies have more than twice the health and hit 2.2 times as hard, and one hit can take up to 60% of your health.",
-    "💀 Impossible has no revives at all now (no Phoenix Feather, Second Wind or Death's Bargain), no potions during a fight, and no merchant on floors 4 to 6.",
+    "💀 Impossible is now truly the hardest: enemies have more than twice the health and hit 2.2 times as hard.",
+    "💀 Impossible has no revives at all now (no Phoenix Feather, Second Wind, Death's Bargain or Boss Retry), no potions during a fight, and no merchant on floors 4 to 6, not even a wandering one.",
     "🗿 The Relic Altar and other choices show their whole text instead of cutting it off.",
     "📖 Help explains what a Prestige star gives, and what Soul Fragments are for."
    ]

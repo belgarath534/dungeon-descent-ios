@@ -188,7 +188,7 @@ WHATS_NEW_12_4_1 = {
     "en-US": """New in 12.4.1, fixes from your messages:
 • Cooler and smoother: no more warm phones or VoiceOver lag in the dungeon. With VoiceOver on, 3D Mode is sound only.
 • Skill upgrades now strengthen healing, SP, shields and buffs too.
-• No more one-shots: one hit takes at most 35% of your health.
+• No more one-shots: one hit takes at most 35% of your health on Wanderer, up to 60% on Impossible.
 • Gentler weapon growth, so defense matters again. Armor upgrades without end.
 • A Narrator volume in Settings.
 • MAX LEVEL shown at the top level, with where to Prestige.
@@ -201,7 +201,7 @@ WHATS_NEW_12_4_1 = {
     "pt-BR": """Novo na 12.4.1, correções a partir das suas mensagens:
 • Mais leve e mais fluido: sem celular quente nem VoiceOver lento na masmorra. Com o VoiceOver ligado, o Modo 3D é só som.
 • Melhorias de habilidade agora fortalecem cura, SP, escudos e bônus também.
-• Sem golpes fatais de uma vez: um golpe tira no máximo 35% da sua vida.
+• Sem golpes fatais de uma vez: um golpe tira no máximo 35% da sua vida no Andarilho, até 60% no Impossível.
 • Crescimento das armas mais suave, para a defesa voltar a importar. Armaduras melhoram sem limite.
 • Volume do Narrador nos Ajustes.
 • NÍVEL MÁXIMO mostrado no nível mais alto, com onde fazer o Prestígio.
