@@ -153,8 +153,8 @@ final class ChatService: ObservableObject {
     @Published private(set) var activitySeen = Date(timeIntervalSince1970: UserDefaults.standard.double(forKey: "chat.activitySeen"))
 
     static let developerUID = "WgqZGmnPKeYIymlMkx0aAg8G2T52"
-    private var db: Firestore { Account.db }
-    private var uid: String?
+    var db: Firestore { Account.db }
+    private(set) var uid: String?
     private var listeners: [ListenerRegistration] = []
 
     var isMod: Bool { isDeveloper || member?.mod == true }

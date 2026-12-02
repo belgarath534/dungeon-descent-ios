@@ -75,10 +75,20 @@ struct ChannelsView: View {
     @State private var editing: ChannelEdit?
     @State private var deleting: Channel?
     @State private var showingOnline = false
+    /// 1.1: your guild from the game.
+    @State private var guild: GuildInfo?
 
     var body: some View {
         NavigationStack {
             List {
+                if let guild {
+                    NavigationLink {
+                        GuildChatView(guild: guild)
+                    } label: {
+                        Label("🛡 " + guild.name, systemImage: "person.3.fill")
+                    }
+                    .accessibilityLabel("Your guild, \(guild.name). The same chat as Guild Chat in the game.")
+                }
                 if chat.banned {
                     Text("You've been banned from chat. You can still read, but not post.").foregroundStyle(.orange)
                 }
@@ -121,8 +131,8 @@ struct ChannelsView: View {
             }
             .navigationTitle("Channels")
             .navigationDestination(for: Room.self) { ConversationView(room: $0) }
-            .task { await chat.refreshUnread() }
-            .refreshable { await chat.refreshUnread(); await chat.refreshOnline() }
+            .task { await chat.refreshUnread(); guild = await chat.loadGuild() }
+            .refreshable { await chat.refreshUnread(); await chat.refreshOnline(); guild = await chat.loadGuild() }
             .toolbar { if chat.isDeveloper { Button("New channel") { editing = .new } } }
             .sheet(item: $editing) { ChannelEditor(editing: $0) }
             .sheet(isPresented: $showingOnline) { OnlineView() }
