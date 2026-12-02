@@ -70,7 +70,18 @@ struct DungeonDescentApp: App {
                     #if canImport(GoogleSignIn)
                     if GIDSignIn.sharedInstance.handle(url) { return }
                     #endif
-                    if url.scheme == "dungeondescent" && url.host == "afk" { router.goTo(.afk) }
+                    guard url.scheme == "dungeondescent" else { return }
+                    // The Live Activity, Shortcuts and (12.4.1) the Control Center controls.
+                    switch url.host {
+                    case "afk": router.goTo(.afk)
+                    case "play": router.goTo(.charlist)
+                    case "voidreaper": router.goTo(VoidReaperLive.shared.awake ? .voidreaper : .menu)
+                        if !VoidReaperLive.shared.awake, let b = VoidReaperLive.shared.banner { Feedback.announce(b, after: 0.6) }
+                    case "daily":
+                        MainMenuView.openDailyOnAppear = true
+                        router.goTo(.menu)
+                    default: break
+                    }
                 }
         }
         // Endless Descent keeps going while the app is paused (AFKBackground).

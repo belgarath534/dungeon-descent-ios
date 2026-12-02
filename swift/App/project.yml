@@ -202,7 +202,8 @@ targets:
   DDLiveActivity:
     type: app-extension
     platform: iOS
-    deploymentTarget: "16.2"
+    # 18.0 like the iPhone app itself (12.0): the Control Center controls need it.
+    deploymentTarget: "18.0"
     sources:
       - path: DDLiveActivity
       - path: Shared
