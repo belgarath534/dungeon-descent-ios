@@ -600,6 +600,8 @@ enum SkillTable {
     ]
 
     static func spec(cls: String, effect: String) -> SkillSpec {
-        specs["\(cls)/\(effect)"] ?? (effect == "smoke-bomb" ? specs["Assassin/smoke-bomb"] : nil) ?? hit(1.0)
+        specs["\(cls)/\(effect)"] ?? (effect == "smoke-bomb" ? specs["Assassin/smoke-bomb"] : nil)
+            // 12.4: a second class's skill (the Character menu) works as it does for its own class.
+            ?? specs["\(Skills.owner(effect, cls: cls))/\(effect)"] ?? hit(1.0)
     }
 }

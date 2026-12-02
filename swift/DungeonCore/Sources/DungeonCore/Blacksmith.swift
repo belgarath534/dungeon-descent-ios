@@ -24,7 +24,9 @@ public enum Blacksmith {
     /// (WeaponGrowth), so it's something to spend a fortune on, not a way to
     /// break the game.
     public static let maxLevel = 10
-    public static func isMaxed(_ slot: Slot, level: Int) -> Bool { slot == .armor && level >= maxLevel }
+    /// 12.4.1: armor upgrades without end too (players asked), at the same
+    /// rising prices as weapons past level 10. Armor doesn't make enemies grow.
+    public static func isMaxed(_ slot: Slot, level: Int) -> Bool { false }
     public static let maxDurability = 100
     /// UPGRADE_COSTS, by the gear's current level.
     static let upgradeCosts = [0, 40, 80, 140, 220, 320, 440, 580, 740, 920, 1150]
@@ -117,9 +119,8 @@ public enum Blacksmith {
 
     public static func hasEnchanter(_ forge: Forge) -> Bool { enchanterIndex(forge.bag) != nil }
 
-    /// upgradeEquipped: an Enchanter charge pays first, otherwise gold. Both
-    /// weapons and armor stop at level 10 (the web version let armor climb
-    /// forever at ever-growing prices).
+    /// upgradeEquipped: an Enchanter charge pays first, otherwise gold.
+    /// Weapons and armor both climb without end, at rising prices.
     public static func upgrade(_ slot: Slot, _ forge: inout Forge, wallet: Wallet, store: GameStore) -> (ok: Bool, message: String) {
         guard var item = slot == .weapon ? forge.weapon : forge.armor else {
             return (false, "Nothing equipped to upgrade. Go to the Inventory tab to equip something first.")

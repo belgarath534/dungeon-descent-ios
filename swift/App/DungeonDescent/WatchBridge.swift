@@ -165,7 +165,7 @@ final class WatchBridge: NSObject, WCSessionDelegate {
                         self.refreshBoss(force: true)
                     }
                 } else {
-                    note = "No strikes left today. A new boss comes at midnight UTC."
+                    note = "No strikes left today. A new boss comes at \(LocalTime.utcHour(0))."
                 }
             } else {
                 note = "That character is gone. Pull to refresh."

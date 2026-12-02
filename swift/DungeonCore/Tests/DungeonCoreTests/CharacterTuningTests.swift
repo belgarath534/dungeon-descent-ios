@@ -115,4 +115,41 @@ final class CharacterTuningTests: XCTestCase {
         let out = Encounters.choose(0, &r, dice: &dice, wallet: Wallet(store: MemoryStore()))
         XCTAssertTrue(out.message.contains("Stoneheart"))
     }
+
+    func testNoHitTakesMoreThanAThirdOfYourHealth() {
+        var r = Run(character: hero())
+        r.maxHp = 1000; r.hp = 1000
+        var boss = Enemy(name: "Queen Verdana", icon: "🌹", hp: 18000, maxHp: 18000, atk: 2000...2400, gold: 1...2)
+        boss.isBoss = true
+        r.inCombat = true
+        r.enemy = boss
+        var dice = SeededDice(seed: 3)
+        for _ in 0..<5 {
+            let before = r.hp
+            r.hp = 1000
+            _ = Combat.takeTurn(&r, .defend, dice: &dice)
+            XCTAssertLessThanOrEqual(1000 - r.hp, 350, "one hit took \(1000 - r.hp)")
+            _ = before
+        }
+    }
+
+    func testSkillUpgradesHelpSkillsThatDontDealDamage() {
+        var r = Run(character: hero("VoidWalker"))
+        r.inCombat = true
+        r.enemy = Enemy(name: "Rat", icon: "🐀", hp: 500, maxHp: 500, atk: 1...1, gold: 1...1)
+        r.unlockedSkills = ["shadow-meld"]
+        r.maxHp = 500; r.hp = 100; r.sp = 50; r.maxSp = 100
+        var dice = SeededDice(seed: 1)
+        _ = Skills.use(&r, "shadow-meld", dice: &dice)
+        let plain = r.hp
+        var u = Run(character: hero("VoidWalker"))
+        u.inCombat = true
+        u.enemy = Enemy(name: "Rat", icon: "🐀", hp: 500, maxHp: 500, atk: 1...1, gold: 1...1)
+        u.unlockedSkills = ["shadow-meld"]
+        u.maxHp = 500; u.hp = 100; u.sp = 50; u.maxSp = 100
+        u.skillLevels[Home.skillKey(cls: "VoidWalker", name: "Shadow Meld")] = 5
+        var dice2 = SeededDice(seed: 1)
+        _ = Skills.use(&u, "shadow-meld", dice: &dice2)
+        XCTAssertGreaterThan(u.hp, plain, "level 5 heals more than level 1")
+    }
 }

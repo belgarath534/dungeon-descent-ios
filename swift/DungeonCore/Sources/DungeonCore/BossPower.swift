@@ -4,7 +4,7 @@ import Foundation
 /// dungeon's boss in a few hits, so its timer and phases never mattered.
 /// When a boss appears it measures you: its HP is at least 15 to 40 of your
 /// average hits (hitsToKill: more for prestige and an upgraded weapon), and
-/// each of its hits takes at least a tenth of your max HP. Bosses already that strong, against weaker characters, are
+/// each of its hits takes at least 7% of your max HP. Bosses already that strong, against weaker characters, are
 /// left as they are. Its phases keep their places on its health bar.
 public enum BossPower {
     /// How many of your average hits a boss takes at least: 15 for everyone,
@@ -16,7 +16,9 @@ public enum BossPower {
         let weapon = Double(max(0, (run.equippedWeapon?.level ?? 1) - WeaponGrowth.freeLevels))
         return min(40, 15 + 1.5 * stars + weapon)
     }
-    public static let hitShare = 0.10
+    /// 12.4.1: 7% (was 10%): difficulty multiplies it again, and on
+    /// Nightmare a boss took a quarter of your health a hit.
+    public static let hitShare = 0.07
 
     /// Your average hit right now.
     static func averageHit(_ run: Run) -> Int {

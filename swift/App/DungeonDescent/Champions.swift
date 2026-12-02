@@ -441,7 +441,7 @@ struct CharacterListView: View {
         }
         if let s = game.savedRun(for: i) {
             dialog = Dialog(title: "Resume Your Run?",
-                            text: "\(ch.name) was on floor \(s.floor) with \(s.hp) HP when you left. Resume exactly where you were?",
+                            text: "\(ch.name) was on floor \(s.floor) with \(s.hp) HP when you left. Resume exactly where you were, or Start Fresh to leave that run and begin a new one?",
                             ok: "▶ Resume Run", cancel: "✦ Start Fresh",
                             onOK: { router.goTo(.dungeon(id, resume: true)) },
                             onCancel: {

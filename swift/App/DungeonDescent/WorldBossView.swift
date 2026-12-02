@@ -32,7 +32,7 @@ struct WorldBossView: View {
             Text(day.boss.intro).font(Theme.crimson(14, italic: true)).foregroundStyle(Theme.textSecondary)
             bossInfo
             if let total, WorldBoss.remaining(totalDamage: total) == 0 {
-                Text("It has fallen. Everyone who struck it collects \(WorldBoss.goldReward) gold and \(WorldBoss.fragmentReward) Soul Fragments. A new boss comes at midnight UTC." as String)
+                Text("It has fallen. Everyone who struck it collects \(WorldBoss.goldReward) gold and \(WorldBoss.fragmentReward) Soul Fragments. A new boss comes at \(LocalTime.utcHour(0)), your time." as String)
                     .font(Theme.crimson(14)).foregroundStyle(Color(hex: 0x44cc88))
             } else if left > 0 {
                 Text("Choose your champion").font(Theme.cinzel(12)).foregroundStyle(Theme.gold).accessibilityAddTraits(.isHeader)

@@ -332,7 +332,7 @@ struct GuildsView: View {
         .accessibilityLabel(Guilds.status(week, totalDamage: total, members: members)
                             + " Your damage this week: \(Guilds.myDamage(week, store: game.store)). \(left) strikes left today.")
         if let total, Guilds.remaining(totalDamage: total, members: members) == 0 {
-            Text("It has fallen. Every member who struck it collects the reward. A new boss comes on Monday (UTC).")
+            Text("It has fallen. Every member who struck it collects the reward. A new boss comes \(LocalTime.weekStart), your time." as String)
                 .font(Theme.crimson(14)).foregroundStyle(Color(hex: 0x44cc88))
         } else if left > 0 {
             Text("Choose your champion").font(Theme.cinzel(12)).foregroundStyle(Theme.gold).accessibilityAddTraits(.isHeader)

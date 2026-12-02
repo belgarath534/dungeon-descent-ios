@@ -2020,9 +2020,13 @@ final class BlacksmithTests: XCTestCase {
         let s2 = MemoryStore(["dd_global_gold": "100000"])
         let w = Wallet(store: s2)
         var f = forge(gold: 100000)
-        for _ in 0..<12 { _ = Blacksmith.upgrade(.armor, &f, wallet: w, store: s2) }
+        for _ in 0..<9 { _ = Blacksmith.upgrade(.armor, &f, wallet: w, store: s2) }
         XCTAssertEqual(f.armor?.level, 10)
         XCTAssertEqual(f.armor?.armorDefense, 3 + 14)
+        // 12.4.1: armor goes past 10 too, at the rising prices.
+        w.addGold(1_000_000); f.gold = w.gold
+        XCTAssertTrue(Blacksmith.upgrade(.armor, &f, wallet: w, store: s2).ok)
+        XCTAssertEqual(f.armor?.level, 11)
     }
 
     func testEnchanterPaysFirst() {
@@ -6137,9 +6141,7 @@ final class WeaponGrowthTests: XCTestCase {
         armor.level = 10
         var forge = Forge(weapon: sword, armor: armor, bag: [Item(name: "Enchanter", icon: "🪄", type: "enchanter", desc: "")], gold: wallet.gold, prof: nil)
         forge.bag[0].extra["charges"] = JSONValue.number(3)
-        // Armor still stops at 10; weapons go on. An Enchanter charge pays first,
-        // at any level (it runs out), then gold.
-        XCTAssertFalse(Blacksmith.upgrade(.armor, &forge, wallet: wallet, store: store).ok)
+        // An Enchanter charge pays first, at any level (it runs out), then gold.
         let goldBefore = forge.gold
         XCTAssertTrue(Blacksmith.upgrade(.weapon, &forge, wallet: wallet, store: store).ok)
         XCTAssertEqual(forge.weapon?.level, 11)
@@ -6158,7 +6160,10 @@ final class WeaponGrowthTests: XCTestCase {
         r.equippedWeapon?.level = 20
         let g = WeaponGrowth.scaled(e, for: r)
         XCTAssertEqual(g.maxHp, 140)
-        XCTAssertEqual(g.atk, 13...26)
+        XCTAssertEqual(g.atk, 11...22, "1% harder a level past 10 (12.4.1)")
+        r.equippedWeapon?.level = 90
+        XCTAssertEqual(WeaponGrowth.scaled(e, for: r).atk, 14...28, "never more than 40% harder")
+        r.equippedWeapon?.level = 20
         XCTAssertEqual(WeaponGrowth.scaled(g, for: r).maxHp, 140)
         Combat.begin(&r, against: e)
         XCTAssertEqual(r.enemy?.hp, 140)
@@ -6216,7 +6221,7 @@ final class BossPowerTests: XCTestCase {
         let b = BossPower.scaled(boss, for: r)
         XCTAssertGreaterThanOrEqual(b.maxHp, 300 * 30)
         XCTAssertEqual(Double(b.phase1Hp) / Double(b.maxHp), 0.66, accuracy: 0.01)
-        XCTAssertGreaterThanOrEqual(b.atk.lowerBound, 80)
+        XCTAssertGreaterThanOrEqual(b.atk.lowerBound, 56, "7% of max HP, less a fifth")
         XCTAssertEqual(BossPower.scaled(b, for: r).maxHp, b.maxHp)
         // Normal enemies are never touched.
         XCTAssertEqual(BossPower.scaled(Enemy(name: "Rat", icon: "🐀", hp: 10, maxHp: 10, atk: 1...2, gold: 1...1), for: r).maxHp, 10)

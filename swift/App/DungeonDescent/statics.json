@@ -425,6 +425,14 @@
      {
       "title": "⭐ Prestige — when can I prestige?",
       "body": "A character can prestige once they reach their level cap, and the cap depends on the run mode you picked at creation, not on class or race. Classic characters (level resets every run) can prestige at level 10. Legacy characters (level carries between runs, up to 50) prestige at level 25. Prestiging starts the character over at level 1 with a permanent star, up to 10 stars. Each star is +5% health, +5% attack and +10% gold in every run, and pays 1,000 gold per star and a Mystery Coin. Find the Prestige button on the character's card."
+     },
+     {
+      "title": "⭐ Prestige — what does a star give?",
+      "body": "Each star gives your character plus 5% max HP, plus 5% attack and plus 10% gold in every run, up to 10 stars (plus 50% HP and attack, double gold). The percent works on whatever your stats are at that moment, so a star is worth the same whether you prestige at the earliest level or wait until level 50: it grows with you. SP isn't changed by stars. Prestiging puts the character back at level 1, pays 1,000 gold for each star and a Mystery Coin. The Prestige button is on the character's card in Your Champions. Level 50 is the highest level: past it your XP has nowhere to go, so that's the time to prestige. Not happy with how you spent your level points? The Character menu, in More, can put them back."
+     },
+     {
+      "title": "👻 Soul Fragments and Spirits",
+      "body": "Soul Fragments drop from 40% of the enemies you defeat, and come from the World Boss, Guild Bosses, daily rewards, the Battle Pass and the Advent Calendar. 25 Soul Fragments build a spirit of your own in the Spirit Builder (in your Home, under Spirits): you pick its name, its icon and one of twenty abilities, and every character can choose it."
      }
     ]
    },

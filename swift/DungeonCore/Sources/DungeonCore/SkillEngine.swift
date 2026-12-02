@@ -8,6 +8,12 @@ public enum Skills {
         GameContent.shared.classSkills[cls] ?? []
     }
 
+    /// The class a skill belongs to: the character's own, or its second class's.
+    public static func owner(_ effect: String, cls: String) -> String {
+        if all(for: cls).contains(where: { $0.effect == effect }) { return cls }
+        return GameContent.shared.classSkills.first { $0.value.contains { $0.effect == effect } }?.key ?? cls
+    }
+
     public static func skill(_ effect: String, cls: String) -> Skill? {
         // Street Rat's Smoke Bomb works for any class.
         all(for: cls).first { $0.effect == effect }
@@ -116,6 +122,18 @@ public enum Skills {
             return r
         }
         var spec = SkillTable.spec(cls: run.cls, effect: effect)
+        // Home skill upgrades: +10% a level above 1 for what the skill does
+        // besides damage too (healing, SP, shields, buffs). Only damage grew
+        // before, so upgrading Shadow Meld or a heal changed nothing.
+        let upgrade = run.skillLevels[Home.skillKey(cls: Skills.owner(effect, cls: run.cls), name: skill.name)] ?? 1
+        if upgrade > 1 {
+            let m = 1 + 0.10 * Double(upgrade - 1)
+            func up(_ v: Int) -> Int { v > 0 ? Int((Double(v) * m).rounded(.up)) : v }
+            spec.heal = up(spec.heal); spec.sp = up(spec.sp); spec.shield = up(spec.shield)
+            spec.buffAtk = up(spec.buffAtk); spec.buffDef = up(spec.buffDef)
+            spec.fightAtk = up(spec.fightAtk); spec.fightDef = up(spec.fightDef)
+            spec.healMaxShare *= m
+        }
         if spec.oncePerRun && run.usedOncePerRun.contains(effect) {
             r.acted = false
             r.announcement = "\(skill.name) can only be used once per run."
@@ -208,7 +226,7 @@ public enum Skills {
             dmg = Combat.scaleDamage(run, dmg, skill: true)
             // Home skill upgrades: +10% damage per level above 1 (the web
             // version saved the level and never read it).
-            if let lvl = run.skillLevels[Home.skillKey(cls: run.cls, name: skill.name)], lvl > 1, dmg > 0 {
+            if upgrade > 1, dmg > 0 { let lvl = upgrade
                 dmg = jsRound(Double(dmg) * (1 + 0.10 * Double(lvl - 1)))
             }
             // 12.4: the skill's damage type, and the enemy's weakness to it.

@@ -25,6 +25,7 @@ struct EventsView: View {
     }
 
     private func dates(_ e: Events.ListEntry) -> String {
+        if e.id == "eclipse" { return "Active: one evening a month, \(LocalTime.utcHour(18)) to \(LocalTime.utcHour(22)), your time" }
         guard e.id == "easter" else { return e.dates }
         let year = Calendar(identifier: .gregorian).component(.year, from: Date())
         let c = Events.easter(year)
