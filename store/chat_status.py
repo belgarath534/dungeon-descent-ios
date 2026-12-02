@@ -4,7 +4,7 @@ import os, sys, time
 import jwt, requests
 
 API = "https://api.appstoreconnect.apple.com/v1"
-BUNDLE = "com.dungeon.descent.chat"
+BUNDLE = os.environ.get("BUNDLE", "com.dungeon.descent.chat")
 key = open(os.path.expanduser(os.environ["APP_STORE_CONNECT_PRIVATE_KEY"][6:])).read()
 now = int(time.time())
 tok = jwt.encode({"iss": os.environ["APP_STORE_CONNECT_ISSUER_ID"], "iat": now, "exp": now + 1000, "aud": "appstoreconnect-v1"},
@@ -22,7 +22,9 @@ def get(path, **params):
 apps = get("/apps", **{"filter[bundleId]": BUNDLE})["data"]
 app = next(a for a in apps if a["attributes"]["bundleId"] == BUNDLE)
 print("App:", app["attributes"]["name"], app["id"])
-for v in get(f"/apps/{app['id']}/appStoreVersions")["data"]:
+vs = get(f"/apps/{app['id']}/appStoreVersions", limit=40)["data"]
+vs.sort(key=lambda v: v["attributes"].get("createdDate") or "", reverse=True)
+for v in vs[:9]:
     a = v["attributes"]
     print(f"Version {a.get('platform')} {a.get('versionString')}: appStoreState={a.get('appStoreState')} "
           f"appVersionState={a.get('appVersionState')} releaseType={a.get('releaseType')} "

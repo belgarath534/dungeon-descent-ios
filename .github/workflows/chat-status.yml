@@ -35,6 +35,7 @@ jobs:
         run: |
           pip install --quiet pyjwt cryptography requests
           APP_STORE_CONNECT_PRIVATE_KEY="@file:$ASC_KEY_PATH" APP_STORE_CONNECT_ISSUER_ID="$ASC_ISSUER_ID" APP_STORE_CONNECT_KEY_IDENTIFIER="$GOOD_KEY_ID" python3 store/chat_status.py
+          BUNDLE=com.dungeon.descent APP_STORE_CONNECT_PRIVATE_KEY="@file:$ASC_KEY_PATH" APP_STORE_CONNECT_ISSUER_ID="$ASC_ISSUER_ID" APP_STORE_CONNECT_KEY_IDENTIFIER="$GOOD_KEY_ID" python3 store/chat_status.py || true
       - name: Remove keys
         if: always()
         run: rm -rf "$HOME/.asc"
