@@ -17,8 +17,19 @@ struct SettingsView: View {
                             .accessibilityHint("You can copy it. Support may ask for it.")
                     }
                 }
+                Section("Username") {
+                    NavigationLink("Change username") { ChangeUsernameView() }
+                }
                 Section("Notifications") {
                     NavigationLink("Channels, private messages and sounds") { NotificationSetupView() }
+                }
+                Section {
+                    Picker("New message sound", selection: Binding(get: { MessageSound.current },
+                                                                  set: { MessageSound.current = $0; MessageSound.play($0) })) {
+                        ForEach(MessageSound.choices, id: \.id) { Text($0.name).tag($0.id) }
+                    }
+                } header: { Text("Sounds") } footer: {
+                    Text("Plays while you're in the app when someone messages the conversation you're reading, or sends you a private or group message. Choosing one plays it.")
                 }
                 Section("Privacy") {
                     Toggle("Accept private messages", isOn: Binding(get: { chat.member?.dmOff != true },
@@ -229,5 +240,44 @@ struct RolesView: View {
                 found = await chat.findMember(username: m.username)
             }
         }))
+    }
+}
+
+
+/// Changing your username: here and in the game, once every 7 days.
+struct ChangeUsernameView: View {
+    @EnvironmentObject var chat: ChatService
+    @Environment(\.dismiss) private var dismiss
+    @State private var name = ""
+    @State private var status = ""
+    @State private var saving = false
+
+    var body: some View {
+        Form {
+            Section {
+                TextField("New username", text: $name)
+                    .textInputAutocapitalization(.never).autocorrectionDisabled()
+                    .accessibilityLabel("New username")
+                Button(saving ? "Saving…" : "Save") {
+                    saving = true
+                    Task {
+                        let problem = await chat.changeUsername(to: name)
+                        saving = false
+                        status = problem ?? "Done. You're now \(name.trimmingCharacters(in: .whitespaces)), here and in the game."
+                        Speech.say(status)
+                        if problem == nil { dismiss() }
+                    }
+                }
+                .disabled(saving || name.trimmingCharacters(in: .whitespaces).isEmpty || chat.daysUntilRename > 0)
+            } header: {
+                Text("Now: \(chat.member?.username ?? "")")
+            } footer: {
+                Text(chat.daysUntilRename > 0
+                     ? "You can change it again in \(chat.daysUntilRename) \(chat.daysUntilRename == 1 ? "day" : "days")."
+                     : "3 to 20 letters, numbers or underscores, with spaces between words if you like (\"Dark Knight\"). It changes your name in the game too, and you can change it once every 7 days. Your old messages keep the old name.")
+            }
+            if !status.isEmpty { Section { Text(status) } }
+        }
+        .navigationTitle("Change username")
     }
 }

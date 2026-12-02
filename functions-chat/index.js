@@ -123,9 +123,18 @@ http('chatPush', async (req, res) => {
       : (await db.collectionGroup('private').get()).docs.filter((d) => d.id === 'push');
     // @mentions: those players hear about it even if they don't follow the room.
     const mentioned = new Set();
-    for (const [, name] of text.matchAll(/@([A-Za-z0-9_]{3,20})\b/g)) {
-      const n = await db.doc('usernames/' + name.toLowerCase()).get();
-      if (n.exists && n.get('uid') !== uid) mentioned.add(n.get('uid'));
+    // Usernames can have spaces ("@Dark Knight"): try the word after @, then
+    // it with the next words (up to four), and keep every one that's a name.
+    let lookups = 0;
+    for (const m of text.matchAll(/@([A-Za-z0-9_]+(?: [A-Za-z0-9_]+){0,3})/g)) {
+      const words = m[1].split(' ');
+      for (let i = 1; i <= words.length && lookups < 20; i++) {
+        const name = words.slice(0, i).join(' ');
+        if (name.length < 3 || name.length > 20) continue;
+        lookups++;
+        const n = await db.doc('usernames/' + name.toLowerCase()).get();
+        if (n.exists && n.get('uid') !== uid) mentioned.add(n.get('uid'));
+      }
     }
     // A reply: the person replied to hears about it too.
     let replyUid = null;

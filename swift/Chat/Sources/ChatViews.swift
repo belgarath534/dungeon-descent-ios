@@ -291,8 +291,11 @@ struct ConversationView: View {
             }
         }
         .navigationDestination(item: $dmRoom) { ConversationView(room: $0) }
-        .onAppear { startListening(); chat.markRead(room) }
-        .onDisappear { listener?.remove(); listener = nil; chat.markRead(room) }
+        .onAppear { startListening(); chat.markRead(room); chat.openPath = room.path }
+        .onDisappear {
+            listener?.remove(); listener = nil; chat.markRead(room)
+            if chat.openPath == room.path { chat.openPath = nil }
+        }
         .alert("Report this message", isPresented: Binding(get: { reporting != nil }, set: { if !$0 { reporting = nil } })) {
             TextField("What's wrong? (optional)", text: $reason)
             Button("Send report") {
@@ -327,6 +330,7 @@ struct ConversationView: View {
             messages = list
             chat.markRead(room)
             if !first {
+                if new.contains(where: { $0.uid != myUID && chat.blocked[$0.uid] == nil }) { MessageSound.play() }
                 for m in new where m.uid != myUID && chat.blocked[m.uid] == nil {
                     let mentioned = chat.member.map { m.mentions($0.username) } ?? false
                     if mentioned { Speech.say("\(m.username) mentioned you: \(m.text)") }

@@ -100,6 +100,8 @@ struct Member: Equatable {
     var favClass = ""
     /// The rules allow a message every 2 seconds, counted from this.
     var lastPostAt: Date? = nil
+    /// When the username last changed (at most once every 7 days).
+    var usernameChangedAt: Date? = nil
 }
 
 /// A place to talk: a channel, a private conversation or a group chat.
@@ -193,7 +195,7 @@ final class ChatService: ObservableObject {
                 return Room(kind: .dm, id: d.documentID, title: names[other] ?? "Player", path: "chat_dms/\(d.documentID)",
                             members: names, lastAt: (d["lastAt"] as? Timestamp)?.dateValue())
             }.sorted { ($0.lastAt ?? .distantPast) > ($1.lastAt ?? .distantPast) }
-            Task { @MainActor in self?.dms = rooms }
+            Task { @MainActor in self?.dms = rooms; self?.soundForNewRooms(rooms) }
         })
         listeners.append(db.collection("chat_groups").whereField(FieldPath(["members", uid]), isGreaterThan: "").addSnapshotListener { [weak self] snap, _ in
             let rooms = (snap?.documents ?? []).map { d in
@@ -201,7 +203,7 @@ final class ChatService: ObservableObject {
                      members: d["members"] as? [String: String] ?? [:], owner: d["owner"] as? String,
                      lastAt: (d["lastAt"] as? Timestamp)?.dateValue())
             }.sorted { ($0.lastAt ?? .distantPast) > ($1.lastAt ?? .distantPast) }
-            Task { @MainActor in self?.groups = rooms }
+            Task { @MainActor in self?.groups = rooms; self?.soundForNewRooms(rooms) }
         })
         listeners.append(db.collection("chat_members").document(uid).collection("blocks").addSnapshotListener { [weak self] snap, _ in
             let map = Dictionary((snap?.documents ?? []).map { ($0.documentID, $0["name"] as? String ?? "Player") }, uniquingKeysWith: { a, _ in a })
@@ -284,6 +286,26 @@ final class ChatService: ObservableObject {
     }
 
     /// Read new messages aloud while you're in a conversation.
+    /// The conversation on screen (its own listener plays the sound there).
+    var openPath: String?
+    /// Last message time seen per private conversation and group, for the sound.
+    private var seenLastAt: [String: Date] = [:]
+
+    /// A private conversation or group you aren't looking at got a new
+    /// message from someone else: the message sound.
+    private func soundForNewRooms(_ rooms: [Room]) {
+        var ring = false
+        for r in rooms {
+            guard let at = r.lastAt else { continue }
+            if let before = seenLastAt[r.path], at > before, r.path != openPath,
+               Date().timeIntervalSince(lastSent) > 5, !r.members.keys.contains(where: { blocked[$0] != nil }) {
+                ring = true
+            }
+            seenLastAt[r.path] = at
+        }
+        if ring { MessageSound.play() }
+    }
+
     @Published var readAloud = UserDefaults.standard.object(forKey: "chat.readAloud") as? Bool ?? true {
         didSet { UserDefaults.standard.set(readAloud, forKey: "chat.readAloud") }
     }
@@ -482,18 +504,24 @@ final class ChatService: ObservableObject {
                       tester: d["tester"] as? Bool ?? false, trusted: d["trusted"] as? Bool ?? false,
                       dmOff: d["dmOff"] as? Bool ?? false,
                       bio: d["bio"] as? String ?? "", favClass: d["favClass"] as? String ?? "",
-                      lastPostAt: (d["lastPostAt"] as? Timestamp)?.dateValue())
+                      lastPostAt: (d["lastPostAt"] as? Timestamp)?.dateValue(),
+                      usernameChangedAt: (d["usernameChangedAt"] as? Timestamp)?.dateValue())
     }
 
     // MARK: Joining
 
-    /// The username rules, the same as the game's (3 to 20 letters, numbers or underscores).
+    /// The username rules, the same as the game's: 3 to 20 letters, numbers
+    /// or underscores, with single spaces between words ("Dark Knight").
     nonisolated static func usernameProblem(_ n: String) -> String? {
         if n.count < 3 { return "A username needs at least 3 characters." }
         if n.count > 20 { return "A username can have at most 20 characters." }
-        if !n.allSatisfy({ $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "_") }) {
-            return "A username can only have letters, numbers and underscores."
+        if !n.allSatisfy({ $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "_" || $0 == " ") }) {
+            return "A username can only have letters, numbers, underscores and spaces."
         }
+        if n.hasPrefix(" ") || n.hasSuffix(" ") || n.contains("  ") {
+            return "Use one space between words, and none at the start or end."
+        }
+        if hasBadWord(n) { return "That name can't be used." }
         let low = n.lowercased()
         if ["admin", "moderator", "developer", "dungeondescent", "official", "staff", "support"].contains(where: low.contains)
             || ["dev", "mod", "leonardo"].contains(low) {
@@ -523,6 +551,42 @@ final class ChatService: ObservableObject {
             return nil
         } catch {
             return "Couldn't save that username. Check your connection and try again."
+        }
+    }
+
+    /// Days until you may change your username again (0: now).
+    var daysUntilRename: Int {
+        guard !isDeveloper, let at = member?.usernameChangedAt else { return 0 }
+        return max(0, Int((at.addingTimeInterval(7 * 86_400).timeIntervalSinceNow / 86_400).rounded(.up)))
+    }
+
+    /// Changes your username, here and in the game (one name for both). At
+    /// most once every 7 days; the old name is freed for others.
+    func changeUsername(to raw: String) async -> String? {
+        guard let uid, let me = member else { return "You're not signed in." }
+        let name = raw.trimmingCharacters(in: .whitespaces)
+        if name == me.username { return "That's already your username." }
+        if let p = Self.usernameProblem(name), !(isDeveloper && name.lowercased() == "leonardo") { return p }
+        let wait = daysUntilRename
+        if wait > 0 { return "You can change your username again in \(wait) \(wait == 1 ? "day" : "days")." }
+        let newRef = db.collection("usernames").document(name.lowercased())
+        if let snap = try? await newRef.getDocument(), snap.exists, let owner = snap["uid"] as? String, owner != uid {
+            return "Someone already has that username. Try another."
+        }
+        let batch = db.batch()
+        batch.setData(["uid": uid, "username": name], forDocument: newRef)
+        if me.username.lowercased() != name.lowercased() {
+            batch.deleteDocument(db.collection("usernames").document(me.username.lowercased()))
+        }
+        batch.updateData(["username": name, "usernameChangedAt": FieldValue.serverTimestamp()],
+                         forDocument: db.collection("chat_members").document(uid))
+        do {
+            try await batch.commit()
+            try? await db.collection("users").document(uid).setData(["username": name], merge: true)
+            gameUsername = name
+            return nil
+        } catch {
+            return "Couldn't change your username. Check your connection and try again."
         }
     }
 
@@ -566,7 +630,8 @@ final class ChatService: ObservableObject {
         guard let uid, let me = member else { return "You're not signed in." }
         let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if text.isEmpty { return "Type a message first." }
-        if text.count > 1000 { return "That's too long. Messages can have up to 1000 characters." }
+        let most = isDeveloper ? 20_000 : 1000
+        if text.count > most { return "That's too long. Messages can have up to \(most.formatted()) characters." }
         if Self.hasBadWord(text) { return "That message has a word that isn't allowed here. Change it and try again." }
         if banned { return "You've been banned from chat, so you can't send messages." }
         // At most a message every 2 seconds, counted from your last post (or

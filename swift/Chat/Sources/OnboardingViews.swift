@@ -55,7 +55,7 @@ struct UsernameView: View {
                     if let game = chat.gameUsername {
                         Text("Your username in Dungeon Descent is \(game). Use it here too, so friends know it's you.")
                     } else {
-                        Text("Pick a username. It's how other players see you, here and in the game. 3 to 20 letters, numbers or underscores.")
+                        Text("Pick a username. It's how other players see you, here and in the game. 3 to 20 letters, numbers or underscores, with spaces between words if you like.")
                     }
                 }
                 Section {
