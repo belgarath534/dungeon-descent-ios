@@ -1,0 +1,6 @@
+New in 1.1:
+• Voice messages: tap the microphone, talk for up to 60 seconds, then tap Send voice. Play them right from the message.
+• Your guild from the game is at the top of Channels: the same chat as Guild Chat in the game.
+• Void Reaper and co-op room posts open the game: fight the Reaper or join the room in one tap.
+• A sound for new messages while you're in the app. Pick Pop, Chime, Sparkle, Knock, Marimba or Bell in Settings, or turn it off.
+• Change your username in Settings, once every 7 days, and use spaces like "Dark Knight".

@@ -1,0 +1,44 @@
+# Sends a DD Chat update (VERSION below) to App Review: makes the version with
+# its What's New (store/chat_new_version.py), picks the newest TestFlight
+# build of it and submits (store/submit_version.py). Push to chat-update.
+name: Chat app update
+
+on:
+  push:
+    branches: [chat-update]
+  workflow_dispatch:
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      CLEAN_CERTS_TOKEN: ${{ secrets.CERTS_REPO_TOKEN }}
+      VERSION: "1.1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get key files from ios-certificates
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with: { repository: belgarath534/ios-certificates, token: '${{ env.CLEAN_CERTS_TOKEN }}', path: .certs-repo }
+      - name: Collect Apple API keys
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          mkdir -p "$HOME/.asc/candidates"
+          [ -d .certs-repo ] && find .certs-repo -name '*.p8' -not -path '*/.git/*' -exec cp {} "$HOME/.asc/candidates/" \;
+          if [ -n "$ASC_KEY_P8" ] && [ -n "$ASC_KEY_ID" ]; then printf '%s\n' "$ASC_KEY_P8" > "$HOME/.asc/candidates/secret_$(printf '%s' "$ASC_KEY_ID" | tr -d '[:space:]').p8"; fi
+          rm -rf .certs-repo
+      - name: Find the key Apple accepts
+        run: ruby scripts/check_asc_key.rb
+      - name: Make the version and submit it
+        run: |
+          pip install --quiet pyjwt cryptography requests
+          export APP_STORE_CONNECT_PRIVATE_KEY="@file:$ASC_KEY_PATH" APP_STORE_CONNECT_ISSUER_ID="$ASC_ISSUER_ID" APP_STORE_CONNECT_KEY_IDENTIFIER="$GOOD_KEY_ID"
+          python3 store/chat_new_version.py
+          BUNDLE=com.dungeon.descent.chat PLATFORM=IOS SUBMIT=yes python3 store/submit_version.py
+      - name: Remove keys
+        if: always()
+        run: rm -rf "$HOME/.asc"
