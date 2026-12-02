@@ -136237,6 +136237,28 @@
         }
       }
     },
+    "🗼 The Spire: Ascension, the Unbound and the Spire Beyond": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🗼 A Torre: Ascensão, o Desacorrentado e a Torre Além"
+          }
+        }
+      }
+    },
+    "Once you beat the Time Eater at the top of the Spire, three things open. Ascend: climb again from floor 1 at Ascension 1, then 2, and so on. Every Ascension makes the Spire's enemies 25% stronger and its gold 20% richer. At the top of any Ascension waits the Time Eater, Unbound: far more health, it rewinds time to take back health every fourth turn, and under half health it strikes twice. Beat it to become a Timebreaker. The Spire Beyond: an automatic climb past floor 1800, on the Endless Descent screen, with the Live Activity, the Lock Screen and the Apple Watch. Its enemies are the Spire's strongest, and every 25 floors an echo of one of the Spire's bosses waits. It keeps its own best floor.": {
+      "extractionState": "manual",
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando você vence o Devorador do Tempo no topo da Torre, três coisas se abrem. Ascender: suba de novo do andar 1 na Ascensão 1, depois 2, e assim por diante. Cada Ascensão deixa os inimigos da Torre 25% mais fortes e o ouro 20% mais rico. No topo de qualquer Ascensão espera o Devorador do Tempo, Desacorrentado: muito mais vida, ele volta o tempo para recuperar vida a cada quarto turno, e abaixo da metade da vida ataca duas vezes. Vença-o para se tornar um Quebra-Tempo. A Torre Além: uma subida automática além do andar 1800, na tela da Descida Sem Fim, com a Atividade ao Vivo, a Tela Bloqueada e o Apple Watch. Seus inimigos são os mais fortes da Torre, e a cada 25 andares espera um eco de um dos chefes da Torre. Ela guarda o seu próprio melhor andar."
+          }
+        }
+      }
+    },
     "🔥 Damage Types and Weaknesses": {
       "extractionState": "manual",
       "localizations": {

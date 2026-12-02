@@ -122,7 +122,7 @@ extension AFKRun {
 
     /// Rubies: 3% an enemy, and every boss gives one, more the deeper it is.
     mutating func rubyDrop(boss: Bool, dice: inout some Dice, _ s: inout Step) {
-        let n = boss ? 1 + floor / 100 : (dice.chance(0.03) ? 1 : 0)
+        let n = boss ? 1 + depth / 100 : (dice.chance(0.03) ? 1 : 0)
         guard n > 0 else { return }
         rubiesFound = (rubiesFound ?? 0) + n
         s.rubies += n
@@ -135,9 +135,9 @@ extension AFKRun {
     mutating func milestoneChest(_ s: inout Step) {
         guard floor > 1, floor % 50 == 0, (chestFloor ?? 0) < floor else { return }
         chestFloor = floor
-        let diamonds = 2 + floor / 50
-        let rubies = 1 + floor / 100
-        let pts = 100 + floor
+        let diamonds = 2 + depth / 50
+        let rubies = 1 + depth / 100
+        let pts = 100 + depth
         points += pts
         diamondsFound = (diamondsFound ?? 0) + diamonds
         rubiesFound = (rubiesFound ?? 0) + rubies
@@ -187,5 +187,37 @@ extension AFKRun {
         if let b = bestFind, b != t.best { parts.append("Best find: \(b).") }
         parts.append("HP \(hp) of \(maxHp).")
         return parts.joined(separator: " ")
+    }
+
+    // MARK: The Spire Beyond (12.4.1)
+
+    /// How deep the run is, for its difficulty and rewards: the floor in
+    /// Endless Descent; in the Spire Beyond, floors past the summit plus 40
+    /// (it starts as hard as Endless floor 40, then harder still).
+    public var depth: Int { beyond == true ? floor - Spire.top + 40 : floor }
+
+    /// The Spire Beyond's enemies hit and last half again as much.
+    static let beyondMult = 1.5
+
+    /// The Spire's highest enemies, past the summit.
+    static let beyondFoes: [Foe] = (Spire.tiers[3] + Spire.tiers[4]).map {
+        Foe(name: "Beyond " + $0.name, icon: $0.icon, hp: $0.hp / 3, atk: max(1, $0.atk.lowerBound / 3)...max(1, $0.atk.upperBound / 3), special: nil)
+    }
+
+    /// Every 25th floor Beyond: an echo of one of the Spire's bosses, stronger each time.
+    static func beyondBoss(_ depth: Int) -> Boss {
+        let b = Spire.bosses[(depth / 25) % Spire.bosses.count]
+        return Boss(name: "Echo of " + b.name.replacingOccurrences(of: "The ", with: "the "), icon: b.icon,
+                    hpMult: 2.5 + Double(depth) / 200, atkMult: 1.7 + Double(depth) / 400, pts: 150,
+                    color: 0xffcc66, msg: "Something from the Spire below followed you up.")
+    }
+
+    /// The best floor reached in the Spire Beyond ("dd_spire_beyond").
+    public static func beyondBest(_ store: GameStore) -> Int {
+        Int(store.getItem("dd_spire_beyond") ?? "") ?? Spire.top
+    }
+
+    public static func saveBeyondBest(_ floor: Int, _ store: GameStore) {
+        store.setItem("dd_spire_beyond", String(max(beyondBest(store), floor)))
     }
 }

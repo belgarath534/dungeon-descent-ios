@@ -50,6 +50,10 @@ private struct AFKScreens: View {
                 model.resume()
             } else if model.phase == .setup {
                 announceSetup()
+                if AFKModel.beyondNext {
+                    AFKModel.beyondNext = false
+                    Feedback.announce("Choose a champion, then Climb the Spire Beyond.", after: 1.2)
+                }
             }
         }
         .onDisappear { model.stopTimer() }
@@ -139,6 +143,14 @@ private struct AFKScreens: View {
                 Button { model.begin() } label: { Text("⬇ Begin Endless Descent").frame(maxWidth: .infinity) }
                     .buttonStyle(MenuButtonStyle(primary: true))
                     .accessibilityLabel("Begin Endless Descent AFK mode")
+                // 12.4.1: the same engine, past the top of the Spire.
+                if Spire.beyondUnlocked(game.store) {
+                    Button { model.begin(beyond: true) } label: {
+                        Text("🗼 Climb the Spire Beyond (best: floor \(AFKRun.beyondBest(game.store)))" as String).frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(MenuButtonStyle(color: Color(hex: 0xffcc66)))
+                    .accessibilityLabel("Climb the Spire Beyond, an automatic climb past floor 1800. Your best is floor \(AFKRun.beyondBest(game.store)).")
+                }
             }
             Button {
                 Sound.sfx("sfx-select")
@@ -161,7 +173,7 @@ private struct AFKScreens: View {
         let need = r?.xpNeeded
         return VStack(alignment: .leading, spacing: 10) {
             VStack(spacing: 4) {
-                label("ENDLESS DESCENT", size: 8.8, tracking: 3.5)
+                label(r?.beyond == true ? "THE SPIRE BEYOND" : "ENDLESS DESCENT", size: 8.8, tracking: 3.5)
                 Text("\(r?.floor ?? 1)" as String).font(Theme.decorative(32)).foregroundStyle(Self.violet)
                 label("FLOOR", size: 10.4, tracking: 2)
             }

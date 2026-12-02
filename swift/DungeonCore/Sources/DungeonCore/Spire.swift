@@ -30,6 +30,10 @@ public struct SpireRun: Codable, Sendable {
     public var cleared = false
     public var won = false
     public var dead = false
+    /// 12.4.1: the climb's Ascension (0 for the first climb) and the Time
+    /// Eater, Unbound's turn count (it rewinds every fourth). Optional for old saves.
+    public var ascension: Int? = nil
+    var bossTurns: Int? = nil
 }
 
 public enum Spire {
@@ -149,6 +153,8 @@ public enum Spire {
                          charName: ch.name, cls: ch.cls)
         r.level = max(1, level)
         r.xp = max(0, num(ch, "persistXp"))
+        let asc = ascension(store)
+        r.ascension = asc > 0 ? asc : nil
         return r
     }
 
@@ -174,10 +180,19 @@ public enum Spire {
     public static func enter(_ run: inout SpireRun, store: GameStore, wallet: Wallet, dice: inout some Dice) -> [String] {
         run.cleared = false
         if isRest(run.floor) { return rest(&run, store: store, wallet: wallet, dice: &dice) }
-        let m = 1 + log(1 + Double(run.floor - 1) * 0.05)
+        // Each Ascension: 25% stronger (12.4.1).
+        let m = (1 + log(1 + Double(run.floor - 1) * 0.05)) * ascensionMult(run)
         func scaled(_ r: ClosedRange<Int>) -> ClosedRange<Int> {
             let lo = jsRound(Double(r.lowerBound) * m), hi = jsRound(Double(r.upperBound) * m)
             return lo...max(lo, hi)
+        }
+        if run.floor == top, (run.ascension ?? 0) > 0 {
+            // The Time Eater's revenge.
+            run.bossTurns = 0
+            let hp = jsRound(3000 * m * (1.5 + 0.5 * Double(run.ascension ?? 1)))
+            run.enemy = SpireRun.Foe(name: unbound, icon: "⌛", hp: hp, maxHp: hp, atk: scaled(55...78), isBoss: true)
+            return ["⚡ THE SUMMIT — ⌛ \(unbound)", "It remembers you. It has been rewinding this moment since you left.",
+                    "Boss HP: \(hp) | Your HP: \(run.hp)/\(run.maxHp)"]
         }
         if let b = bosses.first(where: { $0.floor == run.floor }) {
             let hp = jsRound(Double(b.hp) * m)
@@ -197,7 +212,7 @@ public enum Spire {
         let heal = jsRound(Double(run.maxHp) * pct)
         run.hp = min(run.maxHp, run.hp + heal)
         run.potions = min(run.potions + 1, 10)
-        let g = 20 + run.floor
+        let g = jsRound(Double(20 + run.floor) * goldMult(run))
         run.gold += g
         wallet.addGold(g)
         var lines = ["🕯 REST FLOOR \(run.floor)", "You find a moment of stillness in the Spire.",
@@ -263,10 +278,26 @@ public enum Spire {
         }
         run.enemy = e
         if e.hp <= 0 { return lines + defeated(&run, store: store, wallet: wallet, dice: &dice) }
-        var hit = max(1, dice.roll(e.atk) - run.def)
-        if action == .defend { hit = max(1, jsRound(Double(hit) * 0.4)) }
-        run.hp = max(0, run.hp - hit)
-        lines.append("\(e.name) strikes for \(hit). HP: \(run.hp)/\(run.maxHp).")
+        // The Time Eater, Unbound: every fourth turn it rewinds 10% of its
+        // health; under half, it strikes twice.
+        let unboundFight = e.name == unbound
+        if unboundFight {
+            run.bossTurns = (run.bossTurns ?? 0) + 1
+            if (run.bossTurns ?? 0) % 4 == 0 {
+                let back = jsRound(Double(e.maxHp) * 0.10)
+                e.hp = min(e.maxHp, e.hp + back)
+                run.enemy = e
+                lines.append("⏪ The Time Eater rewinds. It takes back \(back) HP. (\(e.hp)/\(e.maxHp))")
+            }
+        }
+        for strike in 0..<(unboundFight && e.hp * 2 < e.maxHp ? 2 : 1) {
+            var hit = max(1, dice.roll(e.atk) - run.def)
+            if action == .defend { hit = max(1, jsRound(Double(hit) * 0.4)) }
+            run.hp = max(0, run.hp - hit)
+            lines.append(strike == 0 ? "\(e.name) strikes for \(hit). HP: \(run.hp)/\(run.maxHp)."
+                                     : "⏳ Time folds — it strikes again for \(hit). HP: \(run.hp)/\(run.maxHp).")
+            if run.hp <= 0 { break }
+        }
         if run.hp > 0 && run.hp <= jsRound(Double(run.maxHp) * 0.40) && run.potions > 0 {
             run.hp = min(run.maxHp, run.hp + jsRound(Double(run.maxHp) * 0.50))
             run.potions -= 1
@@ -292,7 +323,7 @@ public enum Spire {
     /// global gold twice.)
     static func defeated(_ run: inout SpireRun, store: GameStore, wallet: Wallet, dice: inout some Dice) -> [String] {
         guard let e = run.enemy else { return [] }
-        let g = jsRound(3 + Double(run.floor) * 0.5)
+        let g = jsRound((3 + Double(run.floor) * 0.5) * goldMult(run))
         run.gold += g
         wallet.addGold(g)
         var lines = ["\(e.icon) \(e.name) defeated! +\(g)g. Your HP: \(run.hp)/\(run.maxHp)."]
@@ -329,12 +360,19 @@ public enum Spire {
     static func victory(_ run: inout SpireRun, store: GameStore, wallet: Wallet, now: Date = Date()) -> [String] {
         run.won = true
         saveBest(top, store: store)
+        // 12.4.1: the summit opens the Spire Beyond, and the Unbound's fall names you Timebreaker.
+        setValue("beyondUnlocked", 1, store)
+        if (run.ascension ?? 0) > 0 {
+            setValue("bestAscension", max(value("bestAscension", store), run.ascension ?? 0), store)
+            setValue("timebreaker", 1, store)
+        }
         wallet.addGold(1000)
         run.gold += 1000
         addCoins(25, store: store)
         let exp = Int((now.timeIntervalSince1970 + 2 * 3600) * 1000)
         store.setItem("dd_blacksmith_discount", "{\"pct\":0.25,\"expires\":\(exp),\"source\":\"Time Eater\"}")
-        return ["⏳ THE TIME EATER IS DEFEATED."]
+        return [(run.ascension ?? 0) > 0 ? "⌛ THE TIME EATER, UNBOUND, IS DEFEATED. You are a Timebreaker." : "⏳ THE TIME EATER IS DEFEATED.",
+                "The Spire Beyond is open. Or ascend, and climb again stronger."]
     }
 
     /// spireNextFloor
@@ -343,5 +381,48 @@ public enum Spire {
         run.floor += 1
         saveBest(run.floor, store: store)
         return enter(&run, store: store, wallet: wallet, dice: &dice)
+    }
+
+    // MARK: 12.4.1 Ascension and the Time Eater, Unbound
+
+    public static let unbound = "The Time Eater, Unbound"
+
+    static func ascensionMult(_ run: SpireRun) -> Double { 1 + 0.25 * Double(run.ascension ?? 0) }
+    static func goldMult(_ run: SpireRun) -> Double { 1 + 0.20 * Double(run.ascension ?? 0) }
+
+    static func value(_ key: String, _ store: GameStore) -> Int {
+        guard let s = store.getItem("dd_spire"), let d = s.data(using: .utf8),
+              let v = try? JSONDecoder().decode([String: JSONValue].self, from: d),
+              case .number(let n)? = v[key] else { return 0 }
+        return Int(n)
+    }
+
+    static func setValue(_ key: String, _ n: Int, _ store: GameStore) {
+        var v: [String: JSONValue] = [:]
+        if let s = store.getItem("dd_spire"), let d = s.data(using: .utf8),
+           let old = try? JSONDecoder().decode([String: JSONValue].self, from: d) { v = old }
+        v[key] = .number(Double(n))
+        if let d = try? JSONEncoder().encode(v), let s = String(data: d, encoding: .utf8) { store.setItem("dd_spire", s) }
+    }
+
+    /// The Ascension of the current climb (0: the first).
+    public static func ascension(_ store: GameStore) -> Int { value("ascension", store) }
+    public static func bestAscension(_ store: GameStore) -> Int { value("bestAscension", store) }
+    public static func isTimebreaker(_ store: GameStore) -> Bool { value("timebreaker", store) > 0 }
+    /// The Spire Beyond opens once the Time Eater falls (or for anyone already at the top).
+    public static func beyondUnlocked(_ store: GameStore) -> Bool { value("beyondUnlocked", store) > 0 || bestFloor(store) >= top }
+    /// You can ascend from the top.
+    public static func canAscend(_ store: GameStore) -> Bool { bestFloor(store) >= top }
+
+    /// Ascend: climb again from floor 1, 25% stronger enemies and 20% more
+    /// gold for each Ascension. Returns what to say.
+    public static func ascend(store: GameStore) -> String {
+        guard canAscend(store) else { return "Reach the top of the Spire first." }
+        let next = ascension(store) + 1
+        setValue("beyondUnlocked", 1, store)   // the summit was reached: the Beyond stays open
+        setValue("ascension", next, store)
+        setValue("bestFloor", 1, store)
+        setValue("rewardedFloor", 0, store)
+        return "⭐ Ascension \(next). The Spire is \(25 * next)% stronger, its gold \(20 * next)% richer, and the Time Eater, Unbound waits at the top."
     }
 }

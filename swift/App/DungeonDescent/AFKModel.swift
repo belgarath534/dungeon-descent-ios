@@ -59,14 +59,17 @@ final class AFKModel: ObservableObject {
 
     /// startAFKRun. Quiet when the Apple Watch starts it with the phone in a
     /// pocket: no music and nothing spoken on the phone.
-    func begin(quiet: Bool = false) {
+    /// 12.4.1: the Spire's win screen sends you here to climb the Spire Beyond.
+    static var beyondNext = false
+
+    func begin(quiet: Bool = false, beyond: Bool = false) {
         guard game.characters.indices.contains(picked) else {
             Feedback.announce("Select a character first.")
             return
         }
         let ch = game.characters[picked]
         let inv = game.globalInventory
-        var r = AFKRun(character: ch, index: picked, save: save, weapon: inv.equippedWeapon, armor: inv.equippedArmor)
+        var r = AFKRun(character: ch, index: picked, save: save, weapon: inv.equippedWeapon, armor: inv.equippedArmor, beyond: beyond)
         r.diceState = UInt64.random(in: 1...UInt64.max)
         run = r
         awayReport = nil
@@ -75,7 +78,8 @@ final class AFKModel: ObservableObject {
         game.saveNow()
         if !quiet {
             Sound.track("afk")
-            Feedback.announce("Endless Descent started. \(ch.name). Floor 1. HP: \(r.hp). Auto-combat every \(Int(r.fightSeconds)) seconds.")
+            Feedback.announce(beyond ? "The Spire Beyond. \(ch.name) climbs from floor \(r.floor). HP: \(r.hp). Auto-combat every \(Int(r.fightSeconds)) seconds."
+                              : "Endless Descent started. \(ch.name). Floor 1. HP: \(r.hp). Auto-combat every \(Int(r.fightSeconds)) seconds.")
         }
         AFKLiveActivity.start(r)
         AFKLiveActivity.loadRivals(best: save.bestFloor, name: ch.name) { [weak self] in
@@ -90,7 +94,7 @@ final class AFKModel: ObservableObject {
         Sound.track("afk")
         startTimer()
         if r.fightsDue(at: Date().timeIntervalSince1970) == 0 {
-            Feedback.announce("Endless Descent. Floor \(r.floor). HP \(r.hp) of \(r.maxHp). \(r.points) points this run.")
+            Feedback.announce("\(r.beyond == true ? "The Spire Beyond" : "Endless Descent"). Floor \(r.floor). HP \(r.hp) of \(r.maxHp). \(r.points) points this run.")
         }
         catchUp()
     }
@@ -228,8 +232,9 @@ final class AFKModel: ObservableObject {
         var s = save
         s.finish(r)
         s.save(game.store)
+        if r.beyond == true { AFKRun.saveBeyondBest(r.floor, game.store) }
         let a = game.achievements
-        a.setMax("afkBestFloor", Double(r.floor))
+        if r.beyond != true { a.setMax("afkBestFloor", Double(r.floor)) }
         a.setMax("afkTotalPoints", Double(s.totalPoints))
         a.setMax("afkMaxLevel", Double(r.level))
         if r.level >= 10 && r.floor >= 50 { a.setMax("afkLevel10Floor50", 1) }
@@ -243,8 +248,10 @@ final class AFKModel: ObservableObject {
         game.saveNow()
         AFKLiveActivity.end(r)
         AFKLiveActivity.loadRivals(best: s.bestFloor, name: r.charName) {}
-        GameCenter.submit(s.bestFloor, to: .endlessFloor)
-        game.postFloorLegend("endless", best: s.bestFloor, every: 25)
+        if r.beyond != true {
+            GameCenter.submit(s.bestFloor, to: .endlessFloor)
+            game.postFloorLegend("endless", best: s.bestFloor, every: 25)
+        }
         WatchBridge.shared.push()
 
         let learned = Set(r.skills)

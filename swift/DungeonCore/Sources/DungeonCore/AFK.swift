@@ -67,6 +67,8 @@ public struct AFKRun: Codable, Sendable {
     var chestFloor: Int?
     public var bestFind: String?
     var bestFindRank: Int?
+    /// 12.4.1: a climb of the Spire Beyond (floors from 1801) on this engine.
+    public var beyond: Bool?
 
     // MARK: Setup
 
@@ -102,7 +104,7 @@ public struct AFKRun: Codable, Sendable {
     /// startAFKRun: 1000 HP plus shop boosts and the character's saved level,
     /// attack from the level, shop and equipped weapon, and the class passive.
     public init(character ch: PlayerCharacter, index: Int, save: AFKSave, weapon: Item?, armor: Item?,
-                now: Double = Date().timeIntervalSince1970) {
+                now: Double = Date().timeIntervalSince1970, beyond: Bool = false) {
         let up = save.upgrades
         let baseHp = 1000 + (up["afk-hp-boost"] ?? 0) * 50 + ((up["afk-iron-will"] ?? 0) > 0 ? 200 : 0)
         let lvl = ch.persistLevel ?? 1
@@ -147,7 +149,13 @@ public struct AFKRun: Codable, Sendable {
         case "naturalist": def += 3
         default: break
         }
-        add("The descent begins. \(ch.name) steps into the dark.", 0x8888ff)
+        if beyond {
+            self.beyond = true
+            floor = Spire.top + 1
+            add("🗼 The Spire Beyond. Past the summit, the stairs keep going. \(ch.name) climbs into the dark.", 0xffcc66)
+        } else {
+            add("The descent begins. \(ch.name) steps into the dark.", 0x8888ff)
+        }
     }
 
     // MARK: One fight
@@ -196,22 +204,23 @@ public struct AFKRun: Codable, Sendable {
         lastFightAt = now
         if floor > 0 && floor % 25 == 0 { return bossFight(dice: &dice, save: save) }
 
-        let tier = floor <= 5 ? "t1" : floor <= 15 ? "t2" : floor <= 30 ? "t3" : "t4"
+        let tier = depth <= 5 ? "t1" : depth <= 15 ? "t2" : depth <= 30 ? "t3" : "t4"
         let crypt = Bestiary.crypt
         // The crypt has no fourth tier; the web version fell back to tier 2.
         let table = tier == "t1" ? crypt.t1 : tier == "t3" ? crypt.t3 : crypt.t2
         var pool = table.map { Foe(name: $0.name, icon: $0.icon, hp: $0.hp, atk: $0.atk, special: nil) }
-        if floor >= 20, let ex = Self.exclusive[tier], dice.chance(tier == "t4" ? 0.50 : 0.30) { pool = ex }
+        if depth >= 20, let ex = Self.exclusive[tier], dice.chance(tier == "t4" ? 0.50 : 0.30) { pool = ex }
+        if beyond == true { pool = Self.beyondFoes }
         var base = pool[dice.roll(0...(pool.count - 1))]
         if base.special == "void-titan" {
-            base = Foe(name: "The Void Titan", icon: "🌀", hp: 80 + floor * 2,
-                       atk: (10 + floor * 3 / 10)...(16 + floor * 4 / 10), special: "void-titan")
+            base = Foe(name: "The Void Titan", icon: "🌀", hp: 80 + depth * 2,
+                       atk: (10 + depth * 3 / 10)...(16 + depth * 4 / 10), special: "void-titan")
         }
 
         if classPassive == "assassin" && dice.chance(0.20) {
-            let pts = 5 + floor / 2
+            let pts = 5 + depth / 2
             points += pts
-            xp += 20 + floor * 3
+            xp += 20 + depth * 3
             levelUp(&s)
             floor += 1
             milestoneChest(&s)
@@ -220,7 +229,7 @@ public struct AFKRun: Codable, Sendable {
             return s
         }
 
-        let mult = 1 + Double(floor - 1) * 0.03
+        let mult = (1 + Double(depth - 1) * 0.03) * (beyond == true ? Self.beyondMult : 1)
         var eHp = jsRound(Double(base.hp) * mult)
         var eAtk = jsRound(Double(base.atk.lowerBound) * mult)...max(jsRound(Double(base.atk.lowerBound) * mult), jsRound(Double(base.atk.upperBound) * mult))
         var dealt = 0, taken = 0, rounds = 0
@@ -295,12 +304,12 @@ public struct AFKRun: Codable, Sendable {
         }
 
         if eHp <= 0 {
-            let pts = stancePoints(5 + floor / 2)
+            let pts = stancePoints(5 + depth / 2)
             points += pts
             enemiesDefeated += 1
             rollLoot(&s, dice: &dice)
             rubyDrop(boss: false, dice: &dice, &s)
-            var xpGain = 20 + floor * 3
+            var xpGain = 20 + depth * 3
             if xpBoostFights > 0 {
                 xpGain = jsRound(Double(xpGain) * xpBoostMult)
                 xpBoostFights -= 1
@@ -370,9 +379,9 @@ public struct AFKRun: Codable, Sendable {
     /// afkDoBossFight
     mutating func bossFight(dice: inout some Dice, save: AFKSave) -> Step {
         var s = Step()
-        let boss = Self.bosses[min(floor / 100, Self.bosses.count - 1)]
-        var bHp = jsRound(Double(80 + floor / 25 * 8) * boss.hpMult)
-        let atkBase = 12 + Int((Double(floor).squareRoot() * 1.8).rounded(.down))
+        let boss = beyond == true ? Self.beyondBoss(depth) : Self.bosses[min(depth / 100, Self.bosses.count - 1)]
+        var bHp = jsRound(Double(80 + depth / 25 * 8) * boss.hpMult)
+        let atkBase = 12 + Int((Double(depth).squareRoot() * 1.8).rounded(.down))
         let lo = jsRound(Double(atkBase) * boss.atkMult * 0.85), hi = jsRound(Double(atkBase) * boss.atkMult)
         let bAtk = lo...max(lo, hi)
         add("⚡ BOSS FLOOR \(floor) — \(boss.icon) \(boss.name)", boss.color)
@@ -406,9 +415,9 @@ public struct AFKRun: Codable, Sendable {
             secondWind(&windUsed)
         }
         if bHp <= 0 {
-            let bonus = stancePoints(boss.pts + floor / 5)
+            let bonus = stancePoints(boss.pts + depth / 5)
             points += bonus
-            let xpGain = 150 + floor * 5
+            let xpGain = 150 + depth * 5
             xp += xpGain
             levelUp(&s)
             rubyDrop(boss: true, dice: &dice, &s)
@@ -489,8 +498,8 @@ public struct AFKRun: Codable, Sendable {
 
     /// afkRollLoot: 15% a kill, +5% every 25 floors.
     mutating func rollLoot(_ s: inout Step, dice: inout some Dice) {
-        guard dice.chance(0.15 + Double(floor / 25) * 0.05) else { return }
-        let available = Self.loot.filter { floor >= $0.floor }
+        guard dice.chance(0.15 + Double(depth / 25) * 0.05) else { return }
+        let available = Self.loot.filter { depth >= $0.floor }
         let total = available.reduce(0) { $0 + $1.weight }
         guard total > 0 else { return }
         let roll = dice.roll(1...total)
@@ -644,7 +653,8 @@ public struct AFKSave: Sendable {
 
     /// afkCheckDailyChallenge: returns the log line when it completes now.
     public mutating func checkChallenge(_ run: inout AFKRun, date: Date = Date()) -> String? {
-        guard !challengeDone(date) else { return nil }
+        // Endless Descent's daily challenge, not the Spire Beyond's.
+        guard !challengeDone(date), run.beyond != true else { return nil }
         let c = Self.todaysChallenge(date)
         let value = c.type == "floor" ? run.floor : c.type == "level" ? run.level
             : c.type == "points" ? run.points : run.bossesDefeated
@@ -658,7 +668,8 @@ public struct AFKSave: Sendable {
     /// addDescentPoints at the end of a run.
     public mutating func finish(_ run: AFKRun) {
         totalPoints += run.points
-        bestFloor = max(bestFloor, run.floor)
+        // The Spire Beyond keeps its own record (AFKRun.saveBeyondBest).
+        if run.beyond != true { bestFloor = max(bestFloor, run.floor) }
     }
 
     /// buyAFKUpgrade. Returns the spoken result and whether it went through.

@@ -200,7 +200,8 @@ private struct SpireScreens: View {
                 Text("You Have Fallen").font(Theme.decorative(22)).foregroundStyle(Theme.bloodBright).accessibilityAddTraits(.isHeader)
                 Text("Fell on Floor \(model.run?.floor ?? 1)" as String).font(Theme.cinzel(13)).foregroundStyle(Theme.textSecondary)
                 Text(model.deathLine).font(Theme.crimson(15, italic: true)).foregroundStyle(Theme.textDim).multilineTextAlignment(.center)
-                Text("YOUR BEST FLOOR THIS ATTEMPT").font(Theme.cinzel(9.6)).tracking(2.6).foregroundStyle(Theme.goldDim)
+                Text(Spire.ascension(model.game.store) > 0 ? "YOUR BEST FLOOR · ASCENSION \(Spire.ascension(model.game.store))" : "YOUR BEST FLOOR THIS ATTEMPT")
+                    .font(Theme.cinzel(9.6)).tracking(2.6).foregroundStyle(Theme.goldDim)
                 Text("Floor \(Spire.bestFloor(model.game.store))" as String).font(Theme.cinzel(16)).foregroundStyle(Theme.gold)
                 Button("🗼 Ascend Again") { model.start() }.buttonStyle(WebButtonStyle(kind: .gold))
                     .accessibilityLabel("Ascend again from your saved floor")
@@ -227,7 +228,23 @@ private struct SpireScreens: View {
                 }
                 .padding(14).overlay(Rectangle().stroke(Theme.goldDim))
                 .accessibilityElement(children: .combine)
-                Button("← Return from the Summit") { model.leave(); menu() }.buttonStyle(WebButtonStyle(kind: .gold))
+                if Spire.isTimebreaker(model.game.store) {
+                    Text("⌛ Timebreaker · Best Ascension \(Spire.bestAscension(model.game.store))" as String)
+                        .font(Theme.cinzel(12)).foregroundStyle(Color(hex: 0xffcc66))
+                }
+                // 12.4.1: climb again harder, or keep going past the top.
+                Button("⭐ Ascend: climb again, 25% stronger") {
+                    let msg = Spire.ascend(store: model.game.store)
+                    Sound.sfx("sfx-unlock")
+                    Feedback.announce(msg)
+                    model.start()
+                }
+                .buttonStyle(WebButtonStyle(kind: .gold))
+                .accessibilityLabel("Ascend. Climb the Spire again from floor 1, at Ascension \(Spire.ascension(model.game.store) + 1). Enemies 25 percent stronger each Ascension, gold 20 percent richer, and the Time Eater, Unbound at the top.")
+                Button("🗼 The Spire Beyond") { model.leave(); AFKModel.beyondNext = true; router.goTo(.afk) }
+                    .buttonStyle(WebButtonStyle(kind: .red))
+                    .accessibilityLabel("The Spire Beyond. An automatic climb past floor 1800, on the Endless Descent screen.")
+                Button("← Return from the Summit") { model.leave(); menu() }.buttonStyle(WebButtonStyle(kind: .ghost))
                     .accessibilityLabel("Return to main menu")
             }
             .frame(maxWidth: .infinity).padding(.top, 40)

@@ -88,3 +88,71 @@ final class AFKPlusTests: XCTestCase {
         XCTAssertGreaterThan(total, 0, "Rubies drop in Endless")
     }
 }
+
+/// 12.4.1: the Spire's Ascension, the Time Eater, Unbound, and the Spire Beyond.
+final class SpireBeyondTests: XCTestCase {
+    private func champ() -> PlayerCharacter {
+        PlayerCharacter(name: "Ivy", cls: "Warrior", race: "Human", prof: "Blacksmith", dungeon: "Crypt of Malachar", difficulty: .wanderer)
+    }
+
+    func testAscension() {
+        let store = MemoryStore(), wallet = Wallet(store: store)
+        XCTAssertFalse(Spire.canAscend(store))
+        Spire.saveBest(Spire.top, store: store)
+        XCTAssertTrue(Spire.canAscend(store))
+        XCTAssertTrue(Spire.beyondUnlocked(store))
+        _ = Spire.ascend(store: store)
+        XCTAssertEqual(Spire.ascension(store), 1)
+        XCTAssertEqual(Spire.bestFloor(store), 1, "climb again from floor 1")
+        XCTAssertTrue(Spire.beyondUnlocked(store), "Beyond stays open")
+        // Enemies 25% stronger on the same floor.
+        var a = Spire.start(champ(), store: store, wallet: wallet)
+        var base = a; base.ascension = nil
+        var d1 = SeededDice(seed: 5), d2 = SeededDice(seed: 5)
+        a.floor = 7; base.floor = 7
+        _ = Spire.enter(&a, store: store, wallet: wallet, dice: &d1)
+        _ = Spire.enter(&base, store: store, wallet: wallet, dice: &d2)
+        XCTAssertEqual(Double(a.enemy!.maxHp), Double(base.enemy!.maxHp) * 1.25, accuracy: 2)
+    }
+
+    func testTheTimeEaterUnbound() {
+        let store = MemoryStore(), wallet = Wallet(store: store)
+        var r = Spire.start(champ(), store: store, wallet: wallet)
+        r.ascension = 2
+        r.floor = Spire.top
+        r.hp = 1_000_000; r.maxHp = 1_000_000; r.atk = 50
+        var dice = SeededDice(seed: 1)
+        _ = Spire.enter(&r, store: store, wallet: wallet, dice: &dice)
+        XCTAssertEqual(r.enemy?.name, Spire.unbound)
+        var lines: [String] = []
+        for _ in 0..<8 { lines += Spire.turn(&r, .attack, store: store, wallet: wallet, dice: &dice) }
+        XCTAssertTrue(lines.contains { $0.contains("rewinds") }, "it rewinds every fourth turn")
+        // Win it: Timebreaker, and the best Ascension is saved.
+        r.enemy!.hp = 1
+        r.bossTurns = 0
+        r.atk = 1_000_000
+        _ = Spire.turn(&r, .attack, store: store, wallet: wallet, dice: &dice)
+        XCTAssertTrue(r.won)
+        XCTAssertTrue(Spire.isTimebreaker(store))
+        XCTAssertEqual(Spire.bestAscension(store), 2)
+    }
+
+    func testTheSpireBeyond() {
+        var r = AFKRun(character: champ(), index: 0, save: AFKSave(raw: [:]), weapon: nil, armor: nil, now: 0, beyond: true)
+        XCTAssertEqual(r.floor, Spire.top + 1)
+        XCTAssertEqual(r.depth, 41)
+        var dice = SeededDice(seed: 3)
+        var t = 0.0, n = 0
+        var save = AFKSave(raw: [:])
+        while r.running && n < 3000 {
+            t += 15
+            _ = r.fight(dice: &dice, save: save, now: t)
+            XCTAssertNil(save.checkChallenge(&r), "Endless's daily challenge isn't for the Beyond")
+            n += 1
+        }
+        XCTAssertGreaterThan(r.floor, Spire.top + 1, "it climbs")
+        XCTAssertTrue(r.log.contains { $0.text.contains("Beyond") || $0.text.contains("Echo of") })
+        save.finish(r)
+        XCTAssertEqual(save.bestFloor, 0, "the Endless record is untouched")
+    }
+}
