@@ -19,6 +19,8 @@ public enum BossPower {
     /// 12.4.1: 7% (was 10%): difficulty multiplies it again, and on
     /// Nightmare a boss took a quarter of your health a hit.
     public static let hitShare = 0.07
+    /// Impossible: 10%, before its 2.2 times (about a fifth of your HP a hit).
+    public static let impossibleHitShare = 0.10
 
     /// Your average hit right now.
     static func averageHit(_ run: Run) -> Int {
@@ -38,7 +40,7 @@ public enum BossPower {
             b.phase1Hp = jsRound(Double(b.phase1Hp) * f)
             b.phase2Hp = jsRound(Double(b.phase2Hp) * f)
         }
-        let wantHit = jsRound(Double(run.maxHp) * hitShare)
+        let wantHit = jsRound(Double(run.maxHp) * (run.difficulty == .impossible ? impossibleHitShare : hitShare))
         let mid = (b.atk.lowerBound + b.atk.upperBound) / 2
         if wantHit > mid {
             let lo = jsRound(Double(wantHit) * 0.8), hi = jsRound(Double(wantHit) * 1.4)

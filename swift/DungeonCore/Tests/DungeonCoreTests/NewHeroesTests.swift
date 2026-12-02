@@ -32,13 +32,16 @@ final class NewHeroesTests: XCTestCase {
     func testImpossible() {
         let r = run("Warrior", .impossible)
         XCTAssertEqual(r.lives, 1)
-        XCTAssertEqual(GameData.Difficulty.impossible.enemyDamageMultiplier, 1.6)
+        XCTAssertEqual(GameData.Difficulty.impossible.enemyDamageMultiplier, 2.2)
+        XCTAssertGreaterThan(GameData.Difficulty.impossible.enemyDamageMultiplier, GameData.Difficulty.nightmare.enemyDamageMultiplier, "the hardest")
+        XCTAssertEqual(Combat.maxHitShare(r), 0.60)
+        XCTAssertEqual(Combat.maxHitShare(run("Warrior", .nightmare)), 0.35)
         XCTAssertEqual(Races.potionHeal(r, 40), 20)
         var fight = r
         var dice = SeededDice(seed: 4)
         let foe = Combat.nextEnemy(for: fight, dice: &dice)
         Combat.begin(&fight, against: foe)
-        XCTAssertEqual(fight.enemy?.maxHp, jsRound(Double(foe.maxHp) * 1.8))
+        XCTAssertEqual(fight.enemy?.maxHp, jsRound(Double(foe.maxHp) * 2.2))
         // No revives: the Seed of the Undying does nothing.
         fight.inventory.append(SkyRuins.seed)
         fight.hp = 0

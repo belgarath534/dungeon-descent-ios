@@ -203,6 +203,10 @@ struct WebButtonStyle: ButtonStyle {
             .font(Theme.cinzel(11.5, weight: kind == .gold ? .bold : .regular))
             .tracking(2.3)
             .textCase(.uppercase)
+            // 12.4.1: long labels wrap instead of ending in "…" (the Relic
+            // Altar's "Stoneheart Idol: plus 4 defense, minus 10 max HP").
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(kind == .gold ? Theme.bgVoid
                              : kind == .red ? (down ? Theme.textPrimary : Theme.bloodBright)
                              : (down ? Theme.textPrimary : Theme.ash))

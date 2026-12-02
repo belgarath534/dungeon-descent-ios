@@ -147,12 +147,15 @@ public enum SkyRuins {
     // MARK: Fights
 
     /// combatStart: the garden's growth, Verdana's welcome.
+    public static let impossibleHp = 2.2
+
     static func combatStart(_ run: inout Run, log: inout [String]) {
-        // 12.3 Impossible: enemies have 80% more HP (attack +60% is the difficulty's multiplier).
+        // Impossible: enemies have 120% more HP (12.4.1; was 80%), and the
+        // difficulty's multiplier makes them hit 2.2 times as hard.
         if run.difficulty == .impossible, var e = run.enemy, !e.flag("impScaled") {
             e.mechanics["impScaled"] = .bool(true)
-            e.maxHp = jsRound(Double(e.maxHp) * 1.8); e.hp = jsRound(Double(e.hp) * 1.8)
-            e.phase1Hp = jsRound(Double(e.phase1Hp) * 1.8); e.phase2Hp = jsRound(Double(e.phase2Hp) * 1.8)
+            e.maxHp = jsRound(Double(e.maxHp) * impossibleHp); e.hp = jsRound(Double(e.hp) * impossibleHp)
+            e.phase1Hp = jsRound(Double(e.phase1Hp) * impossibleHp); e.phase2Hp = jsRound(Double(e.phase2Hp) * impossibleHp)
             run.enemy = e
             if e.isBoss { log.append("💀 Impossible — this boss has never lost.") }
         }

@@ -40,8 +40,11 @@ public struct TurnResult: Equatable, Sendable {
 /// turn. Weapon rarity effects, spirits and enemy special abilities are not
 /// ported yet.
 public enum Combat {
-    /// The most of your max HP one enemy hit can take (12.4.1).
+    /// The most of your max HP one enemy hit can take (12.4.1): 35%, and 60%
+    /// on Impossible (two hits can kill there, one still can't).
     public static let maxHitShare = 0.35
+    public static let impossibleHitShare = 0.60
+    public static func maxHitShare(_ run: Run) -> Double { run.difficulty == .impossible ? impossibleHitShare : maxHitShare }
 
     public struct Options: Sendable {
         /// Accessibility setting "class traits" (on by default in the web version).
@@ -933,7 +936,7 @@ public enum Combat {
         // 12.4.1: no one-shots. One hit takes at most 35% of your max HP, so
         // even the hardest boss needs three (a player was killed from full
         // health in one hit by the Sky Ruins boss).
-        taken = min(taken, max(1, jsRound(Double(run.maxHp) * maxHitShare)))
+        taken = min(taken, max(1, jsRound(Double(run.maxHp) * maxHitShare(run))))
         if taken == 0 || Spirits.guards(&run, dice: &dice, log: &log) || ShadowWorld.armorAvoids(&run, dice: &dice, log: &log) { return 0 }
         if run.fight.shield > 0 {
             let absorbed = min(run.fight.shield, taken)

@@ -1412,13 +1412,17 @@ struct DungeonView: View {
         WebOverlay {
             OverlayTitle(text: ev.title)
             OverlayText(text: ev.text)
-            VStack(spacing: 10) {
-                ForEach(Array(ev.choices.enumerated()), id: \.offset) { i, label in
-                    Button(label) { model.chooseEvent(i) }
-                        .buttonStyle(WebButtonStyle(kind: .gold))
-                        .frame(maxWidth: .infinity)
+            // The choices scroll if they don't all fit (four long relics on a small phone).
+            ScrollView {
+                VStack(spacing: 10) {
+                    ForEach(Array(ev.choices.enumerated()), id: \.offset) { i, label in
+                        Button(label) { model.chooseEvent(i) }
+                            .buttonStyle(WebButtonStyle(kind: .gold))
+                            .frame(maxWidth: .infinity)
+                    }
                 }
             }
+            .frame(maxHeight: 420)
         }
     }
 

@@ -110,7 +110,9 @@ public enum GameData {
         public var enemyDamageMultiplier: Double {
             switch self {
             case .nightmare: return 1.75
-            case .impossible: return 1.6
+            // 12.4.1: the hardest (it was 1.6, under Nightmare's 1.75: a player
+            // beat it first try in 25 minutes).
+            case .impossible: return 2.2
             case .forsaken: return 1.5
             case .condemned: return 1.25
             case .ironblood: return 1.1
