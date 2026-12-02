@@ -575,11 +575,7 @@ public struct GlobalInventory {
 
     /// Loads saved items and gear into a new run, dropping duplicate gear.
     public func load(into run: inout Run) {
-        var seen = Set<String>()
-        run.inventory = items.filter { i in
-            guard i.isWeapon || i.isArmor else { return true }
-            return seen.insert(i.type + "::" + i.name).inserted
-        }
+        run.inventory = Self.dedupedGear(items)
         run.equippedWeapon = equippedWeapon
         run.equippedArmor = equippedArmor
     }
@@ -614,7 +610,14 @@ public struct GlobalInventory {
         var inv = items
         if ["music-player", "enchanter", "soul-trap", "skill-orb"].contains(item.type),
            inv.contains(where: { $0.type == item.type }) { return }
-        if item.isWeapon || item.isArmor || BossRelics.isRelic(item), inv.contains(where: { $0.type == item.type && $0.name == item.name }) { return }
+        if item.isWeapon || item.isArmor || BossRelics.isRelic(item), let at = inv.firstIndex(where: { $0.type == item.type && $0.name == item.name }) {
+            // 12.4.1: the newer copy wins unless it's a lower level (a level 50
+            // Mountainbreaker used to lose to an old level 21 copy in the stash).
+            guard Self.replaces(item, inv[at]) else { return }
+            inv[at] = item
+            save(inv)
+            return
+        }
         inv.append(item)
         save(inv)
     }
@@ -634,11 +637,10 @@ public struct GlobalInventory {
     /// in progress) stay: the run's bag used to replace them, and a forged
     /// Mountainbreaker vanished for good.
     public func keep(from run: Run) {
-        var seen = Set<String>()
-        var kept = run.inventory.filter { i in
-            if i.isWeapon || i.isArmor || BossRelics.isRelic(i) { return seen.insert(i.type + "::" + i.name).inserted }
-            return Self.keepTypes.contains(i.type)
-        }
+        var kept = Self.dedupedGear(run.inventory.filter { i in
+            i.isWeapon || i.isArmor || BossRelics.isRelic(i) || Self.keepTypes.contains(i.type)
+        }, relics: true)
+        var seen = Set(kept.filter { $0.isWeapon || $0.isArmor || BossRelics.isRelic($0) }.map { $0.type + "::" + $0.name })
         let carried = Set((kept + [run.equippedWeapon, run.equippedArmor].compactMap { $0 }).map { $0.type + "::" + $0.name })
         for i in items + [equippedWeapon, equippedArmor].compactMap({ $0 })
         where Self.isLegendary(i) && !carried.contains(i.type + "::" + i.name) && seen.insert(i.type + "::" + i.name).inserted {
@@ -646,6 +648,31 @@ public struct GlobalInventory {
         }
         save(kept)
         saveEquipped(weapon: run.equippedWeapon, armor: run.equippedArmor)
+    }
+
+    /// Whether `new` should take the place of a saved item with the same
+    /// name: yes unless it's a lower level (the newer copy carries the latest
+    /// upgrades, enchantments and Stone Memory).
+    static func replaces(_ new: Item, _ old: Item) -> Bool { (new.level ?? 1) >= (old.level ?? 1) }
+
+    /// One weapon or armor per name (and one of each relic with `relics`),
+    /// keeping the best copy where it first stood. 12.4.1: it used to keep the
+    /// first copy, so equipping something else could swap a level 50 weapon
+    /// for an old level 21 copy of it.
+    static func dedupedGear(_ list: [Item], relics: Bool = false) -> [Item] {
+        var out: [Item] = []
+        var at: [String: Int] = [:]
+        for i in list {
+            guard i.isWeapon || i.isArmor || (relics && BossRelics.isRelic(i)) else { out.append(i); continue }
+            let k = i.type + "::" + i.name
+            if let j = at[k] {
+                if replaces(i, out[j]) { out[j] = i }
+            } else {
+                at[k] = out.count
+                out.append(i)
+            }
+        }
+        return out
     }
 
     static func isLegendary(_ i: Item) -> Bool { Mountainbreaker.isIt(i) || i.extra["legendary"] == .bool(true) }
