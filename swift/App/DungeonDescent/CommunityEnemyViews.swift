@@ -43,7 +43,7 @@ final class CommunityEnemyStore: ObservableObject {
                                               type: v["type"] as? String ?? "common", dungeon: v["dungeon"] as? String ?? "all",
                                               music: v["music"] as? String, creator: v["creator"] as? String ?? "Unknown",
                                               icon: v["icon"] as? String ?? "👤", hp: n("hp"), atk: n("atk"), def: n("def"), kills: n("kills"))
-                    .owned(by: v["ownerUid"] as? String)
+                    .owned(by: v["ownerUid"] as? String).regen(n("regen"))
             }
             loadedAt = Date()
             failed = false
@@ -60,7 +60,7 @@ final class CommunityEnemyStore: ObservableObject {
     func submit(_ e: CommunityEnemies.Entry) {
         let data: [String: Any] = [
             "name": e.name, "desc": e.desc, "type": e.type, "dungeon": e.dungeon, "music": e.music ?? NSNull(),
-            "creator": e.creator, "icon": e.icon, "hp": e.hp, "atk": e.atk, "def": e.def, "kills": 0,
+            "creator": e.creator, "icon": e.icon, "hp": e.hp, "atk": e.atk, "def": e.def, "kills": 0, "regen": e.regen,
             "createdAt": (Date().timeIntervalSince1970 * 1000).rounded(), "approved": true, "ownerUid": Self.ownerId,
         ]
         let ref = col.document()
@@ -101,7 +101,7 @@ final class CommunityEnemyStore: ObservableObject {
                                            type: v["type"] as? String ?? "common", dungeon: v["dungeon"] as? String ?? "all",
                                            music: v["music"] as? String, creator: v["creator"] as? String ?? "Unknown",
                                            icon: v["icon"] as? String ?? "👤", hp: n("hp"), atk: n("atk"), def: n("def"), kills: n("kills"))
-                .owned(by: v["ownerUid"] as? String)
+                .owned(by: v["ownerUid"] as? String).regen(n("regen"))
             if isMine(e, username: username) { found[e.id] = e }
         }
         if Self.isDeveloper {
@@ -118,7 +118,7 @@ final class CommunityEnemyStore: ObservableObject {
         guard isMine(e, username: username) else { return "That enemy isn't yours." }
         do {
             try await col.document(e.id).updateData([
-                "name": e.name, "desc": e.desc, "type": e.type, "icon": e.icon, "hp": e.hp, "atk": e.atk, "def": e.def,
+                "name": e.name, "desc": e.desc, "type": e.type, "icon": e.icon, "hp": e.hp, "atk": e.atk, "def": e.def, "regen": e.regen,
                 "editedAt": (Date().timeIntervalSince1970 * 1000).rounded(),
             ])
             loadedAt = .distantPast
@@ -213,6 +213,7 @@ struct EnemyCreatorView: View {
     @State private var desc = ""
     @State private var kind = CommunityEnemies.Kind.common
     @State private var dungeon = "all"
+    @State private var regen = 0
     @State private var music = ""
     @State private var creator = ""
     @State private var stats = (hp: 0, atk: 0, def: 0)
@@ -274,6 +275,9 @@ struct EnemyCreatorView: View {
             label("Enemy Type")
             picker("Enemy type", $kind, CommunityEnemies.Kind.allCases.map { ($0, $0.label) })
                 .onChange(of: kind) { _ in roll(announce: true) }
+            label("Regeneration", "heals itself each turn")
+            picker("Regeneration: how much your enemy heals each turn", $regen,
+                   CommunityEnemies.regenChoices.enumerated().map { ($0.offset, $0.element.label) })
             label("Dungeon")
             picker("Which dungeon this enemy lives in", $dungeon, CommunityEnemies.dungeons.map { ($0, $0 == "all" ? "All Dungeons" : $0) })
             label("Theme Music", "plays when this enemy spawns")
@@ -324,7 +328,7 @@ struct EnemyCreatorView: View {
             Text("Enemy Unleashed.").font(Theme.decorative(18)).foregroundStyle(Self.violet).accessibilityAddTraits(.isHeader)
             Text(msg).font(Theme.crimson(14, italic: true)).foregroundStyle(Theme.textSecondary).multilineTextAlignment(.center)
             Button("Create Another") {
-                name = ""; desc = ""; kind = .common; dungeon = "all"; music = ""; error = ""; done = nil
+                name = ""; desc = ""; kind = .common; dungeon = "all"; regen = 0; music = ""; error = ""; done = nil
                 roll(announce: false)
             }
             .buttonStyle(WebButtonStyle(kind: .ghost))
@@ -348,7 +352,7 @@ struct EnemyCreatorView: View {
         guard GlobalChat(store: game.store).agreed else { askingTerms = true; return }
         let n = name.trimmingCharacters(in: .whitespacesAndNewlines), c = creator.trimmingCharacters(in: .whitespacesAndNewlines)
         pool.submit(.init(name: n, desc: desc.trimmingCharacters(in: .whitespacesAndNewlines), type: kind.rawValue, dungeon: dungeon,
-                          music: music.isEmpty ? nil : music, creator: c, icon: kind.icon, hp: stats.hp, atk: stats.atk, def: stats.def))
+                          music: music.isEmpty ? nil : music, creator: c, icon: kind.icon, hp: stats.hp, atk: stats.atk, def: stats.def).regen(regen))
         game.achievements.increment("enemyCreated")
         _ = game.achievements.check()
         Sound.sfx("sfx-unlock")

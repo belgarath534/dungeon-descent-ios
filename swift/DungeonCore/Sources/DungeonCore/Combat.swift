@@ -851,6 +851,8 @@ public enum Combat {
             return 0
         }
         // 12.4: Unsettled and Maddened enemies.
+        // 12.4.1: community enemies made to regenerate heal at the start of their turn.
+        if let line = CommunityEnemies.regenerate(&run) { log.append(line) }
         if CorruptionDamage.enemyActs(&run, dice: &dice, log: &log) { return 0 }
 
         if run.armorEffect == "regenerating" && run.hp > 0 {

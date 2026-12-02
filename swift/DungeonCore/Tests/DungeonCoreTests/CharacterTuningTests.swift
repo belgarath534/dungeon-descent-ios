@@ -153,3 +153,23 @@ final class CharacterTuningTests: XCTestCase {
         XCTAssertGreaterThan(u.hp, plain, "level 5 heals more than level 1")
     }
 }
+
+final class CommunityRegenTests: XCTestCase {
+    func testARegeneratingCommunityEnemyHealsEachTurnWithinItsChoice() {
+        var ce = CommunityEnemies.Entry(name: "Troll", desc: "It heals.", type: "rare", dungeon: "all", music: nil,
+                                        creator: "Tester", icon: "💀", hp: 100, atk: 1, def: 0)
+        ce.regen = 2
+        var e = CommunityEnemies.fight(ce)
+        e.hp = 50
+        var r = Run(character: PlayerCharacter(name: "T", cls: "Warrior", race: "Human", prof: "Thief", dungeon: "Crypt of Malachar", difficulty: .wanderer))
+        r.enemy = e
+        XCTAssertNotNil(CommunityEnemies.regenerate(&r))
+        XCTAssertEqual(r.enemy?.hp, 54, "fast: 4% of 100")
+        ce.regen = 0
+        r.enemy = CommunityEnemies.fight(ce)
+        r.enemy?.hp = 50
+        XCTAssertNil(CommunityEnemies.regenerate(&r))
+        ce.regen = 9
+        XCTAssertNil(CommunityEnemies.fight(ce).mechanics["regen"], "only the three choices")
+    }
+}

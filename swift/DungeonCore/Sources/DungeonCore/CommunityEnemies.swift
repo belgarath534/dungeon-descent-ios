@@ -40,6 +40,7 @@ public enum CommunityEnemies {
 
     public struct Entry: Codable, Equatable, Sendable, Identifiable {
         public func owned(by o: String?) -> Entry { var e = self; e.owner = o; return e }
+        public func regen(_ r: Int) -> Entry { var e = self; e.regen = max(0, min(2, r)); return e }
         public var id: String
         public var name: String
         public var desc: String
@@ -55,6 +56,9 @@ public enum CommunityEnemies {
         public var kills: Int
         /// 12.2: who made it (an account or device ID), so its maker can edit it.
         public var owner: String? = nil
+        /// 12.4.1: regeneration, a choice not a number (0 none, 1 slow, 2 fast),
+        /// so nobody can make an enemy that never dies.
+        public var regen: Int = 0
 
         public init(id: String = "", name: String, desc: String, type: String, dungeon: String, music: String?,
                     creator: String, icon: String, hp: Int, atk: Int, def: Int, kills: Int = 0) {
@@ -81,6 +85,22 @@ public enum CommunityEnemies {
             out.hp = s.hp; out.atk = s.atk; out.def = s.def
         }
         return (out, nil)
+    }
+
+    /// Regeneration choices: the share of its max HP it heals each turn.
+    public static let regenChoices: [(label: String, share: Double)] = [
+        ("None", 0), ("Slow: heals 2% of its health a turn", 0.02), ("Fast: heals 4% of its health a turn", 0.04),
+    ]
+
+    static func regenShare(_ level: Int) -> Double { regenChoices.indices.contains(level) ? regenChoices[level].share : 0 }
+
+    /// At the start of its turn a regenerating community enemy heals. Returns the line for the log.
+    static func regenerate(_ run: inout Run) -> String? {
+        guard var e = run.enemy, !e.isDead, case .number(let share)? = e.mechanics["regen"], share > 0, e.hp < e.maxHp else { return nil }
+        let heal = min(e.maxHp - e.hp, max(1, jsRound(Double(e.maxHp) * share)))
+        e.hp += heal
+        run.enemy = e
+        return "🩸 \(e.name) regenerates \(heal) HP."
     }
 
     /// The dungeons a creator can pick (the Shadow World is left out, as on the web).
@@ -136,6 +156,7 @@ public enum CommunityEnemies {
         e.mechanics["communityId"] = .string(ce.id)
         e.mechanics["creator"] = .string(ce.creator)
         if let m = ce.music, !m.isEmpty { e.mechanics["music"] = .string(m) }
+        if regenShare(ce.regen) > 0 { e.mechanics["regen"] = .number(regenShare(ce.regen)) }
         return e
     }
 

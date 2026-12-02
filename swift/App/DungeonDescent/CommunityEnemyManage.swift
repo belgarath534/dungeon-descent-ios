@@ -75,6 +75,7 @@ struct EditEnemyView: View {
     @State private var name = ""
     @State private var desc = ""
     @State private var kind = CommunityEnemies.Kind.common
+    @State private var regen = 0
     @State private var preview: CommunityEnemies.Entry?
     @State private var message = ""
     @State private var busy = false
@@ -102,6 +103,11 @@ struct EditEnemyView: View {
             }
             .pickerStyle(.menu).accessibilityLabel("Enemy type. A new type rolls new stats in that type's range.")
             .onChange(of: kind) { _ in roll(reroll: false) }
+            label("Regeneration")
+            Picker("Regeneration", selection: $regen) {
+                ForEach(Array(CommunityEnemies.regenChoices.enumerated()), id: \.offset) { i, c in Text(c.label).tag(i) }
+            }
+            .pickerStyle(.menu).accessibilityLabel("Regeneration: how much your enemy heals each turn")
             Text("Stats: HP \(shown.hp) · ATK \(shown.atk) · DEF \(shown.def)" as String)
                 .font(Theme.cinzel(11)).foregroundStyle(Theme.gold).padding(.top, 6)
                 .accessibilityLabel("Stats. HP \(shown.hp), attack \(shown.atk), defense \(shown.def)." as String)
@@ -122,6 +128,7 @@ struct EditEnemyView: View {
             name = enemy.name
             desc = enemy.desc
             kind = CommunityEnemies.Kind(rawValue: enemy.type) ?? .common
+            regen = enemy.regen
             Feedback.announce("Edit \(enemy.name).", after: 0.3)
         }
         .alert("Delete \(enemy.name)?", isPresented: $confirmingDelete) {
@@ -152,6 +159,7 @@ struct EditEnemyView: View {
     private func save() {
         var base = preview ?? enemy
         base.type = kind.rawValue
+        base.regen = regen
         let r = CommunityEnemies.edit(base, name: name, desc: desc, kind: kind, reroll: false, dice: &dice)
         if let p = r.problem { message = p; Feedback.announce(p); return }
         busy = true
