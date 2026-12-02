@@ -13,6 +13,9 @@ struct ChatMessage: Identifiable, Equatable {
     /// One emoji per person (uid → emoji).
     var reactions: [String: String] = [:]
     var pinned = false
+    /// 1.1: a voice message (base64 AAC) and its length in seconds.
+    var voice: String? = nil
+    var voiceSecs: Int? = nil
 
     /// "2 👍, 1 🔥", most first.
     var reactionSummary: String {
@@ -609,7 +612,8 @@ final class ChatService: ObservableObject {
                     ChatMessage(id: d.documentID, uid: d["uid"] as? String ?? "", username: d["username"] as? String ?? "Player",
                                 text: d["text"] as? String ?? "", date: (d["ts"] as? Timestamp)?.dateValue() ?? Date(),
                                 replyTo: d["replyTo"] as? String, reactions: d["reactions"] as? [String: String] ?? [:],
-                                pinned: d["pinned"] as? Bool ?? false)
+                                pinned: d["pinned"] as? Bool ?? false, voice: d["voice"] as? String,
+                                voiceSecs: (d["voiceSecs"] as? NSNumber)?.intValue)
                 }.reversed()
                 Task { @MainActor in onChange(Array(list)) }
             }
@@ -626,7 +630,7 @@ final class ChatService: ObservableObject {
     private var lastSent = Date.distantPast
 
     /// Sends a message; returns why not, in plain words, when it can't.
-    func send(_ raw: String, in room: Room, replyTo: String? = nil) async -> String? {
+    func send(_ raw: String, in room: Room, replyTo: String? = nil, voice: (data: String, secs: Int)? = nil) async -> String? {
         guard let uid, let me = member else { return "You're not signed in." }
         let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if text.isEmpty { return "Type a message first." }
@@ -641,6 +645,7 @@ final class ChatService: ObservableObject {
         let batch = db.batch()
         var data: [String: Any] = ["uid": uid, "username": me.username, "text": text, "ts": FieldValue.serverTimestamp()]
         if let replyTo { data["replyTo"] = replyTo }
+        if let voice { data["voice"] = voice.data; data["voiceSecs"] = voice.secs }
         batch.setData(data, forDocument: db.collection(room.path + "/messages").document())
         batch.updateData(["lastPostAt": FieldValue.serverTimestamp()], forDocument: db.collection("chat_members").document(uid))
         do {

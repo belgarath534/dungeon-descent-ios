@@ -213,6 +213,9 @@ struct ChannelEditor: View {
 /// One room's messages, newest at the bottom, with a box to write in.
 struct ConversationView: View {
     @Environment(\.openURL) private var openURL
+    /// 1.1: voice messages.
+    @StateObject private var recorder = VoiceRecorder()
+    @ObservedObject private var voicePlayer = VoicePlayer.shared
     @EnvironmentObject var chat: ChatService
     let room: Room
     /// A message to jump to and read out when it opens.
@@ -304,6 +307,8 @@ struct ConversationView: View {
         .navigationDestination(item: $dmRoom) { ConversationView(room: $0) }
         .onAppear { startListening(); chat.markRead(room); chat.openPath = room.path }
         .onDisappear {
+            if recorder.recording { recorder.cancel() }
+            voicePlayer.stop()
             listener?.remove(); listener = nil; chat.markRead(room)
             if chat.openPath == room.path { chat.openPath = nil }
         }
@@ -352,6 +357,23 @@ struct ConversationView: View {
         }
     }
 
+    private func sendVoice() {
+        guard let clip = recorder.finish() else {
+            problem = "That was too short to send. Hold on a second longer."
+            Speech.say(problem)
+            return
+        }
+        let reply = replyTo?.id
+        Task {
+            if let p = await chat.send("🎤 Voice message (\(clip.secs) s)", in: room, replyTo: reply, voice: clip) {
+                problem = p; Speech.say(p)
+            } else {
+                replyTo = nil; problem = ""
+                Speech.say("Voice message sent.")
+            }
+        }
+    }
+
     @ViewBuilder private func row(_ m: ChatMessage) -> some View {
         let reply = m.replyTo.flatMap { id in messages.first { $0.id == id } }
         VStack(alignment: .leading, spacing: 2) {
@@ -365,6 +387,12 @@ struct ConversationView: View {
             if let link = GameLink.of(m) {
                 Button(link.title) { GameLink.open(link.url, with: openURL) }
                     .buttonStyle(.bordered).font(.caption).padding(.top, 2)
+            }
+            if let v = m.voice {
+                Button(voicePlayer.playing == m.id ? "⏹ Stop" : "▶︎ Play voice message (\(m.voiceSecs ?? 0) s)") {
+                    voicePlayer.toggle(id: m.id, base64: v)
+                }
+                .buttonStyle(.bordered).font(.caption).padding(.top, 2)
             }
         }
         .accessibilityElement(children: .ignore)
@@ -381,6 +409,9 @@ struct ConversationView: View {
     }
 
     @ViewBuilder private func actions(_ m: ChatMessage) -> some View {
+        if let v = m.voice {
+            Button(voicePlayer.playing == m.id ? "Stop the voice message" : "Play the voice message") { voicePlayer.toggle(id: m.id, base64: v) }
+        }
         if let link = GameLink.of(m) { Button(link.title) { GameLink.open(link.url, with: openURL) } }
         if room.canPost && !chat.banned { Button("Reply") { replyTo = m; typing = true } }
         if !chat.banned { Button("React") { reacting = m } }
@@ -436,7 +467,27 @@ struct ConversationView: View {
                 }
             }
             if !problem.isEmpty { Text(problem).font(.caption).foregroundStyle(.orange) }
+            if recorder.recording {
+                HStack {
+                    Text("🔴 Recording \(recorder.seconds) of 60 seconds" as String).font(.callout)
+                        .accessibilityLabel("Recording, \(recorder.seconds) seconds")
+                    Spacer()
+                    Button("Cancel") { recorder.cancel(); Speech.say("Voice message cancelled.") }
+                    Button("Send voice") { sendVoice() }.buttonStyle(.borderedProminent)
+                }
+                .onChange(of: recorder.reachedLimit) { _, hit in if hit { recorder.reachedLimit = false; sendVoice() } }
+            }
             HStack {
+                if room.canPost && !chat.banned && !recorder.recording {
+                    Button {
+                        Task {
+                            voicePlayer.stop()
+                            if let p = await recorder.start() { problem = p; Speech.say(p) } else { problem = "" }
+                        }
+                    } label: { Image(systemName: "mic.fill") }
+                    .accessibilityLabel("Record a voice message")
+                    .accessibilityHint("Up to 60 seconds. Tap Send voice when you're done.")
+                }
                 TextField(room.kind == .channel ? "Message #\(room.title)" : "Message \(room.title)", text: $draft, axis: .vertical)
                     .lineLimit(1...5)
                     .focused($typing)
