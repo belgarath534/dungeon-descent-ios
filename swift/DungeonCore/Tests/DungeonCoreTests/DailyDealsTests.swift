@@ -17,6 +17,9 @@ final class DailyDealsTests: XCTestCase {
         XCTAssertEqual(DailyDeals.today(.endless, day: "2026-12-03").count, 3)
         // The web version's numbers (js/49-daily-deals.js) come from the same rule.
         XCTAssertEqual(DailyDeals.hash("a"), 177670)
+        // The web picks these for December 3, 2026 (checked in a browser).
+        XCTAssertEqual(DailyDeals.today(.coins, day: "2026-12-03").map(\.id), ["d-cu-potions", "d-cu-vigor", "d-cu-focus"])
+        XCTAssertEqual(DailyDeals.today(.endless, day: "2026-12-03").map(\.id), ["d-afk-ward", "d-afk-whetstone", "d-afk-potions"])
     }
 
     func testBuyingADealForTheNextRun() {

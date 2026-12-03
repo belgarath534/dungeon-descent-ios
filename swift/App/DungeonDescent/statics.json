@@ -778,7 +778,18 @@
  },
  "whatsnew": [
   {
-   "num": "v12.4.1 — Latest",
+   "num": "v12.4.2 — Latest",
+   "date": "The Daily Deals Update",
+   "label": "Version 12.4.2",
+   "changes": [
+    "🌅 Daily Deals: the Mystery Coin Shop and the Endless shop each offer three new deals every day, the same for every player, new at midnight on your own clock. Boosts for your next run (potions, gold, attack, health, Descent Points, double XP) or something right away (Rubies, Soul Fragments, an Enchanted Tome).",
+    "🗂 The Mystery Coin Shop has sections: Daily Deals, Dungeon Runs, Endless and Mastery.",
+    "🪙 11 more Mystery Coin upgrades: Deep Pockets, War Banner, Stoneheart, Mana Well, Field Medic, Swift Feet, Ruby Hunter and Tome Finder for dungeon runs, and Endless Vigor, Endless Edge and Descent Scholar for Endless Descent.",
+    "⬇ 4 more Endless shop upgrades: Plated Armor, Heavy Hands, Point Sense and Fast Learner."
+   ]
+  },
+  {
+   "num": "v12.4.1",
    "date": "The Fixes From You",
    "label": "Version 12.4.1",
    "changes": [

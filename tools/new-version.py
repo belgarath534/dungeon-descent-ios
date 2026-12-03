@@ -10,7 +10,7 @@ import jwt, requests
 
 API = "https://api.appstoreconnect.apple.com/v1"
 BUNDLE = "com.dungeon.descent"
-VERSION = os.environ.get("VERSION", "12.4.1")
+VERSION = os.environ.get("VERSION", "12.4.2")
 # Only these platforms (store-submit-ios: "IOS").
 PLATFORMS = os.environ.get("PLATFORMS", "IOS MAC_OS VISION_OS").split()
 
@@ -184,6 +184,18 @@ WHATS_NEW_12_2_1 = {
 • Corrigidas 25 habilidades que podiam ser usadas sem parar com uma arma Apocalipse para acumular esquivas, ataque, defesa, usos grátis ou dano sem fim. Esquivas e usos grátis agora se recarregam, e os outros bônus funcionam uma vez por luta.
 • Tudo da 12.2: Guildas com um Chefe semanal, cooperativo para cinco, uma Mina mais funda com um martelo lendário, quatro armas novas e mais.""",
 }
+WHATS_NEW_12_4_2 = {
+    "en-US": """New in 12.4.2, The Daily Deals Update:
+• Daily Deals: the Mystery Coin Shop and the Endless shop each offer three new deals every day, new at midnight. Boosts for your next run, or Rubies, Soul Fragments and Enchanted Tomes right away.
+• The Mystery Coin Shop has sections: Daily Deals, Dungeon Runs, Endless and Mastery.
+• 11 more Mystery Coin upgrades, for dungeon runs and for Endless Descent.
+• 4 more Endless shop upgrades.""",
+    "pt-BR": """Novo na 12.4.2, A Atualização das Ofertas Diárias:
+• Ofertas Diárias: a Loja de Moedas Misteriosas e a loja da Descida Infinita oferecem três ofertas novas todo dia, renovadas à meia-noite. Bônus para a sua próxima partida, ou Rubis, Fragmentos de Alma e Tomos Encantados na hora.
+• A Loja de Moedas Misteriosas tem seções: Ofertas Diárias, Masmorras, Infinita e Maestria.
+• 11 melhorias novas na Loja de Moedas Misteriosas, para masmorras e para a Descida Infinita.
+• 4 melhorias novas na loja da Descida Infinita.""",
+}
 WHATS_NEW_12_4_1 = {
     "en-US": """New in 12.4.1, fixes from your messages:
 • Cooler and smoother: no more warm phones or VoiceOver lag in the dungeon. With VoiceOver on, 3D Mode is sound only.
@@ -260,7 +272,7 @@ WHATS_NEW_12_3 = {
 • Vagas de personagem ilimitadas.
 • Música de chefe nova em todo lugar.""",
 }
-WHATS_NEW = {"12.4.1": WHATS_NEW_12_4_1, "12.4": WHATS_NEW_12_4, "12.3": WHATS_NEW_12_3, "12.2.1": WHATS_NEW_12_2_1, "12.2": WHATS_NEW_12_2, "12.1.1": WHATS_NEW_12_1_1, "12.1": WHATS_NEW_12_1, "12.0.2": WHATS_NEW_12_0_2, "12.0.1": WHATS_NEW_12_0_1}.get(VERSION, WHATS_NEW_12_0)
+WHATS_NEW = {"12.4.2": WHATS_NEW_12_4_2, "12.4.1": WHATS_NEW_12_4_1, "12.4": WHATS_NEW_12_4, "12.3": WHATS_NEW_12_3, "12.2.1": WHATS_NEW_12_2_1, "12.2": WHATS_NEW_12_2, "12.1.1": WHATS_NEW_12_1_1, "12.1": WHATS_NEW_12_1, "12.0.2": WHATS_NEW_12_0_2, "12.0.1": WHATS_NEW_12_0_1}.get(VERSION, WHATS_NEW_12_0)
 
 PROMO = {
     "en-US": "New in 12.2: Guilds with a weekly Guild Boss, co-op for five, a deeper Mine with a legendary hammer, and four new guns.",
