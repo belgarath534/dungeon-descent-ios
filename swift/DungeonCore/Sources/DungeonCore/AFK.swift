@@ -28,6 +28,10 @@ public struct AFKRun: Codable, Sendable {
     public var atk: Int
     public var def: Int
     public var points = 0
+    /// 12.4.2: Descent Points and XP multipliers (Endless shop upgrades, the
+    /// Mystery Coin Shop's Endless section and Daily Deals).
+    public var pointsMult: Double? = nil
+    public var xpMult: Double? = nil
     public var potions: Int
     public var fightSeconds: Double
     public var level: Int
@@ -90,6 +94,11 @@ public struct AFKRun: Codable, Sendable {
         ShopItem(id: "afk-iron-will", name: "Iron Will", icon: "🛡️", cost: 180, desc: "Start every AFK run with +80 max HP bonus.", max: 1),
         ShopItem(id: "afk-death-save", name: "Death Ward", icon: "✨", cost: 250, desc: "Once per run, survive a killing blow with 1 HP.", max: 1),
         ShopItem(id: "afk-mystery-coins", name: "Coin Cache", icon: "🪙", cost: 200, desc: "Convert 200 Descent Points to 2 Mystery Coins.", max: 99),
+        // 12.4.2: more to buy (players maxed the shop).
+        ShopItem(id: "afk-plating", name: "Plated Armor", icon: "🛡️", cost: 100, desc: "+3 defense in Endless Descent runs.", max: 5),
+        ShopItem(id: "afk-heavy-hands", name: "Heavy Hands", icon: "🔨", cost: 160, desc: "+8 attack in Endless Descent runs.", max: 5),
+        ShopItem(id: "afk-point-sense", name: "Point Sense", icon: "💠", cost: 150, desc: "+10% Descent Points in Endless Descent runs.", max: 5),
+        ShopItem(id: "afk-fast-learner", name: "Fast Learner", icon: "📖", cost: 120, desc: "+10% XP in Endless Descent runs.", max: 3),
         ShopItem(id: "afk-title-void", name: "Title: TheEndless", icon: "⬇", cost: 300, desc: "Unlock the \"TheEndless\" leaderboard title.", max: 1),
         ShopItem(id: "afk-title-fallen", name: "Title: TheFallen", icon: "💀", cost: 300, desc: "Unlock the \"TheFallen\" leaderboard title.", max: 1),
     ]
@@ -121,6 +130,11 @@ public struct AFKRun: Codable, Sendable {
         atk = 28 + jsRound(Double(num("atkBonus")) * 0.7) + (chLevel > 0 ? (chLevel - 1) * 2 : 0)
             + (up["afk-atk-boost"] ?? 0) * 5 + (lvl - 1) + weaponBonus
         def = num("defBonus") + armorBonus
+        // 12.4.2's Endless shop upgrades.
+        atk += (up["afk-heavy-hands"] ?? 0) * 8
+        def += (up["afk-plating"] ?? 0) * 3
+        if (up["afk-point-sense"] ?? 0) > 0 { pointsMult = 1 + 0.10 * Double(up["afk-point-sense"] ?? 0) }
+        if (up["afk-fast-learner"] ?? 0) > 0 { xpMult = 1 + 0.10 * Double(up["afk-fast-learner"] ?? 0) }
         // The stat points spent at the end of earlier runs.
         AFKStats.apply(ch, maxHp: &maxHp, atk: &atk, def: &def)
         hp = maxHp
@@ -218,9 +232,9 @@ public struct AFKRun: Codable, Sendable {
         }
 
         if classPassive == "assassin" && dice.chance(0.20) {
-            let pts = 5 + depth / 2
+            let pts = scaledPoints(5 + depth / 2)
             points += pts
-            xp += 20 + depth * 3
+            xp += scaledXP(20 + depth * 3)
             levelUp(&s)
             floor += 1
             milestoneChest(&s)
@@ -315,7 +329,7 @@ public struct AFKRun: Codable, Sendable {
                 xpBoostFights -= 1
                 if xpBoostFights == 0 { add("🔮 Void Shard expired.", 0x555555) }
             }
-            xp += xpGain
+            xp += scaledXP(xpGain)
             levelUp(&s)
             if classPassive == "druid" { hp = min(maxHp, hp + jsRound(Double(maxHp) * 0.03)) }
             if classPassive == "cleric" && floor % 5 == 0 {
@@ -418,7 +432,7 @@ public struct AFKRun: Codable, Sendable {
             let bonus = stancePoints(boss.pts + depth / 5)
             points += bonus
             let xpGain = 150 + depth * 5
-            xp += xpGain
+            xp += scaledXP(xpGain)
             levelUp(&s)
             rubyDrop(boss: true, dice: &dice, &s)
             floor += 1

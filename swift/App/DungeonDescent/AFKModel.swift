@@ -71,6 +71,9 @@ final class AFKModel: ObservableObject {
         let inv = game.globalInventory
         var r = AFKRun(character: ch, index: picked, save: save, weapon: inv.equippedWeapon, armor: inv.equippedArmor, beyond: beyond)
         r.diceState = UInt64.random(in: 1...UInt64.max)
+        // 12.4.2: the Mystery Coin Shop's Endless upgrades and today's Endless deals.
+        CoinShop.applyEndless(game.store, to: &r)
+        for line in DailyDeals.applyEndless(game.store, to: &r) { r.addLine(line) }
         run = r
         awayReport = nil
         phase = .running
@@ -329,6 +332,9 @@ final class AFKModel: ObservableObject {
     }
 
     // MARK: Shop
+
+    /// 12.4.2: a Daily Deal was bought (the shop shows what it said).
+    func dealBought(_ msg: String) { shopMessage = msg }
 
     func buy(_ item: AFKRun.ShopItem) {
         var s = save

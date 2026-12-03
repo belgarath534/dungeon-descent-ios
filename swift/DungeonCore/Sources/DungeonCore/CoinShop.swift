@@ -47,7 +47,31 @@ public enum CoinShop {
         Upgrade(id: "cu-healers-cache", name: "Healer's Cache", icon: "💊", desc: "Start every run with a Greater Potion.", cost: 30),
         Upgrade(id: "cu-keen-eye", name: "Keen Eye", icon: "🎯", desc: "+3% critical hit chance on every run.", cost: 35),
         Upgrade(id: "cu-fortune-purse", name: "Fortune's Purse", icon: "👛", desc: "Start every run with 50 extra gold.", cost: 30),
+        // 12.4.2: more for dungeon runs.
+        Upgrade(id: "cu-deep-pockets", name: "Deep Pockets", icon: "🪙", desc: "+10% gold from enemies on every run.", cost: 40),
+        Upgrade(id: "cu-war-banner", name: "War Banner", icon: "🚩", desc: "+2 attack on every run.", cost: 30),
+        Upgrade(id: "cu-stoneheart", name: "Stoneheart", icon: "🪨", desc: "+25 max HP on every run.", cost: 35),
+        Upgrade(id: "cu-mana-well", name: "Mana Well", icon: "💧", desc: "+15 max SP on every run.", cost: 30),
+        Upgrade(id: "cu-field-medic", name: "Field Medic", icon: "🩹", desc: "Potions heal 15% more on every run.", cost: 35),
+        Upgrade(id: "cu-swift-feet", name: "Swift Feet", icon: "👟", desc: "+10% chance to flee on every run.", cost: 20),
+        Upgrade(id: "cu-ruby-hunter", name: "Ruby Hunter", icon: "♦️", desc: "Ordinary enemies drop a Ruby 5% of the time (instead of 3%).", cost: 45),
+        Upgrade(id: "cu-tome-finder", name: "Tome Finder", icon: "📕", desc: "Elites and bosses drop Enchanted Tomes twice as often.", cost: 45),
+        // 12.4.2: for Endless Descent.
+        Upgrade(id: "cu-endless-vigor", name: "Endless Vigor", icon: "❤️‍🔥", desc: "+150 max HP in Endless Descent runs.", cost: 25),
+        Upgrade(id: "cu-endless-edge", name: "Endless Edge", icon: "🗡️", desc: "+10 attack in Endless Descent runs.", cost: 25),
+        Upgrade(id: "cu-endless-scholar", name: "Descent Scholar", icon: "💠", desc: "+15% Descent Points in Endless Descent runs.", cost: 35),
     ]
+
+    /// 12.4.2: the shop's sections.
+    public static func isEndless(_ u: Upgrade) -> Bool { u.id.hasPrefix("cu-endless-") }
+
+    /// The Mystery Coin Shop's Endless upgrades on an Endless Descent run.
+    public static func applyEndless(_ store: GameStore, to run: inout AFKRun) {
+        let o = owned(store)
+        if o.contains("cu-endless-vigor") { run.maxHp += 150; run.hp = run.maxHp }
+        if o.contains("cu-endless-edge") { run.atk += 10 }
+        if o.contains("cu-endless-scholar") { run.pointsMult = (run.pointsMult ?? 1) * 1.15 }
+    }
 
     /// The upgrades bought so far.
     public static func owned(_ store: GameStore) -> Set<String> {
@@ -167,6 +191,13 @@ public enum CoinShop {
         }
         if owned.contains("cu-keen-eye") { run.critBonus += 0.03 }
         if owned.contains("cu-fortune-purse") { run.gold += 50; wallet.addGold(50) }
+        // 12.4.2's upgrades.
+        if owned.contains("cu-deep-pockets") { run.luckBonus += 0.10 }
+        if owned.contains("cu-war-banner") { run.atkBonus += 2 }
+        if owned.contains("cu-stoneheart") { run.maxHp += 25; run.hp = min(run.maxHp, run.hp + 25) }
+        if owned.contains("cu-mana-well") { run.maxSp += 15; run.sp = min(run.maxSp, run.sp + 15) }
+        if owned.contains("cu-field-medic") { run.potionMult *= 1.15 }
+        if owned.contains("cu-swift-feet") { run.fleeBonus += 0.10 }
         return log
     }
 

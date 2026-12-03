@@ -1436,7 +1436,7 @@ final class CoinShopTests: XCTestCase {
         XCTAssertEqual(CoinShop.owned(store), ["cu-hp-boost"])
         let blade = CoinShop.upgrades.first { $0.id == "cu-void-touched" }!
         XCTAssertFalse(CoinShop.buy(blade, store: store))
-        XCTAssertEqual(CoinShop.upgrades.count, 34)  // 26, and 8 more in 12.2
+        XCTAssertEqual(CoinShop.upgrades.count, 45)  // 26, and 8 more in 12.2
     }
 
     func testUpgradesApplyAtRunStart() {

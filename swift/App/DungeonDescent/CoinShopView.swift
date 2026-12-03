@@ -10,6 +10,9 @@ struct CoinShopView: View {
     @State private var owned: Set<String> = []
     @State private var message = ""
     @State private var ranks: [String: Int] = [:]
+    /// 12.4.2: the shop's sections.
+    enum ShopSection: String, CaseIterable { case deals = "Daily Deals", dungeon = "Dungeon Runs", endless = "Endless", mastery = "Mastery" }
+    @State private var section = ShopSection.deals
 
     var body: some View {
         WebScreen {
@@ -32,21 +35,41 @@ struct CoinShopView: View {
             .accessibilityElement(children: .combine)
             .accessibilityLabel("Your Mystery Coins: \(coins)." as String)
 
-            // 12.2: Mastery, ranks that never run out.
-            Text("MASTERY — RANKS THAT NEVER RUN OUT").font(Theme.cinzel(10.4)).tracking(2).foregroundStyle(Theme.goldDim)
-                .accessibilityAddTraits(.isHeader).padding(.top, 4)
-            Text("Each rank costs half again as much as the last.")
-                .font(Theme.crimson(12.5, italic: true)).foregroundStyle(Theme.textSecondary)
-            VStack(spacing: 10) {
-                ForEach(CoinShop.masteries) { masteryRow($0) }
+            Picker("Shop section", selection: $section) {
+                ForEach(ShopSection.allCases, id: \.self) { Text($0.rawValue).tag($0) }
             }
-            Text("UPGRADES").font(Theme.cinzel(10.4)).tracking(2).foregroundStyle(Theme.goldDim)
-                .accessibilityAddTraits(.isHeader).padding(.top, 10)
-            VStack(spacing: 10) {
-                ForEach(CoinShop.upgrades) { row($0) }
+            .pickerStyle(.segmented)
+            .padding(.vertical, 6)
+            .onChange(of: section) { s in Feedback.announce(sectionIntro(s)) }
+
+            switch section {
+            case .deals:
+                Text("🌅 TODAY'S DEALS — NEW ONES AT MIDNIGHT").font(Theme.cinzel(10.4)).tracking(2).foregroundStyle(Theme.goldDim)
+                    .accessibilityAddTraits(.isHeader).padding(.top, 4)
+                DailyDealsList(shop: .coins, currency: "Mystery Coins", balance: { CoinShop.coins(game.store) }) { refresh(); message = $0 }
+            case .dungeon:
+                Text("⚔️ DUNGEON RUNS — PERMANENT UPGRADES").font(Theme.cinzel(10.4)).tracking(2).foregroundStyle(Theme.goldDim)
+                    .accessibilityAddTraits(.isHeader).padding(.top, 4)
+                VStack(spacing: 10) {
+                    ForEach(CoinShop.upgrades.filter { !CoinShop.isEndless($0) }) { row($0) }
+                }
+                .accessibilityElement(children: .contain)
+            case .endless:
+                Text("⬇ ENDLESS DESCENT — PERMANENT UPGRADES").font(Theme.cinzel(10.4)).tracking(2).foregroundStyle(Theme.goldDim)
+                    .accessibilityAddTraits(.isHeader).padding(.top, 4)
+                VStack(spacing: 10) {
+                    ForEach(CoinShop.upgrades.filter { CoinShop.isEndless($0) }) { row($0) }
+                }
+                .accessibilityElement(children: .contain)
+            case .mastery:
+                Text("MASTERY — RANKS THAT NEVER RUN OUT").font(Theme.cinzel(10.4)).tracking(2).foregroundStyle(Theme.goldDim)
+                    .accessibilityAddTraits(.isHeader).padding(.top, 4)
+                Text("Each rank costs half again as much as the last.")
+                    .font(Theme.crimson(12.5, italic: true)).foregroundStyle(Theme.textSecondary)
+                VStack(spacing: 10) {
+                    ForEach(CoinShop.masteries) { masteryRow($0) }
+                }
             }
-            .accessibilityElement(children: .contain)
-            .accessibilityLabel("Available upgrades")
 
             Text(message)
                 .font(Theme.cinzel(12.5)).italic().foregroundStyle(Color(hex: 0xa0d4a0))
@@ -56,7 +79,16 @@ struct CoinShopView: View {
         .onAppear {
             refresh()
             let available = CoinShop.upgrades.filter { !owned.contains($0.id) }.count
-            Feedback.announce("Mystery Coin Shop. You have \(coins) coins. \(available) upgrades available.")
+            Feedback.announce("Mystery Coin Shop. You have \(coins) coins. \(available) upgrades available. Sections: Daily Deals, Dungeon Runs, Endless and Mastery. Showing Daily Deals.")
+        }
+    }
+
+    private func sectionIntro(_ s: ShopSection) -> String {
+        switch s {
+        case .deals: return "Daily Deals. Three new deals every day at midnight."
+        case .dungeon: return "Dungeon Runs. Permanent upgrades for every dungeon run."
+        case .endless: return "Endless. Permanent upgrades for Endless Descent."
+        case .mastery: return "Mastery. Ranks that never run out."
         }
     }
 
@@ -137,5 +169,57 @@ struct CoinShopView: View {
         message = "\(u.name) purchased! \(u.desc)"
         refresh()
         Feedback.announce("\(u.name) purchased! \(u.desc)")
+    }
+}
+
+/// 12.4.2: a shop's Daily Deals (the Mystery Coin Shop and the Endless shop).
+@MainActor
+struct DailyDealsList: View {
+    @EnvironmentObject var game: GameModel
+    let shop: DailyDeals.Shop
+    let currency: String
+    let balance: () -> Int
+    let bought: (String) -> Void
+    @State private var tick = 0
+
+    var body: some View {
+        let deals = DailyDeals.today(shop)
+        let done = DailyDeals.bought(game.store)
+        let waiting = DailyDeals.pending(shop, game.store)
+        VStack(spacing: 10) {
+            ForEach(deals) { d in
+                let have = done.contains(d.id), can = balance() >= d.cost
+                Button {
+                    let r = DailyDeals.buy(d, shop, store: game.store, wallet: game.wallet)
+                    Sound.sfx(r.ok ? "sfx-unlock" : "sfx-select")
+                    Feedback.announce(r.message)
+                    tick += 1
+                    bought(r.message)
+                } label: {
+                    HStack(spacing: 16) {
+                        Text(d.icon).font(.system(size: 26))
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(d.name).font(Theme.cinzel(14)).foregroundStyle(Theme.ashLight)
+                            Text(d.desc).font(Theme.crimson(12.5, italic: true)).foregroundStyle(Theme.textSecondary)
+                                .multilineTextAlignment(.leading)
+                        }
+                        Spacer(minLength: 0)
+                        Text(have ? "✦ Bought" : "\(d.cost)" + (shop == .coins ? " 🪙" : " pts")).font(Theme.cinzel(12.5))
+                            .foregroundStyle(have ? Color(hex: 0x7aaa7a) : Theme.gold).fixedSize()
+                    }
+                    .padding(.vertical, 16).padding(.horizontal, 18)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Theme.bgPanel).overlay(Rectangle().stroke(Theme.borderDim))
+                    .opacity(have || !can ? 0.55 : 1).contentShape(Rectangle())
+                }
+                .buttonStyle(.plain).disabled(have || !can)
+                .accessibilityLabel("\(d.name). \(d.desc) " + (have ? "Bought today." : "Costs \(d.cost) \(currency)." + (can ? "" : " Not enough.")))
+            }
+            if !waiting.isEmpty {
+                Text("Waiting for your next run: " + waiting.compactMap { id in DailyDeals.pool(shop).first { $0.id == id }?.name }.joined(separator: ", ") + ".")
+                    .font(Theme.crimson(12.5, italic: true)).foregroundStyle(Color(hex: 0xa0d4a0))
+            }
+        }
+        .id(tick)
     }
 }

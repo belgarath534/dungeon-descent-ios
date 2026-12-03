@@ -33,7 +33,11 @@ extension AFKRun {
 
     public var currentStance: Stance { Stance(rawValue: stance ?? "") ?? .balanced }
 
-    func stancePoints(_ n: Int) -> Int { max(1, jsRound(Double(n) * currentStance.pointsMult)) }
+    func stancePoints(_ n: Int) -> Int { max(1, jsRound(Double(n) * currentStance.pointsMult * (pointsMult ?? 1))) }
+    /// A line in the run's log from the app (12.4.2's Daily Deals).
+    public mutating func addLine(_ text: String) { add(text, 0xffdd44) }
+    func scaledPoints(_ n: Int) -> Int { max(1, jsRound(Double(n) * (pointsMult ?? 1))) }
+    func scaledXP(_ n: Int) -> Int { max(1, jsRound(Double(n) * (xpMult ?? 1))) }
 
     public mutating func setStance(_ s: Stance) -> String {
         stance = s.rawValue

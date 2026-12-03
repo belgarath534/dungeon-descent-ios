@@ -271,12 +271,13 @@ public enum Enchantments {
         var rubies = 0
         if e.isBoss { rubies = bossRubies(run.difficulty) }
         else if e.isElite { rubies = dice.chance(0.15) ? 1 : 0 }
-        else { rubies = dice.chance(0.03) ? 1 : 0 }
+        else { rubies = dice.chance(run.has("cu-ruby-hunter") ? 0.05 : 0.03) ? 1 : 0 }
         if rubies > 0 {
             run.rubiesFound = (run.rubiesFound ?? 0) + rubies
             log.append("♦️ \(rubies == 1 ? "A Ruby" : "\(rubies) Rubies") glint where \(e.name) fell.")
         }
-        if (e.isBoss && dice.chance(0.20)) || (e.isElite && dice.chance(0.05)) {
+        let tomes = run.has("cu-tome-finder") ? 2.0 : 1.0
+        if (e.isBoss && dice.chance(0.20 * tomes)) || (e.isElite && dice.chance(0.05 * tomes)) {
             run.inventory.append(tome)
             log.append("📕 An Enchanted Tome! Take it to the Enchanter's Sanctum for a free enchantment.")
         }

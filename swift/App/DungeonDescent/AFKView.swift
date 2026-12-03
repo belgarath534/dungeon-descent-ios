@@ -469,6 +469,12 @@ private struct AFKScreens: View {
             .overlay(RoundedRectangle(cornerRadius: 4).stroke(Color(hex: 0x1a1a2a)))
             .accessibilityElement(children: .combine)
             .padding(.bottom, 6)
+            // 12.4.2: three deals a day, for your next run.
+            Text("🌅 TODAY'S DEALS — NEW ONES AT MIDNIGHT").font(Theme.cinzel(10.4)).tracking(2).foregroundStyle(Color(hex: 0xaaaaff))
+                .accessibilityAddTraits(.isHeader).padding(.top, 4)
+            DailyDealsList(shop: .endless, currency: "Descent Points", balance: { AFKSave.load(game.store).totalPoints }) { model.dealBought($0) }
+            Text("⬇ UPGRADES").font(Theme.cinzel(10.4)).tracking(2).foregroundStyle(Color(hex: 0xaaaaff))
+                .accessibilityAddTraits(.isHeader).padding(.top, 10)
             ForEach(AFKRun.shop) { item in
                 let owned = up[item.id] ?? 0
                 let maxed = owned >= item.max
