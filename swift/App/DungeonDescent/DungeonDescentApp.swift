@@ -37,6 +37,8 @@ struct DungeonDescentApp: App {
                     SecretCodes.chaos = SecretCodes.isChaos(game.store)
                     PlaytimeClock.shared.start(game)
                     CloudAccount.shared.start(game: game)
+                    // 12.5: iOS's crash reports, sent only if the player says yes.
+                    CrashReports.shared.start()
                     // An Endless Descent run left going picks up where it is.
                     if AFKModel.isRunning(game.store) { router.goTo(.afk) }
                     // App Store screenshots from the simulator: -startScreen <name>

@@ -37,6 +37,24 @@ final class AudioEngine {
         let session = AVAudioSession.sharedInstance()
         try? session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
         try? session.setActive(true)
+        // 12.5: Siri, a call or an alarm pauses the music and ambience, and
+        // nothing started them again (a player: "opening Siri stops the music
+        // entirely"). When the interruption ends, they come back.
+        NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { note in
+            let ended = (note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt) == AVAudioSession.InterruptionType.ended.rawValue
+            guard ended else { return }
+            Task { @MainActor in AudioEngine.shared.resumeAfterInterruption() }
+        }
+    }
+
+    private func resumeAfterInterruption() {
+        // Left the app meanwhile: coming back starts them (enterForeground).
+        guard !hidden, !pausedForBackground else { return }
+        try? AVAudioSession.sharedInstance().setActive(true)
+        if AppSettings.musicOn, let m = music, !m.isPlaying { m.play() }
+        if AppSettings.ambientOn, let a = ambient, !a.isPlaying { a.play() }
+        if let c = custom, c.rate == 0 { c.play() }
+        loop?.play()
     }
 
     /// iOS can start the app in the background (Background App Refresh for

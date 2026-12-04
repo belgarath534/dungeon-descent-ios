@@ -244,7 +244,19 @@ final class LiveVoice {
     private var player: AVAudioPlayer?
     private var playing = false
     /// Bumped to drop sentences still waiting (a newer line replaces them).
-    private var generation = 0
+    private var generation = 0 { didSet { setWanted(generation) } }
+    /// 12.5: the generation the voice thread may still make speech for. A
+    /// dropped line used to be made anyway and thrown away after: moving fast
+    /// with Keep Up kept the 330 MB model busy on speech nobody would hear,
+    /// so Lewis fell behind and the phone ran hot (a player's two closes in
+    /// the Abyssal Deep, with 3D sound on top).
+    private let wantedLock = NSLock()
+    nonisolated(unsafe) private var wanted = 0
+    private func setWanted(_ g: Int) { wantedLock.lock(); wanted = g; wantedLock.unlock() }
+    nonisolated private func stillWanted(_ g: Int) -> Bool {
+        wantedLock.lock(); defer { wantedLock.unlock() }
+        return g == wanted
+    }
     private var pending = 0
     private var started = false
 
@@ -256,7 +268,21 @@ final class LiveVoice {
     nonisolated(unsafe) private var vocab: [String: Int64] = [:]
     #endif
 
-    private init() {}
+    private init() {
+        NotificationCenter.default.addObserver(forName: UIApplication.didReceiveMemoryWarningNotification,
+                                               object: nil, queue: .main) { [weak self] _ in self?.lowMemory() }
+    }
+
+    /// 12.5: iOS is short on memory and closes apps that don't give some
+    /// back. Lines still waiting are dropped (the one playing finishes) and
+    /// the model's scratch memory is freed; the model itself stays loaded.
+    private func lowMemory() {
+        generation += 1
+        queue = []
+        #if canImport(OnnxRuntimeC) && canImport(MisakiSwift) && os(iOS) && !targetEnvironment(macCatalyst)
+        worker.run { MLX.GPU.clearCache() }
+        #endif
+    }
 
     // MARK: 12.1 speed and Keep Up (a player found him too slow in the dungeon)
 
@@ -301,6 +327,11 @@ final class LiveVoice {
         worker.run { [weak self] in
             for p in parts {
                 guard let self else { return }
+                // Replaced by a newer line before its turn came: skip the work.
+                guard self.stillWanted(gen) else {
+                    DispatchQueue.main.async { self.pending -= 1 }
+                    continue
+                }
                 let (samples, report) = self.render(p)
                 DispatchQueue.main.async {
                     self.pending -= 1

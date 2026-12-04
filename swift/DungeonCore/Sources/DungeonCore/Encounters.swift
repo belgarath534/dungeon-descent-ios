@@ -250,6 +250,16 @@ public enum Encounters {
     static let greaterPotion = Item(name: "Greater Potion", icon: "💊", type: "potion", desc: "Restores 80 HP.", heal: 80)
     static let spiritTonic = Item(name: "Spirit Tonic", icon: "🔵", type: "sp-potion", desc: "Restores 15 SP.", sp: 15)
 
+    /// 12.5: an event's enemy, as strong as the floor and the hero, like any
+    /// other (the Sunken Ship's and the Siren's came at their floor 1 strength,
+    /// so a max-level hero met a level 1 monster).
+    static func scaled(_ t: EnemyTemplate, _ run: Run) -> Enemy {
+        var e = Enemy.spawn(t, floor: run.floor, playerLevel: run.level,
+                            ngPlusCount: Combat.ngCount(run), endless: run.difficulty == .endless)
+        Challenges.shape(&e, run)
+        return e
+    }
+
     /// Carries out the player's choice for the pending event.
     /// `julioMet`: how many times you've talked to Julio (julioFound), this time included.
     public static func choose(_ choice: Int, _ run: inout Run, dice: inout some Dice, wallet: Wallet, julioMet: Int = 0,
@@ -281,7 +291,7 @@ public enum Encounters {
                 run.inventory.append(Item(id: "rune-strength", name: "Coral Charm", icon: "🪸", type: "rune", desc: "A charm from the deep. +6 attack for the rest of this run."))
                 return Outcome(message: "You find a Coral Charm where the voice led. It is beautiful. You take it.")
             }
-            let siren = Enemy(name: "Siren", icon: "🧜", hp: 65, maxHp: 65, atk: 12...20, gold: 9...17)
+            let siren = scaled(EnemyTemplate(name: "Siren", icon: "🧜", hp: 65, atk: 12...20, gold: 9...17), run)
             return Outcome(message: "The voice belonged to a Siren. It was waiting. It is no longer singing.", enemy: siren)
         case ("abyssal-singing", _):
             return Outcome(message: "You walk past the corridor. The singing fades. You feel watched.")
@@ -308,8 +318,7 @@ public enum Encounters {
             }
             let t2 = Bestiary.enemies(for: "The Abyssal Deep").t2
             let t = t2[dice.roll(0...(t2.count - 1))]
-            return Outcome(message: "Something was living in the ship. It is not happy.",
-                           enemy: Enemy(name: t.name, icon: t.icon, hp: t.hp, maxHp: t.hp, atk: t.atk, gold: t.gold))
+            return Outcome(message: "Something was living in the ship. It is not happy.", enemy: scaled(t, run))
         case ("abyssal-ship", _):
             return Outcome(message: "You leave the ship undisturbed. It earned its rest.")
         case ("abyssal-shrine", 0):

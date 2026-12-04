@@ -1,0 +1,124 @@
+import Foundation
+#if canImport(MetricKit) && os(iOS) && !targetEnvironment(macCatalyst)
+import MetricKit
+#endif
+
+/// 12.5: CRASH REPORTS, sent only when the player says yes.
+///
+/// A player's game closed twice in the Abyssal Deep and nothing told us why:
+/// the crash-logs workflow only sees TestFlight reports, and App Store
+/// reports only show in Xcode on a Mac. iOS's MetricKit hands the game a
+/// report of its own crashes the next time it opens, and once a day a count
+/// of the times iOS closed it (too much memory, frozen too long). Those wait
+/// here, and the main menu asks: "Send the crash report to Leo?" Nothing is
+/// sent without a yes. A report holds where in the code it stopped, the
+/// version and the device model; nothing about the player.
+@MainActor
+final class CrashReports: ObservableObject {
+    static let shared = CrashReports()
+
+    /// Reports waiting for the player's answer (newest last).
+    @Published private(set) var waiting: [String] = []
+
+    private let key = "swift_crash_reports"
+    private static let maxReports = 3
+    private static let maxLength = 12_000
+
+    #if canImport(MetricKit) && os(iOS) && !targetEnvironment(macCatalyst)
+    private let receiver = Receiver()
+    #endif
+
+    private init() {
+        waiting = (UserDefaults.standard.stringArray(forKey: key) ?? [])
+    }
+
+    /// Called once at launch.
+    func start() {
+        #if canImport(MetricKit) && os(iOS) && !targetEnvironment(macCatalyst)
+        MXMetricManager.shared.add(receiver)
+        #endif
+    }
+
+    func add(_ report: String) {
+        waiting.append(String(report.prefix(Self.maxLength)))
+        waiting = Array(waiting.suffix(Self.maxReports))
+        UserDefaults.standard.set(waiting, forKey: key)
+    }
+
+    func discard() {
+        waiting = []
+        UserDefaults.standard.removeObject(forKey: key)
+    }
+
+    /// Sends what's waiting to the developer's email, like Send Feedback.
+    func send() async -> Bool {
+        guard !waiting.isEmpty else { return true }
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "unknown"
+        let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?"
+        let body: [String: String] = ["type": "Crash report", "platform": "ios-swift",
+                                      "gameVersion": "\(version) (\(build))",
+                                      "email": "no-reply@dungen-descent.org",
+                                      "message": waiting.joined(separator: "\n\n======\n\n")]
+        var req = URLRequest(url: URL(string: "https://formspree.io/f/mkjnkenn")!)
+        req.httpMethod = "POST"
+        req.setValue("application/json", forHTTPHeaderField: "Accept")
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.httpBody = try? JSONSerialization.data(withJSONObject: body)
+        let ok = ((try? await URLSession.shared.data(for: req))?.1 as? HTTPURLResponse).map { (200...299).contains($0.statusCode) } ?? false
+        if ok { discard() }
+        return ok
+    }
+
+    #if canImport(MetricKit) && os(iOS) && !targetEnvironment(macCatalyst)
+    /// MetricKit's deliveries come on a background queue.
+    final class Receiver: NSObject, MXMetricManagerSubscriber {
+        func didReceive(_ payloads: [MXDiagnosticPayload]) {
+            var reports: [String] = []
+            for p in payloads {
+                for c in p.crashDiagnostics ?? [] {
+                    let m = c.metaData
+                    var lines = ["CRASH", "Version \(m.applicationBuildVersion), \(m.osVersion), \(m.deviceType)"]
+                    if let t = c.exceptionType { lines.append("Exception type \(t)") }
+                    if let code = c.exceptionCode { lines.append("Exception code \(code)") }
+                    if let s = c.signal { lines.append("Signal \(s)") }
+                    if let r = c.terminationReason { lines.append("Reason: \(r)") }
+                    if let r = c.virtualMemoryRegionInfo { lines.append("Memory: \(r)") }
+                    let stack = String(data: c.callStackTree.jsonRepresentation(), encoding: .utf8) ?? ""
+                    lines.append("Call stack: " + stack)
+                    reports.append(lines.joined(separator: "\n"))
+                }
+            }
+            guard !reports.isEmpty else { return }
+            Task { @MainActor in reports.forEach { CrashReports.shared.add($0) } }
+        }
+
+        /// Once a day: how the game ended while it was open. A close by iOS
+        /// for memory leaves no crash report, so this is the only sign of it.
+        func didReceive(_ payloads: [MXMetricPayload]) {
+            var reports: [String] = []
+            for p in payloads {
+                guard let f = p.applicationExitMetrics?.foregroundExitData else { continue }
+                let counts: [(String, Int)] = [
+                    ("closed by iOS for using too much memory", f.cumulativeMemoryResourceLimitExitCount),
+                    ("stopped by iOS for freezing too long", f.cumulativeAppWatchdogExitCount),
+                    ("crashed (bad memory access)", f.cumulativeBadAccessExitCount),
+                    ("crashed (illegal instruction, a Swift check)", f.cumulativeIllegalInstructionExitCount),
+                    ("crashed (other)", f.cumulativeAbnormalExitCount),
+                ]
+                let bad = counts.filter { $0.1 > 0 }
+                guard !bad.isEmpty else { continue }
+                let m = p.metaData
+                var lines = ["EXITS WHILE PLAYING, \(p.timeStampBegin) to \(p.timeStampEnd)"]
+                if let m { lines.append("Version \(m.applicationBuildVersion), \(m.osVersion), \(m.deviceType)") }
+                lines += bad.map { "\($0.1) time\($0.1 == 1 ? "" : "s"): \($0.0)" }
+                if let peak = p.memoryMetrics?.peakMemoryUsage {
+                    lines.append("Peak memory: \(Int(peak.converted(to: .megabytes).value)) MB")
+                }
+                reports.append(lines.joined(separator: "\n"))
+            }
+            guard !reports.isEmpty else { return }
+            Task { @MainActor in reports.forEach { CrashReports.shared.add($0) } }
+        }
+    }
+    #endif
+}

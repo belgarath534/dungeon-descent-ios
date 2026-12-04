@@ -24,6 +24,9 @@ struct MainMenuView: View {
     @State private var birthdayOpen = false
     @State private var whatsNewOpen = false
     @ObservedObject private var reaper = VoidReaperLive.shared
+    @ObservedObject private var crashes = CrashReports.shared
+    /// Asked about the crash report this launch (a failed send asks next launch).
+    @State private var crashAsked = false
 
     enum Action {
         case go(Router.Screen)
@@ -226,6 +229,23 @@ struct MainMenuView: View {
             reaper.start(store: game.store)
         }
         .webImportAlerts(webImport, game: game)
+        // 12.5: the game closed unexpectedly: send iOS's report to Leo?
+        .alert("The game closed unexpectedly", isPresented: Binding(
+            get: { !crashes.waiting.isEmpty && !crashAsked && game.graveGiftNotes.isEmpty },
+            set: { if !$0 { crashAsked = true } }
+        )) {
+            Button("Send to Leo") {
+                crashAsked = true
+                Task {
+                    let ok = await crashes.send()
+                    Feedback.announce(ok ? "Crash report sent. Thank you, this helps fix it."
+                                         : "Could not send the report. It will ask again next time.")
+                }
+            }
+            Button("Don't send", role: .cancel) { crashes.discard() }
+        } message: {
+            Text("Last time you played, Dungeon Descent closed by itself. iOS saved a report of where it stopped. Send it to Leo so he can fix it? It holds the game's version, your device model and where in the code it stopped. Nothing about you.")
+        }
         // 12.5: other players found your grave and left you something.
         .alert("Someone visited your grave", isPresented: Binding(
             get: { !game.graveGiftNotes.isEmpty },

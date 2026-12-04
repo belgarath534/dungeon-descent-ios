@@ -1,4 +1,5 @@
 import AVFoundation
+import UIKit
 import DungeonCore
 
 /// 3D Mode's sound: real 3D audio (HRTF, best with headphones) instead of the
@@ -45,6 +46,24 @@ final class SpatialAudio {
         NotificationCenter.default.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine, queue: .main) { [weak self] _ in
             Task { @MainActor in self?.restart() }
         }
+        // 12.5: iOS is short on memory. The decoded sounds are made again
+        // when next played; the ones playing keep their own copy.
+        NotificationCenter.default.addObserver(forName: UIApplication.didReceiveMemoryWarningNotification, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in self?.buffers.removeAll() }
+        }
+        // 12.5: after Siri, a call or an alarm, the Darkness Swallower's growl
+        // comes back (the engine stops for the interruption).
+        NotificationCenter.default.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] note in
+            let ended = (note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt) == AVAudioSession.InterruptionType.ended.rawValue
+            guard ended else { return }
+            Task { @MainActor in self?.resumeAfterInterruption() }
+        }
+    }
+
+    private func resumeAfterInterruption() {
+        guard let loop else { return }
+        if !engine.isRunning { try? engine.start() }
+        if engine.isRunning { loop.play() }
     }
 
     private func makeVoice() -> AVAudioPlayerNode {
