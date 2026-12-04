@@ -637,6 +637,12 @@ public struct GlobalInventory {
     /// in progress) stay: the run's bag used to replace them, and a forged
     /// Mountainbreaker vanished for good.
     public func keep(from run: Run) {
+        // 12.5: the saved copy wins when it's better. Saved items are shared by
+        // every character, but a run keeps the copy it started with: a
+        // player's Artificer, mid-run with a level 21 Mountainbreaker, would
+        // have turned the Death Knight's level 49 one back into level 21 by
+        // winning.
+        let best = bestCopies()
         var kept = Self.dedupedGear(run.inventory.filter { i in
             i.isWeapon || i.isArmor || BossRelics.isRelic(i) || Self.keepTypes.contains(i.type)
         }, relics: true)
@@ -646,8 +652,41 @@ public struct GlobalInventory {
         where Self.isLegendary(i) && !carried.contains(i.type + "::" + i.name) && seen.insert(i.type + "::" + i.name).inserted {
             kept.append(i)
         }
-        save(kept)
-        saveEquipped(weapon: run.equippedWeapon, armor: run.equippedArmor)
+        save(kept.map(best))
+        saveEquipped(weapon: run.equippedWeapon.map(best), armor: run.equippedArmor.map(best))
+    }
+
+    /// 12.5: a function that swaps a weapon, armor or relic for the saved copy
+    /// with the same name when that one is a higher level (as saved now).
+    func bestCopies() -> (Item) -> Item {
+        var top: [String: Item] = [:]
+        for i in items + [equippedWeapon, equippedArmor].compactMap({ $0 }) where i.isWeapon || i.isArmor || BossRelics.isRelic(i) {
+            let k = i.type + "::" + i.name
+            if let t = top[k], Self.replaces(t, i) { continue }
+            top[k] = i
+        }
+        return { i in
+            guard let t = top[i.type + "::" + i.name], !Self.replaces(i, t) else { return i }
+            return t
+        }
+    }
+
+    /// 12.5: a run picked up again gets the saved copies that grew while it
+    /// waited (another character upgraded the shared weapon). Returns the
+    /// names of what changed.
+    @discardableResult
+    public func refresh(_ run: inout Run) -> [String] {
+        let best = bestCopies()
+        var changed: [String] = []
+        func up(_ i: Item) -> Item {
+            let b = best(i)
+            if (b.level ?? 1) != (i.level ?? 1) { changed.append("\(b.name), now level \(b.level ?? 1)") }
+            return b
+        }
+        run.inventory = run.inventory.map(up)
+        run.equippedWeapon = run.equippedWeapon.map(up)
+        run.equippedArmor = run.equippedArmor.map(up)
+        return changed
     }
 
     /// Whether `new` should take the place of a saved item with the same

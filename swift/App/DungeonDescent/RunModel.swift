@@ -70,7 +70,9 @@ final class RunModel: ObservableObject {
         self.startCharacter = game.characters.indices.contains(characterIndex) ? game.characters[characterIndex]
             : PlayerCharacter(name: "Wanderer", cls: "Warrior", race: "Human", prof: "Blacksmith",
                               dungeon: GameData.dungeons[0], difficulty: .wanderer)
-        if resume, let saved = game.savedRun(for: characterIndex) {
+        if resume, var saved = game.savedRun(for: characterIndex) {
+            // 12.5: shared gear that grew while this run waited comes along.
+            let grown = game.globalInventory.refresh(&saved)
             run = saved
             phase = saved.inCombat ? .fighting
                 : saved.pendingEvent != nil ? .event
@@ -80,6 +82,7 @@ final class RunModel: ObservableObject {
                     && !(saved.floor >= Challenges.bossFloor(saved) && saved.difficulty != .endless) ? .floorCleared : .exploring
             roomTitle = Rooms.floorName(saved.floor, dungeon: saved.dungeon)
             add("Run resumed on floor \(saved.floor). HP \(saved.hp) of \(saved.maxHp).")
+            if !grown.isEmpty { add("🔨 Your gear caught up with your other heroes: " + grown.joined(separator: ", ") + ".") }
             if let e = saved.enemy, Medusa.isMedusa(e), e.isDead { medusaChoice = true }
             if let e = saved.enemy, TimeDescender.isClock(e), saved.inCombat {
                 if TimeDescender.hasChronoArmor(saved) { clockWindow = true } else { clockCycle(after: 3) }
