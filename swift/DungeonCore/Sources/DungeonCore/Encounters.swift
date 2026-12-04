@@ -75,6 +75,8 @@ public enum Encounters {
         /// 12.3 Sky Ruins: you fell to the next floor, or the wind carried you past the room.
         public var skyFall = false
         public var skyCarried = false
+        /// 12.5: a gift left at another player's grave, for the app to send.
+        public var graveGift: Graves.Gift? = nil
     }
 
     public static func enterSpecial(_ room: SpecialRoom, _ run: inout Run, dice: inout some Dice,
@@ -219,6 +221,11 @@ public enum Encounters {
         return events.first { $0.id == id }
     }
 
+    /// An event by id, including the ones only the run knows (12.5's graves).
+    public static func event(_ id: String, run: Run) -> Event? {
+        Graves.event(id, run: run) ?? event(id)
+    }
+
     /// A quiet room has a 10% chance of an event (rollDungeonEvent). General events
     /// don't happen in the Abyssal Deep, which has its own.
     public static func rollEvent(_ run: Run, dice: inout some Dice) -> Event? {
@@ -230,6 +237,8 @@ public enum Encounters {
             if e.dungeons == nil && (run.dungeon == "The Abyssal Deep" || run.dungeon == ShadowWorld.name) { continue }
             pool += Array(repeating: e, count: e.weight)
         }
+        // 12.5: another player's grave, in the dungeons that have general events.
+        if run.dungeon != "The Abyssal Deep" && run.dungeon != ShadowWorld.name { pool += Graves.rollable(run) }
         guard !pool.isEmpty else { return nil }
         let e = pool[dice.roll(0...(pool.count - 1))]
         if e.id == "shadow-two-doors" { return event("shadow-two-doors-\(dice.roll(0...(ShadowEvents.doors.count - 1)))") }
@@ -254,6 +263,7 @@ public enum Encounters {
         }
         if id == MagicChamber.id { return MagicChamber.choose(choice, &run, store: store) }
         if let o = RareRooms.choose(id, choice, &run, dice: &dice, wallet: wallet) { return o }
+        if id.hasPrefix(Graves.prefix), let o = Graves.choose(id, choice, &run, wallet: wallet, store: store) { return o }
         if let o = Bargains.choose(id, choice, &run) { return o }
         if id.hasPrefix("weeping-") { return HollowEvents.choose(id, choice, &run, dice: &dice, wallet: wallet) }
         if id.hasPrefix("shadow-") { return ShadowEvents.choose(id, choice, &run, dice: &dice, wallet: wallet) }

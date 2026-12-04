@@ -57,13 +57,20 @@ final class CloudAccount: NSObject, ObservableObject {
         self.game = game
         game.onDeath = { [weak self] d in Task { await self?.postDeath(d) } }
         game.onLegend = { [weak self] e, info in Task { await self?.postLegend(e, info) } }
+        game.onGraveGift = { [weak self] g in Task { await self?.sendGraveGift(g) } }
         guard authHandle == nil else { return }
         user = Auth.auth().currentUser
         authHandle = Auth.auth().addStateDidChangeListener { [weak self] _, user in
             Task { @MainActor in self?.user = user }
         }
         // Opening the game: a newer save from another device comes down.
-        if user != nil { Task { await checkCloud(launch: true) } }
+        // 12.5: then graves for the next runs, and gifts left at this
+        // player's graves (after the cloud save, which would replace them).
+        Task { [weak self] in
+            if self?.user != nil { await self?.checkCloud(launch: true) }
+            await self?.loadGraves()
+            await self?.collectGraveGifts()
+        }
     }
 
     var signedIn: Bool { user != nil }
@@ -737,12 +744,72 @@ final class CloudAccount: NSObject, ObservableObject {
         let f = DateFormatter()
         f.dateStyle = .short
         f.timeStyle = .none
-        _ = try? await db.collection("deaths").addDocument(data: [
+        let ref = try? await db.collection("deaths").addDocument(data: [
             "name": d.name.isEmpty ? "Unknown" : d.name, "cls": d.cls.isEmpty ? "Warrior" : d.cls,
             "floor": max(1, d.floor), "dungeon": d.dungeon.isEmpty ? "Unknown" : d.dungeon,
             "killedBy": d.killedBy.isEmpty ? "unknown causes" : d.killedBy,
             "kills": d.kills, "gold": d.gold, "date": f.string(from: Date()), "timestamp": Self.now,
         ])
+        // 12.5: this device remembers its own graves, to collect the gifts
+        // other players leave at them (no account needed).
+        if let ref, let store = game?.store { Graves.rememberMine(ref.documentID, store: store) }
+    }
+
+    // MARK: 12.5 Player graves
+
+    /// Recent deaths worldwide become the graves a run can find. Names with
+    /// a bad word are left out.
+    func loadGraves() async {
+        guard let store = game?.store,
+              let snap = try? await db.collection("deaths").order(by: "timestamp", descending: true).limit(to: 60).getDocuments()
+        else { return }
+        let graves: [Graves.Grave] = snap.documents.compactMap { doc in
+            let x = doc.data()
+            let name = (x["name"] as? String) ?? ""
+            let killedBy = (x["killedBy"] as? String) ?? "unknown causes"
+            guard !name.isEmpty, name != "Unknown", !GlobalChat.hasBadWord(name), !GlobalChat.hasBadWord(killedBy) else { return nil }
+            return Graves.Grave(id: doc.documentID, name: String(name.prefix(40)), cls: (x["cls"] as? String) ?? "Warrior",
+                                dungeon: (x["dungeon"] as? String) ?? "", killedBy: String(killedBy.prefix(80)),
+                                floor: (x["floor"] as? NSNumber)?.intValue ?? 1)
+        }
+        Graves.savePool(graves, store: store)
+    }
+
+    /// A gift left at another player's grave. Anyone may leave one; only the
+    /// device that remembers the grave as its own collects it.
+    func sendGraveGift(_ g: Graves.Gift) async {
+        var data: [String: Any] = ["graveId": g.graveId, "from": String(g.from.prefix(40)),
+                                   "gold": g.gold, "coins": g.coins, "timestamp": Self.now]
+        if let item = g.item, let d = try? JSONEncoder().encode(item), let s = String(data: d, encoding: .utf8) {
+            data["item"] = s
+        }
+        _ = try? await db.collection("graveGifts").addDocument(data: data)
+    }
+
+    /// Collects gifts left at this device's graves since last time. Each one
+    /// is checked and capped by Graves.receive before it's handed out.
+    func collectGraveGifts() async {
+        // Still choosing between this device's save and the cloud's: the
+        // gifts wait for the next launch rather than land in a save that's replaced.
+        guard let game, !choosingSave else { return }
+        let mine = Graves.mine(game.store)
+        guard !mine.isEmpty,
+              let snap = try? await db.collection("graveGifts").whereField("graveId", in: mine).limit(to: 100).getDocuments()
+        else { return }
+        let gifts: [(id: String, gift: Graves.Gift)] = snap.documents.compactMap { doc in
+            let x = doc.data()
+            guard let grave = x["graveId"] as? String else { return nil }
+            var from = (x["from"] as? String) ?? ""
+            if GlobalChat.hasBadWord(from) { from = "" }
+            let item = (x["item"] as? String).flatMap { $0.data(using: .utf8) }.flatMap { try? JSONDecoder().decode(Item.self, from: $0) }
+            let gift = Graves.Gift(graveId: grave, from: from, gold: (x["gold"] as? NSNumber)?.intValue ?? 0,
+                                   coins: (x["coins"] as? NSNumber)?.intValue ?? 0, item: item)
+            return (id: doc.documentID, gift: gift)
+        }
+        let lines = Graves.receive(gifts, store: game.store, wallet: game.wallet)
+        guard !lines.isEmpty else { return }
+        game.refresh()
+        game.graveGiftNotes += lines
     }
 
     /// 12.3: a big moment for Dungeon Descent Chat's #hall-of-legends. The

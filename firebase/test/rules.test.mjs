@@ -93,6 +93,25 @@ await env.withSecurityRulesDisabled(async c => {
 });
 await t('21st member', updateDoc(doc(db('late'), 'guilds/full'), { 'members.late': 'Late' }), false);
 await t('dev removes guild', deleteDoc(doc(db(DEV), 'guilds/full')), true);
+// 12.5: gifts at players' graves
+await env.withSecurityRulesDisabled(async c => {
+  await setDoc(doc(c.firestore(), 'deaths/d1'), { name: 'Mira', cls: 'Bard', floor: 7, dungeon: 'The Hollow', killedBy: 'a Bone Golem', timestamp: 1 });
+});
+const gift = (extra = {}) => ({ graveId: 'd1', from: 'Leo', gold: 0, coins: 0, timestamp: 2, ...extra });
+await t('anon leaves 50 gold', addDoc(collection(db(), 'graveGifts'), gift({ gold: 50 })), true);
+await t('anon leaves a coin', addDoc(collection(db(), 'graveGifts'), gift({ coins: 1 })), true);
+await t('leaves an item', addDoc(collection(db('alice'), 'graveGifts'), gift({ item: '{"name":"Frostbrand Sword","type":"weapon"}' })), true);
+await t('too much gold', addDoc(collection(db(), 'graveGifts'), gift({ gold: 51 })), false);
+await t('two coins', addDoc(collection(db(), 'graveGifts'), gift({ coins: 2 })), false);
+await t('negative gold', addDoc(collection(db(), 'graveGifts'), gift({ gold: -5 })), false);
+await t('no such grave', addDoc(collection(db(), 'graveGifts'), gift({ graveId: 'nobody', gold: 50 })), false);
+await t('extra field', addDoc(collection(db(), 'graveGifts'), gift({ gold: 50, diamonds: 99 })), false);
+await t('huge item', addDoc(collection(db(), 'graveGifts'), gift({ item: 'x'.repeat(4001) })), false);
+await t('long name', addDoc(collection(db(), 'graveGifts'), gift({ from: 'x'.repeat(41), gold: 1 })), false);
+await t('read gifts', getDocs(collection(db(), 'graveGifts')), true);
+await env.withSecurityRulesDisabled(async c => { await setDoc(doc(c.firestore(), 'graveGifts/g1'), gift({ gold: 50 })); });
+await t('change a gift', updateDoc(doc(db(), 'graveGifts/g1'), { gold: 0 }), false);
+await t('take a gift away', deleteDoc(doc(db('alice'), 'graveGifts/g1')), false);
 // Existing rules still hold
 await t('read other save', getDoc(doc(db('bob'), 'saves/alice')), false);
 console.log(`${pass} passed, ${fail} failed`);

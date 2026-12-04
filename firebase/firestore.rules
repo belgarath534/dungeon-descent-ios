@@ -62,6 +62,23 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // 12.5: gifts left at other players' graves (a death above). Anyone may
+    // leave one, since most players have no account: one gift is at most 50
+    // gold or one Mystery Coin, and the game checks and caps items again
+    // before handing anything out. Nobody edits or removes them.
+    match /graveGifts/{doc} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['graveId', 'from', 'gold', 'coins', 'item', 'timestamp'])
+                    && request.resource.data.graveId is string && request.resource.data.graveId.size() <= 40
+                    && request.resource.data.from is string && request.resource.data.from.size() <= 40
+                    && request.resource.data.gold is int && request.resource.data.gold >= 0 && request.resource.data.gold <= 50
+                    && request.resource.data.coins is int && request.resource.data.coins >= 0 && request.resource.data.coins <= 1
+                    && (!('item' in request.resource.data)
+                        || (request.resource.data.item is string && request.resource.data.item.size() <= 4000))
+                    && exists(/databases/$(database)/documents/deaths/$(request.resource.data.graveId));
+      allow update, delete: if false;
+    }
+
     // Community enemies: anyone may create one, and anyone may add a kill (+1).
     // 12.2: whoever made one (signed in) may rename it, re-roll it within the
     // strongest type's limits, or take it out of the dungeons (approved off,

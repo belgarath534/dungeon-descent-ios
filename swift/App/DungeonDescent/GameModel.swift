@@ -252,6 +252,14 @@ final class GameModel: ObservableObject {
 
     func postLegend(_ event: String, _ info: [String: Any] = [:]) { onLegend?(event, info) }
 
+    // MARK: 12.5 Player graves
+
+    /// Set by the cloud account, which sends a gift left at another player's grave.
+    var onGraveGift: ((Graves.Gift) -> Void)?
+    func sendGraveGift(_ gift: Graves.Gift) { onGraveGift?(gift) }
+    /// Gifts other players left at this player's graves, for the main menu's pop-up.
+    @Published var graveGiftNotes: [String] = []
+
     /// Endless Descent and The Spire post each new milestone once (every 25
     /// and every 10 floors), remembered on this device.
     func postFloorLegend(_ event: String, best: Int, every: Int) {

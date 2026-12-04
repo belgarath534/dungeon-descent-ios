@@ -226,6 +226,15 @@ struct MainMenuView: View {
             reaper.start(store: game.store)
         }
         .webImportAlerts(webImport, game: game)
+        // 12.5: other players found your grave and left you something.
+        .alert("Someone visited your grave", isPresented: Binding(
+            get: { !game.graveGiftNotes.isEmpty },
+            set: { if !$0 { game.graveGiftNotes = [] } }
+        )) {
+            Button("Thank them", role: .cancel) { game.graveGiftNotes = [] }
+        } message: {
+            Text(game.graveGiftNotes.joined(separator: "\n"))
+        }
     }
 
     private var header: some View {

@@ -226,6 +226,8 @@ final class RunModel: ObservableObject {
         if r.floor >= Challenges.bossFloor(r) && r.difficulty != .endless { r.floorRoomsNeeded = 1 }
         Encounters.planFloor(&r, dice: &d)
         if ThreeDMode.isOn(game.store) { r.roomGraph = RoomGraph(roomsNeeded: r.floorRoomsNeeded, dice: &d) }
+        // 12.5: other players' graves this run might find.
+        r.graves = Graves.forRun(dungeon: r.dungeon, store: game.store)
         r.hpAtFloorStart = r.hp
         r.startedAt = Date().timeIntervalSince1970
         // Level carried over by Continue Journey applies to this run only.
@@ -807,7 +809,7 @@ final class RunModel: ObservableObject {
         return t.hasSuffix(".") || t.hasSuffix("!") || t.hasSuffix("?") ? t : t + "."
     }
 
-    var pendingEvent: Encounters.Event? { run.pendingEvent.flatMap(Encounters.event) }
+    var pendingEvent: Encounters.Event? { run.pendingEvent.flatMap { Encounters.event($0, run: run) } }
 
     func chooseEvent(_ choice: Int) {
         guard phase == .event else { return }
@@ -835,6 +837,18 @@ final class RunModel: ObservableObject {
             return
         }
         add(out.message)
+        // 12.5: a gift left at another player's grave goes to them.
+        if let gift = out.graveGift {
+            game.sendGraveGift(gift)
+            Feedback.success()
+            Sound.sfx("sfx-confirm")
+        }
+        // 12.5: an event with a second step (choosing what to leave at a grave).
+        if let id = r.pendingEvent, let next = Encounters.event(id, run: r) {
+            add("\(next.title) — \(next.text)")
+            finish(r, d, phase: .event, spoken: out.message + " \(next.title). \(next.text) " + next.choices.joined(separator: " or ") + ".")
+            return
+        }
         if let sp = out.spirit, !earnedSpirits.contains(sp) {
             earnSpirit(sp)
             Sound.sfx("sfx-unlock")

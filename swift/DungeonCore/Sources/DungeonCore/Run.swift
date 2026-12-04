@@ -248,6 +248,9 @@ public struct Run: Codable, Sendable {
     public var roomPlan: [String] = []
     /// An event waiting for the player's choice.
     public var pendingEvent: String? = nil
+    /// 12.5: other players' graves this run can find (Graves.forRun). Optional
+    /// so saves from before 12.5 still load.
+    public var graves: [Graves.Grave]? = nil
 
     // For achievements
     public var startedAt = Date().timeIntervalSince1970
