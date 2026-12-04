@@ -1,31 +1,37 @@
-Descend into a dark fantasy dungeon you can play completely by ear. Dungeon Descent is a turn-based dungeon crawler RPG built from the ground up for VoiceOver and screen reader players, and fun for everyone. Made by a blind developer.
+You wake on the first floor of the Crypt of Malachar. Something is breathing in the next room. You can't see it, and you don't need to. Every door, every footstep and every growl tells you where it is. Now choose: fight, or run.
 
-FULLY ACCESSIBLE
-• Every button, room, enemy, attack and piece of loot is announced.
-• Works with VoiceOver, voice commands, a keyboard and buttons.
-• A step-by-step tutorial teaches everything.
+Dungeon Descent is a turn-based dark fantasy dungeon crawler you can play completely by ear. It was made by a blind developer, built from the ground up for VoiceOver and screen readers, and it's fun for everyone.
 
-FORGE YOUR LEGEND
-• 24 classes, from Warrior and Paladin to Necromancer and Bard.
-• 15 races and 11 professions, each with its own strengths.
-• Choose your dungeon and your difficulty, from forgiving to one life only.
+PLAY IT YOUR WAY
+Every button, room, enemy, attack and piece of loot is announced. Play with VoiceOver, a keyboard, buttons or your own voice: say "attack" or "north" and the game listens. Echo-Location sends out a sonar ping so you can hear the walls, the open doors, and whether the next room holds danger or treasure. A step-by-step tutorial teaches the rest.
 
-FIGHT, LOOT, SURVIVE
-• Turn-based combat: attack, heavy strike, defend, potions, spells and class skills.
-• Weapons, armor, runes, scrolls, a blacksmith and an arcane shop.
-• Rooms full of traps, treasure, curses and bosses.
+BUILD YOUR HERO
+Choose from 26 classes, from Warrior and Paladin to Necromancer, Bard and Plague Doctor, and 17 races, including the winged Aarakocra and the giant Goliath. Pick one of ten dungeons, from the haunted Crypt to the drowning Sunken Archives to the Sky Ruins, where the wind can throw you off the edge. Then pick a difficulty, from forgiving all the way to Impossible, where there are no second chances.
 
-ENDLESS THINGS TO DO
-• Endless Descent, The Spire, Void Mode, Boss Rush and more modes.
-• Quests, daily challenges and seasonal events all year, including Día de los Muertos, Lunar New Year, the Eclipse and Monster Migration, plus a bestiary of hundreds of creatures.
-• 100 Game Center achievements.
+Fight turn by turn with attacks, heavy strikes, spells and class skills. Learn which enemies burn, which freeze, and which fall to holy light. Forge and enchant weapons, collect spirits to fight beside you, and keep your best gear from one run to the next.
 
-PLAY WITH OTHERS (OPTIONAL)
-• Global chat, community-made enemies, leaderboards and tournaments.
-• Every message and community enemy can be reported or blocked.
+MORE WAYS TO DESCEND
+The Spire: climb 1,800 floors to face the Time Eater at the top.
+Endless Descent: your hero keeps fighting while you're away.
+Hide and Seek: find the way out of a dark house before the Darkness Swallower finds you.
+Boss Rush: every boss, back to back.
+Void Mode: switch sides, command the Void, and survive five waves of heroes.
+The Siege: defend your fortress through ten waves, each stronger than the last.
+The Gauntlet: six dungeons in a row on one life.
+Daily Dungeon, Daily Raid and the Daily World Boss: new challenges every day, the same for every player.
+The Mine: dig for diamonds, gun parts and a legendary hammer.
+Tournaments and the Bounty Board: compete and get paid.
+And one secret mode we won't spoil.
+
+YOU DON'T HAVE TO DESCEND ALONE
+Team up with up to four friends in co-op, or face another player in the PVP Arena. Join a guild to fight a weekly Guild Boss. Chat with players around the world, build enemies and whole dungeons for others to play, and climb the leaderboards. Every message and community creation can be reported or blocked, and all of it is optional.
+
+ALL YEAR LONG
+Seasonal events run all year, from Día de los Muertos to Lunar New Year to the Eclipse. There are quests, a bestiary of hundreds of creatures, lore to uncover, and 121 Game Center achievements.
 
 YOUR SAVE IS SAFE
-• Progress saves on your device, with optional iCloud backup.
-• An optional account syncs your progress. Sign in with Apple or email, and delete your account any time in the game.
+Your progress saves on your device, with optional iCloud backup. An optional account syncs your progress through Sign in with Apple or email, and you can delete it any time from inside the game.
+
+And if you meet a man named Julio, don't worry. Nobody knows why he's there either.
 
 No ads. No purchases. Put on headphones and descend.
