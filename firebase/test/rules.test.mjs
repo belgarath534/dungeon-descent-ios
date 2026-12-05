@@ -21,6 +21,8 @@ await env.withSecurityRulesDisabled(async c => {
 await t('kill +1 anon', updateDoc(doc(db(), 'community_enemies/e1'), { kills: 1 }), true);
 await t('kill +2 anon', updateDoc(doc(db(), 'community_enemies/e1'), { kills: 3 }), false);
 await t('owner rename', updateDoc(doc(db('alice'), 'community_enemies/e1'), { name: 'Big Rat', hp: 500, atk: 50, def: 15, type: 'boss', editedAt: 1 }), true);
+await t('owner sets regen', updateDoc(doc(db('alice'), 'community_enemies/e1'), { regen: 2, editedAt: 2 }), true);
+await t('owner regen too high', updateDoc(doc(db('alice'), 'community_enemies/e1'), { regen: 9 }), false);
 await t('owner too strong', updateDoc(doc(db('alice'), 'community_enemies/e1'), { hp: 9999 }), false);
 await t('owner changes kills', updateDoc(doc(db('alice'), 'community_enemies/e1'), { name: 'x', kills: 99 }), false);
 await t('owner changes ownerUid', updateDoc(doc(db('alice'), 'community_enemies/e1'), { ownerUid: 'bob' }), false);
