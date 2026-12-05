@@ -97,9 +97,11 @@ final class SpatialAudio {
         engine.stop()
     }
 
-    private func ready() -> Bool {
-        guard AppSettings.effectsOn else { return false }
-        env.outputVolume = Float(AppSettings.effectsVolume)
+    /// `force`: plays even with sound effects off (the Echo Chamber can't be
+    /// played without its notes), at least at 60% volume.
+    private func ready(force: Bool = false) -> Bool {
+        guard AppSettings.effectsOn || force else { return false }
+        env.outputVolume = Float(force ? max(0.6, AppSettings.effectsVolume) : AppSettings.effectsVolume)
         if !engine.isRunning {
             engine.prepare()
             do { try engine.start() } catch { return false }
@@ -203,8 +205,8 @@ final class SpatialAudio {
 
     // MARK: Playing
 
-    private func play(_ b: AVAudioPCMBuffer?, at p: AVAudio3DPoint, volume: Float = 1, delay: Double = 0) {
-        guard let b, ready() else { return }
+    private func play(_ b: AVAudioPCMBuffer?, at p: AVAudio3DPoint, volume: Float = 1, delay: Double = 0, force: Bool = false) {
+        guard let b, ready(force: force) else { return }
         let i = nextVoice
         let v = voices[i]
         nextVoice = (nextVoice + 1) % voices.count
@@ -380,6 +382,28 @@ final class SpatialAudio {
     /// The abyss's beat (playRhythmBeats): a low 160 Hz pulse, straight ahead.
     func abyssBeat() {
         play(tone(.sine, 160, seconds: 0.2, peak: 0.5), at: Self.point(.north, 1))
+    }
+
+    // MARK: The Echo Chamber (12.5)
+
+    /// The chamber's four notes, C, E, G and high C, from the far left to
+    /// the far right, a little in front of you.
+    static let echoPitches: [Double] = [262, 330, 392, 523]
+    static let echoSides: [Float] = [-2.2, -0.8, 0.8, 2.2]
+
+    func echoNote(_ n: Int) {
+        guard Self.echoPitches.indices.contains(n) else { return }
+        let p = AVAudio3DPoint(x: Self.echoSides[n], y: 0, z: -1)
+        let f = Self.echoPitches[n]
+        play(tone(.sine, f, seconds: 0.5, peak: 0.5), at: p, force: true)
+        // A soft octave on top, so it rings like stone rather than beeps.
+        play(tone(.sine, f * 2, seconds: 0.35, peak: 0.1), at: p, force: true)
+    }
+
+    /// A wrong note: the growl from the dark, closer with each one.
+    func echoGrowl(missesLeft: Int) {
+        let meters: Float = missesLeft >= 2 ? 7 : missesLeft == 1 ? 3 : 1
+        play(buffer("monster-growl.mp3"), at: Self.point(.north, meters), force: true)
     }
 
     // MARK: The Darkness Swallower

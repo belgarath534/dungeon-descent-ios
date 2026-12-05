@@ -176,6 +176,7 @@ struct DungeonView: View {
         if showSettings { WebSettingsView(run: model) { showSettings = false } }
         if let q = model.riddle { BossRiddleOverlay(model: model, riddle: q) }
         if let stage = model.rhythm { RhythmOverlay(model: model, stage: stage) }
+        if model.phase == .event, let echo = model.run.echo { EchoChamberOverlay(model: model, game: echo) }
         if !model.bossCinematic.isEmpty {
             // #boss-death-cinematic
             ZStack {
@@ -1642,6 +1643,81 @@ struct RhythmOverlay: View {
             .frame(maxWidth: 380).padding(28)
         }
         .accessibilityAddTraits(.isModal)
+    }
+}
+
+/// 12.5: the Echo Chamber. Four note buttons, low on the left to high on
+/// the right, like the notes themselves; listen, then play them back.
+struct EchoChamberOverlay: View {
+    @ObservedObject var model: RunModel
+    let game: EchoChamber.Game
+    @AccessibilityFocusState private var playFocused: Bool
+
+    private static let colors: [UInt32] = [0x4466cc, 0x44aa88, 0xccaa44, 0xcc5566]
+
+    private var status: String {
+        if model.echoPlaying { return "Listen…" }
+        if game.entered > 0 { return "\(game.entered) of \(game.length) notes" }
+        return game.listens == 0 ? "Press Play the notes" : "Your turn: \(game.length) notes"
+    }
+
+    private var playLabel: String {
+        switch game.listens {
+        case 0: return "Play the notes"
+        case 1: return "Hear them once more"
+        default: return "No more listening this round"
+        }
+    }
+
+    var body: some View {
+        ZStack {
+            Color.black.opacity(0.98).ignoresSafeArea()
+            VStack(spacing: 16) {
+                Text("ROUND \(game.round + 1) OF \(EchoChamber.rounds)").font(Theme.cinzel(10.4)).tracking(4)
+                    .foregroundStyle(Color(hex: 0x8877cc))
+                Text("The Echo Chamber").font(Theme.decorative(25)).foregroundStyle(Color(hex: 0xaa99ff))
+                    .shadow(color: Color(hex: 0xaa99ff).opacity(0.5), radius: 14)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityLabel("The Echo Chamber. Round \(game.round + 1) of \(EchoChamber.rounds), \(game.length) notes. \(game.missesLeft) wrong note\(game.missesLeft == 1 ? "" : "s") left.")
+                Text(status).font(Theme.cinzel(14.4)).foregroundStyle(Color(hex: 0xccc0ee)).frame(minHeight: 28)
+                    .accessibilityHidden(true)
+                HStack(spacing: 10) {
+                    ForEach(0..<EchoChamber.notes, id: \.self) { n in
+                        Button { model.echoPress(n) } label: {
+                            VStack(spacing: 6) {
+                                Text("♪").font(.system(size: 26))
+                                Text(EchoChamber.noteNames[n]).font(Theme.cinzel(10)).multilineTextAlignment(.center)
+                            }
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity, minHeight: 96)
+                            .background(Color(hex: Self.colors[n]).opacity(model.echoLit == n ? 1 : 0.28))
+                            .overlay(Rectangle().stroke(Color(hex: Self.colors[n]), lineWidth: 2))
+                            .scaleEffect(model.echoLit == n ? 1.08 : 1)
+                            .animation(.easeOut(duration: 0.12), value: model.echoLit)
+                        }
+                        .disabled(model.echoPlaying)
+                        .accessibilityLabel(EchoChamber.noteNames[n])
+                        .accessibilityHint(["From the far left.", "From the left.", "From the right.", "From the far right."][n])
+                    }
+                }
+                Button { model.echoListen() } label: {
+                    Text("▶ " + playLabel).font(Theme.decorative(15)).tracking(1.2).foregroundStyle(Color(hex: 0xccbbff))
+                        .frame(maxWidth: .infinity).padding(18)
+                        .background(Color(hex: 0x120c22)).overlay(Rectangle().stroke(Color(hex: 0x8877cc), lineWidth: 2))
+                }
+                .disabled(model.echoPlaying || !game.canListen)
+                .accessibilityLabel(playLabel)
+                .accessibilityFocused($playFocused)
+                Text("Wrong notes left: \(String(repeating: "● ", count: game.missesLeft))\(String(repeating: "○ ", count: EchoChamber.maxMisses - game.missesLeft))")
+                    .font(Theme.cinzel(11)).foregroundStyle(Color(hex: 0xaa6677))
+                    .accessibilityLabel("\(game.missesLeft) wrong note\(game.missesLeft == 1 ? "" : "s") left")
+            }
+            .frame(maxWidth: 440).padding(24)
+        }
+        .accessibilityAddTraits(.isModal)
+        .onAppear { DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { playFocused = true } }
+        // A new round or a wrong note: back to Play the notes.
+        .onChange(of: "\(game.round)-\(game.misses)") { _ in playFocused = true }
     }
 }
 

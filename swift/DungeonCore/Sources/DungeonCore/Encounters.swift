@@ -215,6 +215,7 @@ public enum Encounters {
                          text: "Four camera feeds — North, South, East, West. The Darkness Swallower is on one feed. Listen for the growl: it comes from its camera. Then escape the opposite direction. You have \(Int(ShadowEvents.securitySeconds)) seconds. The growl is coming from the \(dir.rawValue).",
                          choices: Compass.allCases.map { "Escape \($0.rawValue)" }, weight: 0, dungeons: nil)
         }
+        if id == EchoChamber.id { return EchoChamber.event }
         if let e = SkyRuins.event(id) { return e }
         if let e = HollowEvents.event(id) { return e }
         if let e = SpecialEncounters.event(id) { return e }
@@ -238,7 +239,8 @@ public enum Encounters {
             pool += Array(repeating: e, count: e.weight)
         }
         // 12.5: another player's grave, in the dungeons that have general events.
-        if run.dungeon != "The Abyssal Deep" && run.dungeon != ShadowWorld.name { pool += Graves.rollable(run) }
+        // 12.5: and the Echo Chamber.
+        if run.dungeon != "The Abyssal Deep" && run.dungeon != ShadowWorld.name { pool += Graves.rollable(run) + EchoChamber.rollable(run) }
         guard !pool.isEmpty else { return nil }
         let e = pool[dice.roll(0...(pool.count - 1))]
         if e.id == "shadow-two-doors" { return event("shadow-two-doors-\(dice.roll(0...(ShadowEvents.doors.count - 1)))") }
@@ -274,6 +276,7 @@ public enum Encounters {
         if id == MagicChamber.id { return MagicChamber.choose(choice, &run, store: store) }
         if let o = RareRooms.choose(id, choice, &run, dice: &dice, wallet: wallet) { return o }
         if id.hasPrefix(Graves.prefix), let o = Graves.choose(id, choice, &run, wallet: wallet, store: store) { return o }
+        if id == EchoChamber.id { return EchoChamber.choose(choice, &run, dice: &dice) }
         if let o = Bargains.choose(id, choice, &run) { return o }
         if id.hasPrefix("weeping-") { return HollowEvents.choose(id, choice, &run, dice: &dice, wallet: wallet) }
         if id.hasPrefix("shadow-") { return ShadowEvents.choose(id, choice, &run, dice: &dice, wallet: wallet) }

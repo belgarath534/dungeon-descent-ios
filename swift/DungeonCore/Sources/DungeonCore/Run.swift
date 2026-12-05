@@ -251,6 +251,9 @@ public struct Run: Codable, Sendable {
     /// 12.5: other players' graves this run can find (Graves.forRun). Optional
     /// so saves from before 12.5 still load.
     public var graves: [Graves.Grave]? = nil
+    /// 12.5: the Echo Chamber being played (EchoChamber.Game), so closing the
+    /// app in the middle brings you back to the same round.
+    public var echo: EchoChamber.Game? = nil
 
     // For achievements
     public var startedAt = Date().timeIntervalSince1970

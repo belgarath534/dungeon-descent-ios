@@ -75,7 +75,7 @@ final class RunModel: ObservableObject {
             let grown = game.globalInventory.refresh(&saved)
             run = saved
             phase = saved.inCombat ? .fighting
-                : saved.pendingEvent != nil ? .event
+                : saved.pendingEvent != nil || saved.echo != nil ? .event
                 // A boss floor is never "cleared" outside a fight: past the
                 // Elite Guardian, the boss is still to come.
                 : saved.roomsOnFloor >= saved.floorRoomsNeeded && saved.roomsOnFloor > 0
@@ -815,7 +815,9 @@ final class RunModel: ObservableObject {
     var pendingEvent: Encounters.Event? { run.pendingEvent.flatMap { Encounters.event($0, run: run) } }
 
     func chooseEvent(_ choice: Int) {
-        guard phase == .event else { return }
+        // The Echo Chamber has its own buttons (shortcuts and voice commands
+        // for event choices must not walk out of it).
+        guard phase == .event, run.echo == nil else { return }
         stopSecurityRoom()
         var r = run
         var d = dice
@@ -850,6 +852,12 @@ final class RunModel: ObservableObject {
         if let id = r.pendingEvent, let next = Encounters.event(id, run: r) {
             add("\(next.title) — \(next.text)")
             finish(r, d, phase: .event, spoken: out.message + " \(next.title). \(next.text) " + next.choices.joined(separator: " or ") + ".")
+            return
+        }
+        // 12.5: the Echo Chamber begins: its own screen plays the notes.
+        if r.echo != nil && run.echo == nil {
+            Sound.stopMusic()
+            finish(r, d, phase: .event, spoken: out.message + " Press Play the notes when you're ready. Headphones help: each note comes from its own side.")
             return
         }
         if let sp = out.spirit, !earnedSpirits.contains(sp) {
@@ -3219,6 +3227,102 @@ final class RunModel: ObservableObject {
             self.add(msg)
             self.setEvent(msg, tone: won ? "good" : "danger")
             self.playMusic()
+        }
+    }
+
+    // MARK: The Echo Chamber (12.5)
+
+    /// The note sounding now, lit on the screen.
+    @Published private(set) var echoLit: Int?
+    /// The notes are playing: the buttons wait.
+    @Published private(set) var echoPlaying = false
+    /// Counts each playing, so leaving the run stops the rest of the notes.
+    private var echoGen = 0
+    private static let echoGap = 0.75
+
+    /// Plays this round's notes, one after another.
+    func echoListen() {
+        guard phase == .event, run.echo != nil, !echoPlaying else { return }
+        var r = run
+        guard EchoChamber.listen(&r), let notes = r.echo?.notes else {
+            Feedback.warning()
+            Feedback.announce("You've heard this round twice. Play it from memory.")
+            return
+        }
+        run = r
+        persist()
+        Sound.stopMusic()
+        echoPlaying = true
+        echoGen += 1
+        let gen = echoGen
+        // A moment first, so VoiceOver's click isn't on the first note.
+        let start = 0.9
+        for (i, n) in notes.enumerated() {
+            DispatchQueue.main.asyncAfter(deadline: .now() + start + Double(i) * Self.echoGap) { [weak self] in
+                guard let self, self.echoGen == gen else { return }
+                self.echoLit = n
+                SpatialAudio.shared.echoNote(n)
+            }
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + start + Double(notes.count) * Self.echoGap + 0.1) { [weak self] in
+            guard let self, self.echoGen == gen else { return }
+            self.echoLit = nil
+            self.echoPlaying = false
+            Feedback.announce("Your turn. \(notes.count) notes.")
+        }
+    }
+
+    /// One of the four note buttons.
+    func echoPress(_ note: Int) {
+        guard phase == .event, run.echo != nil, !echoPlaying else { return }
+        SpatialAudio.shared.echoNote(note)
+        var r = run
+        guard let result = EchoChamber.press(note, &r) else { return }
+        switch result {
+        case .right:
+            run = r
+            persist()
+            Feedback.tap()
+        case .roundCleared(let next, let length):
+            run = r
+            persist()
+            Feedback.success()
+            let line = "Round \(next) of \(EchoChamber.rounds). The song grows: \(length) notes."
+            add("🎵 " + line)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { Sound.sfx("sfx-confirm") }
+            Feedback.announce("Right! " + line + " Press Play the notes.", after: 1.2)
+        case .wrong(let left):
+            run = r
+            persist()
+            Feedback.warning()
+            SpatialAudio.shared.echoGrowl(missesLeft: left)
+            let line = "Wrong note. Something growls in the dark, closer now. \(left) wrong note\(left == 1 ? "" : "s") left. The round starts over."
+            add("🎵 " + line)
+            Feedback.announce(line + " Press Play the notes.", after: 1.4)
+        case .monster:
+            echoGen += 1
+            SpatialAudio.shared.echoGrowl(missesLeft: 0)
+            let d = dice
+            let beast = EchoChamber.beast(&r)
+            let line = "A third wrong note. The singing stops. Out of the dark comes the thing that was listening."
+            add("🎵 " + line)
+            Combat.begin(&r, against: beast).forEach { add($0) }
+            Sound.track(Soundtrack.battleTrack(dungeon: r.dungeon))
+            finish(r, d, phase: .fighting, spoken: line + " \(beast.name), \(beast.hp) HP." + thirdEye(r))
+        case .won:
+            echoGen += 1
+            var d = dice
+            let out = EchoChamber.chest(&r, dice: &d, wallet: game.wallet)
+            add(out.message)
+            if let stat = out.stat {
+                achievements.increment(stat)
+                _ = achievements.check()
+            }
+            Feedback.success()
+            Sound.sfx("sfx-loot")
+            playMusic()
+            let q = questFound(&r, item: out.item, gold: out.gold)
+            finishQuietRoom(r, d, spoken: out.message + q)
         }
     }
 
