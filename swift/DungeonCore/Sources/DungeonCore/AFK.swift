@@ -68,6 +68,8 @@ public struct AFKRun: Codable, Sendable {
     public var rubiesFound: Int?
     public var diamondsFound: Int?
     public var chests: Int?
+    /// 12.5: the character's spirit (AFKSpirit.swift).
+    public var spirit: String?
     var chestFloor: Int?
     public var bestFind: String?
     var bestFindRank: Int?
@@ -163,12 +165,16 @@ public struct AFKRun: Codable, Sendable {
         case "naturalist": def += 3
         default: break
         }
+        spirit = ch.lastSpirit.flatMap { Spirits.spirit($0)?.id }
         if beyond {
             self.beyond = true
             floor = Spire.top + 1
             add("🗼 The Spire Beyond. Past the summit, the stairs keep going. \(ch.name) climbs into the dark.", 0xffcc66)
         } else {
             add("The descent begins. \(ch.name) steps into the dark.", 0x8888ff)
+        }
+        if let sp = Spirits.spirit(spirit) {
+            add(level >= sp.minLevel ? Self.spiritLine(sp) : "\(sp.icon) \(sp.name) sleeps until level \(sp.minLevel).", 0xaaddff)
         }
     }
 
@@ -253,6 +259,7 @@ public struct AFKRun: Codable, Sendable {
         let eMax = eHp
         sunder = 0
         var stunned = false, windUsed = false
+        var sf = spiritStart(eHp: &eHp, eMax: eMax, eAtk: &eAtk)
         if let o = skillOpener(foe: foe, eMax: eMax, dice: &dice) {
             eHp -= o.dmg; dealt += o.dmg; totalDmgDealt += o.dmg
         }
@@ -277,9 +284,15 @@ public struct AFKRun: Codable, Sendable {
                     totalDmgDealt += pDmg
                 }
                 if h.stun { stunned = true }
+                if eHp > 0 {
+                    let sh = spiritAfterHit(pDmg, eHp: &eHp, f: &sf, dice: &dice)
+                    dealt += sh.dmg
+                    if sh.stun { stunned = true }
+                }
                 if eHp <= 0 { break }
                 var eDmg = max(1, dice.roll(eAtk) - def)
                 if stunned { stunned = false; eDmg = 0 }
+                eDmg = spiritGuard(eDmg, f: &sf, dice: &dice)
                 if classPassive == "paladin" { eDmg = jsRound(Double(eDmg) * 0.85) }
                 if classPassive == "deathknight" { eDmg = jsRound(Double(eDmg) * 0.80) }
                 if classPassive == "monk" && dice.chance(0.10) { eDmg = 0 }
@@ -318,7 +331,7 @@ public struct AFKRun: Codable, Sendable {
         }
 
         if eHp <= 0 {
-            let pts = stancePoints(5 + depth / 2)
+            let pts = stancePoints(5 + depth / 2) + spiritKill(dice: &dice)
             points += pts
             enemiesDefeated += 1
             rollLoot(&s, dice: &dice)
@@ -397,7 +410,7 @@ public struct AFKRun: Codable, Sendable {
         var bHp = jsRound(Double(80 + depth / 25 * 8) * boss.hpMult)
         let atkBase = 12 + Int((Double(depth).squareRoot() * 1.8).rounded(.down))
         let lo = jsRound(Double(atkBase) * boss.atkMult * 0.85), hi = jsRound(Double(atkBase) * boss.atkMult)
-        let bAtk = lo...max(lo, hi)
+        var bAtk = lo...max(lo, hi)
         add("⚡ BOSS FLOOR \(floor) — \(boss.icon) \(boss.name)", boss.color)
         add(boss.msg, 0x555555)
         s.spoken.append("Boss floor \(floor). \(boss.name). \(boss.msg)")
@@ -406,6 +419,7 @@ public struct AFKRun: Codable, Sendable {
         let bMax = bHp
         sunder = 0
         var stunned = false, windUsed = false
+        var sf = spiritStart(eHp: &bHp, eMax: bMax, eAtk: &bAtk)
         if let o = skillOpener(foe: foe, eMax: bMax, dice: &dice) { bHp -= o.dmg; dealt += o.dmg }
         while bHp > 0 && hp > 0 && rounds < 40 {
             rounds += 1
@@ -414,9 +428,15 @@ public struct AFKRun: Codable, Sendable {
             let h = hit(p, foe: foe, eHp: bHp, eMax: bMax, dice: &dice)
             if h.dmg < 0 { bHp = min(bMax, bHp - h.dmg) } else { p = h.dmg; bHp -= p; dealt += p }
             if h.stun { stunned = true }
+            if bHp > 0 {
+                let sh = spiritAfterHit(p, eHp: &bHp, f: &sf, dice: &dice)
+                dealt += sh.dmg
+                if sh.stun { stunned = true }
+            }
             if bHp <= 0 { break }
             var e = max(1, dice.roll(bAtk) - def)
             if stunned { stunned = false; e = 0 }
+            e = spiritGuard(e, f: &sf, dice: &dice)
             if luckyCharm && dice.chance(0.15) {
                 e = 0
                 add("🍀 Lucky Charm — boss attack dodged!", 0x44ff88)

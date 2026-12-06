@@ -292,6 +292,7 @@ struct UpdateAlert: View {
         "Already have a second class? Its level starts at 0. The skills you learned stay with you.",
         "Legacy heroes can now reset their level or their skills from the Character menu, without a prestige.",
         "Mastery ranks in the Mystery Coin Shop cost much less as they climb.",
+        "Your equipped spirit now fights beside you in Endless Descent too.",
     ]
     let close: () -> Void
     @AccessibilityFocusState private var focus: Bool

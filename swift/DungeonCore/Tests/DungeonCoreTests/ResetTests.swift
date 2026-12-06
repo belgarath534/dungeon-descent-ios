@@ -154,3 +154,67 @@ final class SpellTypeTests: XCTestCase {
         XCTAssertNil(Spells.move(&ids, "void-bolt", by: -1), "already first")
     }
 }
+
+/// 12.5: the equipped spirit helps in Endless Descent.
+final class EndlessSpiritTests: XCTestCase {
+    func run(_ spirit: String?) -> AFKRun {
+        var c = PlayerCharacter(name: "B", cls: "Warrior", race: "Human", prof: "Thief",
+                                dungeon: "Crypt of Malachar", difficulty: .endless)
+        c.lastSpirit = spirit
+        return AFKRun(character: c, index: 0, save: AFKSave(raw: [:]), weapon: nil, armor: nil, now: 0)
+    }
+
+    func testTheSpiritComesAlong() {
+        let r = run("ember-fox")
+        XCTAssertEqual(r.spirit, "ember-fox")
+        XCTAssertTrue(r.log.contains { $0.text.contains("Ember Fox descends with you") })
+        XCTAssertNil(run(nil).spirit)
+    }
+
+    func testAStrikingSpiritStrikesAfterYou() {
+        var r = run("ember-fox")
+        var d = SeededDice(seed: 1)
+        var f = AFKRun.SpiritFight()
+        var hp = 100
+        let extra = r.spiritAfterHit(40, eHp: &hp, f: &f, dice: &d)
+        XCTAssertEqual(extra.dmg, 6, "15% of a 40 hit")
+        XCTAssertEqual(hp, 94)
+        var none = run(nil)
+        hp = 100
+        XCTAssertEqual(none.spiritAfterHit(40, eHp: &hp, f: &f, dice: &d).dmg, 0)
+    }
+
+    func testShellsAndGuards() {
+        var r = run("stone-turtle")
+        var d = SeededDice(seed: 1)
+        var f = AFKRun.SpiritFight()
+        var hp = 100, mx = 100
+        var atk = 10...12
+        f = r.spiritStart(eHp: &hp, eMax: mx, eAtk: &atk)
+        XCTAssertEqual(r.spiritGuard(10, f: &f, dice: &d), 0)
+        XCTAssertEqual(r.spiritGuard(10, f: &f, dice: &d), 5, "15-point shell used up")
+        var m = run("medusa-spirit")
+        f = m.spiritStart(eHp: &hp, eMax: mx, eAtk: &atk)
+        XCTAssertEqual(m.spiritGuard(40, f: &f, dice: &d), 0)
+        XCTAssertEqual(m.spiritGuard(40, f: &f, dice: &d), 40)
+        var s = run("shadow-stalker")
+        atk = 10...20
+        _ = s.spiritStart(eHp: &hp, eMax: mx, eAtk: &atk)
+        XCTAssertEqual(atk, 10...20, "a rare spirit sleeps until level 5")
+        s.level = 5
+        _ = s.spiritStart(eHp: &hp, eMax: mx, eAtk: &atk)
+        XCTAssertEqual(atk, 8...16)
+        mx = 200; hp = 200
+        var founder = run("birthday-spirit")
+        _ = founder.spiritStart(eHp: &hp, eMax: mx, eAtk: &atk)
+        XCTAssertEqual(hp, 180)
+    }
+
+    func testOldRunsLoadWithoutASpirit() throws {
+        let r = run("ember-fox")
+        var json = try JSONSerialization.jsonObject(with: JSONEncoder().encode(r)) as! [String: Any]
+        json.removeValue(forKey: "spirit")
+        let old = try JSONDecoder().decode(AFKRun.self, from: JSONSerialization.data(withJSONObject: json))
+        XCTAssertNil(old.spirit)
+    }
+}
