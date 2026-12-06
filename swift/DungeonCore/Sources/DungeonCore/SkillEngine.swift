@@ -158,6 +158,11 @@ public enum Skills {
             r.announcement = "\(skill.name) can only be used once per run."
             return r
         }
+        if spec.isFree && run.inCombat && (run.fight.freeThisTurn ?? []).contains(effect) {
+            r.acted = false
+            r.announcement = "\(skill.name) was already used this turn. Attack or use another skill."
+            return r
+        }
         if HollowAbyssal.silenced(run) {
             r.acted = false
             r.announcement = "Your skills are silenced!"
@@ -208,6 +213,7 @@ public enum Skills {
         var e = run.enemy!
         var dmg = 0
         var skipEnemy = spec.isFree
+        if spec.isFree && run.inCombat { run.fight.freeThisTurn = (run.fight.freeThisTurn ?? []) + [effect] }
         var msg = "\(skill.icon) \(skill.name)!"
 
         // Damage

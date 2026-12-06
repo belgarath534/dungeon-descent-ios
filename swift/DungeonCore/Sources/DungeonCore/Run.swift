@@ -428,6 +428,9 @@ public struct FloorStats: Codable, Sendable, Equatable {
 
 /// Skill effects that last only for the current fight (reset when a new one starts).
 public struct FightEffects: Codable, Sendable {
+    /// 12.5: skills that don't use your turn, already used this turn (each
+    /// works once a turn; Shadow Meld could be cast again and again).
+    public var freeThisTurn: [String]? = nil
     /// 12.2: Tesla Coil shots in a row this fight.
     public var teslaShots: Int? = nil
     /// 12.2: Mountainbreaker hits this fight (every 3rd is a Quake).

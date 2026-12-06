@@ -725,7 +725,7 @@ enum SkillTable {
         "Wizard/arcane-singularity": pctHp(0.50),
         "Wizard/time-stop": act().stun(2),
         "Wizard/meteor": hit(4.0).killBelow(0.30),
-        "Wizard/arcane-mastery": util().mastery(skills: 0.5),
+        "Wizard/arcane-mastery": util().mastery(skills: 0.5).once(),   // 12.5: once a run (it stacked every fight)
 
         // Elementalist
         "Elementalist/fireball": hit(1.8).dot(6, 3, chance: 0.20),
@@ -742,7 +742,7 @@ enum SkillTable {
         "Elementalist/absolute-zero": act().stun(3),
         "Elementalist/solar-flare": util().dodge(3).vulnerable(1.0, 3),
         "Elementalist/thunderstrike": hit(4.0),
-        "Elementalist/elemental-mastery": util().mastery(skills: 1.0),
+        "Elementalist/elemental-mastery": util().mastery(skills: 1.0).once(),   // 12.5: once a run (it stacked every fight)
 
         // Void Walker
         "VoidWalker/void-strike": hit(1.6),
@@ -758,8 +758,8 @@ enum SkillTable {
         "VoidWalker/void-collapse": hit(4.0).recoil(0.2),
         "VoidWalker/phase-form": util().dodge(2),
         "VoidWalker/annihilation": SkillSpec().missing(1.0),
-        "VoidWalker/void-mastery": util().perm(atk: 3, def: 3),
-        "VoidWalker/the-void": util().mastery(all: 1.0),
+        "VoidWalker/void-mastery": util().perm(atk: 3, def: 3).once(),   // 12.5: once a run (it stacked every fight)
+        "VoidWalker/the-void": util().mastery(all: 1.0).once(),   // 12.5: once a run (it stacked every fight)
 
         // Shadow Mage
         "ShadowMage/shadow-bolt": hit(1.5).vulnerable(0.15, 3, chance: 0.25),
@@ -776,7 +776,7 @@ enum SkillTable {
         "ShadowMage/dark-ascension": util().fight(atk: 10, def: 10),
         "ShadowMage/void-shadow": hit(3.5).vulnerable(0.15, 99),
         "ShadowMage/night-terror": util().dodge(3),
-        "ShadowMage/shadow-mastery": util().mastery(skills: 2.0),
+        "ShadowMage/shadow-mastery": util().mastery(skills: 2.0).once(),   // 12.5: once a run (it stacked every fight)
 
         // Time Mage
         "TimeMage/slow": util().soften(0.5, 3),
@@ -809,7 +809,7 @@ enum SkillTable {
         "Shaman/volcano": hit(4.0).dot(10, 3),
         "Shaman/world-shatter": hit(3.5),
         "Shaman/spirit-army": flat(75),
-        "Shaman/earth-mastery": util().perm(def: 5).mastery(skills: 1.0),
+        "Shaman/earth-mastery": util().perm(def: 5).mastery(skills: 1.0).once(),   // 12.5: once a run (it stacked every fight)
         "Shaman/gaias-wrath": hit(5.0).once(),
 
         // Arcanist
@@ -825,7 +825,7 @@ enum SkillTable {
         "Arcanist/arcane-armor": util().buff(def: 10, turns: 3),
         "Arcanist/pure-destruction": hit(4.0),
         "Arcanist/arc-singularity": pctHp(0.50),
-        "Arcanist/spell-mastery": util().mastery(skills: 0.4, halfCost: true),
+        "Arcanist/spell-mastery": util().mastery(skills: 0.4, halfCost: true).once(),   // 12.5: once a run (it stacked every fight)
         "Arcanist/arcane-overload": hit(5.0).selfDmg(30),
         "Arcanist/omnimancy": special("omnimancy"),
 
@@ -860,7 +860,7 @@ enum SkillTable {
         "Artificer/ar-overclock": util().empower(2.0, 2),
         "Artificer/ar-cannon": hit(4.0).selfDmg(15),
         "Artificer/ar-automaton": hit(0.6).dot(15, 4),
-        "Artificer/ar-masterwork": util().mastery(skills: 0.4),
+        "Artificer/ar-masterwork": util().mastery(skills: 0.4).once(),   // 12.5: once a run (it stacked every fight)
         "Artificer/ar-doomsday": hit(5.0).once(),
     ]
 

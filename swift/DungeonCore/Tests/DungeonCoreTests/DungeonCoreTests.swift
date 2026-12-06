@@ -977,7 +977,9 @@ final class RarityTests: XCTestCase {
         s.unlockedSkills = ["arcane-armor"]
         Combat.begin(&s, against: dummy)
         var d = LoadedDice()
-        for _ in 0..<100 { XCTAssertTrue(Skills.use(&s, "arcane-armor", dice: &d).acted) }
+        XCTAssertTrue(Skills.use(&s, "arcane-armor", dice: &d).acted)
+        // 12.5: a skill that doesn't use your turn works once a turn.
+        for _ in 0..<100 { XCTAssertFalse(Skills.use(&s, "arcane-armor", dice: &d).acted) }
         XCTAssertEqual(s.fight.shield, 40)
 
         // Enlightenment's +10 max SP works once per fight.

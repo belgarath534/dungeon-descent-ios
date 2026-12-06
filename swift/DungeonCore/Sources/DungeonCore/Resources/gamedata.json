@@ -15944,7 +15944,7 @@
    {
     "name": "Arcane Mastery",
     "icon": "🔮",
-    "desc": "Mastery — all spells deal +50% damage for rest of run.",
+    "desc": "Mastery — all spells deal +50% damage for rest of run. Once per run.",
     "spCost": 20,
     "tier": "legendary",
     "effect": "arcane-mastery"
@@ -16146,7 +16146,7 @@
    {
     "name": "Elemental Mastery",
     "icon": "🔮",
-    "desc": "All elemental attacks deal double damage for rest of run.",
+    "desc": "All elemental attacks deal double damage for rest of run. Once per run.",
     "spCost": 22,
     "tier": "legendary",
     "effect": "elemental-mastery"
@@ -16340,7 +16340,7 @@
    {
     "name": "Void Mastery",
     "icon": "🌑",
-    "desc": "+3 ATK and +3 DEF permanently. Void empowers your every action.",
+    "desc": "+3 ATK and +3 DEF permanently. Void empowers your every action. Once per run.",
     "spCost": 18,
     "tier": "legendary",
     "effect": "void-mastery"
@@ -16348,7 +16348,7 @@
    {
     "name": "The Void",
     "icon": "⚫",
-    "desc": "Become the void — all attacks deal double for rest of run.",
+    "desc": "Become the void — all attacks deal double for rest of run. Once per run.",
     "spCost": 25,
     "tier": "legendary",
     "effect": "the-void"
@@ -16550,7 +16550,7 @@
    {
     "name": "Shadow Mastery",
     "icon": "🖤",
-    "desc": "All shadow attacks deal triple damage for rest of run.",
+    "desc": "All shadow attacks deal triple damage for rest of run. Once per run.",
     "spCost": 25,
     "tier": "legendary",
     "effect": "shadow-mastery"
@@ -17002,7 +17002,7 @@
    {
     "name": "Earth Mastery",
     "icon": "🌍",
-    "desc": "Earth obeys — all earth skills deal double. +5 DEF permanently.",
+    "desc": "Earth obeys — all earth skills deal double. +5 DEF permanently. Once per run.",
     "spCost": 18,
     "tier": "legendary",
     "effect": "earth-mastery"
@@ -17196,7 +17196,7 @@
    {
     "name": "Spell Mastery",
     "icon": "🔮",
-    "desc": "All spells cost half SP and deal +40% damage for rest of run.",
+    "desc": "All spells cost half SP and deal +40% damage for rest of run. Once per run.",
     "spCost": 20,
     "tier": "legendary",
     "effect": "spell-mastery"
@@ -17608,7 +17608,7 @@
    {
     "name": "Masterwork",
     "icon": "🏆",
-    "desc": "All your skills deal 40% more for the rest of the run.",
+    "desc": "All your skills deal 40% more for the rest of the run. Once per run.",
     "spCost": 20,
     "tier": "legendary",
     "effect": "ar-masterwork"

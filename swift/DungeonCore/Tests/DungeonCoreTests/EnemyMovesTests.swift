@@ -196,3 +196,41 @@ final class EnemyMovesTests: XCTestCase {
         }
     }
 }
+
+/// 12.5: player reports. Free skills could be cast again and again in one turn
+/// (Shadow Meld), and The Void doubled your damage again every fight.
+final class SkillLimitTests: XCTestCase {
+    func walker() -> Run {
+        var r = Run(character: PlayerCharacter(name: "V", cls: "VoidWalker", race: "Human", prof: "Mercenary",
+                                               dungeon: "Crypt of Malachar", difficulty: .wanderer))
+        r.unlockedSkills = ["shadow-meld", "the-void", "void-mastery"]
+        r.sp = 200; r.maxSp = 200
+        Combat.begin(&r, against: Enemy(name: "D", icon: "", hp: 9999, maxHp: 9999, atk: 1...1, gold: 1...1))
+        return r
+    }
+
+    func testAFreeSkillWorksOnceATurn() {
+        var r = walker()
+        var d = LoadedDice()
+        XCTAssertTrue(Skills.use(&r, "shadow-meld", dice: &d).acted)
+        let again = Skills.use(&r, "shadow-meld", dice: &d)
+        XCTAssertFalse(again.acted)
+        XCTAssertTrue(again.announcement?.contains("already used this turn") == true)
+        _ = Combat.takeTurn(&r, .attack, dice: &d)   // the enemy takes its turn
+        XCTAssertTrue(Skills.use(&r, "shadow-meld", dice: &d).acted, "a new turn")
+    }
+
+    func testTheVoidAndVoidMasteryCountOnceARun() {
+        var r = walker()
+        var d = LoadedDice()
+        XCTAssertTrue(Skills.use(&r, "the-void", dice: &d).acted)
+        XCTAssertTrue(Skills.use(&r, "void-mastery", dice: &d).acted)
+        let bonus = r.allDamageBonus, atk = r.atkBonus
+        // The next fight.
+        Combat.begin(&r, against: Enemy(name: "D2", icon: "", hp: 9999, maxHp: 9999, atk: 1...1, gold: 1...1))
+        XCTAssertFalse(Skills.use(&r, "the-void", dice: &d).acted)
+        XCTAssertFalse(Skills.use(&r, "void-mastery", dice: &d).acted)
+        XCTAssertEqual(r.allDamageBonus, bonus)
+        XCTAssertEqual(r.atkBonus, atk)
+    }
+}

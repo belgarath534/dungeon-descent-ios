@@ -801,6 +801,7 @@ public enum Combat {
     /// does at least 1 damage. Returns the damage you took.
     static func enemyTurn(_ run: inout Run, dice: inout some Dice,
                           options: Options, log: inout [String]) -> Int {
+        run.fight.freeThisTurn = nil   // 12.5: free skills work again next turn
         guard var e = run.enemy else { return 0 }
 
         if e.dotTurns > 0 {
