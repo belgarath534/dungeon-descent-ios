@@ -4,6 +4,12 @@ import XCTest
 /// 12.5: ten new skills a class.
 final class NewSkillsTests: XCTestCase {
     static let batch1: [String: [String]] = [
+        "Cleric": ["mending-touch", "radiant-spark", "candle-ward", "rebuke", "beacon-of-hope", "holy-fire", "sacred-vow", "choir-of-angels", "divine-intervention", "judgment-day"],
+        "Wizard": ["arcane-dart", "mirror-image", "fire-bolt", "runic-ward", "lightning-lance", "dispel", "arcane-echo", "disintegrate", "wizards-tower", "prismatic-spray"],
+        "Elementalist": ["ember-whip", "granite-skin", "gust", "frostbite", "magma-fist", "tidal-wave", "static-field", "avatar-of-storms", "primal-fusion", "eruption"],
+        "VoidWalker": ["void-lash", "blink", "hollow-touch", "unravel", "rift-tear", "event-horizon", "null-spike", "starless-night", "void-embrace", "erase"],
+        "ShadowMage": ["gloom-bolt", "whisper-of-fear", "shadow-leech", "veil", "umbral-chains", "dark-harvest", "doppelganger", "eclipse", "shadow-puppet", "abyss-lord"],
+        "TimeMage": ["quicken", "second-hand", "borrowed-time", "hourglass-shield", "time-bomb", "echo-strike", "freeze-frame", "rewind-the-wound", "accelerate", "aging-curse"],
         "BloodKnight": ["red-edge", "bloodlust", "clotted-guard", "open-vein", "crimson-thorns", "sanguine-feast", "blood-for-blood", "scarlet-tide", "vampire-lord", "heartstopper"],
         "Druid": ["moonbeam", "leaf-shield", "stag-charge", "healing-rain", "panther-form", "strangling-vines", "lunar-blessing", "wyrm-form", "gaias-heart", "tempest"],
         "Warlock": ["hellfire-spark", "minor-pact", "evil-eye", "dread", "imp-swarm", "curse-of-weakness", "soul-siphon", "summon-archfiend", "madness", "abyssal-gate"],

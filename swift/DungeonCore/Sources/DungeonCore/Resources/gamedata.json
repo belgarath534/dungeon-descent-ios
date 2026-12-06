@@ -15746,6 +15746,86 @@
     "spCost": 25,
     "tier": "legendary",
     "effect": "wrath-of-god"
+   },
+   {
+    "name": "Mending Touch",
+    "icon": "🤲",
+    "desc": "Heal 18 HP.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "mending-touch"
+   },
+   {
+    "name": "Radiant Spark",
+    "icon": "☀️",
+    "desc": "1.1x damage plus 3.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "radiant-spark"
+   },
+   {
+    "name": "Candle Ward",
+    "icon": "🕯️",
+    "desc": "A small holy light absorbs the next 15 damage.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "candle-ward"
+   },
+   {
+    "name": "Rebuke",
+    "icon": "📿",
+    "desc": "0.9x damage, and the enemy's next hit deals 40% less.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "rebuke"
+   },
+   {
+    "name": "Beacon of Hope",
+    "icon": "🗼",
+    "desc": "Heal 8 HP a turn for 4 turns.",
+    "spCost": 13,
+    "tier": "rare",
+    "effect": "beacon-of-hope"
+   },
+   {
+    "name": "Holy Fire",
+    "icon": "🔥",
+    "desc": "1.4x damage, and holy fire burns for 7 a turn for 3 turns.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "holy-fire"
+   },
+   {
+    "name": "Sacred Vow",
+    "icon": "📖",
+    "desc": "+4 attack and +6 defense for 3 turns.",
+    "spCost": 13,
+    "tier": "rare",
+    "effect": "sacred-vow"
+   },
+   {
+    "name": "Choir of Angels",
+    "icon": "👼",
+    "desc": "Five angels strike, 0.8x damage each, and you heal 20% of your max HP.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "choir-of-angels"
+   },
+   {
+    "name": "Divine Intervention",
+    "icon": "🌟",
+    "desc": "Once a run: heal to full, and a holy shield absorbs the next 30 damage.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "divine-intervention"
+   },
+   {
+    "name": "Judgment Day",
+    "icon": "⚖️",
+    "desc": "3x damage, or 5x against an enemy below 30% HP.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "judgment-day"
    }
   ],
   "Wizard": [
@@ -15868,6 +15948,86 @@
     "spCost": 20,
     "tier": "legendary",
     "effect": "arcane-mastery"
+   },
+   {
+    "name": "Arcane Dart",
+    "icon": "🎯",
+    "desc": "A quick dart of magic for 0.8x damage. It doesn't use your turn.",
+    "spCost": 6,
+    "tier": "common",
+    "effect": "arcane-dart"
+   },
+   {
+    "name": "Mirror Image",
+    "icon": "🪞",
+    "desc": "A copy of you takes the next attack.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "mirror-image"
+   },
+   {
+    "name": "Fire Bolt",
+    "icon": "🔥",
+    "desc": "1x damage, and the enemy burns for 5 a turn for 3 turns.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "fire-bolt"
+   },
+   {
+    "name": "Runic Ward",
+    "icon": "🔷",
+    "desc": "Glowing runes absorb the next 20 damage.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "runic-ward"
+   },
+   {
+    "name": "Lightning Lance",
+    "icon": "⚡",
+    "desc": "1.8x damage, with a 30% chance to stun.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "lightning-lance"
+   },
+   {
+    "name": "Dispel",
+    "icon": "🌀",
+    "desc": "Strip the enemy's protection: it takes 35% more damage for 2 turns.",
+    "spCost": 12,
+    "tier": "rare",
+    "effect": "dispel"
+   },
+   {
+    "name": "Arcane Echo",
+    "icon": "🔁",
+    "desc": "The spell repeats three times, 0.9x damage each.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "arcane-echo"
+   },
+   {
+    "name": "Disintegrate",
+    "icon": "💠",
+    "desc": "4x damage plus 10.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "disintegrate"
+   },
+   {
+    "name": "Wizard's Tower",
+    "icon": "🏰",
+    "desc": "+5 attack and +5 defense for the rest of the fight, and you get 15 SP back.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "wizards-tower"
+   },
+   {
+    "name": "Prismatic Spray",
+    "icon": "🌈",
+    "desc": "Seven rays of every color, 0.7x damage each.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "prismatic-spray"
    }
   ],
   "Elementalist": [
@@ -15990,6 +16150,86 @@
     "spCost": 22,
     "tier": "legendary",
     "effect": "elemental-mastery"
+   },
+   {
+    "name": "Ember Whip",
+    "icon": "🔥",
+    "desc": "1.1x damage, and the enemy burns for 4 a turn for 3 turns.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "ember-whip"
+   },
+   {
+    "name": "Granite Skin",
+    "icon": "🪨",
+    "desc": "+6 defense for 3 turns.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "granite-skin"
+   },
+   {
+    "name": "Gust",
+    "icon": "🌬️",
+    "desc": "A blast of wind for 0.8x damage. It doesn't use your turn.",
+    "spCost": 6,
+    "tier": "common",
+    "effect": "gust"
+   },
+   {
+    "name": "Frostbite",
+    "icon": "❄️",
+    "desc": "0.9x damage, with a 35% chance to freeze the enemy for a turn.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "frostbite"
+   },
+   {
+    "name": "Magma Fist",
+    "icon": "🌋",
+    "desc": "2x damage, and the enemy burns for 6 a turn for 2 turns.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "magma-fist"
+   },
+   {
+    "name": "Tidal Wave",
+    "icon": "🌊",
+    "desc": "1.5x damage, and the soaked enemy's next 2 hits deal 40% less.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "tidal-wave"
+   },
+   {
+    "name": "Static Field",
+    "icon": "⚡",
+    "desc": "For 3 turns, half the damage you take is shocked back.",
+    "spCost": 13,
+    "tier": "rare",
+    "effect": "static-field"
+   },
+   {
+    "name": "Avatar of Storms",
+    "icon": "🌩️",
+    "desc": "Six bolts of lightning, 0.6x damage each, with a 50% chance to stun.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "avatar-of-storms"
+   },
+   {
+    "name": "Primal Fusion",
+    "icon": "🔮",
+    "desc": "Fire, ice, earth and storm as one: your next 2 attacks deal 2.5x damage, and +5 defense for the fight.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "primal-fusion"
+   },
+   {
+    "name": "Eruption",
+    "icon": "🌋",
+    "desc": "3x damage, and the enemy burns for 15 a turn for 3 turns.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "eruption"
    }
   ],
   "VoidWalker": [
@@ -16112,6 +16352,86 @@
     "spCost": 25,
     "tier": "legendary",
     "effect": "the-void"
+   },
+   {
+    "name": "Void Lash",
+    "icon": "🌑",
+    "desc": "1.1x damage plus 3.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "void-lash"
+   },
+   {
+    "name": "Blink",
+    "icon": "💫",
+    "desc": "Step out of reality and dodge the next attack.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "blink"
+   },
+   {
+    "name": "Hollow Touch",
+    "icon": "🫥",
+    "desc": "0.9x damage, and you heal half of it.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "hollow-touch"
+   },
+   {
+    "name": "Unravel",
+    "icon": "🧵",
+    "desc": "The enemy starts coming apart: it takes 25% more damage for 2 turns.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "unravel"
+   },
+   {
+    "name": "Rift Tear",
+    "icon": "🕳️",
+    "desc": "1x damage, plus 15% of the HP the enemy has already lost.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "rift-tear"
+   },
+   {
+    "name": "Event Horizon",
+    "icon": "⭕",
+    "desc": "Damage you take is cut by 40% for 3 turns.",
+    "spCost": 13,
+    "tier": "rare",
+    "effect": "event-horizon"
+   },
+   {
+    "name": "Null Spike",
+    "icon": "📍",
+    "desc": "1.6x damage, with a 40% chance to stun.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "null-spike"
+   },
+   {
+    "name": "Starless Night",
+    "icon": "🌌",
+    "desc": "For 3 turns, the enemy has a 50% chance to attack itself, and its next 2 hits deal 30% less.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "starless-night"
+   },
+   {
+    "name": "Void Embrace",
+    "icon": "🫂",
+    "desc": "2.5x damage, and you heal all of it.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "void-embrace"
+   },
+   {
+    "name": "Erase",
+    "icon": "🧽",
+    "desc": "2x damage, and an enemy below 30% HP is erased from existence.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "erase"
    }
   ],
   "ShadowMage": [
@@ -16234,6 +16554,86 @@
     "spCost": 25,
     "tier": "legendary",
     "effect": "shadow-mastery"
+   },
+   {
+    "name": "Gloom Bolt",
+    "icon": "🌑",
+    "desc": "1.2x damage plus 2.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "gloom-bolt"
+   },
+   {
+    "name": "Whisper of Fear",
+    "icon": "😱",
+    "desc": "The enemy's next 2 hits deal 35% less.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "whisper-of-fear"
+   },
+   {
+    "name": "Shadow Leech",
+    "icon": "🦠",
+    "desc": "0.9x damage, and you heal half of it.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "shadow-leech"
+   },
+   {
+    "name": "Veil",
+    "icon": "🕶️",
+    "desc": "Wrap yourself in shadow and dodge the next attack.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "veil"
+   },
+   {
+    "name": "Umbral Chains",
+    "icon": "⛓️",
+    "desc": "Chains of shadow hold the enemy for a turn, and it takes 25% more damage for 2 turns.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "umbral-chains"
+   },
+   {
+    "name": "Dark Harvest",
+    "icon": "🌾",
+    "desc": "1.3x damage, and darkness eats at the enemy for 6 a turn for 3 turns.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "dark-harvest"
+   },
+   {
+    "name": "Doppelganger",
+    "icon": "👥",
+    "desc": "Your shadow strikes with you, 1x damage each.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "doppelganger"
+   },
+   {
+    "name": "Eclipse",
+    "icon": "🌒",
+    "desc": "3x damage, and for 2 turns the enemy has a 50% chance to attack itself.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "eclipse"
+   },
+   {
+    "name": "Shadow Puppet",
+    "icon": "🎭",
+    "desc": "For 3 turns, the enemy has a 70% chance to attack itself instead of you.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "shadow-puppet"
+   },
+   {
+    "name": "Abyss Lord",
+    "icon": "👁️",
+    "desc": "+10 attack for the rest of the fight, and a shadow shield absorbs the next 25 damage.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "abyss-lord"
    }
   ],
   "TimeMage": [
@@ -16356,6 +16756,86 @@
     "spCost": 25,
     "tier": "legendary",
     "effect": "eternity"
+   },
+   {
+    "name": "Quicken",
+    "icon": "⏩",
+    "desc": "Your next attack deals 1.5x damage. It doesn't use your turn.",
+    "spCost": 6,
+    "tier": "common",
+    "effect": "quicken"
+   },
+   {
+    "name": "Second Hand",
+    "icon": "🕐",
+    "desc": "Two strikes in the same instant, 0.7x damage each.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "second-hand"
+   },
+   {
+    "name": "Borrowed Time",
+    "icon": "⌛",
+    "desc": "Heal 12 HP and get 4 SP back.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "borrowed-time"
+   },
+   {
+    "name": "Hourglass Shield",
+    "icon": "⏳",
+    "desc": "Frozen time absorbs the next 20 damage.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "hourglass-shield"
+   },
+   {
+    "name": "Time Bomb",
+    "icon": "💣",
+    "desc": "The enemy takes 12 damage a turn for 3 turns.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "time-bomb"
+   },
+   {
+    "name": "Echo Strike",
+    "icon": "🔁",
+    "desc": "Your strike happens twice, 1.2x damage each.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "echo-strike"
+   },
+   {
+    "name": "Freeze Frame",
+    "icon": "🧊",
+    "desc": "Stop the enemy in time for 2 turns.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "freeze-frame"
+   },
+   {
+    "name": "Rewind the Wound",
+    "icon": "⏪",
+    "desc": "Once a run: turn back your injuries. Heal 60% of your HP and get 15 SP back.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "rewind-the-wound"
+   },
+   {
+    "name": "Accelerate",
+    "icon": "🚀",
+    "desc": "Your next 3 skills cost no SP and your next 3 attacks deal 1.5x damage. It doesn't use your turn.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "accelerate"
+   },
+   {
+    "name": "Aging Curse",
+    "icon": "🌅",
+    "desc": "The enemy ages a hundred years: 1x damage, plus 35% of the HP it has already lost.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "aging-curse"
    }
   ],
   "Shaman": [
