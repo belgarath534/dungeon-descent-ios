@@ -13338,6 +13338,86 @@
     "spCost": 25,
     "tier": "legendary",
     "effect": "one-nature"
+   },
+   {
+    "name": "Boar Rush",
+    "icon": "🐗",
+    "desc": "Charge like a boar for 1.2x damage, with a 20% chance to stun.",
+    "spCost": 9,
+    "tier": "common",
+    "effect": "boar-rush"
+   },
+   {
+    "name": "Spore Cloud",
+    "icon": "🍄",
+    "desc": "Choking spores: the enemy takes 4 damage a turn for 5 turns.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "spore-cloud"
+   },
+   {
+    "name": "Herbal Poultice",
+    "icon": "🌿",
+    "desc": "Heal 12 HP now and 3 a turn for 3 turns.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "herbal-poultice"
+   },
+   {
+    "name": "Owl Eyes",
+    "icon": "🦉",
+    "desc": "Spot the weak point: your next attack deals 1.5x damage. It doesn't use your turn.",
+    "spCost": 5,
+    "tier": "common",
+    "effect": "owl-eyes"
+   },
+   {
+    "name": "Wolf Pack",
+    "icon": "🐺",
+    "desc": "Three wolves bite, 0.7x damage each.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "wolf-pack"
+   },
+   {
+    "name": "Barkskin",
+    "icon": "🌳",
+    "desc": "+8 defense for 3 turns.",
+    "spCost": 13,
+    "tier": "rare",
+    "effect": "thick-barkskin"
+   },
+   {
+    "name": "Hornet Nest",
+    "icon": "🐝",
+    "desc": "1x damage, then the swarm stings for 8 a turn for 4 turns.",
+    "spCost": 13,
+    "tier": "rare",
+    "effect": "hornet-nest"
+   },
+   {
+    "name": "Great Bear's Maul",
+    "icon": "🐻",
+    "desc": "3.5x damage, and heal 15 HP.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "great-bears-maul"
+   },
+   {
+    "name": "Wild Hunt",
+    "icon": "🌪️",
+    "desc": "Every beast of the forest answers: five strikes of 0.8x damage.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "wild-hunt"
+   },
+   {
+    "name": "Rebirth of Spring",
+    "icon": "🌱",
+    "desc": "Heal half your HP, then 10 a turn for 4 turns.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "rebirth-of-spring"
    }
   ],
   "Sorcerer": [
@@ -13460,6 +13540,86 @@
     "spCost": 18,
     "tier": "legendary",
     "effect": "unlimited-power"
+   },
+   {
+    "name": "Magic Missile",
+    "icon": "✨",
+    "desc": "Two bolts that never miss, 0.7x damage each.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "magic-missile"
+   },
+   {
+    "name": "Ember Spark",
+    "icon": "🔥",
+    "desc": "1x damage, and the enemy burns for 5 a turn for 3 turns.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "ember-spark"
+   },
+   {
+    "name": "Arcane Ward",
+    "icon": "💠",
+    "desc": "A ward absorbs the next 20 damage.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "arcane-ward"
+   },
+   {
+    "name": "Focus",
+    "icon": "🔮",
+    "desc": "Gather yourself and get 10 SP back. It doesn't use your turn.",
+    "spCost": 5,
+    "tier": "common",
+    "effect": "focus"
+   },
+   {
+    "name": "Thunderclap",
+    "icon": "⚡",
+    "desc": "1.6x damage, with a 50% chance to stun.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "thunderclap"
+   },
+   {
+    "name": "Ice Prison",
+    "icon": "🧊",
+    "desc": "Freeze the enemy solid for 2 turns.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "ice-prison"
+   },
+   {
+    "name": "Mana Burn",
+    "icon": "🌀",
+    "desc": "1.3x damage, and the enemy takes 25% more damage for 2 turns.",
+    "spCost": 13,
+    "tier": "rare",
+    "effect": "mana-scorch"
+   },
+   {
+    "name": "Meteor",
+    "icon": "☄️",
+    "desc": "Call down a falling star: 4x damage.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "falling-meteor"
+   },
+   {
+    "name": "Starfall",
+    "icon": "🌌",
+    "desc": "Eight stars fall, 0.45x damage each.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "starfall"
+   },
+   {
+    "name": "Overchannel",
+    "icon": "🪄",
+    "desc": "Pour your life into your magic: your next 3 attacks deal 2.5x damage, and it costs 15 HP.",
+    "spCost": 20,
+    "tier": "legendary",
+    "effect": "overchannel"
    }
   ],
   "Necromancer": [
@@ -13582,6 +13742,86 @@
     "spCost": 20,
     "tier": "legendary",
     "effect": "death-coil"
+   },
+   {
+    "name": "Bone Spear",
+    "icon": "💀",
+    "desc": "1.3x damage plus 5.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "bone-spear"
+   },
+   {
+    "name": "Blood Siphon",
+    "icon": "🩸",
+    "desc": "0.9x damage, and you heal all of it.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "blood-siphon"
+   },
+   {
+    "name": "Grave Chill",
+    "icon": "🦴",
+    "desc": "The cold of the grave: the enemy's next 2 hits deal 25% less.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "grave-chill"
+   },
+   {
+    "name": "Wither",
+    "icon": "🥀",
+    "desc": "The enemy rots for 6 damage a turn for 4 turns.",
+    "spCost": 6,
+    "tier": "common",
+    "effect": "wither"
+   },
+   {
+    "name": "Haunt",
+    "icon": "👻",
+    "desc": "A ghost clings to the enemy: it takes 30% more damage and 5 a turn for 3 turns.",
+    "spCost": 13,
+    "tier": "rare",
+    "effect": "haunt"
+   },
+   {
+    "name": "Grave Rise",
+    "icon": "⚰️",
+    "desc": "A skeleton climbs out and strikes twice, 0.9x damage each.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "grave-rise"
+   },
+   {
+    "name": "Soul Rot",
+    "icon": "🖤",
+    "desc": "The enemy's attack drops by 4 for the rest of the fight.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "soul-rot"
+   },
+   {
+    "name": "Bone Colossus",
+    "icon": "🦴",
+    "desc": "A giant of bones strikes for 3x damage, then shields you from the next 40.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "bone-colossus"
+   },
+   {
+    "name": "Reaper's Toll",
+    "icon": "🌑",
+    "desc": "1x damage, plus a quarter of the HP the enemy has already lost.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "reapers-toll"
+   },
+   {
+    "name": "Unholy Covenant",
+    "icon": "☠️",
+    "desc": "Once a run: 2x damage, you heal all of it, and you can't fall below 1 HP for 2 turns.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "unholy-covenant"
    }
   ],
   "Berserker": [
@@ -13704,6 +13944,86 @@
     "spCost": 18,
     "tier": "legendary",
     "effect": "final-blow"
+   },
+   {
+    "name": "Wild Swing",
+    "icon": "🪓",
+    "desc": "1.6x damage, but a 25% chance to miss.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "wild-swing"
+   },
+   {
+    "name": "Seething",
+    "icon": "😡",
+    "desc": "+4 attack for 3 turns. It doesn't use your turn.",
+    "spCost": 6,
+    "tier": "common",
+    "effect": "seething"
+   },
+   {
+    "name": "Bloodletting",
+    "icon": "🩸",
+    "desc": "Cut yourself for 10 HP and get 15 SP back. It doesn't use your turn.",
+    "spCost": 5,
+    "tier": "common",
+    "effect": "bloodletting"
+   },
+   {
+    "name": "Savage Bite",
+    "icon": "🦷",
+    "desc": "1x damage, and you heal half of it.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "savage-bite"
+   },
+   {
+    "name": "Skull Crusher",
+    "icon": "💥",
+    "desc": "2x damage, with a 35% chance to stun.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "skull-crusher"
+   },
+   {
+    "name": "Pain Fuel",
+    "icon": "🔥",
+    "desc": "1.3x damage, or 3x when you're below 40% HP.",
+    "spCost": 13,
+    "tier": "rare",
+    "effect": "pain-fuel"
+   },
+   {
+    "name": "Whirlwind",
+    "icon": "🌪️",
+    "desc": "Spin with your weapon out: four hits of 0.6x damage.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "whirlwind"
+   },
+   {
+    "name": "Unchained",
+    "icon": "⛓️",
+    "desc": "Break every chain: +12 attack for the rest of the fight.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "unchained"
+   },
+   {
+    "name": "Blood Moon Fury",
+    "icon": "🌕",
+    "desc": "5x damage, and it costs 25 HP.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "blood-moon-fury"
+   },
+   {
+    "name": "Last Berserk",
+    "icon": "⚔️",
+    "desc": "You can't fall below 1 HP for 2 turns, and your next 2 attacks deal double damage.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "last-berserk"
    }
   ],
   "Bard": [
@@ -13826,6 +14146,86 @@
     "spCost": 22,
     "tier": "legendary",
     "effect": "grand-finale"
+   },
+   {
+    "name": "Sharp Note",
+    "icon": "🎻",
+    "desc": "A jab of sound for 0.9x damage. It doesn't use your turn.",
+    "spCost": 6,
+    "tier": "common",
+    "effect": "sharp-note"
+   },
+   {
+    "name": "Jig",
+    "icon": "🪕",
+    "desc": "Dance out of the way of the next attack.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "jig"
+   },
+   {
+    "name": "Encore",
+    "icon": "🎶",
+    "desc": "Heal 10 HP and get 5 SP back.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "encore"
+   },
+   {
+    "name": "Drumbeat",
+    "icon": "🥁",
+    "desc": "+4 attack for 3 turns.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "drumbeat"
+   },
+   {
+    "name": "Brass Blast",
+    "icon": "🎺",
+    "desc": "1.7x damage, with a 40% chance to stun.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "brass-blast"
+   },
+   {
+    "name": "Mocking Verse",
+    "icon": "🎭",
+    "desc": "The enemy is so insulted its next 3 hits deal half damage.",
+    "spCost": 12,
+    "tier": "rare",
+    "effect": "mocking-verse"
+   },
+   {
+    "name": "Ballad of Ages",
+    "icon": "🎼",
+    "desc": "Heal 7 HP a turn for 4 turns.",
+    "spCost": 13,
+    "tier": "rare",
+    "effect": "ballad-of-ages"
+   },
+   {
+    "name": "Showstopper",
+    "icon": "🎤",
+    "desc": "2x damage, and the enemy is stunned for 2 turns.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "showstopper"
+   },
+   {
+    "name": "Standing Ovation",
+    "icon": "🌟",
+    "desc": "Your next 3 skills cost no SP, and you get 20 SP back. It doesn't use your turn.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "standing-ovation"
+   },
+   {
+    "name": "Siren's Song",
+    "icon": "🧜",
+    "desc": "For 3 turns, the enemy has a 60% chance to attack itself instead of you.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "sirens-song"
    }
   ],
   "Alchemist": [
@@ -13948,6 +14348,86 @@
     "spCost": 18,
     "tier": "legendary",
     "effect": "unstable-formula"
+   },
+   {
+    "name": "Fire Flask",
+    "icon": "🧪",
+    "desc": "1x damage, and the enemy burns for 6 a turn for 3 turns.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "fire-flask"
+   },
+   {
+    "name": "Tonic",
+    "icon": "🍵",
+    "desc": "Heal 12 HP and get 5 SP back.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "tonic"
+   },
+   {
+    "name": "Frost Vial",
+    "icon": "🫧",
+    "desc": "0.9x damage, with a 40% chance to freeze the enemy for a turn.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "frost-vial"
+   },
+   {
+    "name": "Quick Mix",
+    "icon": "⚗️",
+    "desc": "Coat your weapon: your next attack deals 1.5x damage. It doesn't use your turn.",
+    "spCost": 5,
+    "tier": "common",
+    "effect": "quick-mix"
+   },
+   {
+    "name": "Shrapnel Bomb",
+    "icon": "💣",
+    "desc": "Three blasts of 0.7x damage.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "shrapnel-bomb"
+   },
+   {
+    "name": "Iron Skin Draught",
+    "icon": "🧴",
+    "desc": "+8 defense for 3 turns.",
+    "spCost": 13,
+    "tier": "rare",
+    "effect": "iron-skin-draught"
+   },
+   {
+    "name": "Caustic Cloud",
+    "icon": "☣️",
+    "desc": "The enemy takes 30% more damage and 6 a turn for 3 turns.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "caustic-cloud"
+   },
+   {
+    "name": "Magma Grenade",
+    "icon": "🌋",
+    "desc": "3.5x damage, and the enemy burns for 12 a turn for 3 turns.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "magma-grenade"
+   },
+   {
+    "name": "Mutagen",
+    "icon": "🧬",
+    "desc": "Drink it and change: +6 attack and +6 defense for the rest of the fight.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "mutagen"
+   },
+   {
+    "name": "Liquid Gold Elixir",
+    "icon": "💎",
+    "desc": "Once a run: +10 max HP and +5 max SP for the rest of the run.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "liquid-gold-elixir"
    }
   ],
   "BloodKnight": [

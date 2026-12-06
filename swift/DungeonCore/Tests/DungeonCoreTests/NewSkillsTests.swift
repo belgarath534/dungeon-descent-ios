@@ -4,6 +4,12 @@ import XCTest
 /// 12.5: ten new skills a class.
 final class NewSkillsTests: XCTestCase {
     static let batch1: [String: [String]] = [
+        "Naturalist": ["boar-rush", "spore-cloud", "herbal-poultice", "owl-eyes", "wolf-pack", "thick-barkskin", "hornet-nest", "great-bears-maul", "wild-hunt", "rebirth-of-spring"],
+        "Sorcerer": ["magic-missile", "ember-spark", "arcane-ward", "focus", "thunderclap", "ice-prison", "mana-scorch", "falling-meteor", "starfall", "overchannel"],
+        "Necromancer": ["bone-spear", "blood-siphon", "grave-chill", "wither", "haunt", "grave-rise", "soul-rot", "bone-colossus", "reapers-toll", "unholy-covenant"],
+        "Berserker": ["wild-swing", "seething", "bloodletting", "savage-bite", "skull-crusher", "pain-fuel", "whirlwind", "unchained", "blood-moon-fury", "last-berserk"],
+        "Bard": ["sharp-note", "jig", "encore", "drumbeat", "brass-blast", "mocking-verse", "ballad-of-ages", "showstopper", "standing-ovation", "sirens-song"],
+        "Alchemist": ["fire-flask", "tonic", "frost-vial", "quick-mix", "shrapnel-bomb", "iron-skin-draught", "caustic-cloud", "magma-grenade", "mutagen", "liquid-gold-elixir"],
         "Warrior": ["shoulder-charge", "second-wind", "pommel-strike", "brace", "cleave", "rallying-shout", "iron-retort",
                     "earthsplitter", "banner-of-the-fallen", "last-light"],
         "Monk": ["palm-strike", "deflecting-hands", "breath-of-stone", "flowing-kicks", "chi-burst", "still-water", "mirror-palm",
