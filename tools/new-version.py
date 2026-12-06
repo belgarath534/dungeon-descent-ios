@@ -188,6 +188,7 @@ WHATS_NEW_12_5 = {
     "en-US": """New in 12.5, The Multiclass Update:
 • Multiclass, the D&D way: each class has its own level, and every level-up past the first few asks which class grows.
 • 10 new skills for every class.
+• Stronger bosses: their own moves, and a warning before their big hit so you can defend.
 • Player Graves: when a real player falls, their grave can appear in your dungeon. Leave them gold, a Mystery Coin or an item.
 • The Echo Chamber: a room that sings notes from left to right. Play them back, or wake what's listening.
 • Legacy heroes can reset their level or skills without a prestige.
@@ -199,6 +200,7 @@ WHATS_NEW_12_5 = {
     "pt-BR": """Novo na 12.5, A Atualização das Multiclasses:
 • Multiclasse no estilo D&D: cada classe tem o seu próprio nível, e a cada nível, depois dos primeiros, você escolhe qual classe cresce.
 • 10 habilidades novas para cada classe.
+• Chefes mais fortes: golpes próprios, e um aviso antes do golpe grande para você se defender.
 • Túmulos de Jogadores: quando um jogador de verdade cai, o túmulo dele pode aparecer na sua masmorra. Deixe ouro, uma Moeda Misteriosa ou um item.
 • A Câmara do Eco: uma sala que canta notas da esquerda para a direita. Toque-as de volta, ou acorde o que está ouvindo.
 • Heróis do Legado podem reiniciar o nível ou as habilidades sem prestígio.

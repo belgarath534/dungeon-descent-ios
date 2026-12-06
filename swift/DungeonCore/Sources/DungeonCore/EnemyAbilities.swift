@@ -24,6 +24,11 @@ enum EnemyAbilities {
             log.append("\(e.name) isn't there to hit!")
             return 0
         }
+        if e.guardUp == true {
+            e.guardUp = nil
+            log.append("🛡️ \(e.name)'s Stone Shield blocks your hit, and shatters.")
+            return 0
+        }
         if e.flag("immuneFirstHit") && e.hitsTaken == 1 {
             log.append("\(e.name) absorbs the first blow! Immune to the opening strike.")
             return 0
@@ -103,6 +108,9 @@ enum EnemyAbilities {
             m.multiplier = 2
             return m
         }
+        // 12.5: bosses' move rotation and big hits, and a move for every enemy.
+        if EnemyMoves.boss(&run, &m, dice: &dice, log: &log) { return m }
+        if EnemyMoves.normal(&run, &m, dice: &dice, log: &log) { return m }
         guard let s = GameContent.shared.enemySpecials[e.name], dice.chance(s.chance) else { return m }
         log.append("⚡ " + s.msg)
         switch s.effect {

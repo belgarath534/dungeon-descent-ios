@@ -784,6 +784,7 @@
    "changes": [
     "⚔️ Multiclass, the D&D way: each class has its own level. After level 10 (level 3 for heroes whose level stops at 10), every level-up asks which class takes it, and you learn that class's skills. A second class unlocks its rare skills at its level 4, legendary at 9, its trait at 3 and its own path at 5.",
     "✨ 10 new skills for every class: 4 common, 3 rare and 3 legendary.",
+    "👹 Stronger bosses: each boss has its own moves (three, or four on Nightmare and harder), it warns you before its big hit so you can defend, and it gets enraged at low health. Enemies that had no special move now have one that fits them.",
     "🪦 Player Graves: when a real player falls, their grave can appear in your dungeon. Leave gold, a Mystery Coin or an item, and they receive it.",
     "🎵 The Echo Chamber: a new event. The room sings notes from left to right; play them back. Four rounds, each longer. Three wrong notes wake what's listening in the dark. Headphones recommended.",
     "🔄 The Character menu: Legacy heroes can reset their level to 1 or forget their skills and choose them again, without a prestige.",

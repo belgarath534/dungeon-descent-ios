@@ -119,6 +119,7 @@ final class CharacterTuningTests: XCTestCase {
     func testNoHitTakesMoreThanAThirdOfYourHealth() {
         var r = Run(character: hero())
         r.maxHp = 1000; r.hp = 1000
+        r.debuffImmune = true   // 12.5: a boss's poison is damage over time, not part of the hit
         var boss = Enemy(name: "Queen Verdana", icon: "🌹", hp: 18000, maxHp: 18000, atk: 2000...2400, gold: 1...2)
         boss.isBoss = true
         r.inCombat = true

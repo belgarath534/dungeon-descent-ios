@@ -293,6 +293,7 @@ struct UpdateAlert: View {
         "Legacy heroes can now reset their level or their skills from the Character menu, without a prestige.",
         "Mastery ranks in the Mystery Coin Shop cost much less as they climb.",
         "Your equipped spirit now fights beside you in Endless Descent too.",
+        "Bosses fight harder. Each one has its own moves, and before its biggest hit it warns you. When you hear the warning, defend on your next turn.",
     ]
     let close: () -> Void
     @AccessibilityFocusState private var focus: Bool

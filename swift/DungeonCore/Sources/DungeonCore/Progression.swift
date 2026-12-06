@@ -182,6 +182,8 @@ public enum Progression {
         if run.difficulty == .impossible { g *= 2 } // 12.3: double gold on Impossible
         run.gold += g
         wallet.addGold(g)
+        // 12.5: a boss gives back the gold it stole.
+        if let p = enemy.plundered, p > 0 { run.gold += p; g += p }
         var xp = Progression.xp(for: tier(of: enemy.name, in: run.dungeon, difficulty: run.difficulty))
         if run.difficulty == .impossible { xp *= 2 }
         if Challenges.has(run, "double-xp") { xp *= 2 }

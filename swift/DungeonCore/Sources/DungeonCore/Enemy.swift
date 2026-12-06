@@ -80,6 +80,17 @@ public struct Enemy: Codable, Equatable, Sendable {
     public var turnsTaken = 0
     public var hitsTaken = 0
     public var vanished = false
+    /// 12.5: a boss's place in its move rotation, whether its big hit comes
+    /// next turn, and how many War Cries it has used.
+    public var moveTurn: Int? = nil
+    public var windup: Bool? = nil
+    public var warCries: Int? = nil
+    /// 12.5: a boss's shield (blocks your next hit), turns its minion keeps
+    /// attacking, gold it stole (you get it back when it dies), and its enrage.
+    public var guardUp: Bool? = nil
+    public var minionTurns: Int? = nil
+    public var plundered: Int? = nil
+    public var enraged: Bool? = nil
 
     public func number(_ key: String) -> Double? {
         if case .number(let n)? = mechanics[key] { return n }
