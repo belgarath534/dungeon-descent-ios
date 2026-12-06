@@ -23,6 +23,7 @@ struct MainMenuView: View {
     @State private var trophiesOpen = false
     @State private var birthdayOpen = false
     @State private var whatsNewOpen = false
+    @State private var updateAlertOpen = false
     @ObservedObject private var reaper = VoidReaperLive.shared
     @ObservedObject private var crashes = CrashReports.shared
     /// Asked about the crash report this launch (a failed send asks next launch).
@@ -183,6 +184,15 @@ struct MainMenuView: View {
                 WhatsNewPopup {
                     whatsNewOpen = false
                     game.store.setItem(WhatsNewPopup.seenKey, WhatsNewPopup.version)
+                    // 12.5: then, once, the heads-up about what plays differently.
+                    if WhatsNewPopup.version == UpdateAlert.version,
+                       game.store.getItem(UpdateAlert.seenKey) != UpdateAlert.version { updateAlertOpen = true }
+                }
+            }
+            if updateAlertOpen {
+                UpdateAlert {
+                    updateAlertOpen = false
+                    game.store.setItem(UpdateAlert.seenKey, UpdateAlert.version)
                 }
             }
             if familiarOpen {

@@ -278,3 +278,53 @@ struct WhatsNewPopup: View {
         }
     }
 }
+
+/// 12.5 (Leo): a heads-up after the What's New popup, once, when an update
+/// changes how the game plays. Shown only when `lines` is for this version.
+struct UpdateAlert: View {
+    static let version = "12.5"
+    static let seenKey = "dd_update_alert_seen"
+    static let title = "⚠️ Heads up, adventurer!"
+    static let intro = "This update changes how some things work. Read this before you descend."
+    static let lines = [
+        "Multiclass works like D&D now. Each class has its own level. After level 10 (level 3 for heroes whose level stops at 10), every level-up asks which class takes it, and you learn that class's skills.",
+        "A second class unlocks its rare skills at its own level 4, its legendary skills at level 9, its trait at level 3 and its path at level 5.",
+        "Already have a second class? Its level starts at 0. The skills you learned stay with you.",
+        "Legacy heroes can now reset their level or their skills from the Character menu, without a prestige.",
+        "Mastery ranks in the Mystery Coin Shop cost much less as they climb.",
+    ]
+    let close: () -> Void
+    @AccessibilityFocusState private var focus: Bool
+
+    var body: some View {
+        ZStack {
+            Color.black.opacity(0.9).ignoresSafeArea()
+            VStack(spacing: 0) {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text(Self.title).font(Theme.decorative(20)).foregroundStyle(Color(hex: 0xffaa44))
+                            .frame(maxWidth: .infinity).accessibilityAddTraits(.isHeader)
+                            .accessibilityFocused($focus)
+                        Text(Self.intro).font(Theme.crimson(14, italic: true)).foregroundStyle(Theme.textPrimary)
+                        ForEach(Array(Self.lines.enumerated()), id: \.offset) { _, c in
+                            Text("• " + c).font(Theme.crimson(14)).foregroundStyle(Theme.textSecondary).lineSpacing(3)
+                        }
+                    }
+                    .padding(22)
+                }
+                Button("⚔ Got it, let's go", action: close).buttonStyle(WebButtonStyle(kind: .gold))
+                    .accessibilityLabel("Got it. Continue to the game")
+                    .padding([.horizontal, .bottom], 18)
+            }
+            .frame(maxWidth: 480, maxHeight: 620)
+            .background(Color(hex: 0x0a0a0a))
+            .overlay(Rectangle().stroke(Color(hex: 0x664400)))
+            .padding(24)
+        }
+        .accessibilityAddTraits(.isModal)
+        .onAppear {
+            Feedback.announce("Heads up. This update changes how some things work.")
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { focus = true }
+        }
+    }
+}
