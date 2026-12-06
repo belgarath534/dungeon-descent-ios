@@ -8,7 +8,7 @@ Every button, room, enemy, attack and piece of loot is announced. Play with Voic
 BUILD YOUR HERO
 Choose from 26 classes, from Warrior and Paladin to Necromancer, Bard and Plague Doctor, and 17 races, including the winged Aarakocra and the giant Goliath. Pick one of ten dungeons, from the haunted Crypt to the drowning Sunken Archives to the Sky Ruins, where the wind can throw you off the edge. Then pick a difficulty, from forgiving all the way to Impossible, where there are no second chances.
 
-Fight turn by turn with attacks, heavy strikes, spells and class skills. Learn which enemies burn, which freeze, and which fall to holy light. Forge and enchant weapons, collect spirits to fight beside you, and keep your best gear from one run to the next.
+Fight turn by turn with attacks, heavy strikes, spells and class skills. Learn which enemies burn, which freeze, and which fall to holy light. Forge and enchant weapons, collect spirits to fight beside you, and keep your best gear from one run to the next. Give your hero a second class, like in D&D, and choose which class grows at every level.
 
 MORE WAYS TO DESCEND
 The Spire: climb 1,800 floors to face the Time Eater at the top.
@@ -24,7 +24,7 @@ Tournaments and the Bounty Board: compete and get paid.
 And one secret mode we won't spoil.
 
 YOU DON'T HAVE TO DESCEND ALONE
-Team up with up to four friends in co-op, or face another player in the PVP Arena. Join a guild to fight a weekly Guild Boss. Chat with players around the world, build enemies and whole dungeons for others to play, and climb the leaderboards. Every message and community creation can be reported or blocked, and all of it is optional.
+Team up with up to four friends in co-op, or face another player in the PVP Arena. Join a guild to fight a weekly Guild Boss. When a real player falls, their grave can appear in your dungeon, and you can leave them a gift. Chat with players around the world, build enemies and whole dungeons for others to play, and climb the leaderboards. Every message and community creation can be reported or blocked, and all of it is optional.
 
 ALL YEAR LONG
 Seasonal events run all year, from Día de los Muertos to Lunar New Year to the Eclipse. There are quests, a bestiary of hundreds of creatures, lore to uncover, and 121 Game Center achievements.

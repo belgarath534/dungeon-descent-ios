@@ -10,7 +10,7 @@ import jwt, requests
 
 API = "https://api.appstoreconnect.apple.com/v1"
 BUNDLE = "com.dungeon.descent"
-VERSION = os.environ.get("VERSION", "12.4.2")
+VERSION = os.environ.get("VERSION", "12.5")
 # Only these platforms (store-submit-ios: "IOS").
 PLATFORMS = os.environ.get("PLATFORMS", "IOS MAC_OS VISION_OS").split()
 
@@ -184,6 +184,30 @@ WHATS_NEW_12_2_1 = {
 • Corrigidas 25 habilidades que podiam ser usadas sem parar com uma arma Apocalipse para acumular esquivas, ataque, defesa, usos grátis ou dano sem fim. Esquivas e usos grátis agora se recarregam, e os outros bônus funcionam uma vez por luta.
 • Tudo da 12.2: Guildas com um Chefe semanal, cooperativo para cinco, uma Mina mais funda com um martelo lendário, quatro armas novas e mais.""",
 }
+WHATS_NEW_12_5 = {
+    "en-US": """New in 12.5, The Multiclass Update:
+• Multiclass, the D&D way: each class has its own level, and every level-up past the first few asks which class grows.
+• 10 new skills for every class.
+• Player Graves: when a real player falls, their grave can appear in your dungeon. Leave them gold, a Mystery Coin or an item.
+• The Echo Chamber: a room that sings notes from left to right. Play them back, or wake what's listening.
+• Legacy heroes can reset their level or skills without a prestige.
+• Spell Book tabs by type, and spells you can rearrange.
+• Your spirit fights beside you in Endless Descent.
+• Mastery ranks cost much less, and the Endless shop buys several at once.
+• Lewis no longer gets cut off by your familiar.
+• Fixes for crashes deep in the Abyssal Deep and music after Siri.""",
+    "pt-BR": """Novo na 12.5, A Atualização das Multiclasses:
+• Multiclasse no estilo D&D: cada classe tem o seu próprio nível, e a cada nível, depois dos primeiros, você escolhe qual classe cresce.
+• 10 habilidades novas para cada classe.
+• Túmulos de Jogadores: quando um jogador de verdade cai, o túmulo dele pode aparecer na sua masmorra. Deixe ouro, uma Moeda Misteriosa ou um item.
+• A Câmara do Eco: uma sala que canta notas da esquerda para a direita. Toque-as de volta, ou acorde o que está ouvindo.
+• Heróis do Legado podem reiniciar o nível ou as habilidades sem prestígio.
+• Abas no Livro de Feitiços por tipo, e feitiços que você pode reorganizar.
+• O seu espírito luta ao seu lado na Descida Infinita.
+• Níveis de Maestria custam muito menos, e a loja da Descida Infinita compra vários de uma vez.
+• O seu familiar não interrompe mais o Lewis.
+• Correções de travamentos no fundo do Abismo e da música depois da Siri.""",
+}
 WHATS_NEW_12_4_2 = {
     "en-US": """New in 12.4.2, The Daily Deals Update:
 • Daily Deals: the Mystery Coin Shop and the Endless shop each offer three new deals every day, new at midnight. Boosts for your next run, or Rubies, Soul Fragments and Enchanted Tomes right away.
@@ -272,12 +296,18 @@ WHATS_NEW_12_3 = {
 • Vagas de personagem ilimitadas.
 • Música de chefe nova em todo lugar.""",
 }
-WHATS_NEW = {"12.4.2": WHATS_NEW_12_4_2, "12.4.1": WHATS_NEW_12_4_1, "12.4": WHATS_NEW_12_4, "12.3": WHATS_NEW_12_3, "12.2.1": WHATS_NEW_12_2_1, "12.2": WHATS_NEW_12_2, "12.1.1": WHATS_NEW_12_1_1, "12.1": WHATS_NEW_12_1, "12.0.2": WHATS_NEW_12_0_2, "12.0.1": WHATS_NEW_12_0_1}.get(VERSION, WHATS_NEW_12_0)
+WHATS_NEW = {"12.5": WHATS_NEW_12_5, "12.4.2": WHATS_NEW_12_4_2, "12.4.1": WHATS_NEW_12_4_1, "12.4": WHATS_NEW_12_4, "12.3": WHATS_NEW_12_3, "12.2.1": WHATS_NEW_12_2_1, "12.2": WHATS_NEW_12_2, "12.1.1": WHATS_NEW_12_1_1, "12.1": WHATS_NEW_12_1, "12.0.2": WHATS_NEW_12_0_2, "12.0.1": WHATS_NEW_12_0_1}.get(VERSION, WHATS_NEW_12_0)
 
 PROMO = {
-    "en-US": "New in 12.2: Guilds with a weekly Guild Boss, co-op for five, a deeper Mine with a legendary hammer, and four new guns.",
-    "pt-BR": "Novo na 12.2: Guildas com um Chefe semanal, cooperativo para cinco, uma Mina mais funda com um martelo lendário e quatro armas novas.",
+    "en-US": "New in 12.5: multiclass like D&D, 10 new skills for every class, the graves of real fallen players, and the Echo Chamber.",
+    "pt-BR": "Novo na 12.5: multiclasse como em D&D, 10 habilidades novas por classe, os túmulos de jogadores reais e a Câmara do Eco.",
 }
+# 12.5: the App Store description (English), from store/en-US: the iPhone's,
+# and the Mac and Vision Pro's (no Watch, Lock Screen or Google sign-in).
+_HERE = os.path.dirname(os.path.abspath(__file__))
+DESCRIPTION = {p: open(os.path.join(_HERE, "..", "store", "en-US",
+               "description.txt" if p == "IOS" else "description.other.txt"), encoding="utf-8").read().strip()
+               for p in ("IOS", "MAC_OS", "VISION_OS")}
 # The Mac and Vision Pro have no watch, Lock Screen or Apple Music picker.
 SKIP = {
     "MAC_OS": ("Apple Watch",),
@@ -351,10 +381,12 @@ for platform in PLATFORMS:
     for loc in locs["data"]:
         locale = loc["attributes"]["locale"]
         key = "pt-BR" if locale.startswith("pt") else "en-US"
+        attrs = {"whatsNew": notes(platform, key), "promotionalText": PROMO[key]}
+        if key == "en-US":
+            attrs["description"] = DESCRIPTION[platform]
         if call("PATCH", f"/appStoreVersionLocalizations/{loc['id']}", {"data": {
-                "type": "appStoreVersionLocalizations", "id": loc["id"],
-                "attributes": {"whatsNew": notes(platform, key), "promotionalText": PROMO[key]}}}) is not None:
-            print(f"   What's New and promotional text set ({locale})")
+                "type": "appStoreVersionLocalizations", "id": loc["id"], "attributes": attrs}}) is not None:
+            print(f"   What's New, promotional text{' and description' if 'description' in attrs else ''} set ({locale})")
 
 if problems:
     print(f"\n{len(problems)} step(s) didn't go through; see the ⚠️ lines above.")
