@@ -778,7 +778,24 @@
  },
  "whatsnew": [
   {
-   "num": "v12.4.2 — Latest",
+   "num": "v12.5 — Latest",
+   "date": "The Multiclass Update",
+   "label": "Version 12.5",
+   "changes": [
+    "⚔️ Multiclass, the D&D way: each class has its own level. After level 10 (level 3 for heroes whose level stops at 10), every level-up asks which class takes it, and you learn that class's skills. A second class unlocks its rare skills at its level 4, legendary at 9, its trait at 3 and its own path at 5.",
+    "✨ 10 new skills for every class: 4 common, 3 rare and 3 legendary.",
+    "🪦 Player Graves: when a real player falls, their grave can appear in your dungeon. Leave gold, a Mystery Coin or an item, and they receive it.",
+    "🎵 The Echo Chamber: a new event. The room sings notes from left to right; play them back. Four rounds, each longer. Three wrong notes wake what's listening in the dark. Headphones recommended.",
+    "🔄 The Character menu: Legacy heroes can reset their level to 1 or forget their skills and choose them again, without a prestige.",
+    "📖 Spell Book tabs: Elemental, Void, Shadow, Time, Blood and Soul, Curses and Wild. Move spells up and down; the cast menu follows your order.",
+    "🐾 Your equipped spirit now fights beside you in Endless Descent and the Spire Beyond.",
+    "🪙 Mastery ranks cost much less as they climb, and the Endless shop can buy several of an upgrade at once.",
+    "🎙 Lewis with Keep Up: the familiar's remarks no longer cut off the room and the monsters in it.",
+    "🔧 Fixes: crashes deep in the Abyssal Deep, the music not coming back after Siri, and shared gear like Mountainbreaker showing a different level on each character. Optional crash reports help find the rest."
+   ]
+  },
+  {
+   "num": "v12.4.2",
    "date": "The Daily Deals Update",
    "label": "Version 12.4.2",
    "changes": [
