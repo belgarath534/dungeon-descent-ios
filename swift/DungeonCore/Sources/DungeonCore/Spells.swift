@@ -92,6 +92,70 @@ public enum Spells {
     static let void: Set<String> = ["void-bolt", "void-echo", "void-anchor", "void-mirror", "void-collapse", "extraction"]
     static let shadow: Set<String> = ["shadow-step", "shadow-blast", "nightmare-weave", "phantom-step", "the-forgotten", "soul-drain"]
 
+    // MARK: Spell types (12.5, The Big Guy: "tabs to categorize different
+    // spell types, like by elemental, void, time")
+
+    public enum SpellType: String, CaseIterable, Sendable {
+        case elemental, void, shadow, time, bloodSoul, curse, wild
+
+        public var name: String {
+            switch self {
+            case .elemental: return "Elemental"
+            case .void: return "Void"
+            case .shadow: return "Shadow"
+            case .time: return "Time"
+            case .bloodSoul: return "Blood and Soul"
+            case .curse: return "Curses"
+            case .wild: return "Wild"
+            }
+        }
+
+        public var icon: String {
+            switch self {
+            case .elemental: return "🔥"
+            case .void: return "💜"
+            case .shadow: return "🌑"
+            case .time: return "⏳"
+            case .bloodSoul: return "🩸"
+            case .curse: return "💀"
+            case .wild: return "🎲"
+            }
+        }
+    }
+
+    static let types: [SpellType: Set<String>] = [
+        .elemental: ["soulfire", "fireball", "agony", "frost-lance", "earthshake", "the-tornado"],
+        .void: ["void-bolt", "void-echo", "void-anchor", "void-mirror", "void-collapse", "extraction", "abyss-stares"],
+        .shadow: ["shadow-step", "shadow-blast", "nightmare-weave", "phantom-step", "the-forgotten", "phantom-army"],
+        .time: ["time-stop", "time-echo", "time-fracture", "legend-of-echoes", "soul-echo", "lose-reality"],
+        .bloodSoul: ["blood-shield", "blood-price", "blood-oath", "grave-pact", "mirror-soul", "soul-bound", "redeemed-souls",
+                     "the-hunger", "soul-fracture", "soul-leash", "soul-drain", "the-sacrifice"],
+        .curse: ["chain-curse", "curse-of-ruin", "curse-echoes", "the-reckoning", "the-last-word", "last-laugh", "final-boss"],
+        .wild: ["dungeon-echo", "dungeon-wrath", "shattered-reality", "the-unwritten"],
+    ]
+
+    /// A spell's type (Wild for one that isn't listed).
+    public static func type(_ spellId: String) -> SpellType {
+        SpellType.allCases.first { types[$0]?.contains(spellId) == true } ?? .wild
+    }
+
+    /// The types among these spells, in tab order.
+    public static func typesPresent(_ ids: [String]) -> [SpellType] {
+        let have = Set(ids.map(type))
+        return SpellType.allCases.filter(have.contains)
+    }
+
+    /// 12.5: rearranging the Spell Book (and so the cast menu). Moves a
+    /// spell up (-1) or down (+1); returns its new position.
+    @discardableResult
+    public static func move(_ ids: inout [String], _ spellId: String, by dir: Int) -> Int? {
+        guard let i = ids.firstIndex(of: spellId) else { return nil }
+        let j = i + dir
+        guard ids.indices.contains(j) else { return nil }
+        ids.swapAt(i, j)
+        return j
+    }
+
     // MARK: Learning
 
     static let magic: Set<String> = ["Wizard", "Sorcerer", "Arcanist", "Elementalist", "VoidWalker", "ShadowMage", "TimeMage",

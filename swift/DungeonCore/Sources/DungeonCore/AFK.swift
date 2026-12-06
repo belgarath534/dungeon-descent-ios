@@ -686,6 +686,30 @@ public struct AFKSave: Sendable {
         if run.beyond != true { bestFloor = max(bestFloor, run.floor) }
     }
 
+    /// 12.5 (The Big Guy: "a way to buy multiple things at once"): how many
+    /// of an item can be bought now, with the points there are.
+    public func affordable(_ item: AFKRun.ShopItem) -> Int {
+        guard item.cost > 0 else { return 0 }
+        let room = item.id == "afk-mystery-coins" ? item.max : item.max - (upgrades[item.id] ?? 0)
+        return max(0, min(room, totalPoints / item.cost))
+    }
+
+    /// Buys up to `count` of an item at once. Returns the spoken result and
+    /// how many were bought.
+    public mutating func buy(_ item: AFKRun.ShopItem, count: Int, store: GameStore) -> (String, Int) {
+        let n = min(count, affordable(item))
+        guard n > 1 else {
+            let (msg, ok) = buy(item, store: store)
+            return (msg, ok ? 1 : 0)
+        }
+        for _ in 0..<n { _ = buy(item, store: store) }
+        if item.id == "afk-mystery-coins" {
+            return ("Purchased \(n) Coin Caches. \(n * 2) Mystery Coins added. \(totalPoints) descent points remaining.", n)
+        }
+        let owned = upgrades[item.id] ?? 0
+        return ("Purchased \(n) \(item.name). Now \(owned) of \(item.max). \(totalPoints) descent points remaining.", n)
+    }
+
     /// buyAFKUpgrade. Returns the spoken result and whether it went through.
     public mutating func buy(_ item: AFKRun.ShopItem, store: GameStore) -> (String, Bool) {
         guard totalPoints >= item.cost else { return ("Not enough descent points.", false) }

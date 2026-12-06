@@ -102,3 +102,55 @@ final class ResetTests: XCTestCase {
         XCTAssertFalse(CharacterTuning.resetSkills(&one).ok, "only the first skill: nothing to reset")
     }
 }
+
+/// 12.5: buying several things at once in the Endless Descent shop.
+final class EndlessShopManyTests: XCTestCase {
+    func item(_ id: String) -> AFKRun.ShopItem { AFKRun.shop.first { $0.id == id }! }
+
+    func testBuysAsManyAsThePointsAndRoomAllow() {
+        let store = MemoryStore()
+        var s = AFKSave(raw: [:])
+        s.totalPoints = 350
+        let plating = item("afk-plating")   // 100 points, up to 5
+        XCTAssertEqual(s.affordable(plating), 3)
+        let (msg, n) = s.buy(plating, count: 3, store: store)
+        XCTAssertEqual(n, 3)
+        XCTAssertEqual(s.upgrades["afk-plating"], 3)
+        XCTAssertEqual(s.totalPoints, 50)
+        XCTAssertTrue(msg.contains("3 of 5"), msg)
+        s.totalPoints = 10_000
+        XCTAssertEqual(s.affordable(plating), 2, "only 2 left before it's maxed")
+    }
+
+    func testCoinCachesAreNotCappedByWhatYouOwn() {
+        var s = AFKSave(raw: [:])
+        s.totalPoints = 1000
+        let cache = item("afk-mystery-coins")
+        XCTAssertEqual(s.affordable(cache), 5)
+        let (msg, n) = s.buy(cache, count: 5, store: MemoryStore())
+        XCTAssertEqual(n, 5)
+        XCTAssertEqual(s.totalPoints, 0)
+        XCTAssertTrue(msg.contains("10 Mystery Coins"), msg)
+    }
+}
+
+/// 12.5: Spell Book tabs and rearranging.
+final class SpellTypeTests: XCTestCase {
+    func testEverySpellHasExactlyOneListedType() {
+        for s in Spells.scrolls {
+            guard let id = s.spellId else { continue }
+            let homes = Spells.SpellType.allCases.filter { Spells.types[$0]?.contains(id) == true }
+            XCTAssertEqual(homes.count, 1, "\(id) is in \(homes)")
+        }
+        XCTAssertEqual(Spells.type("void-bolt"), .void)
+        XCTAssertEqual(Spells.type("time-stop"), .time)
+    }
+
+    func testTabsAndMoving() {
+        var ids = ["void-bolt", "fireball", "time-stop"]
+        XCTAssertEqual(Spells.typesPresent(ids), [.elemental, .void, .time])
+        XCTAssertEqual(Spells.move(&ids, "time-stop", by: -1), 1)
+        XCTAssertEqual(ids, ["void-bolt", "time-stop", "fireball"])
+        XCTAssertNil(Spells.move(&ids, "void-bolt", by: -1), "already first")
+    }
+}

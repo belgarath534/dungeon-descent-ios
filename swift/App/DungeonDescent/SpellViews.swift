@@ -58,6 +58,9 @@ struct SpellBookList: View {
     let cls: String
     let hasBook: Bool
     let learned: [String]
+    /// 12.5: move a spell up (-1) or down (+1). Nil: no arranging here.
+    var move: ((String, Int) -> Void)? = nil
+    @State private var tab: Spells.SpellType?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -69,9 +72,12 @@ struct SpellBookList: View {
                 Text("No spells learned yet.\n\nVisit the Arcane Shop to buy spell scrolls.")
                     .font(Theme.cinzel(11)).foregroundStyle(Theme.textDim).frame(maxWidth: .infinity).padding(.vertical, 30)
             }
-            ForEach(learned, id: \.self) { id in
+            SpellTabs(learned: learned, tab: $tab)
+            let shown = learned.filter { tab == nil || Spells.type($0) == tab }
+            ForEach(shown, id: \.self) { id in
                 if let s = Spells.entry(id) {
                     let powerful = Spells.powerful.contains(id)
+                    let pos = (learned.firstIndex(of: id) ?? 0) + 1
                     HStack(alignment: .top, spacing: 12) {
                         Text(s.icon).font(.system(size: 22))
                         VStack(alignment: .leading, spacing: 4) {
@@ -83,10 +89,59 @@ struct SpellBookList: View {
                     }
                     .padding(14).background(Color(hex: 0x0a0010)).overlay(Rectangle().stroke(rarityColor(s.rarity)))
                     .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("\(s.name). \(s.desc) \(s.rarity). \(powerful ? "6-turn cooldown" : "3-turn cooldown")." as String)
+                    .accessibilityLabel("\(s.name). \(Spells.type(id).name). \(s.desc) \(s.rarity). \(powerful ? "6-turn cooldown" : "3-turn cooldown"). Position \(pos) of \(learned.count)." as String)
+                    .accessibilityActions {
+                        if let move {
+                            if pos > 1 { Button("Move up") { move(id, -1) } }
+                            if pos < learned.count { Button("Move down") { move(id, 1) } }
+                        }
+                    }
+                    if let move, learned.count > 1 {
+                        HStack(spacing: 8) {
+                            Button("▲ Up") { move(id, -1) }
+                                .buttonStyle(ToggleButtonStyle(on: pos > 1)).disabled(pos <= 1)
+                                .accessibilityLabel("Move \(s.name) up")
+                            Button("▼ Down") { move(id, 1) }
+                                .buttonStyle(ToggleButtonStyle(on: pos < learned.count)).disabled(pos >= learned.count)
+                                .accessibilityLabel("Move \(s.name) down")
+                        }
+                    }
                 }
             }
         }
+    }
+}
+
+/// 12.5: tabs for the Spell Book and the cast menu: All, then each type the
+/// hero has spells of.
+struct SpellTabs: View {
+    let learned: [String]
+    @Binding var tab: Spells.SpellType?
+
+    var body: some View {
+        let types = Spells.typesPresent(learned)
+        if types.count > 1 {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 120), spacing: 6)], alignment: .leading, spacing: 6) {
+                Button("All (\(learned.count))") { choose(nil) }
+                    .buttonStyle(ToggleButtonStyle(on: tab == nil))
+                    .accessibilityAddTraits(tab == nil ? .isSelected : [])
+                    .accessibilityLabel("All spells, \(learned.count)")
+                ForEach(types, id: \.self) { t in
+                    let n = learned.filter { Spells.type($0) == t }.count
+                    Button("\(t.icon) \(t.name) (\(n))") { choose(t) }
+                        .buttonStyle(ToggleButtonStyle(on: tab == t))
+                        .accessibilityAddTraits(tab == t ? .isSelected : [])
+                        .accessibilityLabel("\(t.name) spells, \(n)")
+                }
+            }
+        }
+    }
+
+    private func choose(_ t: Spells.SpellType?) {
+        tab = t
+        Sound.sfx("sfx-select")
+        let n = learned.filter { t == nil || Spells.type($0) == t }.count
+        Feedback.announce("\(t?.name ?? "All") spells. \(n).")
     }
 }
 
@@ -124,7 +179,8 @@ struct MenuSpellsScreen: View {
                     if showingBook {
                         Button("✨ Arcane Shop") { showingBook = false; Feedback.announce("Arcane Shop. \(Spells.shop.count) items. You have \(game.wallet.gold) gold.") }
                             .buttonStyle(WebButtonStyle(kind: .ghost))
-                        SpellBookList(cls: ch.cls, hasBook: Spells.hasBook(ch), learned: Spells.learned(ch))
+                        SpellBookList(cls: ch.cls, hasBook: Spells.hasBook(ch), learned: Spells.learned(ch), move: { moveSpell($0, $1) })
+                        let _ = tick
                     } else {
                         ArcaneShopList(gold: game.wallet.gold, status: status(ch), learned: Spells.learned(ch), buy: { buy($0) },
                                        openBook: { showingBook = true; Feedback.announce("Spell Book. \(Spells.learned(ch).count) spells learned.") })
@@ -138,6 +194,17 @@ struct MenuSpellsScreen: View {
             Feedback.announce(showingBook ? "Spell Book. \(ch.map { Spells.learned($0).count } ?? 0) spells learned."
                               : "Arcane Shop. \(Spells.shop.count) items. You have \(game.wallet.gold) gold.")
         }
+    }
+
+    /// 12.5: rearranging the book from the menu.
+    private func moveSpell(_ id: String, _ dir: Int) {
+        guard game.characters.indices.contains(index) else { return }
+        var ids = Spells.learned(game.characters[index])
+        guard let to = Spells.move(&ids, id, by: dir) else { return }
+        game.updateCharacter(index) { Spells.setLearned(ids, on: &$0) }
+        tick += 1
+        Sound.sfx("sfx-select")
+        Feedback.announce("\(Spells.entry(id)?.name ?? "Spell") moved \(dir < 0 ? "up" : "down"). Now position \(to + 1) of \(ids.count).")
     }
 
     private func status(_ ch: PlayerCharacter) -> String {
@@ -187,7 +254,7 @@ struct RunSpellsOverlay: View {
                     let ch = model.character
                     if showingBook {
                         Button("✨ Arcane Shop") { showingBook = false }.buttonStyle(WebButtonStyle(kind: .ghost))
-                        SpellBookList(cls: ch.cls, hasBook: Spells.hasBook(ch), learned: model.run.learnedSpells)
+                        SpellBookList(cls: ch.cls, hasBook: Spells.hasBook(ch), learned: model.run.learnedSpells, move: { model.moveSpell($0, by: $1) })
                     } else {
                         ArcaneShopList(gold: model.run.gold,
                                        status: Spells.hasBook(ch) ? "📖 Spell Book owned · \(Int((Spells.learnChance(ch.cls) * 100).rounded()))% learn chance as \(ch.cls)"
@@ -212,6 +279,7 @@ struct RunSpellsOverlay: View {
 struct CastSpellOverlay: View {
     @ObservedObject var model: RunModel
     let close: () -> Void
+    @State private var tab: Spells.SpellType?
 
     var body: some View {
         ZStack {
@@ -220,7 +288,8 @@ struct CastSpellOverlay: View {
                 VStack(spacing: 8) {
                     Text("✨ CAST A SPELL").font(Theme.cinzel(9.6)).tracking(3).foregroundStyle(Color(hex: 0xaa66ff))
                         .accessibilityAddTraits(.isHeader)
-                    ForEach(model.run.learnedSpells, id: \.self) { id in
+                    SpellTabs(learned: model.run.learnedSpells, tab: $tab)
+                    ForEach(model.run.learnedSpells.filter { tab == nil || Spells.type($0) == tab }, id: \.self) { id in
                         if let s = Spells.entry(id) {
                             let powerful = Spells.powerful.contains(id)
                             Button {

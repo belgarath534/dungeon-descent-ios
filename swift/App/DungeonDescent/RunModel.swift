@@ -3756,6 +3756,24 @@ final class RunModel: ObservableObject {
         game.characters.indices.contains(characterIndex) ? game.characters[characterIndex] : startCharacter
     }
 
+    /// 12.5: rearranging the Spell Book in a run (kept on the hero too).
+    func moveSpell(_ id: String, by dir: Int) {
+        var r = run
+        guard let to = Spells.move(&r.learnedSpells, id, by: dir) else { return }
+        run = r
+        game.updateCharacter(characterIndex) {
+            var ids = Spells.learned($0)
+            if ids.firstIndex(of: id) != nil {
+                // The run's order, with any spell only the hero knows kept at the end.
+                ids = r.learnedSpells.filter(ids.contains) + ids.filter { !r.learnedSpells.contains($0) }
+                Spells.setLearned(ids, on: &$0)
+            }
+        }
+        persist()
+        Sound.sfx("sfx-select")
+        Feedback.announce("\(Spells.entry(id)?.name ?? "Spell") moved \(dir < 0 ? "up" : "down"). Now position \(to + 1) of \(r.learnedSpells.count).")
+    }
+
     func pickSkill(_ effect: String) {
         var r = run
         let repick = (r.skillRepicks ?? 0) > 0

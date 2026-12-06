@@ -497,6 +497,17 @@ private struct AFKScreens: View {
                         .disabled(maxed || !afford)
                         .fixedSize()
                         .accessibilityLabel("\(item.name). \(item.desc). Cost: \(item.cost) points.\(maxed ? " Already maxed." : afford ? "" : " Not enough points.")" as String)
+                    // 12.5: buy several at once.
+                    let many = s.affordable(item)
+                    if many > 1 {
+                        Button("×\(many)") { model.buy(item, count: many) }
+                            .font(Theme.cinzel(10.4)).foregroundStyle(Color(hex: 0xffdd44))
+                            .padding(.vertical, 8).padding(.horizontal, 10)
+                            .background(Color(hex: 0x1a1400))
+                            .overlay(RoundedRectangle(cornerRadius: 3).stroke(Color(hex: 0xffdd44)))
+                            .fixedSize()
+                            .accessibilityLabel("Buy \(many) \(item.name) for \(many * item.cost) points." as String)
+                    }
                 }
                 .padding(12)
                 .background(Color(hex: 0x0a0a0a))

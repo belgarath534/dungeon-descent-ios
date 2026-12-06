@@ -336,12 +336,12 @@ final class AFKModel: ObservableObject {
     /// 12.4.2: a Daily Deal was bought (the shop shows what it said).
     func dealBought(_ msg: String) { shopMessage = msg }
 
-    func buy(_ item: AFKRun.ShopItem) {
+    func buy(_ item: AFKRun.ShopItem, count: Int = 1) {
         var s = save
-        let (msg, ok) = s.buy(item, store: game.store)
-        if ok {
+        let (msg, n) = s.buy(item, count: count, store: game.store)
+        if n > 0 {
             s.save(game.store)
-            if item.id == "afk-mystery-coins" { game.addMysteryCoins(2) }
+            if item.id == "afk-mystery-coins" { game.addMysteryCoins(2 * n) }
             Sound.sfx("sfx-unlock")
         }
         shopMessage = msg
