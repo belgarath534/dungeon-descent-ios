@@ -920,6 +920,7 @@ public enum Combat {
             }
         }
         taken = Races.incoming(run, taken)
+        taken = Races.jinnTaken(run, taken, from: e)
         if run.fight.reduceTurns > 0 {
             run.fight.reduceTurns -= 1
             taken = max(1, jsRound(Double(taken) * (1 - run.fight.reduce)))

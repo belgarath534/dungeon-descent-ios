@@ -1840,6 +1840,33 @@
        "color": ""
       }
      ]
+    },
+    {
+     "id": "",
+     "kind": "race-card",
+     "key": "Jinn",
+     "label": "Jinn, made of smokeless fire, plus intelligence, fire and wind attacks 20 percent stronger, turns to smoke to dodge, resists fire, weak to water and spirits",
+     "disabled": false,
+     "parts": [
+      {
+       "cls": "race-icon",
+       "text": "🔥",
+       "hidden": true,
+       "color": ""
+      },
+      {
+       "cls": "race-name",
+       "text": "Jinn",
+       "hidden": false,
+       "color": ""
+      },
+      {
+       "cls": "race-trait",
+       "text": "+INT · Fire and wind +20% · Turns to smoke",
+       "hidden": false,
+       "color": ""
+      }
+     ]
     }
    ],
    "extras": [
@@ -3324,7 +3351,8 @@
     "Gnome": "+INT +LCK · Skills cost less SP",
     "Merfolk": "+AGI · Bonus in Sunken Archives · Potions +heal",
     "Aarakocra": "Glide · +8% dodge · −10% HP",
-    "Goliath": "+15% HP · Stone's Endurance"
+    "Goliath": "+15% HP · Stone's Endurance",
+    "Jinn": "+INT · Fire and wind +20% · Turns to smoke"
    }
   },
   "prof": {

@@ -262,6 +262,7 @@ public enum SkyRuins {
         }
         if e.flag("kingGust") && turn % 3 == 0 {
             if run.race == "Goliath" { log.append("🌪️ The King calls a gust. You don't move. Mountain Born.") }
+            else if run.race == "Jinn" { log.append("🌪️ The King calls a gust. You scatter into smoke and gather again, untouched.") }
             else { var b = run.sky ?? State(); b.loseTurn = "gust"; run.sky = b
                    log.append("🌪️ The Windbroken King calls a gust! You'll lose your next action.") }
         }
@@ -360,7 +361,7 @@ public enum SkyRuins {
             if run.cls == "PlagueDoctor" { log.append("🍄 The Spore Drifter bursts. Your bird mask filters the cloud.") }
             else { log.append("🍄 The Spore Drifter bursts into a poison cloud!"); addPoison(&run, Int(b), source: "the spore cloud", log: &log) }
         }
-        if let g = e.number("harpyGust"), run.race != "Goliath", dice.chance(g) {
+        if let g = e.number("harpyGust"), run.race != "Goliath", run.race != "Jinn", dice.chance(g) {
             let d = min(6, max(0, run.hp - 1)); run.hp -= d
             log.append("🦅 The harpy's last gust slams you into a wall. You take \(d) damage.")
         }

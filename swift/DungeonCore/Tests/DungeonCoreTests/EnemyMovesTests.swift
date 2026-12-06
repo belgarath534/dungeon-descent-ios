@@ -234,3 +234,45 @@ final class SkillLimitTests: XCTestCase {
         XCTAssertEqual(r.atkBonus, atk)
     }
 }
+
+/// 12.5: the Jinn race (The Big Guy's idea).
+final class JinnTests: XCTestCase {
+    func jinn(_ dungeon: String = "Crypt of Malachar") -> Run {
+        var r = Run(character: PlayerCharacter(name: "J", cls: "Sorcerer", race: "Jinn", prof: "Mercenary",
+                                               dungeon: dungeon, difficulty: .wanderer))
+        r.raceTraits = true
+        return r
+    }
+    func foe(_ name: String) -> Enemy { Enemy(name: name, icon: "", hp: 100, maxHp: 100, atk: 5...5, gold: 0...0) }
+
+    func testTheJinnIsARace() {
+        XCTAssertTrue(GameData.races.contains { $0.id == "Jinn" })
+    }
+
+    func testFireAndWindHitHarderAndFrostEnemiesTakeMore() {
+        let r = jinn()
+        XCTAssertEqual(Races.jinnDealt(r, 100, .fire, against: foe("Cave Bandit")), 120)
+        XCTAssertEqual(Races.jinnDealt(r, 100, .storm, against: foe("Cave Bandit")), 120)
+        XCTAssertEqual(Races.jinnDealt(r, 100, .physical, against: foe("Cave Bandit")), 100)
+        XCTAssertEqual(Races.jinnDealt(r, 100, .physical, against: foe("Frost Wraith")), 120)
+        var human = r; human.race = "Human"
+        XCTAssertEqual(Races.jinnDealt(human, 100, .fire, against: foe("Frost Wraith")), 100)
+    }
+
+    func testFireHurtsLessAndWaterAndSpiritsHurtMore() {
+        let r = jinn()
+        XCTAssertEqual(Races.jinnTaken(r, 100, from: foe("Ash Imp")), 70)
+        XCTAssertEqual(Races.jinnTaken(r, 100, from: foe("Abyssal Eel")), 115)
+        XCTAssertEqual(Races.jinnTaken(r, 100, from: foe("Wailing Wraith")), 115)
+        XCTAssertEqual(Races.jinnTaken(r, 100, from: foe("Cave Bandit")), 100)
+    }
+
+    func testTheJinnTurnsToSmoke() {
+        var log: [String] = []
+        var yes = LoadedDice(chances: [true])
+        XCTAssertTrue(Races.dodges(jinn(), foe("Cave Bandit"), dice: &yes, log: &log))
+        XCTAssertTrue(log.contains { $0.contains("smoke") })
+        var no = LoadedDice(chances: [false])
+        XCTAssertFalse(Races.dodges(jinn(), foe("Cave Bandit"), dice: &no, log: &log))
+    }
+}

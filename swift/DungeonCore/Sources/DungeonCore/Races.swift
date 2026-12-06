@@ -41,6 +41,7 @@ public enum Races {
             run.maxHp = max(1, jsRound(Double(run.maxHp) * 0.90)); run.hp = run.maxHp
         case "Goliath":
             run.maxHp = jsRound(Double(run.maxHp) * 1.15); run.hp = run.maxHp
+        case "Jinn": intelligence(&run)
         case "Goblin":
             run.gold += 30
             wallet.addGold(30)
@@ -95,11 +96,45 @@ public enum Races {
         trait(run, "Demon") ? jsRound(Double(taken) * 1.15) : taken
     }
 
-    /// Halflings slip 15% of attacks.
+    /// Halflings slip 15% of attacks; a Jinn turns to smoke for 10% (15% in
+    /// the windy Sky Ruins).
     static func dodges(_ run: Run, _ enemy: Enemy, dice: inout some Dice, log: inout [String]) -> Bool {
+        if trait(run, "Jinn") {
+            guard dice.chance(run.dungeon == "The Sky Ruins" ? 0.15 : 0.10) else { return false }
+            log.append("💨 You turn to smoke, and \(enemy.name)'s attack passes through you!")
+            return true
+        }
         guard trait(run, "Halfling"), dice.chance(0.15) else { return false }
         log.append("🧑‍🌾 Too quick to catch — you duck under \(enemy.name)'s attack!")
         return true
+    }
+
+    // MARK: 12.5: the Jinn, made of smokeless fire
+
+    static let waterWords = ["eel", "siren", "kraken", "shark", "tide", "wave", "drown", "sea", "water", "coral",
+                             "angler", "leviathan", "merrow", "jelly", "squid", "octo", "crab", "deep one", "naga", "hydra", "abyssal"]
+
+    static func isWater(_ e: Enemy) -> Bool {
+        let n = e.name.lowercased()
+        return waterWords.contains { n.contains($0) }
+    }
+
+    /// The Jinn's own damage: fire and wind (storm) +20%, and +20% against frost enemies.
+    static func jinnDealt(_ run: Run, _ dmg: Int, _ type: DamageType, against e: Enemy) -> Int {
+        guard trait(run, "Jinn"), dmg > 0 else { return dmg }
+        var m = 1.0
+        if type == .fire || type == .storm { m *= 1.2 }
+        if EnemyMoves.kind(e.name) == .frost { m *= 1.2 }
+        return m == 1 ? dmg : jsRound(Double(dmg) * m)
+    }
+
+    /// Hits on a Jinn: 30% less from fire enemies, 15% more from water
+    /// creatures and spirits.
+    static func jinnTaken(_ run: Run, _ taken: Int, from e: Enemy) -> Int {
+        guard trait(run, "Jinn") else { return taken }
+        if EnemyMoves.kind(e.name) == .fire { return max(1, jsRound(Double(taken) * 0.70)) }
+        if isWater(e) || EnemyMoves.kind(e.name) == .dead { return jsRound(Double(taken) * 1.15) }
+        return taken
     }
 
     /// Golems can't be poisoned or frozen.

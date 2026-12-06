@@ -224,6 +224,7 @@ public enum DamageTypes {
         let bonus = CorruptionDamage.damageBonus(run)
         if bonus != 1 { d = jsRound(Double(d) * bonus) }
         if m != 1 { d = max(1, jsRound(Double(d) * m)) }
+        d = Races.jinnDealt(run, d, type, against: e)
         if type == .corruption {
             CorruptionDamage.onHit(&run, enemy: &e, dealt: d, sp: sp, veryWeak: m >= veryWeak, log: &log)
         }

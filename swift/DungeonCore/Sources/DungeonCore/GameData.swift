@@ -74,6 +74,8 @@ public enum GameData {
         // 12.3
         Option(id: "Aarakocra", desc: "Glide · +8% dodge · −10% HP"),
         Option(id: "Goliath", desc: "+15% HP · Stone's Endurance"),
+        // 12.5: an idea from The Big Guy.
+        Option(id: "Jinn", desc: "+INT · Fire and wind +20% · Turns to smoke"),
     ]
 
     public static let professions: [Option] = [
