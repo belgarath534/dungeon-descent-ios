@@ -16880,7 +16880,7 @@
     "effect": "spirit-call"
    },
    {
-    "name": "Chain Lightning",
+    "name": "Spirit Lightning",
     "icon": "⚡",
     "desc": "Lightning jumps twice: 0.7x damage each.",
     "spCost": 8,
@@ -17090,7 +17090,7 @@
     "effect": "arc-mana-lance"
    },
    {
-    "name": "Arcane Study",
+    "name": "Arcane Insight",
     "icon": "📘",
     "desc": "+2 attack for the rest of the fight, and 5 SP back.",
     "spCost": 5,
@@ -17106,7 +17106,7 @@
     "effect": "arc-glyph"
    },
    {
-    "name": "Arcane Missiles",
+    "name": "Mana Missiles",
     "icon": "✴️",
     "desc": "Three missiles, 0.55x damage each.",
     "spCost": 8,
@@ -17154,7 +17154,7 @@
     "effect": "arcane-armor"
    },
    {
-    "name": "Mana Drain",
+    "name": "Mana Siphon",
     "icon": "🧲",
     "desc": "1.4x damage, and you get 10 SP back.",
     "spCost": 12,
@@ -17162,7 +17162,7 @@
     "effect": "arc-mana-drain"
    },
    {
-    "name": "Null Field",
+    "name": "Nullify",
     "icon": "🫧",
     "desc": "The enemy's next 2 attacks deal 50% less.",
     "spCost": 13,
@@ -17234,7 +17234,7 @@
     "effect": "arc-infinite-loop"
    },
    {
-    "name": "Unravel",
+    "name": "Unweave",
     "icon": "🕳️",
     "desc": "2x damage, and the enemy's attack drops by 5 for the rest of the fight.",
     "spCost": 24,
@@ -17300,7 +17300,7 @@
     "effect": "pd-scalpel"
    },
    {
-    "name": "Herbal Poultice",
+    "name": "Doctor's Poultice",
     "icon": "🌿",
     "desc": "Heal 5 HP a turn for 4 turns.",
     "spCost": 8,
@@ -17638,7 +17638,7 @@
     "effect": "ar-gear-grinder"
    },
    {
-    "name": "Chain Reaction",
+    "name": "Domino Blast",
     "icon": "🧨",
     "desc": "2x damage, plus 30% of the HP the enemy has already lost.",
     "spCost": 24,
