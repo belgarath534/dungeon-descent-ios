@@ -14550,6 +14550,86 @@
     "spCost": 20,
     "tier": "legendary",
     "effect": "immortal-blood"
+   },
+   {
+    "name": "Red Edge",
+    "icon": "🩸",
+    "desc": "1.1x damage, and you heal a third of it.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "red-edge"
+   },
+   {
+    "name": "Bloodlust",
+    "icon": "💉",
+    "desc": "Spend 8 HP for +5 attack for 3 turns. It doesn't use your turn.",
+    "spCost": 6,
+    "tier": "common",
+    "effect": "bloodlust"
+   },
+   {
+    "name": "Clotted Guard",
+    "icon": "🛡️",
+    "desc": "Your blood hardens into a shield that absorbs the next 20 damage.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "clotted-guard"
+   },
+   {
+    "name": "Open Vein",
+    "icon": "🗡️",
+    "desc": "0.8x damage, and the enemy bleeds for 6 a turn for 4 turns.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "open-vein"
+   },
+   {
+    "name": "Crimson Thorns",
+    "icon": "🌹",
+    "desc": "For 3 turns, half the damage you take is struck back.",
+    "spCost": 13,
+    "tier": "rare",
+    "effect": "crimson-thorns"
+   },
+   {
+    "name": "Sanguine Feast",
+    "icon": "🍷",
+    "desc": "1.6x damage, and you heal all of it.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "sanguine-feast"
+   },
+   {
+    "name": "Blood for Blood",
+    "icon": "⚔️",
+    "desc": "1.2x damage, or 3x when you're below 35% HP.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "blood-for-blood"
+   },
+   {
+    "name": "Scarlet Tide",
+    "icon": "🌊",
+    "desc": "Three crimson waves of 1.2x damage, and you heal half of it.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "scarlet-tide"
+   },
+   {
+    "name": "Vampire Lord",
+    "icon": "🦇",
+    "desc": "+8 attack for the rest of the fight, and heal 6 HP a turn for 5 turns.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "vampire-lord"
+   },
+   {
+    "name": "Heartstopper",
+    "icon": "💀",
+    "desc": "2x damage, and an enemy below 25% HP dies instantly.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "heartstopper"
    }
   ],
   "Druid": [
@@ -14672,6 +14752,86 @@
     "spCost": 20,
     "tier": "legendary",
     "effect": "verdant-tide"
+   },
+   {
+    "name": "Moonbeam",
+    "icon": "🌙",
+    "desc": "1.2x damage, and moonlight burns the enemy for 4 a turn for 3 turns.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "moonbeam"
+   },
+   {
+    "name": "Leaf Shield",
+    "icon": "🍃",
+    "desc": "Swirling leaves absorb the next 18 damage.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "leaf-shield"
+   },
+   {
+    "name": "Stag Charge",
+    "icon": "🦌",
+    "desc": "1.1x damage, with a 30% chance to stun.",
+    "spCost": 9,
+    "tier": "common",
+    "effect": "stag-charge"
+   },
+   {
+    "name": "Healing Rain",
+    "icon": "🌾",
+    "desc": "Heal 6 HP now and 6 a turn for 3 turns.",
+    "spCost": 9,
+    "tier": "common",
+    "effect": "healing-rain"
+   },
+   {
+    "name": "Panther Form",
+    "icon": "🐆",
+    "desc": "Become a panther: your next 3 attacks deal 1.7x damage.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "panther-form"
+   },
+   {
+    "name": "Strangling Vines",
+    "icon": "🌿",
+    "desc": "Vines hold the enemy for a turn and squeeze for 6 a turn for 3 turns.",
+    "spCost": 13,
+    "tier": "rare",
+    "effect": "strangling-vines"
+   },
+   {
+    "name": "Lunar Blessing",
+    "icon": "🌕",
+    "desc": "+3 attack and +5 defense for 4 turns.",
+    "spCost": 13,
+    "tier": "rare",
+    "effect": "lunar-blessing"
+   },
+   {
+    "name": "Wyrm Form",
+    "icon": "🐉",
+    "desc": "Become an ancient wyrm: 3.5x damage, and scales absorb the next 30.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "wyrm-form"
+   },
+   {
+    "name": "Gaia's Heart",
+    "icon": "🌍",
+    "desc": "Once a run: heal to full, then 8 a turn for 3 turns.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "gaias-heart"
+   },
+   {
+    "name": "Tempest",
+    "icon": "⛈️",
+    "desc": "Six bolts of lightning, 0.6x damage each.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "tempest"
    }
   ],
   "Warlock": [
@@ -14794,6 +14954,86 @@
     "spCost": 18,
     "tier": "legendary",
     "effect": "final-pact"
+   },
+   {
+    "name": "Hellfire Spark",
+    "icon": "🔥",
+    "desc": "1x damage, and the enemy burns for 5 a turn for 3 turns.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "hellfire-spark"
+   },
+   {
+    "name": "Minor Pact",
+    "icon": "📜",
+    "desc": "Trade 8 HP for 12 SP. It doesn't use your turn.",
+    "spCost": 5,
+    "tier": "common",
+    "effect": "minor-pact"
+   },
+   {
+    "name": "Evil Eye",
+    "icon": "👁️",
+    "desc": "The enemy takes 30% more damage for 2 turns.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "evil-eye"
+   },
+   {
+    "name": "Dread",
+    "icon": "🕸️",
+    "desc": "Fear grips the enemy: its next 2 hits deal 30% less.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "dread"
+   },
+   {
+    "name": "Imp Swarm",
+    "icon": "😈",
+    "desc": "Four imps claw at the enemy, 0.55x damage each.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "imp-swarm"
+   },
+   {
+    "name": "Curse of Weakness",
+    "icon": "🌘",
+    "desc": "The enemy's attack drops by 5 for the rest of the fight.",
+    "spCost": 13,
+    "tier": "rare",
+    "effect": "curse-of-weakness"
+   },
+   {
+    "name": "Soul Siphon",
+    "icon": "💜",
+    "desc": "1.4x damage, and you heal half of it.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "soul-siphon"
+   },
+   {
+    "name": "Summon Archfiend",
+    "icon": "👹",
+    "desc": "An archfiend tears through the veil: 4x damage, but it takes 20 of your HP as payment.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "summon-archfiend"
+   },
+   {
+    "name": "Madness",
+    "icon": "🌀",
+    "desc": "For 4 turns, the enemy has a 50% chance to attack itself instead of you.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "madness"
+   },
+   {
+    "name": "Abyssal Gate",
+    "icon": "🕳️",
+    "desc": "Three bolts from the abyss, 1.5x damage each, and the enemy takes 30% more damage for 3 turns.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "abyssal-gate"
    }
   ],
   "DeathKnight": [
@@ -14916,6 +15156,86 @@
     "spCost": 25,
     "tier": "legendary",
     "effect": "the-lich-king"
+   },
+   {
+    "name": "Frost Strike",
+    "icon": "❄️",
+    "desc": "1.2x damage, with a 25% chance to freeze the enemy for a turn.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "frost-strike"
+   },
+   {
+    "name": "Bone Armor",
+    "icon": "🦴",
+    "desc": "+6 defense for 3 turns.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "bone-armor"
+   },
+   {
+    "name": "Blood Boil",
+    "icon": "🩸",
+    "desc": "0.9x damage, and the enemy's blood boils for 5 a turn for 4 turns.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "blood-boil"
+   },
+   {
+    "name": "Ghoul Bite",
+    "icon": "🧟",
+    "desc": "A ghoul bites for 1x damage, and you heal half of it.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "ghoul-bite"
+   },
+   {
+    "name": "Howling Blast",
+    "icon": "🌨️",
+    "desc": "Three blasts of freezing wind, 0.7x damage each.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "howling-blast"
+   },
+   {
+    "name": "Anti-Magic Shell",
+    "icon": "💀",
+    "desc": "Absorb the next 35 damage, and curses and poison can't touch you for the rest of the fight.",
+    "spCost": 13,
+    "tier": "rare",
+    "effect": "anti-magic-shell"
+   },
+   {
+    "name": "Rune Strike",
+    "icon": "⚔️",
+    "desc": "1.5x damage, or 2.5x against an enemy below half its HP.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "rune-strike"
+   },
+   {
+    "name": "Frost Wyrm",
+    "icon": "🐉",
+    "desc": "A frost wyrm breathes on the enemy: 3x damage, and it's frozen for a turn.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "frost-wyrm"
+   },
+   {
+    "name": "Crown of Winter",
+    "icon": "👑",
+    "desc": "+6 attack and +8 defense for the rest of the fight.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "crown-of-winter"
+   },
+   {
+    "name": "Undeath",
+    "icon": "☠️",
+    "desc": "Once a run: heal 30% of your HP, and you can't fall below 1 HP for 3 turns.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "undeath"
    }
   ],
   "Ranger": [
@@ -15030,6 +15350,86 @@
     "spCost": 25,
     "tier": "legendary",
     "effect": "true-dragon-form"
+   },
+   {
+    "name": "Twin Arrows",
+    "icon": "🏹",
+    "desc": "Two arrows at once, 0.65x damage each.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "twin-arrows"
+   },
+   {
+    "name": "Hawk Strike",
+    "icon": "🦅",
+    "desc": "Your hawk dives with you: 1.2x damage plus 4.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "hawk-strike"
+   },
+   {
+    "name": "Hide in Brush",
+    "icon": "🌲",
+    "desc": "Slip into cover and dodge the next attack.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "hide-in-brush"
+   },
+   {
+    "name": "Fire Arrow",
+    "icon": "🔥",
+    "desc": "1x damage, and the enemy burns for 5 a turn for 3 turns.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "fire-arrow"
+   },
+   {
+    "name": "Animal Companion",
+    "icon": "🐺",
+    "desc": "You and your wolf strike together, 0.9x damage each.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "animal-companion"
+   },
+   {
+    "name": "Headshot",
+    "icon": "🎯",
+    "desc": "1.5x damage, or 2.5x against an enemy above 70% HP.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "headshot"
+   },
+   {
+    "name": "Snare Trap",
+    "icon": "🪤",
+    "desc": "The enemy is caught for a turn and takes 25% more damage for 2 turns.",
+    "spCost": 12,
+    "tier": "rare",
+    "effect": "snare-trap"
+   },
+   {
+    "name": "Arrow Storm",
+    "icon": "🌠",
+    "desc": "Seven arrows rain down, 0.5x damage each.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "arrow-storm"
+   },
+   {
+    "name": "Spirit of the Hunt",
+    "icon": "🦌",
+    "desc": "Your next 3 attacks deal double damage, and +4 defense for 3 turns.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "spirit-of-the-hunt"
+   },
+   {
+    "name": "One Shot, One Kill",
+    "icon": "🎯",
+    "desc": "3x damage, and an enemy below 30% HP dies instantly.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "one-shot-one-kill"
    }
   ],
   "Sentinel": [
@@ -15144,6 +15544,86 @@
     "spCost": 22,
     "tier": "legendary",
     "effect": "death-decay"
+   },
+   {
+    "name": "Shield Slam",
+    "icon": "🛡️",
+    "desc": "1x damage, with a 25% chance to stun.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "shield-slam"
+   },
+   {
+    "name": "Hold the Line",
+    "icon": "🧱",
+    "desc": "The next 2 hits you take deal 40% less.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "hold-the-line"
+   },
+   {
+    "name": "Guardian's Resolve",
+    "icon": "🔰",
+    "desc": "Heal 10 HP and +4 defense for 2 turns.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "guardians-resolve"
+   },
+   {
+    "name": "Riposte",
+    "icon": "⚔️",
+    "desc": "For 2 turns, 40% of the damage you take is struck back.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "riposte"
+   },
+   {
+    "name": "Watchtower",
+    "icon": "🏰",
+    "desc": "+10 defense for 3 turns.",
+    "spCost": 13,
+    "tier": "rare",
+    "effect": "watchtower"
+   },
+   {
+    "name": "Stoneguard",
+    "icon": "🪨",
+    "desc": "A wall of stone absorbs the next 40 damage.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "stoneguard"
+   },
+   {
+    "name": "Shieldbreaker",
+    "icon": "🔨",
+    "desc": "1.6x damage, and the enemy takes 25% more damage for 2 turns.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "shieldbreaker"
+   },
+   {
+    "name": "Living Fortress",
+    "icon": "🗿",
+    "desc": "All damage you take is halved for 3 turns.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "living-fortress"
+   },
+   {
+    "name": "Vengeful Aegis",
+    "icon": "⚡",
+    "desc": "Absorb the next 50 damage, and for 3 turns half the damage you take is struck back.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "vengeful-aegis"
+   },
+   {
+    "name": "The Last Wall",
+    "icon": "👑",
+    "desc": "Once a run: heal to full, and you can't fall below 1 HP for 2 turns.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "the-last-wall"
    }
   ],
   "Cleric": [

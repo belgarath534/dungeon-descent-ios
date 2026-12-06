@@ -4,6 +4,12 @@ import XCTest
 /// 12.5: ten new skills a class.
 final class NewSkillsTests: XCTestCase {
     static let batch1: [String: [String]] = [
+        "BloodKnight": ["red-edge", "bloodlust", "clotted-guard", "open-vein", "crimson-thorns", "sanguine-feast", "blood-for-blood", "scarlet-tide", "vampire-lord", "heartstopper"],
+        "Druid": ["moonbeam", "leaf-shield", "stag-charge", "healing-rain", "panther-form", "strangling-vines", "lunar-blessing", "wyrm-form", "gaias-heart", "tempest"],
+        "Warlock": ["hellfire-spark", "minor-pact", "evil-eye", "dread", "imp-swarm", "curse-of-weakness", "soul-siphon", "summon-archfiend", "madness", "abyssal-gate"],
+        "DeathKnight": ["frost-strike", "bone-armor", "blood-boil", "ghoul-bite", "howling-blast", "anti-magic-shell", "rune-strike", "frost-wyrm", "crown-of-winter", "undeath"],
+        "Ranger": ["twin-arrows", "hawk-strike", "hide-in-brush", "fire-arrow", "animal-companion", "headshot", "snare-trap", "arrow-storm", "spirit-of-the-hunt", "one-shot-one-kill"],
+        "Sentinel": ["shield-slam", "hold-the-line", "guardians-resolve", "riposte", "watchtower", "stoneguard", "shieldbreaker", "living-fortress", "vengeful-aegis", "the-last-wall"],
         "Naturalist": ["boar-rush", "spore-cloud", "herbal-poultice", "owl-eyes", "wolf-pack", "thick-barkskin", "hornet-nest", "great-bears-maul", "wild-hunt", "rebirth-of-spring"],
         "Sorcerer": ["magic-missile", "ember-spark", "arcane-ward", "focus", "thunderclap", "ice-prison", "mana-scorch", "falling-meteor", "starfall", "overchannel"],
         "Necromancer": ["bone-spear", "blood-siphon", "grave-chill", "wither", "haunt", "grave-rise", "soul-rot", "bone-colossus", "reapers-toll", "unholy-covenant"],
@@ -36,7 +42,7 @@ final class NewSkillsTests: XCTestCase {
     func testEveryClassGainsFourThreeAndThree() {
         for (cls, effects) in Self.batch1 {
             let skills = Skills.all(for: cls)
-            XCTAssertEqual(skills.count, 25, cls)
+            XCTAssertEqual(skills.count, ["Ranger", "Sentinel"].contains(cls) ? 24 : 25, cls)   // those two had 14
             let tiers = effects.compactMap { e in skills.first { $0.effect == e }?.tier }
             XCTAssertEqual(tiers, ["common", "common", "common", "common", "rare", "rare", "rare", "legendary", "legendary", "legendary"], cls)
         }
