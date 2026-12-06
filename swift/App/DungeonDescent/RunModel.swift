@@ -228,6 +228,8 @@ final class RunModel: ObservableObject {
         // 12.5: each class's level (multiclass).
         Multiclass.start(&r, game.characters[index])
         Skills.start(&r, dice: &d)
+        // 12.5: skills forgotten in the Character menu are chosen again first.
+        Skills.offerRepick(&r, dice: &d)
         if r.floor >= Challenges.bossFloor(r) && r.difficulty != .endless { r.floorRoomsNeeded = 1 }
         Encounters.planFloor(&r, dice: &d)
         if ThreeDMode.isOn(game.store) { r.roomGraph = RoomGraph(roomsNeeded: r.floorRoomsNeeded, dice: &d) }
@@ -584,7 +586,7 @@ final class RunModel: ObservableObject {
         roomText = Rooms.description(for: r, dice: &d)
         let label = "Room \(r.roomsOnFloor) of \(r.floorRoomsNeeded)."
         // familiarSpeak: now and then, a line of its own, after the room's.
-        if let line = Familiar.speak(game.store, dice: &d) { Feedback.announce(line, after: 2.2) }
+        if let line = Familiar.speak(game.store, dice: &d) { Feedback.announce(line, after: 2.2, aside: true) }
         // Verbose Room Descriptions (Accessibility settings) reads the room text.
         var spoken = AppSettings.verboseRooms ? "\(label) \(roomText)" : label
         // The Medusa arc: while she's with you, her father may be in this room.
@@ -799,7 +801,7 @@ final class RunModel: ObservableObject {
                 if let dir = ShadowEvents.securityDirection(ev.id) { startSecurityRoom(dir) }
                 if ev.id == "julio" && !familiarMetJulio {
                     familiarMetJulio = true
-                    Feedback.announce(Familiar.recognizesJulio(game.store), after: 4.2)
+                    Feedback.announce(Familiar.recognizesJulio(game.store), after: 4.2, aside: true)
                 }
             } else {
                 add("\(label) \(roomText)")
@@ -3756,12 +3758,21 @@ final class RunModel: ObservableObject {
 
     func pickSkill(_ effect: String) {
         var r = run
+        let repick = (r.skillRepicks ?? 0) > 0
         guard let s = Skills.pick(&r, effect) else { return }
         Sound.sfx("sfx-unlock")
         run = r
+        // 12.5: a forgotten skill chosen again is saved on the hero at once.
+        if repick, Legacy.isLegacy(character) {
+            game.updateCharacter(characterIndex) { Legacy.keepSkills(&$0, run: r) }
+        }
         persist()
         add("✨ You unlocked \(s.name). \(s.desc)")
-        Feedback.announce("You unlocked: \(s.name). \(s.desc) Continuing your descent.")
+        let left = r.skillRepicks ?? 0
+        let next = !repick ? " Continuing your descent."
+            : left > 0 ? " Choose another skill. \(left) left to choose."
+            : " Every forgotten skill is chosen. Continuing your descent."
+        Feedback.announce("You unlocked: \(s.name). \(s.desc)" + next)
     }
 
     // MARK: Items
@@ -4364,7 +4375,7 @@ final class RunModel: ObservableObject {
         if s > 25 { sanityComforted = false; return }
         guard s <= 10, s > 0, !sanityComforted else { return }
         sanityComforted = true
-        Feedback.announce(Familiar.sanityComfort(game.store, dice: &dice), after: 3)
+        Feedback.announce(Familiar.sanityComfort(game.store, dice: &dice), after: 3, aside: true)
     }
 
     private func add(_ text: String, speak: Bool = false) {

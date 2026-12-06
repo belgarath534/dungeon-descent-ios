@@ -38,6 +38,57 @@ public enum CharacterTuning {
         return Outcome(ok: true, message: "\(n) level point\(n == 1 ? "" : "s") taken off \(ch.name)'s stats. You can spend \(n == 1 ? "it" : "them") again at the start of your next run.")
     }
 
+    // MARK: Level and skills (12.5, jared: "let us reset our level back to
+    // one or let us reset our skills and choose new ones")
+
+    /// The skills a Legacy hero brings into each run.
+    public static func savedSkills(_ ch: PlayerCharacter) -> [String] {
+        guard case .array(let a)? = ch.extra["persistSkills"] else { return [] }
+        return a.compactMap { if case .string(let s) = $0 { return s }; return nil }
+    }
+
+    static let notLegacy = "Only Legacy heroes keep their level and skills between runs. Every other run starts at level 1 with fresh skills anyway."
+
+    /// Back to level 1, like a prestige but with no star and no reward: for a
+    /// hero with every star, or one who wants to start over. Stars, gold and
+    /// items stay. The Dungeon Tier goes back to 1 too, so a level-1 hero
+    /// doesn't meet tier 10 monsters.
+    public static func resetLevel(_ ch: inout PlayerCharacter) -> Outcome {
+        if hasSavedRun(ch) { return Outcome(ok: false, message: busy) }
+        guard Legacy.isLegacy(ch) else { return Outcome(ok: false, message: notLegacy) }
+        let level = ch.persistLevel ?? 1
+        guard level > 1 else { return Outcome(ok: false, message: "\(ch.name) is already level 1.") }
+        ch.persistLevel = 1
+        ch.extra["persistXp"] = .number(0)
+        ch.extra["persistSkills"] = .array([])
+        ch.extra["skillRepicks"] = nil
+        ch.extra["classLevels"] = nil
+        ch.extra["lpSpent"] = nil
+        ch.extra["carryLevel"] = nil
+        ch.extra["carryXp"] = nil
+        ch.floor = 0
+        if ch.dungeonTier != nil { ch.dungeonTier = 1 }
+        return Outcome(ok: true, message: "\(ch.name) goes from level \(level) back to level 1, with new skills to learn along the way. Stars, gold and items stay. The Dungeon Tier is back to 1.")
+    }
+
+    /// Forgets every learned skill but the class's first one. At the start
+    /// of the next run, the hero chooses that many skills again, from every
+    /// class they have (a second class added later gets its chance). The
+    /// level stays.
+    public static func resetSkills(_ ch: inout PlayerCharacter) -> Outcome {
+        if hasSavedRun(ch) { return Outcome(ok: false, message: busy) }
+        guard Legacy.isLegacy(ch) else { return Outcome(ok: false, message: notLegacy) }
+        let skills = savedSkills(ch)
+        var owed = 0
+        if case .number(let n)? = ch.extra["skillRepicks"] { owed = Int(n) }
+        let n = max(0, skills.count - 1) + owed
+        guard n > 0 else { return Outcome(ok: false, message: "\(ch.name) has no learned skills to reset.") }
+        ch.extra["persistSkills"] = .array([])
+        ch.extra["skillRepicks"] = .number(Double(n))
+        let classes = [ch.cls] + (secondClass(ch).map { [$0] } ?? [])
+        return Outcome(ok: true, message: "\(ch.name) forgets \(n) skill\(n == 1 ? "" : "s"). At the start of your next run you'll choose \(n == 1 ? "it" : "them") again, one at a time, from the \(classes.map(Multiclass.name).joined(separator: " and ")) skills.")
+    }
+
     // MARK: Difficulty
 
     /// The difficulties a character can be moved between (Endless is a mode).
@@ -79,6 +130,6 @@ public enum CharacterTuning {
         // A new second class starts at level 0.
         ch.extra["classLevels"] = nil
         let main = Multiclass.name(ch.cls), other = Multiclass.name(cls)
-        return Outcome(ok: true, message: "\(ch.name) is now a \(main) and \(other). From the next run, each level-up after level \(Multiclass.mainOnlyLevels) asks which class takes it. \(other) rare skills come at \(other) level \(Multiclass.rareAt), legendary at \(Multiclass.legendaryAt), its trait at level \(Multiclass.traitAt) and its path at level \(Multiclass.pathAt).")
+        return Outcome(ok: true, message: "\(ch.name) is now a \(main) and \(other). From the next run, each level-up after level \(Multiclass.mainOnly(cap: ch.levelCap)) asks which class takes it. \(other) rare skills come at \(other) level \(Multiclass.rareAt), legendary at \(Multiclass.legendaryAt), its trait at level \(Multiclass.traitAt) and its path at level \(Multiclass.pathAt).")
     }
 }

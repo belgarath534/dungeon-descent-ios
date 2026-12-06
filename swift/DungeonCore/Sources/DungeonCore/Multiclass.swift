@@ -6,8 +6,9 @@ import Foundation
 /// each class has its own level, and a multiclass hero chooses which class
 /// takes each new level:
 ///
-/// - The first 10 levels always go to the main class. From level 11, each
-///   level-up asks: "Warrior or Rogue?"
+/// - The first 10 levels always go to the main class (3 for a hero whose
+///   level stops at 10, so the second class has room to grow). After that,
+///   each level-up asks: "Warrior or Rogue?"
 /// - The skills offered at a level-up come from the class that took the
 ///   level. A class's rare skills need that class at level 4, its legendary
 ///   ones level 9. (A single-class hero is never held back: this only
@@ -19,8 +20,13 @@ import Foundation
 /// Mode, Continue Journey). A 12.4 second class keeps its learned skills;
 /// its levels start at 0.
 public enum Multiclass {
-    /// Levels that always go to the main class.
+    /// Levels that always go to the main class (Legacy heroes, up to level 50).
     public static let mainOnlyLevels = 10
+    /// The same for heroes whose level stops at 10.
+    public static let shortMainOnlyLevels = 3
+
+    /// Levels that always go to the main class for a hero with this level cap.
+    public static func mainOnly(cap: Int) -> Int { cap > 10 ? mainOnlyLevels : shortMainOnlyLevels }
     public static let rareAt = 4
     public static let legendaryAt = 9
     public static let traitAt = 3
@@ -73,7 +79,7 @@ public enum Multiclass {
             for c in [run.cls, second] {
                 if case .number(let n)? = saved[c] { levels[c] = max(0, Int(n)) }
             }
-            if levels.values.reduce(0, +) == run.level, (levels[run.cls] ?? 0) >= min(run.level, mainOnlyLevels) {
+            if levels.values.reduce(0, +) == run.level, (levels[run.cls] ?? 0) >= min(run.level, mainOnly(cap: run.levelCap)) {
                 run.classLevels = [run.cls: levels[run.cls] ?? 0, second: levels[second] ?? 0]
                 return
             }
@@ -89,14 +95,14 @@ public enum Multiclass {
 
     // MARK: Levelling up
 
-    /// Levels up to 10 go to the main class by themselves. Returns true when
+    /// The first levels (mainOnly) go to the main class by themselves. Returns true when
     /// the player must now choose a class for the next level.
     @discardableResult
     public static func autoAssign(_ run: inout Run) -> Bool {
         guard isMulticlass(run), var levels = run.classLevels else { return false }
         while owed(run) > 0 {
             let next = levels.values.reduce(0, +) + 1
-            guard next <= mainOnlyLevels else { break }
+            guard next <= mainOnly(cap: run.levelCap) else { break }
             levels[run.cls, default: 0] += 1
             run.classLevels = levels
             run.levelClass = run.cls
@@ -130,6 +136,13 @@ public enum Multiclass {
     /// always.)
     static func offerable(_ run: Run, _ effect: String, tier: String?) -> Bool {
         guard isMulticlass(run) else { return true }
+        func open(_ lv: Int) -> Bool { tier == "rare" ? lv >= rareAt : tier == "legendary" ? lv >= legendaryAt : true }
+        // Choosing forgotten skills again: either class's, at its own level.
+        if (run.skillRepicks ?? 0) > 0 {
+            return classes(run).contains { c in
+                Skills.all(for: c).contains { $0.effect == effect } && open(level(run, c))
+            }
+        }
         let cls = run.levelClass ?? run.cls
         guard Skills.all(for: cls).contains(where: { $0.effect == effect }) else { return false }
         let lv = level(run, cls)

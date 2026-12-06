@@ -312,14 +312,22 @@ final class LiveVoice {
     /// screen was still being drawn.
     private let openedAt = Date()
 
-    func speak(_ text: String, latest: Bool = false, test: Bool = false) {
+    /// 12.5 (The Big Guy's report): with Keep Up on, the familiar's remark
+    /// two seconds after a room cut off the room and the monsters in it.
+    /// `followUp`: a line that belongs to the moment just announced (said a
+    /// little later on purpose): it waits its turn instead of cutting in.
+    /// `aside`: small talk (the familiar). It never cuts in, and with Keep Up
+    /// on it is left out when Lewis is still talking.
+    func speak(_ text: String, latest: Bool = false, test: Bool = false, followUp: Bool = false, aside: Bool = false) {
         let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !clean.isEmpty else { return }
         guard test || (Date().timeIntervalSince(openedAt) > 5 && UIApplication.shared.applicationState == .active) else {
             Announcer.shared.say(Language.t(clean), latest: latest)
             return
         }
-        if latest || (Self.keepUp && !test && (playing || pending > 0)) { stop() }
+        let busy = playing || pending > 0
+        if aside && !latest && Self.keepUp && busy { return }
+        if latest || (Self.keepUp && !test && !followUp && !aside && busy) { stop() }
         let gen = generation
         let parts = Self.sentences(clean)
         pending += parts.count

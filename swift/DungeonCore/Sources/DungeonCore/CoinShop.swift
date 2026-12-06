@@ -204,7 +204,7 @@ public enum CoinShop {
     // MARK: Mastery (12.2)
 
     /// Ranks that never run out: each gives a little more, and each costs
-    /// half again as much as the last (50, 75, 113, 169 …), so there's
+    /// a little more than the last (50, 83, 122, 167 …), so there's
     /// always something to save Mystery Coins for.
     public struct Mastery: Sendable, Identifiable {
         public let id: String
@@ -229,8 +229,14 @@ public enum CoinShop {
 
     public static func rank(_ id: String, _ store: GameStore) -> Int { ranks(store)[id] ?? 0 }
 
-    /// The price of the next rank.
-    public static func rankCost(_ current: Int) -> Int { jsRound(50 * pow(1.5, Double(current))) }
+    /// The price of the next rank. 12.5: a gentler climb (players found the
+    /// old one, half again each rank, out of reach past rank 15: rank 30 cost
+    /// almost ten million). Now 50, 83, 122, 167 … 650 at rank 10, 3,650 at
+    /// rank 30.
+    public static func rankCost(_ current: Int) -> Int {
+        let n = max(0, current)
+        return 50 + 30 * n + 3 * n * n
+    }
 
     @discardableResult
     public static func buyRank(_ m: Mastery, store: GameStore) -> Bool {

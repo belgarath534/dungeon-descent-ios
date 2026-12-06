@@ -91,7 +91,23 @@ public enum Skills {
         run.unlockedSkills.append(effect)
         run.skillPool.removeAll { run.skillChoices.contains($0) }
         run.skillChoices = []
+        // 12.5: choosing forgotten skills again, the next one comes right away.
+        if let n = run.skillRepicks, n > 0 {
+            run.skillRepicks = n - 1
+            var d = SystemDice()
+            offerRepick(&run, dice: &d)
+        }
         return skill(effect, cls: run.cls)
+    }
+
+    /// 12.5 (jared): skills forgotten in the Character menu are chosen again
+    /// at the start of the next run, from every class the hero has, one
+    /// level-up's worth of choices at a time.
+    public static func offerRepick(_ run: inout Run, dice: inout some Dice) {
+        guard let n = run.skillRepicks, n > 0 else { run.skillRepicks = nil; return }
+        guard run.skillChoices.isEmpty else { return }
+        offer(&run, dice: &dice)
+        if run.skillChoices.isEmpty { run.skillRepicks = nil }
     }
 
     /// SP a skill costs right now, after discounts.

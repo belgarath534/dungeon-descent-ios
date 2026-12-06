@@ -6233,13 +6233,15 @@ final class CoinMasteryTests: XCTestCase {
         let store = MemoryStore()
         store.setItem("dd_mystery_coins", "1000")
         XCTAssertEqual(CoinShop.rankCost(0), 50)
-        XCTAssertEqual(CoinShop.rankCost(1), 75)
-        XCTAssertEqual(CoinShop.rankCost(3), 169)
+        XCTAssertEqual(CoinShop.rankCost(1), 83)
+        XCTAssertEqual(CoinShop.rankCost(3), 167)
+        XCTAssertEqual(CoinShop.rankCost(10), 650)
+        XCTAssertEqual(CoinShop.rankCost(30), 3650)
         let might = CoinShop.masteries.first { $0.id == "might" }!
         XCTAssertTrue(CoinShop.buyRank(might, store: store))
         XCTAssertTrue(CoinShop.buyRank(might, store: store))
         XCTAssertEqual(CoinShop.rank("might", store), 2)
-        XCTAssertEqual(CoinShop.coins(store), 875)
+        XCTAssertEqual(CoinShop.coins(store), 867)
         XCTAssertTrue(CoinShop.buy(CoinShop.upgrades.first { $0.id == "cu-thick-hide" }!, store: store))
         var r = Run(character: PlayerCharacter(name: "T", cls: "Warrior", race: "Human", prof: "Thief",
                                                dungeon: "Crypt of Malachar", difficulty: .wanderer))

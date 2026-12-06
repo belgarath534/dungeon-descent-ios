@@ -284,13 +284,18 @@ enum Feedback {
     /// Queues a VoiceOver announcement so it doesn't cut off the button's own sound.
     /// `latest`: for modes that play themselves (Spire Auto Mode), lines not
     /// yet read are dropped so VoiceOver reads what is happening now.
-    static func announce(_ english: String, after delay: Double = 0, latest: Bool = false) {
+    /// `aside`: small talk (the familiar) that Lewis may leave out when he's
+    /// busy with Keep Up on. A line said `after` a delay is a follow-up to
+    /// the moment just announced, so it doesn't cut Lewis off.
+    static func announce(_ english: String, after delay: Double = 0, latest: Bool = false, aside: Bool = false) {
         // The Lewis Voice Pack: Lewis reads it instead of VoiceOver's voice.
         if VoicePack.shared.speaking, !english.trimmingCharacters(in: .whitespaces).isEmpty {
             if delay > 0 {
-                DispatchQueue.main.asyncAfter(deadline: .now() + delay) { LiveVoice.shared.speak(english, latest: latest) }
+                DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+                    LiveVoice.shared.speak(english, latest: latest, followUp: true, aside: aside)
+                }
             } else {
-                LiveVoice.shared.speak(english, latest: latest)
+                LiveVoice.shared.speak(english, latest: latest, aside: aside)
             }
             return
         }

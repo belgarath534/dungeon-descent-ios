@@ -332,7 +332,7 @@ enum Patterns {
         ("Fortune's Purse", "Bolsa da Fortuna"),
         ("Start every run with 50 extra gold.", "Comece toda partida com 50 de ouro a mais."),
         ("MASTERY — RANKS THAT NEVER RUN OUT", "MAESTRIA — NÍVEIS QUE NUNCA ACABAM"),
-        ("Each rank costs half again as much as the last.", "Cada nível custa metade a mais que o anterior."),
+        ("Each rank costs a little more than the last.", "Cada nível custa um pouco mais que o anterior."),
         ("UPGRADES", "MELHORIAS"),
         ("Mastery of Vigor", "Maestria do Vigor"),
         ("Mastery of Might", "Maestria da Força"),

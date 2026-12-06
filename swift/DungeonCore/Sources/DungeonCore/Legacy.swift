@@ -27,6 +27,11 @@ public enum Legacy {
                 let ids = s.compactMap { v -> String? in if case .string(let id) = v { return id }; return nil }
                 if !ids.isEmpty { r.unlockedSkills = ids }
             }
+            // 12.5: skills forgotten in the Character menu, to choose again.
+            if case .number(let n)? = ch.extra["skillRepicks"], n > 0 {
+                r.skillRepicks = Int(n)
+                notes.append("✨ Choose your \(Int(n)) forgotten skill\(n == 1 ? "" : "s") again.")
+            }
             // Level points: Progression.restore, from the run's start.
             notes.append("🌑 Legacy — you return at level \(level).")
         }
@@ -78,9 +83,16 @@ public enum Legacy {
         guard isLegacy(ch), run.level > (ch.persistLevel ?? 1) else { return false }
         ch.persistLevel = run.level
         ch.extra["persistXp"] = .number(Double(run.xp))
-        ch.extra["persistSkills"] = .array(run.unlockedSkills.map { .string($0) })
+        keepSkills(&ch, run: run)
         Multiclass.keep(&ch, run: run)
         return true
+    }
+
+    /// Saves the run's skills on the character, and how many forgotten ones
+    /// are still to be chosen again.
+    public static func keepSkills(_ ch: inout PlayerCharacter, run: Run) {
+        ch.extra["persistSkills"] = .array(run.unlockedSkills.map { .string($0) })
+        if let n = run.skillRepicks, n > 0 { ch.extra["skillRepicks"] = .number(Double(n)) } else { ch.extra["skillRepicks"] = nil }
     }
 
     /// The dungeon is cleared: saveCharPersistentLevel, and the tier goes up.
@@ -89,7 +101,7 @@ public enum Legacy {
     public static func cleared(_ ch: inout PlayerCharacter, run: Run) -> String? {
         ch.persistLevel = max(ch.persistLevel ?? 1, run.level)
         ch.extra["persistXp"] = .number(Double(run.xp))
-        ch.extra["persistSkills"] = .array(run.unlockedSkills.map { .string($0) })
+        keepSkills(&ch, run: run)
         Multiclass.keep(&ch, run: run)
         guard isLegacy(ch) else { return nil }
         let tier = (ch.dungeonTier ?? 1) + 1

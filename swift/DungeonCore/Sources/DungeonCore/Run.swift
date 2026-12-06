@@ -42,6 +42,9 @@ public struct Run: Codable, Sendable {
     public var subclass2: String? = nil
     /// Both paths, main first.
     public var paths: [String] { [subclass, subclass2].compactMap { $0 } }
+    /// 12.5: skills forgotten in the Character menu, still to be chosen
+    /// again (one at a time, at the start of the run).
+    public var skillRepicks: Int? = nil
     public var sp = 20
     public var maxSp = 20
     public var kills = 0

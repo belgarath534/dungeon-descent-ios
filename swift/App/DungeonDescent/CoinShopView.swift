@@ -64,7 +64,7 @@ struct CoinShopView: View {
             case .mastery:
                 Text("MASTERY — RANKS THAT NEVER RUN OUT").font(Theme.cinzel(10.4)).tracking(2).foregroundStyle(Theme.goldDim)
                     .accessibilityAddTraits(.isHeader).padding(.top, 4)
-                Text("Each rank costs half again as much as the last.")
+                Text("Each rank costs a little more than the last.")
                     .font(Theme.crimson(12.5, italic: true)).foregroundStyle(Theme.textSecondary)
                 VStack(spacing: 10) {
                     ForEach(CoinShop.masteries) { masteryRow($0) }

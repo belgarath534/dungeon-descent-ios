@@ -3,9 +3,11 @@ import XCTest
 
 /// 12.5: D&D-style multiclass.
 final class MulticlassTests: XCTestCase {
-    func hero(second: String? = "Assassin") -> PlayerCharacter {
+    /// A Legacy hero (levels up to 50) unless `legacy` is false (up to 10).
+    func hero(second: String? = "Assassin", legacy: Bool = true) -> PlayerCharacter {
         var c = PlayerCharacter(name: "Leo", cls: "Warrior", race: "Human", prof: "Thief",
-                                dungeon: "Crypt of Malachar", difficulty: .wanderer)
+                                dungeon: "Crypt of Malachar", difficulty: .wanderer,
+                                runMode: legacy ? "legacy" : "classic")
         if let second { _ = CharacterTuning.setSecondClass(&c, second) }
         return c
     }
@@ -179,6 +181,19 @@ final class MulticlassTests: XCTestCase {
         XCTAssertEqual(run(c, level: 12).classLevels, ["Warrior": 12, "Bard": 0])
         _ = CharacterTuning.setSecondClass(&c, nil)
         XCTAssertNil(run(c, level: 12).classLevels)
+    }
+
+    func testAHeroCappedAtTenChoosesAfterLevelThree() {
+        var r = run(hero(legacy: false), level: 1)
+        XCTAssertEqual(r.levelCap, 10)
+        levelUp(&r); levelUp(&r)
+        XCTAssertEqual(r.classLevels?["Warrior"], 3)
+        XCTAssertFalse(Multiclass.choosing(r))
+        levelUp(&r)
+        XCTAssertTrue(Multiclass.choosing(r), "level 4 asks")
+        var d = SeededDice(seed: 1)
+        _ = Multiclass.take(&r, "Assassin", dice: &d)
+        XCTAssertEqual(r.classLevels, ["Warrior": 3, "Assassin": 1])
     }
 
     func testNames() {

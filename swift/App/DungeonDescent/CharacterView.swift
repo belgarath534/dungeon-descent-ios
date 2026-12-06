@@ -32,6 +32,29 @@ final class CharacterModel: ObservableObject {
     func resetStats() { apply { CharacterTuning.resetStats(&$0) } }
     func setDifficulty(_ d: GameData.Difficulty) { apply { CharacterTuning.setDifficulty(&$0, d) } }
     func setSecondClass(_ cls: String?) { apply { CharacterTuning.setSecondClass(&$0, cls) } }
+
+    /// 12.5: a reset that can't be undone asks to be pressed a second time.
+    @Published var armed: String?
+
+    private func confirm(_ what: String, _ ask: String, _ change: (inout PlayerCharacter) -> CharacterTuning.Outcome) {
+        guard armed == what else {
+            armed = what
+            message = ask
+            Sound.sfx("sfx-select")
+            Feedback.announce(ask)
+            return
+        }
+        armed = nil
+        apply(change)
+    }
+
+    func resetLevel() {
+        confirm("level", "Back to level 1, with no prestige star? Press Reset my level again to confirm.") { CharacterTuning.resetLevel(&$0) }
+    }
+
+    func resetSkills() {
+        confirm("skills", "Forget your learned skills and choose them again next run? Press Reset my skills again to confirm.") { CharacterTuning.resetSkills(&$0) }
+    }
 }
 
 @MainActor
@@ -91,7 +114,7 @@ private struct CharacterScreen: View {
             }
             ForEach(Array(model.game.characters.enumerated()), id: \.offset) { i, ch in
                 Button {
-                    model.index = i; model.message = ""
+                    model.index = i; model.message = ""; model.armed = nil
                     Sound.sfx("sfx-select")
                     Feedback.announce("\(ch.name), \(ch.race) \(ch.cls), \(ch.difficulty).")
                 } label: {
@@ -127,7 +150,7 @@ private struct CharacterScreen: View {
         let second = CharacterTuning.secondClass(ch)
         return VStack(alignment: .leading, spacing: 10) {
             if model.game.characters.count > 1 {
-                Button("← All characters") { model.index = nil; model.message = "" }
+                Button("← All characters") { model.index = nil; model.message = ""; model.armed = nil }
                     .buttonStyle(SmallGhostStyle(color: Color(hex: 0x888888)))
                     .accessibilityLabel("Back to all your characters")
             }
@@ -146,6 +169,25 @@ private struct CharacterScreen: View {
             Button("↺ Reset my stats") { model.resetStats() }
                 .buttonStyle(SmallGoldStyle()).disabled(busy || n == 0)
                 .accessibilityLabel(n == 0 ? "Reset stats. Nothing to reset." : "Reset stats. Take back the \(n) level points you spent so you can spend them again.")
+
+            // 12.5: Level and skills (Legacy heroes keep them between runs)
+            if Legacy.isLegacy(ch) {
+                let level = ch.persistLevel ?? 1
+                let known = CharacterTuning.savedSkills(ch).count
+                Text("Level and skills").font(Theme.cinzel(11.5)).foregroundStyle(Theme.ashLight).accessibilityAddTraits(.isHeader)
+                Text("Start over without a prestige: go back to level 1 (no star, no reward; stars, gold and items stay), or forget your skills and choose them again at the start of your next run, from every class you have.")
+                    .font(Theme.crimson(13)).foregroundStyle(Theme.textSecondary)
+                Button(model.armed == "level" ? "↺ Reset my level (press again to confirm)" : "↺ Reset my level") { model.resetLevel() }
+                    .buttonStyle(SmallGoldStyle()).disabled(busy || level <= 1)
+                    .accessibilityLabel(level <= 1 ? "Reset level. Already level 1."
+                        : model.armed == "level" ? "Reset my level. Press again to confirm going back to level 1."
+                        : "Reset my level. Go from level \(level) back to level 1, without a prestige star.")
+                Button(model.armed == "skills" ? "↺ Reset my skills (press again to confirm)" : "↺ Reset my skills") { model.resetSkills() }
+                    .buttonStyle(SmallGoldStyle()).disabled(busy || known <= 1)
+                    .accessibilityLabel(known <= 1 ? "Reset skills. No learned skills to reset."
+                        : model.armed == "skills" ? "Reset my skills. Press again to confirm."
+                        : "Reset my skills. Forget \(known - 1) learned skills and choose them again next run.")
+            }
 
             // Difficulty
             Text("Difficulty").font(Theme.cinzel(11.5)).foregroundStyle(Theme.ashLight).accessibilityAddTraits(.isHeader)
@@ -166,8 +208,8 @@ private struct CharacterScreen: View {
             // Second class
             Text("Second class").font(Theme.cinzel(11.5)).foregroundStyle(Theme.ashLight).accessibilityAddTraits(.isHeader)
             Text(second.map { s -> String in
-                "Multiclass: \(Multiclass.name(ch.cls)) and \(Multiclass.name(s)).\(Self.classLevelLine(ch, s)) After level \(Multiclass.mainOnlyLevels), each level-up asks which class takes it. A class's rare skills come at its level \(Multiclass.rareAt), legendary at \(Multiclass.legendaryAt); the second class's trait at its level \(Multiclass.traitAt), and each class's path at its own level \(Multiclass.pathAt)."
-            } ?? "Multiclass, like in D&D: pick a second class. After level \(Multiclass.mainOnlyLevels), each level-up asks which class takes it, and that class's skills are offered.")
+                "Multiclass: \(Multiclass.name(ch.cls)) and \(Multiclass.name(s)).\(Self.classLevelLine(ch, s)) After level \(Multiclass.mainOnly(cap: ch.levelCap)), each level-up asks which class takes it. A class's rare skills come at its level \(Multiclass.rareAt), legendary at \(Multiclass.legendaryAt); the second class's trait at its level \(Multiclass.traitAt), and each class's path at its own level \(Multiclass.pathAt)."
+            } ?? "Multiclass, like in D&D: pick a second class. After level \(Multiclass.mainOnly(cap: ch.levelCap)), each level-up asks which class takes it, and that class's skills are offered.")
                 .font(Theme.crimson(13)).foregroundStyle(Theme.textSecondary)
             if second != nil {
                 Button("✕ Remove the second class") { model.setSecondClass(nil) }

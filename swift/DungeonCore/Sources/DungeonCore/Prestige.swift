@@ -51,6 +51,8 @@ public enum Prestige {
         ch.persistLevel = 1
         ch.extra["persistXp"] = .number(0)
         ch.extra["persistSkills"] = .array([])
+        ch.extra["skillRepicks"] = nil
+        ch.extra["classLevels"] = nil
         ch.extra["lpSpent"] = nil
         // 12.1: a run in progress or a Continue Journey level brought the old
         // level straight back, so the prestige looked like it hadn't worked.
