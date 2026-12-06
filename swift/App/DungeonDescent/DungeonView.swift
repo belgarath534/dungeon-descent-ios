@@ -16,6 +16,8 @@ struct DungeonView: View {
     @EnvironmentObject var game: GameModel
 
     @State private var showInventory = false
+    /// 12.5: the fight's skill tab (nil: all).
+    @State private var skillTab: SkillTabs.Tab?
     @State private var showStats = false
     @State private var showRunLog = false
     /// 12.4: Ask your Guide (GuideChat.swift); kept for the run so the talk goes on.
@@ -632,7 +634,9 @@ struct DungeonView: View {
                     .accessibilityLabel("Open inventory during combat")
                 Button("💬 Ask \(Guide.name(model.game.store))") { openGuide() }.buttonStyle(DungeonButtonStyle(kind: .skill))
                     .accessibilityLabel("Ask your guide about this fight")
-                ForEach(Array(model.skills.enumerated()), id: \.element.effect) { i, s in
+                SkillTabBar(effects: model.skills.map(\.effect), cls: run.cls, tab: $skillTab)
+                ForEach(Array(model.skills.enumerated()).filter { skillTab == nil || SkillTabs.tab($0.element.effect, cls: run.cls) == skillTab },
+                        id: \.element.effect) { i, s in
                     let cost = model.skillCost(s)
                     Button("\(s.icon) \(s.name) (\(cost))" as String) { model.useSkill(s.effect) }
                         .buttonStyle(DungeonButtonStyle(kind: .skill))

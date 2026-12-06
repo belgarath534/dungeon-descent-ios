@@ -103,7 +103,17 @@ public struct AFKRun: Codable, Sendable {
         ShopItem(id: "afk-fast-learner", name: "Fast Learner", icon: "📖", cost: 120, desc: "+10% XP in Endless Descent runs.", max: 3),
         ShopItem(id: "afk-title-void", name: "Title: TheEndless", icon: "⬇", cost: 300, desc: "Unlock the \"TheEndless\" leaderboard title.", max: 1),
         ShopItem(id: "afk-title-fallen", name: "Title: TheFallen", icon: "💀", cost: 300, desc: "Unlock the \"TheFallen\" leaderboard title.", max: 1),
+        // 12.5: Daily Supplies (The Big Guy: something to buy again every day).
+        // They last for today's Endless runs and come back at midnight.
+        ShopItem(id: "afk-daily-fury", name: "Daily: Battle Fury", icon: "🔥", cost: 150, desc: "Today only: +15% attack in Endless Descent. Back tomorrow.", max: 1),
+        ShopItem(id: "afk-daily-ward", name: "Daily: Iron Skin", icon: "🪨", cost: 150, desc: "Today only: +15% max HP in Endless Descent. Back tomorrow.", max: 1),
+        ShopItem(id: "afk-daily-fortune", name: "Daily: Fortune", icon: "💎", cost: 200, desc: "Today only: +25% Descent Points. Back tomorrow.", max: 1),
+        ShopItem(id: "afk-daily-tonic", name: "Daily: Tonic", icon: "🧃", cost: 100, desc: "Today only: start each run with 2 more Health Potions. Back tomorrow.", max: 1),
+        ShopItem(id: "afk-daily-scholar", name: "Daily: Scholar", icon: "🎓", cost: 150, desc: "Today only: +25% XP in Endless Descent. Back tomorrow.", max: 1),
     ]
+
+    /// 12.5: the Daily Supplies, which reset each day.
+    public static func isDaily(_ id: String) -> Bool { id.hasPrefix("afk-daily-") }
 
     static let passives: [String: String] = [
         "Warrior": "warrior", "Assassin": "assassin", "Necromancer": "necromancer", "Paladin": "paladin",
@@ -164,6 +174,14 @@ public struct AFKRun: Codable, Sendable {
         case "dragonborn": atk = jsRound(Double(atk) * 1.15)
         case "naturalist": def += 3
         default: break
+        }
+        // 12.5: today's Daily Supplies.
+        if save.dailyDay == AFKSave.dayKey(now) {
+            if (up["afk-daily-fury"] ?? 0) > 0 { atk = jsRound(Double(atk) * 1.15) }
+            if (up["afk-daily-ward"] ?? 0) > 0 { maxHp = jsRound(Double(maxHp) * 1.15); hp = maxHp }
+            if (up["afk-daily-fortune"] ?? 0) > 0 { pointsMult = (pointsMult ?? 1) + 0.25 }
+            if (up["afk-daily-tonic"] ?? 0) > 0 { potions += 2 }
+            if (up["afk-daily-scholar"] ?? 0) > 0 { xpMult = (xpMult ?? 1) + 0.25 }
         }
         spirit = ch.lastSpirit.flatMap { Spirits.spirit($0)?.id }
         if beyond {
@@ -621,10 +639,36 @@ public struct AFKRun: Codable, Sendable {
 public struct AFKSave: Sendable {
     public var raw: [String: JSONValue]
 
-    public static func load(_ store: GameStore) -> AFKSave {
+    public static func load(_ store: GameStore, now: Double = Date().timeIntervalSince1970) -> AFKSave {
         guard let s = store.getItem("dd_afk"), let d = s.data(using: .utf8),
               let v = try? JSONDecoder().decode([String: JSONValue].self, from: d) else { return AFKSave(raw: [:]) }
-        return AFKSave(raw: v)
+        var save = AFKSave(raw: v)
+        save.refreshDaily(now: now)
+        return save
+    }
+
+    // MARK: 12.5: Daily Supplies
+
+    /// The day, in the player's own time zone ("2026-12-06").
+    public static func dayKey(_ now: Double) -> String {
+        let c = Calendar.current.dateComponents([.year, .month, .day], from: Date(timeIntervalSince1970: now))
+        return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
+    }
+
+    /// The day the Daily Supplies were last bought or cleared.
+    public var dailyDay: String? {
+        get { if case .string(let s)? = raw["dailyDay"] { return s }; return nil }
+        set { raw["dailyDay"] = newValue.map { .string($0) } }
+    }
+
+    /// On a new day, the Daily Supplies can be bought again.
+    public mutating func refreshDaily(now: Double = Date().timeIntervalSince1970) {
+        let today = Self.dayKey(now)
+        guard dailyDay != today else { return }
+        var u = upgrades
+        for k in u.keys where AFKRun.isDaily(k) { u[k] = nil }
+        upgrades = u
+        dailyDay = today
     }
 
     public func save(_ store: GameStore) {
@@ -731,10 +775,12 @@ public struct AFKSave: Sendable {
     }
 
     /// buyAFKUpgrade. Returns the spoken result and whether it went through.
-    public mutating func buy(_ item: AFKRun.ShopItem, store: GameStore) -> (String, Bool) {
+    public mutating func buy(_ item: AFKRun.ShopItem, store: GameStore, now: Double = Date().timeIntervalSince1970) -> (String, Bool) {
+        let daily = AFKRun.isDaily(item.id)
+        if daily { refreshDaily(now: now) }
         guard totalPoints >= item.cost else { return ("Not enough descent points.", false) }
         let owned = upgrades[item.id] ?? 0
-        guard owned < item.max else { return ("Already maxed.", false) }
+        guard owned < item.max else { return (daily ? "Already bought today. It's back tomorrow." : "Already maxed.", false) }
         totalPoints -= item.cost
         if item.id == "afk-mystery-coins" {
             return ("Purchased. 2 Mystery Coins added. \(totalPoints) descent points remaining.", true)

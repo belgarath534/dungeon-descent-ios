@@ -2228,6 +2228,12 @@ final class RunModel: ObservableObject {
         }
         medusaResolved = false
         familiarBond(2)
+        // 12.5: the familiar helps a little after each win.
+        if let help = Familiar.afterWin(&run, Familiar.load(game.store)) {
+            if help.gold > 0 { game.wallet.addGold(help.gold) }
+            add(help.line)
+            Feedback.announce(help.line, after: 2.6, aside: true)
+        }
         if TimeDescender.isDescender(e) {
             if TimeDescender.isClock(e) { clockVictory(spoken) } else { startClock(spoken) }
             return

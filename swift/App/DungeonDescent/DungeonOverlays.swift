@@ -725,16 +725,55 @@ struct SpiritsOverlay: View {
 
 /// #skillbook-overlay: the learned skills, with Move Up and Move Down to
 /// change their order (and the order of the combat buttons).
+/// 12.5: Attack, Healing, Defense and Buffs tabs over a list of skills.
+struct SkillTabBar: View {
+    let effects: [String]
+    let cls: String
+    @Binding var tab: SkillTabs.Tab?
+
+    var body: some View {
+        let tabs = SkillTabs.present(effects, cls: cls)
+        if effects.count > 4 && tabs.count > 1 {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 110), spacing: 6)], alignment: .leading, spacing: 6) {
+                Button("All (\(effects.count))") { choose(nil) }
+                    .buttonStyle(ToggleButtonStyle(on: tab == nil))
+                    .accessibilityAddTraits(tab == nil ? .isSelected : [])
+                    .accessibilityLabel("All skills, \(effects.count)")
+                ForEach(tabs, id: \.self) { t in
+                    let n = count(t)
+                    Button("\(t.icon) \(t.name) (\(n))") { choose(t) }
+                        .buttonStyle(ToggleButtonStyle(on: tab == t))
+                        .accessibilityAddTraits(tab == t ? .isSelected : [])
+                        .accessibilityLabel("\(t.name) skills, \(n)")
+                }
+            }
+            .padding(.bottom, 6)
+        }
+    }
+
+    private func count(_ t: SkillTabs.Tab) -> Int { effects.filter { SkillTabs.tab($0, cls: cls) == t }.count }
+
+    private func choose(_ t: SkillTabs.Tab?) {
+        tab = t
+        Sound.sfx("sfx-select")
+        Feedback.announce("\(t?.name ?? "All") skills. \(t.map(count) ?? effects.count).")
+    }
+}
+
 struct SkillBookOverlay: View {
     @ObservedObject var model: RunModel
     let close: () -> Void
+    @State private var tab: SkillTabs.Tab?
 
     var body: some View {
-        let list = model.skills
+        let all = model.skills
+        let cls = model.run.cls
+        let list = all.filter { tab == nil || SkillTabs.tab($0.effect, cls: cls) == tab }
         DungeonDialog(maxWidth: 440) {
             Text("📖 Skill Book").font(Theme.decorative(15.2)).foregroundStyle(Theme.gold)
                 .padding(.bottom, 12).accessibilityAddTraits(.isHeader)
-            if list.isEmpty {
+            SkillTabBar(effects: all.map(\.effect), cls: cls, tab: $tab)
+            if all.isEmpty {
                 Text("No skills unlocked yet. Level up to choose your first skill.")
                     .font(Theme.crimson(13)).foregroundStyle(Theme.textSecondary)
             }
@@ -748,16 +787,19 @@ struct SkillBookOverlay: View {
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel("\(i + 1) of \(list.count). \(sk.name). \(sk.tier). \(sk.desc) Costs \(model.skillCost(sk)) SP." as String)
                     Spacer()
-                    VStack(spacing: 4) {
-                        Button("▲") { model.moveSkill(sk.effect, by: -1) }
-                            .disabled(i == 0)
-                            .accessibilityLabel("Move \(sk.name) up" as String)
-                        Button("▼") { model.moveSkill(sk.effect, by: 1) }
-                            .disabled(i == list.count - 1)
-                            .accessibilityLabel("Move \(sk.name) down" as String)
+                    // Reordering works on the whole list (the All tab).
+                    if tab == nil {
+                        VStack(spacing: 4) {
+                            Button("▲") { model.moveSkill(sk.effect, by: -1) }
+                                .disabled(i == 0)
+                                .accessibilityLabel("Move \(sk.name) up" as String)
+                            Button("▼") { model.moveSkill(sk.effect, by: 1) }
+                                .disabled(i == list.count - 1)
+                                .accessibilityLabel("Move \(sk.name) down" as String)
+                        }
+                        .font(Theme.cinzel(12)).foregroundStyle(Color(hex: 0xffaa44))
+                        .buttonStyle(.plain)
                     }
-                    .font(Theme.cinzel(12)).foregroundStyle(Color(hex: 0xffaa44))
-                    .buttonStyle(.plain)
                 }
                 .padding(8).background(Color(hex: 0x050505))
                 .overlay(Rectangle().stroke(Color(hex: 0x222222)))
@@ -767,9 +809,8 @@ struct SkillBookOverlay: View {
                 .accessibilityLabel("Close skill book")
         }
         .onAppear {
-            Feedback.announce(list.isEmpty ? "Skill Book. Level up to unlock skills."
-                              : "Skill Book. \(list.count) skills unlocked. " + list.map(\.name).joined(separator: ", ")
-                                + ". Use Move Up and Move Down to reorder.")
+            Feedback.announce(all.isEmpty ? "Skill Book. Level up to unlock skills."
+                              : "Skill Book. \(all.count) skills unlocked, in tabs: Attack, Healing, Defense and Buffs. Use Move Up and Move Down on the All tab to reorder.")
         }
     }
 }

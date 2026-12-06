@@ -189,6 +189,8 @@ WHATS_NEW_12_5 = {
 • Multiclass, the D&D way: each class has its own level, and every level-up past the first few asks which class grows.
 • 10 new skills for every class.
 • Stronger bosses: their own moves, and a warning before their big hit so you can defend.
+• A new race: the Jinn, made of smokeless fire.
+• Skill tabs, Daily Supplies in the Endless shop, and a familiar that helps after each win.
 • Player Graves: when a real player falls, their grave can appear in your dungeon. Leave them gold, a Mystery Coin or an item.
 • The Echo Chamber: a room that sings notes from left to right. Play them back, or wake what's listening.
 • Legacy heroes can reset their level or skills without a prestige.
@@ -201,6 +203,8 @@ WHATS_NEW_12_5 = {
 • Multiclasse no estilo D&D: cada classe tem o seu próprio nível, e a cada nível, depois dos primeiros, você escolhe qual classe cresce.
 • 10 habilidades novas para cada classe.
 • Chefes mais fortes: golpes próprios, e um aviso antes do golpe grande para você se defender.
+• Uma raça nova: os Jinn, feitos de fogo sem fumaça.
+• Abas de habilidades, Suprimentos Diários na loja da Descida Infinita, e um familiar que ajuda depois de cada vitória.
 • Túmulos de Jogadores: quando um jogador de verdade cai, o túmulo dele pode aparecer na sua masmorra. Deixe ouro, uma Moeda Misteriosa ou um item.
 • A Câmara do Eco: uma sala que canta notas da esquerda para a direita. Toque-as de volta, ou acorde o que está ouvindo.
 • Heróis do Legado podem reiniciar o nível ou as habilidades sem prestígio.

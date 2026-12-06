@@ -4,7 +4,7 @@ import Foundation
 /// familiarSpeak, openFamiliarOverlay): a small companion that bonds with you
 /// across every run, saved account-wide in "dd_familiar". Bond grows from
 /// fights won (+2), rooms searched (+1) and dungeons cleared (+15); every 30
-/// is a level. Flavor only: it never changes a fight.
+/// is a level. 12.5: after each fight you win it helps a little (afterWin).
 public enum Familiar {
     public struct Species: Sendable {
         public let id, label, name, icon, unlock: String
@@ -90,6 +90,39 @@ public enum Familiar {
         if case .number(let n)? = o["bond"] { bond = Int(n) }
         return State(speciesId: id, startingSpeciesId: str("startingSpeciesId") ?? id, bond: bond,
                      name: { if case .string(let s)? = o["name"] { return s }; return "" }())
+    }
+
+    /// 12.5: a small help after each fight you win (players asked whether the
+    /// familiar does anything). It grows by one every 5 bond levels.
+    /// Raven: SP back. Will-o'-Wisp: health. Imp: gold. Spectral Cat: a bit of both.
+    /// Returns the line, and the gold found (for the wallet).
+    public static func afterWin(_ run: inout Run, _ f: State) -> (line: String, gold: Int)? {
+        guard run.hp > 0 else { return nil }
+        let step = min(5, f.level / 5)
+        let name = f.displayName
+        switch f.speciesId {
+        case "raven":
+            let n = min(run.maxSp - run.sp, 3 + step)
+            guard n > 0 else { return nil }
+            run.sp += n
+            return ("\(f.kind.icon) \(name) brings you a glint of focus. +\(n) SP.", 0)
+        case "wisp":
+            let n = min(run.maxHp - run.hp, max(2, jsRound(Double(run.maxHp) * (0.02 + 0.01 * Double(step)))))
+            guard n > 0 else { return nil }
+            run.hp += n
+            return ("\(f.kind.icon) \(name) glows warm against your wounds. +\(n) HP.", 0)
+        case "imp":
+            let g = 3 + 2 * step + run.floor
+            run.gold += g
+            return ("\(f.kind.icon) \(name) picks the body's pockets. +\(g) gold.", g)
+        case "cat":
+            let sp = min(run.maxSp - run.sp, 2 + step / 2)
+            let hp = min(run.maxHp - run.hp, max(1, jsRound(Double(run.maxHp) * 0.01 * Double(1 + step / 2))))
+            guard sp > 0 || hp > 0 else { return nil }
+            run.sp += sp; run.hp += hp
+            return ("\(f.kind.icon) \(name) curls against you for a moment. +\(hp) HP, +\(sp) SP.", 0)
+        default: return nil
+        }
     }
 
     public static func load(_ store: GameStore) -> State {
