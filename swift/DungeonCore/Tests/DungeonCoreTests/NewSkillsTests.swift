@@ -26,7 +26,8 @@ final class NewSkillsTests: XCTestCase {
         r.inCombat = true
         r.enemy = Enemy(name: "Dummy", icon: "🎯", hp: 1000, maxHp: 1000, atk: 1...1, gold: 1...1)
         r.unlockedSkills = [effect]
-        r.maxHp = 200; r.hp = 100; r.sp = 100; r.maxSp = 100
+        // Half-full SP, so skills that give SP back can show it.
+        r.maxHp = 200; r.hp = 100; r.sp = 50; r.maxSp = 100
         return r
     }
 
@@ -55,6 +56,13 @@ final class NewSkillsTests: XCTestCase {
                               "\(cls)/\(e) did nothing")
             }
         }
+    }
+
+    func testFocusGivesSPBack() {
+        var r = fightRun("Sorcerer", "focus")
+        var d = SeededDice(seed: 1)
+        _ = Skills.use(&r, "focus", dice: &d)
+        XCTAssertEqual(r.sp, 55, "costs 5, gives 10")
     }
 
     func testAFewNumbers() {
