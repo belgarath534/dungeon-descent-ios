@@ -225,6 +225,8 @@ final class RunModel: ObservableObject {
         _ = RunModifiers.start(&r, store: game.store, wallet: game.wallet, dice: &d)
         // A community dungeon's rule is always its modifier.
         if let rule = r.communityDungeon?.rule { RunModifiers.force(&r, rule, wallet: game.wallet) }
+        // 12.5: each class's level (multiclass).
+        Multiclass.start(&r, game.characters[index])
         Skills.start(&r, dice: &d)
         if r.floor >= Challenges.bossFloor(r) && r.difficulty != .endless { r.floorRoomsNeeded = 1 }
         Encounters.planFloor(&r, dice: &d)
@@ -1398,9 +1400,24 @@ final class RunModel: ObservableObject {
 
     func throwBomb() { act(.attack, bomb: true) }
 
+    /// 12.5 multiclass: the class that takes the new level.
+    func takeClassLevel(_ cls: String) {
+        var r = run
+        var d = dice
+        guard let line = Multiclass.take(&r, cls, dice: &d) else { return }
+        run = r
+        dice = d
+        persist()
+        add("⚖️ " + line)
+        Sound.sfx("sfx-confirm")
+        let next = Multiclass.choosing(r) ? " Choose the class for the next level." : Subclasses.pending(r) ? "" : r.skillChoices.isEmpty ? "" : " Choose a skill."
+        Feedback.announce(line + next)
+    }
+
     /// The level 5 subclass choice (chooseSubclass).
     func chooseSubclass(_ id: String) {
-        guard let sub = Subclasses.options(for: run.cls).first(where: { $0.id == id }) else { return }
+        guard let cls = Subclasses.pendingClass(run),
+              let sub = Subclasses.options(for: cls).first(where: { $0.id == id }) else { return }
         var r = run
         let lines = Subclasses.choose(&r, id)
         guard !lines.isEmpty else { return }
@@ -1772,7 +1789,7 @@ final class RunModel: ObservableObject {
 
     private func forestTick() {
         guard phase == .exploring, levelUp == nil, !hunterChoice, run.stalker == nil, run.conductor == nil, run.skillChoices.isEmpty,
-              !Subclasses.pending(run), blacksmith == nil, !showingHome else { return }
+              !Subclasses.pending(run), !Multiclass.choosing(run), blacksmith == nil, !showingHome else { return }
         var r = run
         let lines = WhisperingForest.corrupt(&r, 1)
         lines.forEach { add($0) }
@@ -1859,7 +1876,7 @@ final class RunModel: ObservableObject {
 
     private func sanityTick() {
         guard phase == .exploring, levelUp == nil, !hunterChoice, run.stalker == nil, run.conductor == nil, run.skillChoices.isEmpty,
-              !Subclasses.pending(run), blacksmith == nil, !showingHome, bossRetry == nil else { return }
+              !Subclasses.pending(run), !Multiclass.choosing(run), blacksmith == nil, !showingHome, bossRetry == nil else { return }
         var r = run
         let lines = Sanity.drain(&r, 1)
         lines.forEach { add($0) }
@@ -3592,7 +3609,7 @@ final class RunModel: ObservableObject {
         let item = run.inventory[index]
         guard case .string(let id)? = item.extra["spellId"], let entry = Spells.entry(id) else { return }
         let ch = character
-        guard Spells.hasBook(ch), Spells.isMagic(ch.cls) || run.subclass == "pure-magic" else {
+        guard Spells.hasBook(ch), Spells.isMagic(ch.cls) || Subclasses.has(run, "pure-magic") else {
             Feedback.announce("\(item.name). Read it in combat to cast it once." + (Spells.isMagic(ch.cls) ? " With a Spell Book you could learn it." : ""))
             return
         }
@@ -4268,7 +4285,10 @@ final class RunModel: ObservableObject {
             return
         }
         let c = run.skillChoices
-        if c.isEmpty {
+        if Multiclass.choosing(run) {
+            // 12.5 multiclass: the class choice comes first.
+            Feedback.announce("Choose which class takes level \(run.level - Multiclass.owed(run) + 1). You are \(Multiclass.summary(run)).")
+        } else if c.isEmpty {
             Feedback.announce("Continuing your descent. No more skills available.")
         } else {
             let names = c.compactMap { Skills.skill($0, cls: run.cls)?.name }

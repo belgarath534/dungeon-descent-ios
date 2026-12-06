@@ -66,7 +66,10 @@ public enum Skills {
     /// Up to 3 new skills to choose from at a level-up: one of each tier when
     /// possible, then random ones (offerSkillChoices).
     public static func offer(_ run: inout Run, dice: inout some Dice) {
-        var pool = run.skillPool
+        // 12.5 multiclass: first, which class takes the level (the player
+        // chooses; Multiclass.take offers the skills after).
+        if Multiclass.autoAssign(&run) { return }
+        var pool = run.skillPool.filter { Multiclass.offerable(run, $0, tier: skill($0, cls: run.cls)?.tier) }
         var picks: [String] = []
         for tier in ["common", "rare", "legendary"] where picks.count < 3 {
             let inTier = pool.filter { skill($0, cls: run.cls)?.tier == tier }
@@ -156,7 +159,7 @@ public enum Skills {
             return r
         }
         // Battle Hymn: every skill sings +5 ATK into your next 3 attacks.
-        if run.subclass == "battle-hymn" { run.battleHymnTurns = 3 }
+        if Subclasses.has(run, "battle-hymn") { run.battleHymnTurns = 3 }
         run.sp -= price
         if run.freeSkills > 0 { run.freeSkills -= 1 }
         if spec.oncePerRun { run.usedOncePerRun.append(effect) }

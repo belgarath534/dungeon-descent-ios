@@ -266,6 +266,54 @@ struct LevelUpOverlay: View {
     }
 }
 
+/// 12.5 multiclass: which class takes the new level.
+@MainActor
+struct ClassLevelOverlay: View {
+    @ObservedObject var model: RunModel
+
+    var body: some View {
+        let run = model.run
+        DungeonDialog(maxWidth: 460, background: Color(hex: 0x0a0a14), border: Theme.goldDim) {
+            Text("⚖️ Which Class Grows?").font(Theme.decorative(17.6)).foregroundStyle(Theme.gold).padding(.bottom, 6)
+                .frame(maxWidth: .infinity).accessibilityAddTraits(.isHeader)
+            Text("Level \(run.level - Multiclass.owed(run) + 1). You are \(Multiclass.summary(run)). Choose which class takes this level. Its skills are offered next." as String)
+                .font(Theme.crimson(13.6, italic: true)).foregroundStyle(Theme.textSecondary).lineSpacing(3)
+                .multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.bottom, 16)
+            VStack(spacing: 10) {
+                ForEach(Multiclass.classes(run), id: \.self) { cls in
+                    let now = Multiclass.level(run, cls)
+                    Button { model.takeClassLevel(cls) } label: {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("\(Multiclass.name(cls)) \(now) → \(now + 1)" as String).font(Theme.cinzel(14)).foregroundStyle(Theme.ashLight)
+                            Text(Self.next(run, cls, now + 1)).font(Theme.crimson(13)).foregroundStyle(Theme.textSecondary)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.vertical, 14).padding(.horizontal, 18)
+                        .background(Theme.bgStone).overlay(Rectangle().stroke(Theme.borderDim))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("\(Multiclass.name(cls)), level \(now) to \(now + 1). \(Self.next(run, cls, now + 1))" as String)
+                }
+            }
+        }
+    }
+
+    /// What the next level of a class brings.
+    static func next(_ run: Run, _ cls: String, _ lv: Int) -> String {
+        var parts: [String] = []
+        if lv == Multiclass.rareAt { parts.append("Unlocks its rare skills.") }
+        if lv == Multiclass.legendaryAt { parts.append("Unlocks its legendary skills.") }
+        if cls == run.secondClass && lv == Multiclass.traitAt, let t = ClassTraits.trait(cls) { parts.append("Wakes its trait, \(t.name).") }
+        if lv == Multiclass.pathAt && !Subclasses.options(for: cls).isEmpty
+            && (cls == run.cls ? run.subclass == nil : run.subclass2 == nil) { parts.append("Choose its path.") }
+        if parts.isEmpty {
+            let tiers = lv >= Multiclass.legendaryAt ? "common, rare and legendary" : lv >= Multiclass.rareAt ? "common and rare" : "common"
+            parts.append("Offers its \(tiers) skills.")
+        }
+        return parts.joined(separator: " ")
+    }
+}
+
 @MainActor
 struct SkillChoiceOverlay: View {
     @ObservedObject var model: RunModel
@@ -275,7 +323,9 @@ struct SkillChoiceOverlay: View {
         DungeonDialog(maxWidth: 520, background: Color(hex: 0x0a0a14), border: Theme.goldDim) {
             Text("✨ Choose Your Skill").font(Theme.decorative(17.6)).foregroundStyle(Theme.gold).padding(.bottom, 6)
                 .accessibilityAddTraits(.isHeader)
-            Text("Level \(run.level) reached. Choose one skill to unlock. The others are gone." as String)
+            Text((Multiclass.isMulticlass(run)
+                  ? "\(Multiclass.name(run.levelClass ?? run.cls)) level \(Multiclass.level(run, run.levelClass ?? run.cls)) reached. Choose one skill to unlock. The others are gone."
+                  : "Level \(run.level) reached. Choose one skill to unlock. The others are gone.") as String)
                 .font(Theme.crimson(13.6, italic: true)).foregroundStyle(Theme.textSecondary).lineSpacing(3).padding(.bottom, 20)
             VStack(spacing: 10) {
                 ForEach(run.skillChoices, id: \.self) { effect in
@@ -592,11 +642,16 @@ struct SubclassOverlay: View {
 
     var body: some View {
         let run = model.run
-        let options = Subclasses.options(for: run.cls)
+        // 12.5: a multiclass hero's second class chooses at its own level 5.
+        let cls = Subclasses.pendingClass(run) ?? run.cls
+        let options = Subclasses.options(for: cls)
+        let second = cls != run.cls
         DungeonDialog(dim: 0.97, maxWidth: 480) {
-            Text("Choose Your Subclass").font(Theme.decorative(16)).foregroundStyle(Theme.gold)
+            Text(second ? "Choose Your \(Multiclass.name(cls)) Path" : "Choose Your Subclass").font(Theme.decorative(16)).foregroundStyle(Theme.gold)
                 .frame(maxWidth: .infinity).padding(.bottom, 6).accessibilityAddTraits(.isHeader)
-            Text("You are a \(run.cls). Your training diverges at level 5. This choice is permanent for this run." as String)
+            Text(second
+                 ? "Your \(Multiclass.name(cls)) training reaches level 5. Choose its path. Your \(Multiclass.name(run.cls)) path stays. This choice is permanent for this run."
+                 : "You are a \(Multiclass.name(run.cls)). Your training diverges at level 5. This choice is permanent for this run." as String)
                 .font(Theme.cinzel(10.4)).foregroundStyle(Color(hex: 0x909090)).multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity).padding(.bottom, 20)
             VStack(spacing: 12) {

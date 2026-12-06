@@ -79,6 +79,7 @@ public enum Legacy {
         ch.persistLevel = run.level
         ch.extra["persistXp"] = .number(Double(run.xp))
         ch.extra["persistSkills"] = .array(run.unlockedSkills.map { .string($0) })
+        Multiclass.keep(&ch, run: run)
         return true
     }
 
@@ -89,6 +90,7 @@ public enum Legacy {
         ch.persistLevel = max(ch.persistLevel ?? 1, run.level)
         ch.extra["persistXp"] = .number(Double(run.xp))
         ch.extra["persistSkills"] = .array(run.unlockedSkills.map { .string($0) })
+        Multiclass.keep(&ch, run: run)
         guard isLegacy(ch) else { return nil }
         let tier = (ch.dungeonTier ?? 1) + 1
         ch.dungeonTier = tier

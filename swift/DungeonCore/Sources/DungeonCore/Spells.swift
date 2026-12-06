@@ -173,7 +173,7 @@ public enum Spells {
 
     /// Void Born starts each run with 3 void scrolls.
     public static func startingScrolls(_ run: inout Run, dice: inout some Dice) -> String? {
-        guard run.subclass == "void-born" else { return nil }
+        guard Subclasses.has(run, "void-born") else { return nil }
         let pool = ["void-bolt", "void-anchor", "void-echo"].compactMap(entry)
         for _ in 0..<3 { run.inventory.append(scrollItem(pool[dice.roll(0...(pool.count - 1))])) }
         return "🌑 Void Born: 3 void scrolls are in your bag."
@@ -183,20 +183,20 @@ public enum Spells {
 
     public static func cooldownFor(_ id: String, _ run: Run) -> Int {
         // Phase Walker: void spells cost no cooldown on floors 8–10.
-        if run.subclass == "shadow-step" && void.contains(id) && (8...10).contains(run.floor) { return 0 }
+        if Subclasses.has(run, "shadow-step") && void.contains(id) && (8...10).contains(run.floor) { return 0 }
         // Night Shroud: shadow spells cost no cooldown at night.
-        if run.subclass == "night-shroud" && shadow.contains(id) && CoinShop.isNightNow() { return 0 }
+        if Subclasses.has(run, "night-shroud") && shadow.contains(id) && CoinShop.isNightNow() { return 0 }
         return ClassTraits.cooldown(run, id, powerful.contains(id) ? cooldownPowerful : cooldownNormal)
     }
 
     /// Spell damage: 1.6 × your attack, shaped by your subclass.
     static func power(_ run: Run, _ id: String, against e: Enemy) -> Double {
         var m = 1.0
-        if run.subclass == "pure-magic" { m *= 1.5 }
+        if Subclasses.has(run, "pure-magic") { m *= 1.5 }
         m *= ClassTraits.spellPower(run, id)
-        if run.subclass == "firelord" && fire.contains(id) { m *= 1.6 }
-        if run.subclass == "earthbound" && id == "earthshake" { m *= 1.8 }
-        if run.subclass == "void-born" && void.contains(id) && isSpirit(e) { m *= 1.5 }
+        if Subclasses.has(run, "firelord") && fire.contains(id) { m *= 1.6 }
+        if Subclasses.has(run, "earthbound") && id == "earthshake" { m *= 1.8 }
+        if Subclasses.has(run, "void-born") && void.contains(id) && isSpirit(e) { m *= 1.5 }
         return m
     }
 
@@ -233,7 +233,7 @@ public enum Spells {
         guard r.acted else { return r }
         // Spell Weaver casts two spells before the cooldown starts.
         run.spellsThisCooldown += 1
-        if run.subclass != "spell-weaver" || run.spellsThisCooldown >= 2 {
+        if !Subclasses.has(run, "spell-weaver") || run.spellsThisCooldown >= 2 {
             run.spellCooldown = cooldownFor(id, run)
             run.spellsThisCooldown = 0
         }
@@ -275,7 +275,7 @@ public enum Spells {
         var died = false
         // Dark Arts: shadow spells lay a stacking curse, -5 enemy ATK each, up to 5.
         func darkCurse() {
-            guard run.subclass == "dark-arts", shadow.contains(id), run.fight.darkCurse < 5 else { return }
+            guard Subclasses.has(run, "dark-arts"), shadow.contains(id), run.fight.darkCurse < 5 else { return }
             run.fight.darkCurse += 1
             let lo = max(1, e.atk.lowerBound - 5), hi = max(1, e.atk.upperBound - 5)
             e.atk = lo...max(lo, hi)
@@ -297,7 +297,7 @@ public enum Spells {
         case "frost-lance":
             let d = dmg(1.3); hit(d)
             // Stormcaller: ice freezes a turn longer.
-            let turns = run.subclass == "stormcaller" ? 2 : 1
+            let turns = Subclasses.has(run, "stormcaller") ? 2 : 1
             e.stunTurns = max(e.stunTurns, turns)
             log.append("❄️ Frost Lance! \(d) damage. Enemy frozen — it skips its next \(turns == 1 ? "attack" : "2 attacks")!")
         case "blood-shield":
@@ -305,7 +305,7 @@ public enum Spells {
             log.append("🛡️ Blood Shield! The next hit will be absorbed completely.")
         case "agony":
             if dice.chance(0.55) {
-                let burn = run.subclass == "firelord" ? 24 : 15
+                let burn = Subclasses.has(run, "firelord") ? 24 : 15
                 e.dotDamage = burn
                 e.dotTurns = 3
                 log.append("🔥 Agony! Enemy burns for \(burn) damage per turn for 3 turns!")
@@ -353,7 +353,7 @@ public enum Spells {
             let d = jsRound(Double(sacrifice * 3) * p); hit(d)
             log.append("🩸 Blood Price! Spent \(sacrifice) HP for \(d) damage!")
         case "time-stop":
-            if run.subclass == "time-lord" || dice.chance(0.50) {
+            if Subclasses.has(run, "time-lord") || dice.chance(0.50) {
                 e.stunTurns = max(e.stunTurns, 3)
                 log.append("⌛ Time Stop! Time freezes — 3 free turns, the enemy cannot respond!")
             } else {
@@ -446,7 +446,7 @@ public enum Spells {
         case "time-fracture":
             run.fight.dodges += 1
             var line = "⏰ Time Fracture! The next enemy attack will be dodged."
-            if run.subclass == "time-lord" || dice.chance(0.40) {
+            if Subclasses.has(run, "time-lord") || dice.chance(0.40) {
                 run.fight.soften = min(run.fight.soften, 0.7)
                 run.fight.softenHits = max(run.fight.softenHits, 2)
                 line += " Time slows around \(e.name) — its next hits are weaker."
@@ -619,7 +619,7 @@ public enum Spells {
         case "earthshake":
             let d = dmg(1.6); hit(d)
             let roll = Double(dice.roll(0...999)) / 1000
-            if run.cls == "Shaman" || run.subclass == "earthbound" || roll < 0.40 {
+            if run.cls == "Shaman" || Subclasses.has(run, "earthbound") || roll < 0.40 {
                 e.stunTurns = max(e.stunTurns, 1)
                 log.append("🌍 Earthshake! \(d) damage. The ground trembles — \(e.name) is stunned!")
             } else if roll < 0.65 {
@@ -659,13 +659,13 @@ public enum Spells {
             hit(echo)
             log.append("🔮 The Echo Staff repeats the spell — \(echo) more damage!")
         }
-        if fire.contains(id) && e.isDead && run.subclass == "firelord" {
+        if fire.contains(id) && e.isDead && Subclasses.has(run, "firelord") {
             run.burningGround = true
             log.append("🔥 The ground burns where \(e.name) fell.")
         }
         run.enemy = e
         // Stormcaller: damaging spells chain 40% into the rest of an ambush.
-        if run.subclass == "stormcaller" && r.playerDamage > 0 && !run.foes.isEmpty {
+        if Subclasses.has(run, "stormcaller") && r.playerDamage > 0 && !run.foes.isEmpty {
             let chain = max(1, jsRound(Double(r.playerDamage) * 0.4))
             for i in run.foes.indices { run.foes[i].hp = max(1, run.foes[i].hp - chain) }
             log.append("⚡ The spell chains through the others for \(chain) each!")

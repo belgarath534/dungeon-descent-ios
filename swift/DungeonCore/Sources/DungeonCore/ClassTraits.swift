@@ -49,7 +49,12 @@ public enum ClassTraits {
 
     public static func trait(_ cls: String) -> Trait? { all[cls] }
 
-    static func on(_ run: Run, _ cls: String) -> Bool { run.classTraits && run.cls == cls }
+    /// The trait is on: the hero's class, or (12.5 multiclass) the second
+    /// class from its level 3.
+    static func on(_ run: Run, _ cls: String) -> Bool {
+        run.classTraits && (run.cls == cls
+            || (run.secondClass == cls && Multiclass.isMulticlass(run) && Multiclass.level(run, cls) >= Multiclass.traitAt))
+    }
 
     static let outdoors: Set<String> = ["The Ashbound Wastes", "Frosthold Abyss", "The Whispering Forest"]
     static let elemental: Set<String> = ["soulfire", "agony", "fireball", "frost-lance", "the-tornado", "earthshake"]

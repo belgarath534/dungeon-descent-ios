@@ -108,6 +108,16 @@ private struct CharacterScreen: View {
         }
     }
 
+    /// " Now Warrior 12, Assassin 3." from the saved class levels.
+    static func classLevelLine(_ ch: PlayerCharacter, _ second: String) -> String {
+        guard case .object(let o)? = ch.extra["classLevels"] else { return "" }
+        func lv(_ c: String) -> Int {
+            if case .number(let n)? = o[c] { return Int(n) }
+            return 0
+        }
+        return " Now \(Multiclass.name(ch.cls)) \(lv(ch.cls)), \(Multiclass.name(second)) \(lv(second))."
+    }
+
     // MARK: One character
 
     private func detail(_ ch: PlayerCharacter) -> some View {
@@ -155,7 +165,9 @@ private struct CharacterScreen: View {
 
             // Second class
             Text("Second class").font(Theme.cinzel(11.5)).foregroundStyle(Theme.ashLight).accessibilityAddTraits(.isHeader)
-            Text(second.map { "Mixing in the \($0)'s skills. Level-ups offer skills from both classes." } ?? "Pick another class and its skills are offered alongside \(ch.cls)'s at every level-up.")
+            Text(second.map { s -> String in
+                "Multiclass: \(Multiclass.name(ch.cls)) and \(Multiclass.name(s)).\(Self.classLevelLine(ch, s)) After level \(Multiclass.mainOnlyLevels), each level-up asks which class takes it. A class's rare skills come at its level \(Multiclass.rareAt), legendary at \(Multiclass.legendaryAt); the second class's trait at its level \(Multiclass.traitAt), and each class's path at its own level \(Multiclass.pathAt)."
+            } ?? "Multiclass, like in D&D: pick a second class. After level \(Multiclass.mainOnlyLevels), each level-up asks which class takes it, and that class's skills are offered.")
                 .font(Theme.crimson(13)).foregroundStyle(Theme.textSecondary)
             if second != nil {
                 Button("✕ Remove the second class") { model.setSecondClass(nil) }
@@ -172,7 +184,7 @@ private struct CharacterScreen: View {
                     .padding(10).background(Theme.bgPanel).overlay(Rectangle().stroke(second == c ? Theme.gold : Theme.borderDim))
                 }
                 .disabled(busy || second == c)
-                .accessibilityLabel("\(c)." + (second == c ? " Current second class." : " Press to mix its skills into \(ch.name)'s."))
+                .accessibilityLabel("\(Multiclass.name(c))." + (second == c ? " Current second class." : " Press to make it \(ch.name)'s second class. Its levels start at 0."))
             }
         }
     }

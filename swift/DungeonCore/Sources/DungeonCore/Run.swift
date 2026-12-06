@@ -33,6 +33,15 @@ public struct Run: Codable, Sendable {
     public var levelPoints = 0
     /// 12.4: a second class whose skills are mixed in (the Character menu).
     public var secondClass: String? = nil
+    /// 12.5: each class's own level (Multiclass), for a hero with a second
+    /// class. Nil for a single-class hero.
+    public var classLevels: [String: Int]? = nil
+    /// The class that took the last level (its skills are on offer).
+    public var levelClass: String? = nil
+    /// The second class's path (subclass), chosen at its level 5.
+    public var subclass2: String? = nil
+    /// Both paths, main first.
+    public var paths: [String] { [subclass, subclass2].compactMap { $0 } }
     public var sp = 20
     public var maxSp = 20
     public var kills = 0

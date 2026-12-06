@@ -335,12 +335,12 @@ public enum Combat {
                 r.log.append(r.crit ? "CRITICAL HIT! You strike for \(r.playerDamage)\(attackWord(run)) damage!"
                                     : "You attack for \(r.playerDamage)\(attackWord(run)) damage.")
             case .heavy:
-                if run.weaponEffect != "weighted" && run.subclass != "hawkeye" && run.fight.bloodOath == 0 && dice.chance(0.30) {
+                if run.weaponEffect != "weighted" && !Subclasses.has(run, "hawkeye") && run.fight.bloodOath == 0 && dice.chance(0.30) {
                     r.missed = true
                     r.log.append("Your heavy strike misses! The enemy sidesteps.")
                 } else {
                     var dmg = empowered(&run, jsRound(Double(baseAtk) * 1.7), log: &r.log)
-                    if let e = run.enemy, run.subclass == "crusader", Bestiary.undeadNames.contains(e.name) { dmg = jsRound(Double(dmg) * 1.5) }
+                    if let e = run.enemy, Subclasses.has(run, "crusader"), Bestiary.undeadNames.contains(e.name) { dmg = jsRound(Double(dmg) * 1.5) }
                     dmg = gearDamage(&run, dmg, log: &r.log)
                     r.playerDamage = ClassTraits.attack(&run, Races.attack(run, scaleDamage(run, dmg), dice: &dice, log: &r.log), dice: &dice, log: &r.log)
                     r.playerDamage = Mountainbreaker.onHit(&run, r.playerDamage, log: &r.log)
@@ -1039,7 +1039,7 @@ public enum Combat {
             run.hp = max(1, run.hp - 3)
             log.append("Your cursed weapon drains 3 HP.")
         }
-        if run.subclass == "death-knight-sub" { run.poisonTurns = 0 }
+        if Subclasses.has(run, "death-knight-sub") { run.poisonTurns = 0 }
         if run.inCombat { Spells.tickFight(&run, log: &log) }
         Subclasses.turnHeal(&run, log: &log)
         if run.poisonTurns > 0 && run.hp > 0 {

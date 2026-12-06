@@ -71,10 +71,14 @@ public enum CharacterTuning {
         guard let cls else {
             guard secondClass(ch) != nil else { return Outcome(ok: false, message: "\(ch.name) has no second class.") }
             ch.extra["secondClass"] = nil
+            ch.extra["classLevels"] = nil
             return Outcome(ok: true, message: "\(ch.name) goes back to the \(ch.cls) skills alone.")
         }
         guard classChoices(for: ch).contains(cls) else { return Outcome(ok: false, message: "\(cls) can't be added to \(ch.name).") }
         ch.extra["secondClass"] = .string(cls)
-        return Outcome(ok: true, message: "\(ch.name) now fights as a \(ch.cls) with the \(cls)'s skills mixed in. Both classes' skills are offered at every level-up from the next run.")
+        // A new second class starts at level 0.
+        ch.extra["classLevels"] = nil
+        let main = Multiclass.name(ch.cls), other = Multiclass.name(cls)
+        return Outcome(ok: true, message: "\(ch.name) is now a \(main) and \(other). From the next run, each level-up after level \(Multiclass.mainOnlyLevels) asks which class takes it. \(other) rare skills come at \(other) level \(Multiclass.rareAt), legendary at \(Multiclass.legendaryAt), its trait at level \(Multiclass.traitAt) and its path at level \(Multiclass.pathAt).")
     }
 }

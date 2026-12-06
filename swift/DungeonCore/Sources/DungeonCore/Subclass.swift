@@ -184,17 +184,37 @@ public enum Subclasses {
         return options(for: run.cls).first { $0.id == id }
     }
 
-    /// The level 5 choice is waiting.
-    public static func pending(_ run: Run) -> Bool {
-        run.level >= 5 && run.subclass == nil && !options(for: run.cls).isEmpty
+    /// 12.5: the second class's path.
+    public static func current2(_ run: Run) -> Subclass? {
+        guard let id = run.subclass2, let second = run.secondClass else { return nil }
+        return options(for: second).first { $0.id == id }
     }
 
-    static func has(_ run: Run, _ id: String) -> Bool { run.subclass == id }
+    /// The class whose level 5 path choice is waiting: the main class at
+    /// its level 5, then (multiclass) the second class at its own level 5.
+    public static func pendingClass(_ run: Run) -> String? {
+        if run.subclass == nil && Multiclass.level(run, run.cls) >= Multiclass.pathAt && !options(for: run.cls).isEmpty {
+            return run.cls
+        }
+        if let second = run.secondClass, Multiclass.isMulticlass(run), run.subclass2 == nil,
+           Multiclass.level(run, second) >= Multiclass.pathAt, !options(for: second).isEmpty {
+            return second
+        }
+        return nil
+    }
+
+    /// The level 5 choice is waiting.
+    public static func pending(_ run: Run) -> Bool { pendingClass(run) != nil }
+
+    /// One of the hero's paths (12.5: either class's).
+    public static func has(_ run: Run, _ id: String) -> Bool { run.subclass == id || run.subclass2 == id }
+
+    static func anyPath(_ run: Run) -> Bool { run.subclass != nil || run.subclass2 != nil }
 
     /// chooseSubclass: stat points, then the path's own bonus.
     public static func choose(_ run: inout Run, _ id: String) -> [String] {
-        guard run.subclass == nil, let sub = options(for: run.cls).first(where: { $0.id == id }) else { return [] }
-        run.subclass = sub.id
+        guard let cls = pendingClass(run), let sub = options(for: cls).first(where: { $0.id == id }) else { return [] }
+        if cls == run.cls { run.subclass = sub.id } else { run.subclass2 = sub.id }
         for (stat, pts) in sub.stats {
             for _ in 0..<pts {
                 run.levelPoints += 1
@@ -226,7 +246,7 @@ public enum Subclasses {
 
     /// Subclass passives on your attack roll (doFight).
     static func attackBonus(_ run: inout Run, _ base: Int, dice: inout some Dice, log: inout [String]) -> Int {
-        guard run.subclass != nil else { return base }
+        guard anyPath(run) else { return base }
         var a = base
         if has(run, "iron-fist") && run.equippedWeapon == nil { a = jsRound(Double(a) * 1.20) }
         if has(run, "avenger") && Double(run.hp) <= Double(run.maxHp) * 0.25 { a = jsRound(Double(a) * 2.0) }
@@ -266,12 +286,12 @@ public enum Subclasses {
 
     /// On-hit passives once your attack lands.
     static func onHit(_ run: inout Run, _ dmg: Int, dice: inout some Dice, log: inout [String]) {
-        guard dmg > 0, run.subclass != nil, var e = run.enemy, !e.isDead else { return }
+        guard dmg > 0, anyPath(run), var e = run.enemy, !e.isDead else { return }
         func dot(_ d: Int, stack: Bool) {
             e.dotDamage = stack && e.dotTurns > 0 ? min(20, e.dotDamage + d) : max(d, e.dotTurns > 0 ? e.dotDamage : 0)
             e.dotTurns = 3
         }
-        switch run.subclass {
+        for path in run.paths { switch path {
         case "poisoner": dot(4, stack: true); log.append("🐍 \(e.name) is poisoned!")
         case "dragon-ascendant" where dice.chance(0.20): dot(8, stack: false); log.append("🐉 Flame breath! \(e.name) is burning!")
         case "plague-bearer" where dice.chance(0.25): dot(5, stack: false); log.append("☠️ \(e.name) is diseased!")
@@ -286,7 +306,7 @@ public enum Subclasses {
             let heal = max(1, dmg / 5)
             run.hp = min(run.maxHp, run.hp + heal)
         default: break
-        }
+        } }
         run.enemy = e
     }
 
@@ -303,7 +323,7 @@ public enum Subclasses {
     /// Damage you take: High Priest, Ironclad, Trickster, Wind Walker and
     /// Phase Walker dodges, and Bulwark's reflection while defending.
     static func incoming(_ run: inout Run, _ taken: Int, dice: inout some Dice, log: inout [String]) -> Int {
-        guard taken > 0, run.subclass != nil else { return taken }
+        guard taken > 0, anyPath(run) else { return taken }
         var t = taken
         if has(run, "high-priest") { t = jsRound(Double(t) * 0.80) }
         if has(run, "ironclad") { t = min(t, 12) }
@@ -323,7 +343,7 @@ public enum Subclasses {
 
     /// Kills: Warlord's streak, Soul Reaper's stolen skill, Death Knight's heal.
     static func onKill(_ run: inout Run, _ enemy: Enemy, log: inout [String]) {
-        switch run.subclass {
+        for path in run.paths { switch path {
         case "warlord":
             run.warlordAtk += 2
             log.append("👑 Warlord: +2 ATK from kill streak!")
@@ -337,7 +357,7 @@ public enum Subclasses {
             run.hp = min(run.maxHp, run.hp + 10)
             log.append("💀 Death feeds you — +10 HP.")
         default: break
-        }
+        } }
     }
 
     /// Undying (once per run) and Paradox (once per fight, back to the HP you
@@ -375,16 +395,19 @@ public enum Subclasses {
     /// A new floor: the Warlord's streak resets, the bomb recharges and a new
     /// beast answers the call.
     public static func onFloor(_ run: inout Run, dice: inout some Dice) -> String? {
-        switch run.subclass {
-        case "warlord": run.warlordAtk = 0
-        case "bomb-thrower": run.bombReady = true; return "💣 Your bomb is ready."
-        case "beast-caller":
-            run.beast = dice.roll(0...(beasts.count - 1))
-            let b = beasts[run.beast]
-            return "\(b.0) A \(b.1) answers your call and joins you on this floor."
-        default: break
+        var lines: [String] = []
+        for path in run.paths {
+            switch path {
+            case "warlord": run.warlordAtk = 0
+            case "bomb-thrower": run.bombReady = true; lines.append("💣 Your bomb is ready.")
+            case "beast-caller":
+                run.beast = dice.roll(0...(beasts.count - 1))
+                let b = beasts[run.beast]
+                lines.append("\(b.0) A \(b.1) answers your call and joins you on this floor.")
+            default: break
+            }
         }
-        return nil
+        return lines.isEmpty ? nil : lines.joined(separator: " ")
     }
 
     /// Skill hooks: Archmage skills cost 2 less; Archmage +20% and
@@ -396,6 +419,6 @@ public enum Subclasses {
     }
 
     public static func canBomb(_ run: Run) -> Bool {
-        run.subclass == "bomb-thrower" && run.bombReady && run.inCombat && run.enemy != nil
+        has(run, "bomb-thrower") && run.bombReady && run.inCombat && run.enemy != nil
     }
 }

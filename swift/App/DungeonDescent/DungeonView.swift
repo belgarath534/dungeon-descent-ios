@@ -147,6 +147,8 @@ struct DungeonView: View {
                 SubclassOverlay(model: model)
             } else if let lvl = model.levelUp {
                 LevelUpOverlay(model: model, level: lvl)
+            } else if Multiclass.choosing(run) {
+                ClassLevelOverlay(model: model)
             } else if !run.skillChoices.isEmpty {
                 SkillChoiceOverlay(model: model)
             }
@@ -233,7 +235,7 @@ struct DungeonView: View {
                 }
                 VStack(alignment: .leading, spacing: 1) {
                     Text(run.name).font(Theme.cinzel(13.6, weight: .semibold)).foregroundStyle(Theme.ashLight)
-                    Text("\(run.race) \(run.cls)\(Subclasses.current(run).map { " · \($0.icon) \($0.name)" } ?? "") · \(run.dungeon == "The Ashbound Wastes" ? "Ashbound Wastes" : run.dungeon)" as String)
+                    Text("\(run.race) \(Multiclass.isMulticlass(run) ? Multiclass.summary(run) : run.cls)\(Subclasses.current(run).map { " · \($0.icon) \($0.name)" } ?? "")\(Subclasses.current2(run).map { " · \($0.icon) \($0.name)" } ?? "") · \(run.dungeon == "The Ashbound Wastes" ? "Ashbound Wastes" : run.dungeon)" as String)
                         .font(Theme.crimson(11.5, italic: true)).foregroundStyle(Theme.textDim)
                 }
                 .lineLimit(typeSize.isAccessibilitySize ? nil : 2).minimumScaleFactor(0.8)
