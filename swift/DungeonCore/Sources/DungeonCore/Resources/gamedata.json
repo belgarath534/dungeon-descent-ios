@@ -12530,6 +12530,86 @@
     "spCost": 25,
     "tier": "legendary",
     "effect": "indomitable"
+   },
+   {
+    "name": "Shoulder Charge",
+    "icon": "🐂",
+    "desc": "Ram the enemy for 1.1x damage, with a 30% chance to stun it for a turn.",
+    "spCost": 9,
+    "tier": "common",
+    "effect": "shoulder-charge"
+   },
+   {
+    "name": "Second Wind",
+    "icon": "🌬️",
+    "desc": "Catch your breath and heal 15 HP.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "second-wind"
+   },
+   {
+    "name": "Pommel Strike",
+    "icon": "🔨",
+    "desc": "A quick blow with the hilt for 0.8x damage. It doesn't use your turn.",
+    "spCost": 6,
+    "tier": "common",
+    "effect": "pommel-strike"
+   },
+   {
+    "name": "Brace",
+    "icon": "🪵",
+    "desc": "Set your feet. The next 2 hits you take deal 40% less.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "brace"
+   },
+   {
+    "name": "Cleave",
+    "icon": "🪓",
+    "desc": "1.5x damage, or 2.5x against an enemy below half its HP.",
+    "spCost": 13,
+    "tier": "rare",
+    "effect": "cleave"
+   },
+   {
+    "name": "Rallying Shout",
+    "icon": "📯",
+    "desc": "+5 attack and +5 defense for 3 turns.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "rallying-shout"
+   },
+   {
+    "name": "Iron Retort",
+    "icon": "⚔️",
+    "desc": "For 3 turns, half the damage you take is struck back at the enemy.",
+    "spCost": 12,
+    "tier": "rare",
+    "effect": "iron-retort"
+   },
+   {
+    "name": "Earthsplitter",
+    "icon": "🌋",
+    "desc": "Bring your weapon down hard enough to crack the floor: 3.5x damage, and the enemy is stunned for a turn.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "earthsplitter"
+   },
+   {
+    "name": "Banner of the Fallen",
+    "icon": "🚩",
+    "desc": "Once a run: plant the banner of every warrior who fell before you. +2 attack and +2 defense for the rest of the run.",
+    "spCost": 20,
+    "tier": "legendary",
+    "effect": "banner-of-the-fallen"
+   },
+   {
+    "name": "Last Light of the Legion",
+    "icon": "🕯️",
+    "desc": "Once a run: heal half your HP, and you can't fall below 1 HP for 2 turns.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "last-light"
    }
   ],
   "Monk": [
@@ -12652,6 +12732,86 @@
     "spCost": 25,
     "tier": "legendary",
     "effect": "enlightenment"
+   },
+   {
+    "name": "Palm Strike",
+    "icon": "✋",
+    "desc": "1x damage, and you get 4 SP back.",
+    "spCost": 5,
+    "tier": "common",
+    "effect": "palm-strike"
+   },
+   {
+    "name": "Deflecting Hands",
+    "icon": "🙌",
+    "desc": "Turn the next attack aside completely.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "deflecting-hands"
+   },
+   {
+    "name": "Breath of Stone",
+    "icon": "🪨",
+    "desc": "+6 defense for 2 turns, and heal 6 HP.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "breath-of-stone"
+   },
+   {
+    "name": "Flowing Kicks",
+    "icon": "🦶",
+    "desc": "Three quick kicks for 0.5x damage each.",
+    "spCost": 9,
+    "tier": "common",
+    "effect": "flowing-kicks"
+   },
+   {
+    "name": "Chi Burst",
+    "icon": "💫",
+    "desc": "2x damage, with a 25% chance to stun.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "chi-burst"
+   },
+   {
+    "name": "Still Water",
+    "icon": "💧",
+    "desc": "Heal 8 HP a turn for 4 turns.",
+    "spCost": 13,
+    "tier": "rare",
+    "effect": "still-water"
+   },
+   {
+    "name": "Mirror Palm",
+    "icon": "🪞",
+    "desc": "For 2 turns, 60% of the damage you take is sent back.",
+    "spCost": 13,
+    "tier": "rare",
+    "effect": "mirror-palm"
+   },
+   {
+    "name": "Hundred Fists",
+    "icon": "👊",
+    "desc": "Ten blows too fast to count, 0.35x damage each.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "hundred-fists"
+   },
+   {
+    "name": "Empty Mind",
+    "icon": "🌫️",
+    "desc": "Your next 3 skills cost no SP. It doesn't use your turn.",
+    "spCost": 20,
+    "tier": "legendary",
+    "effect": "empty-mind"
+   },
+   {
+    "name": "Phoenix Palm",
+    "icon": "🔥",
+    "desc": "3x damage, and you heal half of the damage dealt.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "phoenix-palm"
    }
   ],
   "Assassin": [
@@ -12774,6 +12934,86 @@
     "spCost": 25,
     "tier": "legendary",
     "effect": "death-sentence"
+   },
+   {
+    "name": "Throat Jab",
+    "icon": "🗡️",
+    "desc": "0.9x damage, and the enemy's next hit deals half damage.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "throat-jab"
+   },
+   {
+    "name": "Caltrops",
+    "icon": "📌",
+    "desc": "Scatter spikes: the enemy takes 5 damage a turn for 4 turns.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "caltrops"
+   },
+   {
+    "name": "Quick Fingers",
+    "icon": "🪙",
+    "desc": "A fast cut for 0.7x damage. It doesn't use your turn.",
+    "spCost": 6,
+    "tier": "common",
+    "effect": "quick-fingers"
+   },
+   {
+    "name": "Vanish",
+    "icon": "💨",
+    "desc": "Dodge the next 2 attacks.",
+    "spCost": 10,
+    "tier": "common",
+    "effect": "vanish"
+   },
+   {
+    "name": "Kidney Shot",
+    "icon": "🎯",
+    "desc": "1.4x damage, with a 60% chance to stun.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "kidney-shot"
+   },
+   {
+    "name": "Venom Cocktail",
+    "icon": "🧪",
+    "desc": "1x damage, then 10 poison damage a turn for 4 turns.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "venom-cocktail"
+   },
+   {
+    "name": "Expose Weakness",
+    "icon": "🔍",
+    "desc": "The enemy takes 30% more damage for 3 turns.",
+    "spCost": 12,
+    "tier": "rare",
+    "effect": "expose-weakness"
+   },
+   {
+    "name": "Thousand Shadows",
+    "icon": "🌑",
+    "desc": "Five strikes from five directions, 0.7x damage each.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "thousand-shadows"
+   },
+   {
+    "name": "Silent Death",
+    "icon": "☠️",
+    "desc": "2x damage, and an enemy below 30% HP dies instantly.",
+    "spCost": 20,
+    "tier": "legendary",
+    "effect": "silent-death"
+   },
+   {
+    "name": "Blade Dancer",
+    "icon": "💃",
+    "desc": "Your next 3 attacks deal double damage.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "blade-dancer"
    }
   ],
   "Paladin": [
@@ -12896,6 +13136,86 @@
     "spCost": 18,
     "tier": "legendary",
     "effect": "holy-crusade"
+   },
+   {
+    "name": "Shield of Faith",
+    "icon": "🛡️",
+    "desc": "A shield of light absorbs the next 25 damage.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "shield-of-faith"
+   },
+   {
+    "name": "Righteous Blow",
+    "icon": "⚖️",
+    "desc": "1.2x damage, and heal 5 HP.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "righteous-blow"
+   },
+   {
+    "name": "Blessing",
+    "icon": "🙏",
+    "desc": "Heal 20 HP.",
+    "spCost": 9,
+    "tier": "common",
+    "effect": "blessing"
+   },
+   {
+    "name": "Holy Ward",
+    "icon": "✨",
+    "desc": "The enemy's next 2 hits deal 30% less.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "holy-ward"
+   },
+   {
+    "name": "Hammer of Light",
+    "icon": "🔨",
+    "desc": "1.8x damage, with a 40% chance to stun.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "hammer-of-light"
+   },
+   {
+    "name": "Oath of Vengeance",
+    "icon": "📜",
+    "desc": "+6 attack for the rest of the fight.",
+    "spCost": 13,
+    "tier": "rare",
+    "effect": "oath-of-vengeance"
+   },
+   {
+    "name": "Purify",
+    "icon": "💧",
+    "desc": "Heal 10 HP, and curses and poison can't touch you for the rest of the fight.",
+    "spCost": 12,
+    "tier": "rare",
+    "effect": "purify"
+   },
+   {
+    "name": "Avenging Wings",
+    "icon": "🪽",
+    "desc": "3x damage, and heal a quarter of your max HP.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "avenging-wings"
+   },
+   {
+    "name": "Martyr's Light",
+    "icon": "🕊️",
+    "desc": "Give 20 of your own HP to deal 4.5x damage.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "martyrs-light"
+   },
+   {
+    "name": "Aegis of Dawn",
+    "icon": "🌅",
+    "desc": "Absorb the next 80 damage, and +5 defense for 3 turns.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "aegis-of-dawn"
    }
   ],
   "Naturalist": [

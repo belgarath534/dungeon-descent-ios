@@ -1,0 +1,64 @@
+import XCTest
+@testable import DungeonCore
+
+/// 12.5: ten new skills a class.
+final class NewSkillsTests: XCTestCase {
+    static let batch1: [String: [String]] = [
+        "Warrior": ["shoulder-charge", "second-wind", "pommel-strike", "brace", "cleave", "rallying-shout", "iron-retort",
+                    "earthsplitter", "banner-of-the-fallen", "last-light"],
+        "Monk": ["palm-strike", "deflecting-hands", "breath-of-stone", "flowing-kicks", "chi-burst", "still-water", "mirror-palm",
+                 "hundred-fists", "empty-mind", "phoenix-palm"],
+        "Assassin": ["throat-jab", "caltrops", "quick-fingers", "vanish", "kidney-shot", "venom-cocktail", "expose-weakness",
+                     "thousand-shadows", "silent-death", "blade-dancer"],
+        "Paladin": ["shield-of-faith", "righteous-blow", "blessing", "holy-ward", "hammer-of-light", "oath-of-vengeance", "purify",
+                    "avenging-wings", "martyrs-light", "aegis-of-dawn"],
+    ]
+
+    func fightRun(_ cls: String, _ effect: String) -> Run {
+        var r = Run(character: PlayerCharacter(name: "T", cls: cls, race: "Human", prof: "Thief",
+                                               dungeon: "Crypt of Malachar", difficulty: .wanderer))
+        r.inCombat = true
+        r.enemy = Enemy(name: "Dummy", icon: "🎯", hp: 1000, maxHp: 1000, atk: 1...1, gold: 1...1)
+        r.unlockedSkills = [effect]
+        r.maxHp = 200; r.hp = 100; r.sp = 100; r.maxSp = 100
+        return r
+    }
+
+    func json(_ f: FightEffects) -> Data { (try? JSONEncoder().encode(f)) ?? Data() }
+
+    func testEveryClassGainsFourThreeAndThree() {
+        for (cls, effects) in Self.batch1 {
+            let skills = Skills.all(for: cls)
+            XCTAssertEqual(skills.count, 25, cls)
+            let tiers = effects.compactMap { e in skills.first { $0.effect == e }?.tier }
+            XCTAssertEqual(tiers, ["common", "common", "common", "common", "rare", "rare", "rare", "legendary", "legendary", "legendary"], cls)
+        }
+    }
+
+    func testEveryNewSkillHasItsOwnBehaviourAndWorksInAFight() {
+        for (cls, effects) in Self.batch1 {
+            for e in effects {
+                XCTAssertNotNil(SkillTable.specs["\(cls)/\(e)"], "\(cls)/\(e) has no behaviour")
+                var r = fightRun(cls, e)
+                var d = SeededDice(seed: 7)
+                let enemyHp = r.enemy!.hp, hp = r.hp, sp = r.sp
+                let res = Skills.use(&r, e, dice: &d)
+                XCTAssertTrue(res.acted, "\(cls)/\(e): \(res.announcement)")
+                let changed = r.enemy.map { $0.hp != enemyHp } ?? true
+                XCTAssertTrue(changed || r.hp != hp || r.sp != sp || json(r.fight) != json(fightRun(cls, e).fight) || r.freeSkills > 0,
+                              "\(cls)/\(e) did nothing")
+            }
+        }
+    }
+
+    func testAFewNumbers() {
+        var r = fightRun("Paladin", "blessing")
+        var d = SeededDice(seed: 1)
+        _ = Skills.use(&r, "blessing", dice: &d)
+        XCTAssertGreaterThanOrEqual(r.hp, 119, "heals 20 (the enemy hits for 1)")
+        var s = fightRun("Assassin", "silent-death")
+        s.enemy!.hp = 250
+        _ = Skills.use(&s, "silent-death", dice: &d)
+        XCTAssertTrue(s.enemy == nil || s.enemy!.hp <= 0, "below 30%: dead")
+    }
+}
