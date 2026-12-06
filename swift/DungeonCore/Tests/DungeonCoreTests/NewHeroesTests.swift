@@ -10,11 +10,11 @@ final class NewHeroesTests: XCTestCase {
         return r
     }
 
-    func testTheNewClassesHaveStatsAndFifteenWorkingSkills() {
+    func testTheNewClassesHaveStatsAndTwentyFiveWorkingSkills() {
         for (cls, hp) in [("PlagueDoctor", 95), ("Artificer", 100)] {
             XCTAssertEqual(GameData.classInfo(cls).maxHp, hp)
             let skills = Skills.all(for: cls)
-            XCTAssertEqual(skills.count, 15, cls)
+            XCTAssertEqual(skills.count, 25, cls)   // 15, plus 10 in 12.5
             for s in skills {
                 XCTAssertNotNil(SkillTable.specs["\(cls)/\(s.effect)"], "\(cls) \(s.name) has no rule")
             }

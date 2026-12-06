@@ -16880,6 +16880,38 @@
     "effect": "spirit-call"
    },
    {
+    "name": "Chain Lightning",
+    "icon": "⚡",
+    "desc": "Lightning jumps twice: 0.7x damage each.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "sh-chain-lightning"
+   },
+   {
+    "name": "Healing Totem",
+    "icon": "🪵",
+    "desc": "Heal 6 HP a turn for 4 turns.",
+    "spCost": 9,
+    "tier": "common",
+    "effect": "sh-healing-totem"
+   },
+   {
+    "name": "Wind Shear",
+    "icon": "🌬️",
+    "desc": "0.9x damage, and the enemy's next hit deals 40% less.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "sh-wind-shear"
+   },
+   {
+    "name": "Spirit Drum",
+    "icon": "🥁",
+    "desc": "+3 attack for 3 turns, and 6 SP back.",
+    "spCost": 6,
+    "tier": "common",
+    "effect": "sh-spirit-drum"
+   },
+   {
     "name": "Totemic Strike",
     "icon": "🪃",
     "desc": "Strike with totem power — 2x damage, heals 10 HP.",
@@ -16920,6 +16952,30 @@
     "effect": "earth-barrier"
    },
    {
+    "name": "Spirit Wolf",
+    "icon": "🐺",
+    "desc": "A ghost wolf bites twice, 0.9x damage each, and you heal half the damage.",
+    "spCost": 13,
+    "tier": "rare",
+    "effect": "sh-spirit-wolf"
+   },
+   {
+    "name": "Rain Call",
+    "icon": "🌧️",
+    "desc": "Heal 20% of your max HP, then 5 HP a turn for 3 turns.",
+    "spCost": 12,
+    "tier": "rare",
+    "effect": "sh-rain-call"
+   },
+   {
+    "name": "Magma Totem",
+    "icon": "🌋",
+    "desc": "1x damage, and the totem burns the enemy for 9 a turn for 4 turns.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "sh-magma-totem"
+   },
+   {
     "name": "Volcano",
     "icon": "🌋",
     "desc": "Summon a volcano — 4x damage, burns for 10 per turn for 3 turns.",
@@ -16958,6 +17014,30 @@
     "spCost": 25,
     "tier": "legendary",
     "effect": "gaias-wrath"
+   },
+   {
+    "name": "Elemental Fury",
+    "icon": "🌪️",
+    "desc": "Fire, water, earth and air strike: four hits, 1x damage each.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "sh-elemental-fury"
+   },
+   {
+    "name": "Spirit Walk",
+    "icon": "🦅",
+    "desc": "Step into the spirit world: dodge the next 2 attacks and heal 30 HP.",
+    "spCost": 20,
+    "tier": "legendary",
+    "effect": "sh-spirit-walk"
+   },
+   {
+    "name": "Thunderstorm",
+    "icon": "⛈️",
+    "desc": "2.5x damage, a 40% chance to stun, and lightning strikes for 6 a turn for 3 turns.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "sh-thunderstorm"
    }
   ],
   "Arcanist": [
@@ -17002,6 +17082,38 @@
     "effect": "arcane-eye"
    },
    {
+    "name": "Mana Lance",
+    "icon": "🔹",
+    "desc": "1.2x damage plus 5.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "arc-mana-lance"
+   },
+   {
+    "name": "Arcane Study",
+    "icon": "📘",
+    "desc": "+2 attack for the rest of the fight, and 5 SP back.",
+    "spCost": 5,
+    "tier": "common",
+    "effect": "arc-study"
+   },
+   {
+    "name": "Warding Glyph",
+    "icon": "🔮",
+    "desc": "A glyph absorbs the next 18 damage and reflects 30% of hits for 3 turns.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "arc-glyph"
+   },
+   {
+    "name": "Arcane Missiles",
+    "icon": "✴️",
+    "desc": "Three missiles, 0.55x damage each.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "arc-missiles"
+   },
+   {
     "name": "Arcane Storm",
     "icon": "⛈️",
     "desc": "Storm of pure magic — 2x damage, 30% chance to stun.",
@@ -17042,6 +17154,30 @@
     "effect": "arcane-armor"
    },
    {
+    "name": "Mana Drain",
+    "icon": "🧲",
+    "desc": "1.4x damage, and you get 10 SP back.",
+    "spCost": 12,
+    "tier": "rare",
+    "effect": "arc-mana-drain"
+   },
+   {
+    "name": "Null Field",
+    "icon": "🫧",
+    "desc": "The enemy's next 2 attacks deal 50% less.",
+    "spCost": 13,
+    "tier": "rare",
+    "effect": "arc-null-field"
+   },
+   {
+    "name": "Rune of Power",
+    "icon": "🔷",
+    "desc": "Your next 2 attacks deal 60% more.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "arc-rune-of-power"
+   },
+   {
     "name": "Pure Destruction",
     "icon": "💀",
     "desc": "Pure arcane destruction — 4x damage, no class modifiers needed.",
@@ -17080,6 +17216,30 @@
     "spCost": 25,
     "tier": "legendary",
     "effect": "omnimancy"
+   },
+   {
+    "name": "Astral Beam",
+    "icon": "🌌",
+    "desc": "3.5x damage plus 10.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "arc-astral-beam"
+   },
+   {
+    "name": "Infinite Loop",
+    "icon": "♾️",
+    "desc": "Your next 3 skills cost no SP, and you get 20 SP back. Once per run.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "arc-infinite-loop"
+   },
+   {
+    "name": "Unravel",
+    "icon": "🕳️",
+    "desc": "2x damage, and the enemy's attack drops by 5 for the rest of the fight.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "arc-unravel"
    }
   ],
   "PlagueDoctor": [
@@ -17124,6 +17284,38 @@
     "effect": "pd-salts"
    },
    {
+    "name": "Adrenaline Shot",
+    "icon": "💉",
+    "desc": "Heal 10 HP and +3 attack for 3 turns.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "pd-adrenaline"
+   },
+   {
+    "name": "Scalpel",
+    "icon": "🔬",
+    "desc": "A precise cut: 1x damage plus 4.",
+    "spCost": 6,
+    "tier": "common",
+    "effect": "pd-scalpel"
+   },
+   {
+    "name": "Herbal Poultice",
+    "icon": "🌿",
+    "desc": "Heal 5 HP a turn for 4 turns.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "pd-poultice"
+   },
+   {
+    "name": "Contagion",
+    "icon": "🧫",
+    "desc": "0.8x damage, and the enemy is poisoned for 7 a turn for 4 turns.",
+    "spCost": 9,
+    "tier": "common",
+    "effect": "pd-contagion"
+   },
+   {
     "name": "Miasma",
     "icon": "🌫️",
     "desc": "A cloud of sickness — poisons the enemy for 10 damage a turn for 4 turns.",
@@ -17164,6 +17356,30 @@
     "effect": "pd-mask"
    },
    {
+    "name": "Crow's Feast",
+    "icon": "🐦‍⬛",
+    "desc": "Crows peck three times, 0.7x damage each, and you heal 40% of the damage.",
+    "spCost": 13,
+    "tier": "rare",
+    "effect": "pd-crows-feast"
+   },
+   {
+    "name": "Fumigate",
+    "icon": "💨",
+    "desc": "Choking smoke: for 2 turns, the enemy has a 40% chance to hit itself.",
+    "spCost": 12,
+    "tier": "rare",
+    "effect": "pd-fumigate"
+   },
+   {
+    "name": "Diagnosis",
+    "icon": "🩺",
+    "desc": "Find the weak spot: the enemy takes 35% more damage for 3 turns.",
+    "spCost": 12,
+    "tier": "rare",
+    "effect": "pd-diagnosis"
+   },
+   {
     "name": "Black Death",
     "icon": "☠️",
     "desc": "The great sickness — 2.5x damage and poison for 14 a turn for 3 turns.",
@@ -17202,6 +17418,30 @@
     "spCost": 18,
     "tier": "legendary",
     "effect": "pd-last-rites"
+   },
+   {
+    "name": "Purge by Fire",
+    "icon": "🔥",
+    "desc": "3x damage, and the fire burns for 10 a turn for 3 turns.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "pd-purge-by-fire"
+   },
+   {
+    "name": "Patient Zero",
+    "icon": "🧟",
+    "desc": "2x damage, or 4x against an enemy below 30% HP.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "pd-patient-zero"
+   },
+   {
+    "name": "Bring Out Your Dead",
+    "icon": "🔔",
+    "desc": "1.5x damage, and it kills any enemy below 15% HP outright, bosses too.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "pd-bring-out-dead"
    }
   ],
   "Artificer": [
@@ -17246,6 +17486,38 @@
     "effect": "ar-steam"
    },
    {
+    "name": "Wrench Whack",
+    "icon": "🔧",
+    "desc": "1.2x damage plus 3.",
+    "spCost": 6,
+    "tier": "common",
+    "effect": "ar-wrench"
+   },
+   {
+    "name": "Bear Trap",
+    "icon": "🪤",
+    "desc": "0.6x damage, and the enemy's next attack is caught in the trap and misses.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "ar-bear-trap"
+   },
+   {
+    "name": "Battery Pack",
+    "icon": "🔋",
+    "desc": "12 SP back, and +2 defense for 3 turns.",
+    "spCost": 6,
+    "tier": "common",
+    "effect": "ar-battery"
+   },
+   {
+    "name": "Bottle Rocket",
+    "icon": "🚀",
+    "desc": "1x damage, and the enemy burns for 5 a turn for 3 turns.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "ar-rocket"
+   },
+   {
     "name": "Flamethrower",
     "icon": "🔥",
     "desc": "14–20 fire damage and burning for 3 turns. Burns roots, bark and regrowth.",
@@ -17286,6 +17558,30 @@
     "effect": "ar-plating"
    },
    {
+    "name": "Power Armor",
+    "icon": "🦾",
+    "desc": "+4 attack and +8 defense for 3 turns.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "ar-power-armor"
+   },
+   {
+    "name": "Drone Swarm",
+    "icon": "🛰️",
+    "desc": "Four drones, 0.6x damage each.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "ar-drones"
+   },
+   {
+    "name": "Magnet Field",
+    "icon": "🧲",
+    "desc": "Yank the enemy's weapon: its attack drops by 4 for the rest of the fight.",
+    "spCost": 12,
+    "tier": "rare",
+    "effect": "ar-magnet"
+   },
+   {
     "name": "Overclock",
     "icon": "🏎️",
     "desc": "Your next 2 attacks deal double.",
@@ -17324,6 +17620,30 @@
     "spCost": 25,
     "tier": "legendary",
     "effect": "ar-doomsday"
+   },
+   {
+    "name": "Mech Suit",
+    "icon": "🦿",
+    "desc": "+8 attack and +8 defense for the rest of the fight, and a shield that absorbs 40 damage. Once per run.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "ar-mech-suit"
+   },
+   {
+    "name": "Gear Grinder",
+    "icon": "⚙️",
+    "desc": "Six hits, 0.6x damage each.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "ar-gear-grinder"
+   },
+   {
+    "name": "Chain Reaction",
+    "icon": "🧨",
+    "desc": "2x damage, plus 30% of the HP the enemy has already lost.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "ar-chain-reaction"
    }
   ]
  },
