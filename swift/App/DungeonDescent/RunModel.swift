@@ -1661,6 +1661,11 @@ final class RunModel: ObservableObject {
                         t.invalidate()
                         self.clockTicking = false
                         self.playerDied(killedBy: "The Clock", spoken: line)
+                        // Revived (a Phoenix Feather, a life): the clock starts over,
+                        // or the fight would wait forever.
+                        if !self.run.isDead, self.phase == .fighting, let e = self.run.enemy, TimeDescender.isClock(e) {
+                            self.clockCycle(after: 3)
+                        }
                         return
                     }
                     self.persist()
