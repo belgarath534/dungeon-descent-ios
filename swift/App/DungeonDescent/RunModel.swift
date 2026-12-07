@@ -3672,6 +3672,13 @@ final class RunModel: ObservableObject {
             playMusic()
             return
         }
+        // A coward can run after a spell or a shot too: without this the fight
+        // stayed open with no enemy in it.
+        if result.enemyFled {
+            run = r; dice = d
+            enemyFled(result, spoken: spoken)
+            return
+        }
         if result.enemyDied, let e = result.defeated ?? r.enemy {
             run = r; dice = d
             enemyDefeated(e, spoken: spoken, result: result)
