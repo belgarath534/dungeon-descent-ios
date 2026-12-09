@@ -28,6 +28,8 @@ struct MainMenuView: View {
     @ObservedObject private var crashes = CrashReports.shared
     /// Asked about the crash report this launch (a failed send asks next launch).
     @State private var crashAsked = false
+    /// The player's own words about the crash (required to send).
+    @State private var crashNote = ""
 
     enum Action {
         case go(Router.Screen)
@@ -244,17 +246,22 @@ struct MainMenuView: View {
             get: { !crashes.waiting.isEmpty && !crashAsked && game.graveGiftNotes.isEmpty },
             set: { if !$0 { crashAsked = true } }
         )) {
+            TextField("What were you doing? (required)", text: $crashNote, axis: .vertical)
+                .accessibilityHint("For example: which screen you were on and what you tapped just before it closed.")
             Button("Send to Leo") {
                 crashAsked = true
+                let note = crashNote
+                crashNote = ""
                 Task {
-                    let ok = await crashes.send()
+                    let ok = await crashes.send(note: note)
                     Feedback.announce(ok ? "Crash report sent. Thank you, this helps fix it."
                                          : "Could not send the report. It will ask again next time.")
                 }
             }
-            Button("Don't send", role: .cancel) { crashes.discard() }
+            .disabled(crashNote.trimmingCharacters(in: .whitespacesAndNewlines).count < 3)
+            Button("Don't send", role: .cancel) { crashNote = ""; crashes.discard() }
         } message: {
-            Text("Last time you played, Dungeon Descent closed by itself. iOS saved a report of where it stopped. Send it to Leo so he can fix it? It holds the game's version, your device model and where in the code it stopped. Nothing about you.")
+            Text("Last time you played, Dungeon Descent closed by itself. Please tell Leo what you were doing when it closed: which screen you were on and what you tapped. Your words, with iOS's report of where it stopped and the screens you opened, help him find and fix it. Nothing else about you is sent.")
         }
         // 12.5: other players found your grave and left you something.
         .alert("Someone visited your grave", isPresented: Binding(

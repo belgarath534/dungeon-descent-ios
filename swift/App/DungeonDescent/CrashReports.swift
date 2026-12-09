@@ -73,14 +73,17 @@ final class CrashReports: ObservableObject {
     }
 
     /// Sends what's waiting to the developer's email, like Send Feedback.
-    func send() async -> Bool {
+    func send(note: String = "") async -> Bool {
         guard !waiting.isEmpty else { return true }
+        let said = note.trimmingCharacters(in: .whitespacesAndNewlines)
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "unknown"
         let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?"
         let body: [String: String] = ["type": "Crash report", "platform": "ios-swift",
                                       "gameVersion": "\(version) (\(build))",
                                       "email": "no-reply@dungen-descent.org",
-                                      "message": waiting.joined(separator: "\n\n======\n\n")]
+                                      "whatTheyWereDoing": said.isEmpty ? "(not given)" : String(said.prefix(1000)),
+                                      "message": "What they were doing: \(said.isEmpty ? "(not given)" : String(said.prefix(1000)))\n\n"
+                                          + waiting.joined(separator: "\n\n======\n\n")]
         var req = URLRequest(url: URL(string: "https://formspree.io/f/mkjnkenn")!)
         req.httpMethod = "POST"
         req.setValue("application/json", forHTTPHeaderField: "Accept")
