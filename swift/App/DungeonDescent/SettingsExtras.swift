@@ -255,7 +255,7 @@ struct FeedbackPanel: View {
             req.httpBody = try? JSONSerialization.data(withJSONObject: body)
             let ok = ((try? await URLSession.shared.data(for: req))?.1 as? HTTPURLResponse).map { (200...299).contains($0.statusCode) } ?? false
             sending = false
-            if ok { clearAfterEditing { message = "" } }
+            if ok { message = "" }
             status = ok ? "✅ Sent. Thank you!" : "Could not send. Check your connection and try again."
             Feedback.announce(ok ? "Feedback sent. Thank you!" : "Could not send feedback. Check your connection and try again.")
         }

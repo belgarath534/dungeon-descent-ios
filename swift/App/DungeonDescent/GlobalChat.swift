@@ -377,9 +377,9 @@ struct GlobalChatView: View {
     private func sendDraft() {
         if let problem = chat.send(draft) {
             Feedback.announce(problem)
-            if problem.hasPrefix("Your message contains") { clearAfterEditing { draft = "" } }
+            if problem.hasPrefix("Your message contains") { draft = "" }
         } else {
-            clearAfterEditing { draft = "" }
+            draft = ""
         }
     }
 }
