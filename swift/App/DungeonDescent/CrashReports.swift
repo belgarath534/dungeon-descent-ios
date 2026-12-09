@@ -4,6 +4,26 @@ import MachO
 import MetricKit
 #endif
 
+/// The last screens opened, kept across launches, so a crash report (which iOS delivers on the
+/// next launch) can say where the player was. Only screen names, nothing about the player.
+enum ScreenTrail {
+    private static let key = "swift_screen_trail"
+    /// The trail from the previous launch, read once before this launch writes its own.
+    static let previous: String = {
+        let t = UserDefaults.standard.stringArray(forKey: key) ?? []
+        UserDefaults.standard.removeObject(forKey: key)
+        return t.isEmpty ? "(none)" : t.joined(separator: " > ")
+    }()
+
+    static func note(_ screen: String) {
+        _ = previous
+        var t = UserDefaults.standard.stringArray(forKey: key) ?? []
+        let time = Int(Date().timeIntervalSince1970) % 100_000
+        t.append("\(screen.prefix(60)) @\(time)")
+        UserDefaults.standard.set(Array(t.suffix(8)), forKey: key)
+    }
+}
+
 /// 12.5: CRASH REPORTS, sent only when the player says yes.
 ///
 /// A player's game closed twice in the Abyssal Deep and nothing told us why:
@@ -35,6 +55,7 @@ final class CrashReports: ObservableObject {
 
     /// Called once at launch.
     func start() {
+        _ = ScreenTrail.previous   // keep last launch's screens before this launch records its own
         #if canImport(MetricKit) && os(iOS) && !targetEnvironment(macCatalyst)
         MXMetricManager.shared.add(receiver)
         #endif
@@ -79,6 +100,7 @@ final class CrashReports: ObservableObject {
                 for c in p.crashDiagnostics ?? [] {
                     let m = c.metaData
                     var lines = ["CRASH", "Version \(m.applicationBuildVersion), \(m.osVersion), \(m.deviceType)",
+                                 "Screens before (oldest first): \(ScreenTrail.previous)",
                                  "Game UUID \(Self.gameUUID)"]
                     if let t = c.exceptionType { lines.append("Exception type \(t)") }
                     if let code = c.exceptionCode { lines.append("Exception code \(code)") }

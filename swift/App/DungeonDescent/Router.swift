@@ -107,6 +107,7 @@ final class Router: ObservableObject {
 
     private func show(_ s: Screen) {
         screen = s
+        ScreenTrail.note(String(describing: s))
         Self.playMusic(for: s)
         Friends.shared.doing(screen: s)
         // A new page: VoiceOver starts again from its top.
