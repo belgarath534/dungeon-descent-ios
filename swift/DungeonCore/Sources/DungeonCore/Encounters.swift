@@ -224,7 +224,7 @@ public enum Encounters {
 
     /// An event by id, including the ones only the run knows (12.5's graves).
     public static func event(_ id: String, run: Run) -> Event? {
-        Graves.event(id, run: run) ?? event(id)
+        Lair.event(id, run: run) ?? Graves.event(id, run: run) ?? event(id)
     }
 
     /// A quiet room has a 10% chance of an event (rollDungeonEvent). General events
@@ -273,6 +273,7 @@ public enum Encounters {
         if id.hasPrefix("npc-") || ["black-box", "easter-bunny", "easter-bunny-owned", "abyssal-witness"].contains(id) {
             return SpecialEncounters.choose(id, choice, &run, dice: &dice, wallet: wallet)
         }
+        if id.hasPrefix("lair-"), let o = Lair.choose(id, choice, &run, dice: &dice) { return o }
         if id == MagicChamber.id { return MagicChamber.choose(choice, &run, store: store) }
         if let o = RareRooms.choose(id, choice, &run, dice: &dice, wallet: wallet) { return o }
         if id.hasPrefix(Graves.prefix), let o = Graves.choose(id, choice, &run, wallet: wallet, store: store) { return o }

@@ -773,6 +773,28 @@
       "text": "The Enchanter's Sanctum music, \"The Magic Box\", by Eric Matyas (soundimage.org), licensed under Creative Commons Attribution 3.0, via OpenGameArt. The enchanting sound by Almitory, released into the public domain (CC0)."
      }
     ]
+   },
+   {
+    "title": "Heist Music",
+    "label": "Heist music attribution",
+    "lines": [
+     {
+      "kind": "role",
+      "text": "Heist Mode music from OpenGameArt.org:"
+     },
+     {
+      "kind": "role",
+      "text": "\"It's Time To Run\" by Varon Kein, licensed under Creative Commons Attribution 3.0."
+     },
+     {
+      "kind": "role",
+      "text": "\"Dark Ambience Loop\" by Iwan Gabovitch (qubodup), Creative Commons Zero."
+     },
+     {
+      "kind": "role",
+      "text": "\"Creed of Course\" by Eldritch Grim, Creative Commons Zero."
+     }
+    ]
    }
   ]
  },

@@ -14,7 +14,14 @@ public enum Soundtrack {
     static var tables: AudioTables { GameContent.shared.audio }
 
     /// File name in the audio folder for a music track name ("floor1" → "music-floor1.mp3").
-    public static func file(forTrack name: String) -> String? { tables.tracks[name] }
+    public static func file(forTrack name: String) -> String? { tables.tracks[name] ?? extraTracks[name] }
+
+    /// 13.0: music added in the Swift version (Heist Mode).
+    static let extraTracks: [String: String] = [
+        Lair.sneakTrack: "music-heist-sneak.mp3",
+        Lair.fightTrack: "music-heist-fight.mp3",
+        Lair.vaultTrack: "music-heist-vault.mp3",
+    ]
 
     /// getMenuTrack: the menu plays the holiday's music on Halloween, Friday
     /// the 13th, Christmas and the game's birthday.

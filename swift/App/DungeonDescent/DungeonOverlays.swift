@@ -514,6 +514,19 @@ struct RunSummaryView: View {
     @Binding var choosingDungeon: Bool
     @EnvironmentObject var router: Router
 
+    /// 13.0: the end of a raid on a Lair.
+    private var heist: Bool { model.run.lairRaid != nil }
+
+    private var closing: String {
+        let r = model.run
+        if let raid = r.lairRaid {
+            return victory ? "You slipped past \(raid.owner)'s defenses and emptied part of their vault. They'll know your name."
+                : "\(raid.owner)'s Lair held. Your hero walks away bruised but whole, and the vault keeps your entry fee."
+        }
+        return victory ? UIText.shared.closingLine(dungeon: r.dungeon, cls: r.cls)
+            : "The dungeon claimed you on floor \(r.floor). It will not forget your name. Neither should you."
+    }
+
     var body: some View {
         let r = model.run
         let t = model.elapsed
@@ -526,19 +539,17 @@ struct RunSummaryView: View {
                     VStack(spacing: 6) {
                         Text(victory ? "👑" : "💀").font(.system(size: 52)).accessibilityHidden(true)
                         Text(r.dungeon.uppercased()).font(Theme.cinzel(11.2)).tracking(4).foregroundStyle(Theme.goldDim)
-                        Text(victory ? "Dungeon Cleared" : "The Dark Claims You").font(Theme.decorative(26))
+                        Text(heist ? (victory ? "Vault Cracked" : "Caught in the Lair") : victory ? "Dungeon Cleared" : "The Dark Claims You").font(Theme.decorative(26))
                             .foregroundStyle(victory ? Theme.gold : Theme.bloodBright)
                             .accessibilityAddTraits(.isHeader)
                         Text("\(r.name) · \(r.race) \(r.cls) · \(r.difficulty.rawValue)" as String).font(Theme.cinzel(11.5)).foregroundStyle(Theme.ash)
                     }
                     .multilineTextAlignment(.center)
-                    Text(victory ? UIText.shared.closingLine(dungeon: r.dungeon, cls: r.cls)
-                         : "The dungeon claimed you on floor \(r.floor). It will not forget your name. Neither should you.")
+                    Text(closing)
                         .font(Theme.crimson(16, italic: true)).foregroundStyle(Theme.textSecondary)
                         .multilineTextAlignment(.center).lineSpacing(4)
                         .padding(.horizontal, 10)
-                        .accessibilityLabel("Closing line: " + (victory ? UIText.shared.closingLine(dungeon: r.dungeon, cls: r.cls)
-                                                                 : "The dungeon claimed you on floor \(r.floor). It will not forget your name. Neither should you."))
+                        .accessibilityLabel("Closing line: " + closing)
                     EagerGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
                         stat("\(r.kills)", "Enemies Slain")
                         stat("Floor \(r.floor)", "Reached")
@@ -568,7 +579,11 @@ struct RunSummaryView: View {
                         .background(Theme.bgDeep).overlay(Rectangle().stroke(Theme.borderDim))
                     }
                     VStack(spacing: 10) {
-                        if !model.characterGone {
+                        if heist {
+                            Button("🗡 Back to Heists") { router.goTo(.lair) }
+                                .buttonStyle(WebButtonStyle(kind: .gold))
+                                .accessibilityLabel("Back to Heists")
+                        } else if !model.characterGone {
                             Button("⚔ Play Again") { router.goTo(.dungeon(model.characterID, resume: false)) }
                                 .buttonStyle(WebButtonStyle(kind: .gold))
                                 .accessibilityLabel("Play again with this character")

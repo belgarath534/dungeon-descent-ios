@@ -66,6 +66,8 @@ final class Router: ObservableObject {
         case communityDungeons
         /// 12.2: Guilds.
         case guilds
+        /// 13.0: Heist Mode (your Lair, and raiding others').
+        case lair
     }
 
     @Published private(set) var screen: Screen = .menu
@@ -240,6 +242,7 @@ struct RootView: View {
             case .friends: FriendsView()
             case .communityDungeons: CommunityDungeonsView()
             case .guilds: GuildsView()
+            case .lair: LairView()
             case .siege: SiegeView()
             case .challenges: ChallengesView()
             case .bounty: BountyBoardView()

@@ -90,6 +90,8 @@ struct MainMenuView: View {
         Entry(id: "codex", text: "📖 Codex", label: "The Codex, world lore enemy lore and artifacts unlocked through gameplay", action: .go(.codex)),
         Entry(id: "cdungeons", text: "🏰 Community Dungeons", label: "Community Dungeons, play dungeons built by players or build your own",
               color: Color(hex: 0xd0a060), border: Color(hex: 0x6a5030), action: .go(.communityDungeons)),
+        Entry(id: "heists", text: "🗡 Heists", label: "Heists, build a Lair to guard your gold and raid other players' Lairs",
+              color: Color(hex: 0xc9a227), border: Color(hex: 0x7a5a10), action: .go(.lair)),
         Entry(id: "creator", text: "⚔ Enemy Creator", label: "Community Enemy Creator, build an enemy and set it loose in the dungeon", action: .go(.enemyCreator)),
         Entry(id: "friends", text: "👥 Friends", label: "Friends and Rankings, your Game Center friends who play, who's online, and the leaderboards",
               color: Color(hex: 0x66ddcc), border: Color(hex: 0x226655), action: .go(.friends)),

@@ -120,6 +120,8 @@ final class RunModel: ObservableObject {
     enum Challenge: Equatable { case gauntlet, daily, weekly
         /// 12.1: a community dungeon, played like a Challenge.
         case community(CommunityDungeons.Dungeon)
+        /// 13.0: a raid on another player's Lair (Heist Mode).
+        case lair(Lair.Raid)
     }
     static var pendingChallenge: Challenge? = nil
 
@@ -169,6 +171,8 @@ final class RunModel: ObservableObject {
         case .community(let cd):
             CommunityDungeons.start(&r, cd)
             CommunityDungeonStore.shared.played(cd.id)
+        case .lair(let raid):
+            Lair.start(&r, raid)
         case nil: break
         }
         pendingChallenge = nil
@@ -432,7 +436,7 @@ final class RunModel: ObservableObject {
     }
 
     var isBossFloor: Bool { run.floor >= Challenges.bossFloor(run) && run.difficulty != .endless }
-    var isChallenge: Bool { run.gauntletStage != nil || run.dailyKey != nil || run.weeklyKey != nil || run.communityDungeon != nil }
+    var isChallenge: Bool { run.gauntletStage != nil || run.dailyKey != nil || run.weeklyKey != nil || run.communityDungeon != nil || run.lairRaid != nil }
     var bossRoomNext: Bool { isBossFloor && run.roomsOnFloor == run.floorRoomsNeeded - 1 }
     var canWander: Bool { run.floor < 9 }
     var hour: Int { Calendar.current.component(.hour, from: Date()) }
@@ -566,12 +570,12 @@ final class RunModel: ObservableObject {
         var r = run
         var d = dice
         // The Shadow World: the Darkness Swallower finds you before the room does.
-        if StalkerFloor.shouldStart(r, dice: &d) {
+        if r.lairRaid == nil, StalkerFloor.shouldStart(r, dice: &d) {
             startStalker(&r, &d)
             return
         }
         // 12.1: The Conductor's hall, in any dungeon.
-        if ConductorHall.shouldStart(r, bossFloor: r.floor == Challenges.bossFloor(r), dice: &d) {
+        if r.lairRaid == nil, ConductorHall.shouldStart(r, bossFloor: r.floor == Challenges.bossFloor(r), dice: &d) {
             startConductor(&r, &d)
             return
         }
@@ -626,6 +630,12 @@ final class RunModel: ObservableObject {
                 playerDied(killedBy: "poison", spoken: spoken)
                 return
             }
+        }
+
+        // 13.0 Heist Mode: the Lair's rooms come in the order its owner set.
+        if r.lairRaid != nil {
+            enterLairRoom(&r, &d)
+            return
         }
 
         if isBossFloor && r.roomsOnFloor >= r.floorRoomsNeeded && !r.guardianDone {
@@ -904,7 +914,7 @@ final class RunModel: ObservableObject {
         if out.playerDied {
             run = r; dice = d
             Sound.sfx("sfx-hurt")
-            playerDied(killedBy: "a mimic", spoken: out.message)
+            playerDied(killedBy: r.lairRaid != nil ? "a trap in \(r.lairRaid?.owner ?? "a")'s Lair" : "a mimic", spoken: out.message)
             return
         }
         if let enemy = out.enemy {
@@ -2210,6 +2220,89 @@ final class RunModel: ObservableObject {
         if let e = r.enemy { Feedback.announce("Targeting \(e.name), \(e.hp) HP.") }
     }
 
+    // MARK: Heist Mode (13.0)
+
+    /// The name raiders are known by in a Lair's report.
+    private var raiderName: String {
+        let chat = GlobalChat(store: game.store).username ?? ""
+        return chat.isEmpty ? run.name : chat
+    }
+
+    /// The next room of a Lair: one of its monsters, a trap, an event, the puzzle, or the vault.
+    private func enterLairRoom(_ r: inout Run, _ d: inout SystemDice) {
+        guard let room = Lair.enter(&r, dice: &d), let raid = r.lairRaid else { return }
+        roomTitle = "🏰 \(raid.lairName)"
+        let roomLabel = "Room \(min(raid.index, raid.steps.count)) of \(raid.steps.count)."
+        switch room {
+        case .monster(let e):
+            Combat.begin(&r, against: e).forEach { add($0) }
+            let what = e.isBoss ? "\(raid.owner)'s boss, \(e.name), guards the vault" : "\(raid.owner)'s \(e.name) guards this room"
+            add("\(roomLabel) \(e.icon) \(what)! \(e.hp) HP.")
+            roomText = e.desc ?? ""
+            enemyCue(Soundtrack.enemyCue(dungeon: r.dungeon, boss: e.isBoss))
+            Sound.track(Lair.fightTrack)
+            finish(r, d, phase: .fighting, spoken: roomLabel + " \(what)! \(e.hp) HP." + thirdEye(r))
+        case .event(let id):
+            r.pendingEvent = id
+            guard let ev = Encounters.event(id, run: r) else {
+                r.pendingEvent = nil
+                finishQuietRoom(r, d, spoken: roomLabel + " The room is empty.")
+                return
+            }
+            roomText = ev.text
+            add("\(roomLabel) \(ev.title) — \(ev.text)")
+            if id == Lair.trapEventId { Sound.sfx("sfx-trap") }
+            finish(r, d, phase: .event, spoken: roomLabel + " \(ev.title). \(ev.text) " + ev.choices.joined(separator: " or ") + ".")
+        case .vault(let gold):
+            run = r
+            dice = d
+            lairVault(gold)
+        }
+    }
+
+    /// The vault: the gold, the entry fee back, and a report for the owner.
+    private func lairVault(_ gold: Int) {
+        guard let raid = run.lairRaid else { return }
+        game.wallet.addGold(gold + Lair.entryFee)
+        var s = Lair.load(game.store)
+        s.raidsWon += 1
+        s.goldStolen += gold
+        Lair.save(s, game.store)
+        LairStore.shared.report(raid, raider: raiderName, won: true, killedBy: nil)
+        achievements.trackGlobal("lairRaidsWon")
+        phase = .victory
+        game.clearRun(for: characterIndex)
+        stopHeartbeat()
+        stopLowHp()
+        Sound.ambient(nil)
+        Sound.sfx("sfx-victory")
+        Sound.track(Lair.vaultTrack)
+        roomTitle = "💰 The Vault"
+        let jammed = raid.jammed ? " The lock was jammed, so you only got half." : ""
+        let line = "You crack \(raid.owner)'s vault and take \(gold) gold!\(jammed) Your \(Lair.entryFee) gold entry fee comes back too. \(raid.owner) gets a shield for \(Int(Lair.shieldHours)) hours."
+        roomText = line
+        add("💰 " + line)
+        Feedback.success()
+        Feedback.announce("The vault! " + line + " Return to Heists when you're ready.")
+    }
+
+    /// Fell in a Lair: the entry fee stays in its vault. Nothing else is lost.
+    private func lairFallen(_ r: Run, killedBy: String, spoken: String) {
+        guard let raid = r.lairRaid else { return }
+        var s = Lair.load(game.store)
+        s.raidsLost += 1
+        Lair.save(s, game.store)
+        LairStore.shared.report(raid, raider: raiderName, won: false, killedBy: killedBy)
+        run = r
+        phase = .defeat
+        game.clearRun(for: characterIndex)
+        Sound.ambient(nil)
+        summaryMusic(victory: false)
+        let line = "You fell in \(raid.owner)'s Lair to \(killedBy). Your \(Lair.entryFee) gold entry fee stays in their vault. Your character is fine: a heist never costs you a life, a level or your gold."
+        add("💀 " + line)
+        Feedback.announce(spoken + " " + line)
+    }
+
     private func enemyDefeated(_ e: Enemy, spoken: String, result: TurnResult? = nil) {
         // 12.4: Rubies to the wallet, discovered weaknesses to the Bestiary,
         // and the corruption achievements.
@@ -2420,6 +2513,14 @@ final class RunModel: ObservableObject {
             said += " The final chamber is open."
             finish(r, d, phase: .exploring, spoken: said + (exitsText.map { " " + $0 } ?? ""))
             playMusic()
+            return
+        }
+        if e.mechanics["lairMonster"] == .bool(true) {
+            Lair.monsterBeaten(&r)
+            let left = r.lairRaid?.roomsLeft ?? 1
+            said += left <= 1 ? " The way to the vault is open." : " \(left - 1) room\(left == 2 ? "" : "s") stand\(left == 2 ? "s" : "") between you and the vault."
+            finish(r, d, phase: .exploring, spoken: said + (exitsText.map { " " + $0 } ?? ""))
+            Sound.track(Lair.sneakTrack)
             return
         }
         if DDDI.isOverseer(e) {
@@ -2944,6 +3045,10 @@ final class RunModel: ObservableObject {
     private func runOver(_ r: Run, killedBy: String, spoken: String) {
         stopHeartbeat()
         stopLowHp()
+        if r.lairRaid != nil {
+            lairFallen(r, killedBy: killedBy, spoken: spoken)
+            return
+        }
         if let line = weeklyDone(r, cleared: false) { Feedback.announce(line, after: 2) }
         medusaStillLooking(r)
         // 12.2: losing a normal run costs half the gold you carry (the Home safe keeps the rest).
