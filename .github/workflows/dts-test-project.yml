@@ -1,0 +1,30 @@
+# Builds the small DTS test project (tools/dts-dictation-test) and zips it, ready to attach to an
+# Apple Developer Technical Support request.
+name: DTS test project
+
+on:
+  push:
+    branches: [claude/confident-edison-9dp44m]
+    paths: [tools/dts-dictation-test/**, .github/workflows/dts-test-project.yml]
+  workflow_dispatch:
+
+jobs:
+  project:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the Xcode project and check it builds
+        working-directory: tools/dts-dictation-test
+        run: |
+          sudo xcode-select -s /Applications/Xcode.app
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+          xcodegen generate
+          xcodebuild -project DictationClearTest.xcodeproj -scheme DictationClearTest -destination generic/platform=iOS \
+            CODE_SIGNING_ALLOWED=NO -quiet build
+          rm -rf build DerivedData
+          cd .. && zip -qr DictationClearTest.zip dts-dictation-test -x 'dts-dictation-test/project.yml'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DictationClearTest
+          path: tools/DictationClearTest.zip
