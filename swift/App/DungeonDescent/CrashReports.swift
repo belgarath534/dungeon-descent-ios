@@ -83,13 +83,33 @@ final class CrashReports: ObservableObject {
                     if let s = c.signal { lines.append("Signal \(s)") }
                     if let r = c.terminationReason { lines.append("Reason: \(r)") }
                     if let r = c.virtualMemoryRegionInfo { lines.append("Memory: \(r)") }
-                    let stack = String(data: c.callStackTree.jsonRepresentation(), encoding: .utf8) ?? ""
-                    lines.append("Call stack: " + stack)
+                    let json = c.callStackTree.jsonRepresentation()
+                    // A short list first, so an email preview (cut off after ~1,000 characters) shows
+                    // where it stopped: one line per step, crash point first, with the library's name.
+                    lines.append("Where (crash point first):\n" + Self.summary(json))
+                    lines.append("Call stack: " + (String(data: json, encoding: .utf8) ?? ""))
                     reports.append(lines.joined(separator: "\n"))
                 }
             }
             guard !reports.isEmpty else { return }
             Task { @MainActor in reports.forEach { CrashReports.shared.add($0) } }
+        }
+
+        /// The crashed thread's steps as "name +offset" lines (the game's own steps marked with *).
+        static func summary(_ json: Data, limit: Int = 25) -> String {
+            guard let root = try? JSONSerialization.jsonObject(with: json) as? [String: Any],
+                  let stacks = root["callStacks"] as? [[String: Any]] else { return "(unreadable)" }
+            let thread = stacks.first { ($0["threadAttributed"] as? Bool) == true } ?? stacks.first
+            var frame = (thread?["callStackRootFrames"] as? [[String: Any]])?.first
+            let app = Bundle.main.executableURL?.lastPathComponent ?? ""
+            var out: [String] = []
+            while let f = frame, out.count < limit {
+                let name = f["binaryName"] as? String ?? String((f["binaryUUID"] as? String ?? "?").prefix(8))
+                let offset = (f["offsetIntoBinaryTextSegment"] as? NSNumber)?.intValue ?? -1
+                out.append("\(name == app ? "* " : "")\(name) +\(offset)")
+                frame = (f["subFrames"] as? [[String: Any]])?.first
+            }
+            return out.joined(separator: "\n")
         }
 
         /// Once a day: how the game ended while it was open. A close by iOS
