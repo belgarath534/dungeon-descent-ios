@@ -1,4 +1,5 @@
 import Foundation
+import MachO
 #if canImport(MetricKit) && os(iOS) && !targetEnvironment(macCatalyst)
 import MetricKit
 #endif
@@ -77,7 +78,8 @@ final class CrashReports: ObservableObject {
             for p in payloads {
                 for c in p.crashDiagnostics ?? [] {
                     let m = c.metaData
-                    var lines = ["CRASH", "Version \(m.applicationBuildVersion), \(m.osVersion), \(m.deviceType)"]
+                    var lines = ["CRASH", "Version \(m.applicationBuildVersion), \(m.osVersion), \(m.deviceType)",
+                                 "Game UUID \(Self.gameUUID)"]
                     if let t = c.exceptionType { lines.append("Exception type \(t)") }
                     if let code = c.exceptionCode { lines.append("Exception code \(code)") }
                     if let s = c.signal { lines.append("Signal \(s)") }
@@ -102,15 +104,34 @@ final class CrashReports: ObservableObject {
             let thread = stacks.first { ($0["threadAttributed"] as? Bool) == true } ?? stacks.first
             var frame = (thread?["callStackRootFrames"] as? [[String: Any]])?.first
             let app = Bundle.main.executableURL?.lastPathComponent ?? ""
+            let appUUID = Self.gameUUID
             var out: [String] = []
             while let f = frame, out.count < limit {
-                let name = f["binaryName"] as? String ?? String((f["binaryUUID"] as? String ?? "?").prefix(8))
+                let uuid = (f["binaryUUID"] as? String ?? "?").uppercased()
+                let name = f["binaryName"] as? String ?? String(uuid.prefix(8))
                 let offset = (f["offsetIntoBinaryTextSegment"] as? NSNumber)?.intValue ?? -1
-                out.append("\(name == app ? "* " : "")\(name) +\(offset)")
+                // iOS 27 leaves out binaryName, so the game's own steps are found by its UUID.
+                let mine = name == app || uuid == appUUID
+                out.append("\(mine ? "* GAME " : "")\(name) +\(offset)")
                 frame = (f["subFrames"] as? [[String: Any]])?.first
             }
             return out.joined(separator: "\n")
         }
+
+        /// This build's own UUID (LC_UUID of the main executable), to spot the game's steps in a call stack.
+        static let gameUUID: String = {
+            guard let header = _dyld_get_image_header(0) else { return "" }
+            var cmd = UnsafeRawPointer(header).advanced(by: MemoryLayout<mach_header_64>.size)
+            for _ in 0..<header.pointee.ncmds {
+                let lc = cmd.assumingMemoryBound(to: load_command.self).pointee
+                if lc.cmd == UInt32(LC_UUID) {
+                    let u = cmd.assumingMemoryBound(to: uuid_command.self).pointee.uuid
+                    return UUID(uuid: u).uuidString
+                }
+                cmd = cmd.advanced(by: Int(lc.cmdsize))
+            }
+            return ""
+        }()
 
         /// Once a day: how the game ended while it was open. A close by iOS
         /// for memory leaves no crash report, so this is the only sign of it.
