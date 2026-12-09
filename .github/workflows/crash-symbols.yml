@@ -1,0 +1,69 @@
+# Reads a player's crash report (MetricKit lists only library ID codes and
+# offsets): rebuilds the exact commit that became that build, with the same
+# Xcode, then matches the IDs and turns the game's own steps into function
+# names and lines. Edit COMMIT and tools/crash-*-frames.txt, then push.
+name: Crash symbols
+
+on:
+  push:
+    branches: [claude/confident-edison-9dp44m]
+    paths: [.github/workflows/crash-symbols.yml, 'tools/crash-*-frames.txt']
+  workflow_dispatch:
+
+jobs:
+  symbols:
+    runs-on: xcode-27
+    timeout-minutes: 90
+    env:
+      COMMIT: 104f113e09
+      BUILD: "147"
+      FRAMES: tools/crash-147-frames.txt
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: The crash's frames (from this branch)
+        run: cp "$FRAMES" "$RUNNER_TEMP/frames.txt" && git checkout -q "$COMMIT"
+      - name: Use Xcode 27
+        run: |
+          sudo xcode-select -s /Applications/Xcode.app
+          xcodebuild -version
+      - name: Generate the Xcode project
+        working-directory: swift/App
+        run: |
+          brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+          xcodegen generate
+      - name: Build it the way TestFlight did (Release, device, not signed)
+        run: |
+          xcodebuild -project swift/App/DungeonDescent.xcodeproj -scheme DungeonDescent -configuration Release \
+            -destination generic/platform=iOS -archivePath "$RUNNER_TEMP/dd.xcarchive" archive \
+            CURRENT_PROJECT_VERSION=$BUILD CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            DEBUG_INFORMATION_FORMAT=dwarf-with-dsym -quiet 2>&1 | tail -30
+      - name: Match the crash's IDs and name the steps
+        run: |
+          A="$RUNNER_TEMP/dd.xcarchive"
+          echo "== Binaries in this build =="
+          find "$A" -type f \( -perm -u+x -o -name '*.dylib' \) -path '*Products*' | while read f; do
+            file "$f" | grep -q Mach-O && dwarfdump --uuid "$f" | sed "s|$A/||"
+          done | tee "$RUNNER_TEMP/uuids.txt"
+          find "$A/dSYMs" -name '*.dSYM' > "$RUNNER_TEMP/dsyms.txt"
+          echo "== The crash, crash point first =="
+          n=0
+          while read uuid off; do
+            n=$((n+1))
+            line=$(grep -i "$uuid" "$RUNNER_TEMP/uuids.txt" | head -1)
+            if [ -z "$line" ]; then echo "$n. (Apple's library $uuid +$off)"; continue; fi
+            bin=$(echo "$line" | awk '{print $NF}')
+            name=$(basename "$bin")
+            dsym=$(grep -i "/$name.*dSYM" "$RUNNER_TEMP/dsyms.txt" | head -1)
+            text=$(otool -l "$A/$bin" 2>/dev/null | awk '/segname __TEXT$/{getline; print $2; exit}')
+            [ -z "$text" ] && text=0x100000000
+            addr=$(printf '0x%x' $((text + off)))
+            sym=$(xcrun atos -arch arm64 -o "${dsym:-$A/$bin}" -l "$text" "$addr" 2>/dev/null)
+            echo "$n. * $name: $sym"
+          done < "$RUNNER_TEMP/frames.txt" | tee crash-steps.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crash-${{ env.BUILD }}-symbols
+          path: crash-steps.txt
