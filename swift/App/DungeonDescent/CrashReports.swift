@@ -84,6 +84,10 @@ final class CrashReports: ObservableObject {
                     if let code = c.exceptionCode { lines.append("Exception code \(code)") }
                     if let s = c.signal { lines.append("Signal \(s)") }
                     if let r = c.terminationReason { lines.append("Reason: \(r)") }
+                    // The error iOS threw, if any (e.g. NSInternalInconsistencyException, "endUndoGrouping ...").
+                    if #available(iOS 17.0, *), let e = c.exceptionReason {
+                        lines.append("Error: \(e.exceptionName) (\(e.className)): \(e.composedMessage)")
+                    }
                     if let r = c.virtualMemoryRegionInfo { lines.append("Memory: \(r)") }
                     let json = c.callStackTree.jsonRepresentation()
                     // A short list first, so an email preview (cut off after ~1,000 characters) shows
