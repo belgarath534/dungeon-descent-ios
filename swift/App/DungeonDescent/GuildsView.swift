@@ -506,9 +506,9 @@ struct GuildsView: View {
     private func sendDraft() {
         if let problem = guilds.send(draft, store: game.store) {
             Feedback.announce(problem)
-            if problem.hasPrefix("Your message contains") { draft = "" }
+            if problem.hasPrefix("Your message contains") { clearAfterEditing { draft = "" } }
         } else {
-            draft = ""
+            clearAfterEditing { draft = "" }
         }
     }
 
