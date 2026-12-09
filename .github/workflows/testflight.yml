@@ -113,6 +113,17 @@ jobs:
       - name: Build, sign and upload to TestFlight
         run: bundle exec fastlane ${{ matrix.lane }}
 
+      # The debug symbols (dSYM), so a player's crash report can be read line by line later.
+      - name: Keep the debug symbols
+        if: success()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: dsym-${{ strategy.job-index }}-${{ github.run_number }}
+          path: build/**/*.dSYM.zip
+          retention-days: 90
+          if-no-files-found: warn
+
       - name: Remove keys
         if: always()
         run: rm -rf "$HOME/.asc"
