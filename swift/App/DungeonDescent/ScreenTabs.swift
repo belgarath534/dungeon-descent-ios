@@ -4,7 +4,7 @@ import SwiftUI
 /// opens (Quests & Achievements, Challenges, the Chronicles), the bottom bar
 /// changes from the main menu's tabs to that screen's, so players find the
 /// sections in the same place every time and hear "Achievements, tab, 2 of 4".
-/// The last tab, Back, returns to the menu.
+/// 12.6: a Home button at the top returns to the menu (Back is no longer a tab).
 struct ScreenTabs<Content: View>: View {
     struct Item {
         let id: String
@@ -14,51 +14,74 @@ struct ScreenTabs<Content: View>: View {
 
     let items: [Item]
     @Binding var selection: String
-    var backTitle = "Back"
+    var backTitle = "Home"
     let onBack: () -> Void
     /// Called when another section is chosen (to read what's in it).
     var onSelect: (String) -> Void = { _ in }
     @ViewBuilder let content: () -> Content
 
-    private static var backTag: String { "__back" }
     @State private var last = ""
-    /// Back was chosen and the screen is about to close (one Back per tap).
+    /// The screen is closing (one Home per tap).
     @State private var leaving = false
+    @AccessibilityFocusState private var homeFocused: Bool
 
     var body: some View {
         TabView(selection: $selection) {
             ForEach(items, id: \.id) { t in
                 content()
+                    .environment(\.hasHomeButton, true)
+                    .safeAreaInset(edge: .top, spacing: 0) { homeButton }
                     .tabItem { Label(LocalizedStringKey(t.title), systemImage: t.icon) }
                     .tag(t.id)
             }
-            Color.clear
-                .tabItem { Label(LocalizedStringKey(backTitle), systemImage: "chevron.backward.circle.fill") }
-                .tag(Self.backTag)
         }
         .tint(Theme.gold)
         .toolbarBackground(.visible, for: .tabBar)
         .toolbarBackground(Color(hex: 0x0b0906), for: .tabBar)
         .toolbarColorScheme(.dark, for: .tabBar)
+        // VoiceOver's two-finger scrub: if it's on a tab, move it to Home
+        // first, so it isn't holding one of Apple's tabs when the screen closes.
+        .accessibilityAction(.escape) { leave(moveFocusFirst: true) }
         .onAppear { last = selection; leaving = false }
         .onChange(of: selection) { new in
-            if new == Self.backTag {
-                // 12.6 crash fix: tapping Back used to switch the tab back and
-                // tear the whole tab bar down in the same moment. VoiceOver was
-                // still reading the Back tab it had just selected, asked the
-                // vanished tab bar about it, and iOS 27.2 crashed inside Apple's
-                // code. Let the tab bar settle first, then leave the screen.
-                selection = last
-                guard !leaving else { return }
-                leaving = true
-                Sound.sfx("sfx-select")
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { leaving = false; onBack() }
-                return
-            }
             guard new != last else { return }
             last = new
             Sound.sfx("sfx-select")
             onSelect(new)
+        }
+    }
+
+    /// 12.6 crash fix: Back used to be the last tab. Choosing it closed the
+    /// screen while VoiceOver was still on that tab, VoiceOver asked the closed
+    /// tab bar about it, and iOS 27 crashed inside Apple's code. Home is a
+    /// normal button at the top, so VoiceOver is never on a tab when we leave.
+    private var homeButton: some View {
+        HStack {
+            Button { leave(moveFocusFirst: false) } label: {
+                Label(LocalizedStringKey(backTitle), systemImage: "house.fill")
+                    .font(Theme.cinzel(13)).foregroundStyle(Theme.gold)
+                    .padding(.vertical, 8).padding(.horizontal, 14)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text(LocalizedStringKey(backTitle)))
+            .accessibilityHint("Returns to the main menu.")
+            .accessibilityFocused($homeFocused)
+            Spacer()
+        }
+        .background(Color(hex: 0x0b0906))
+    }
+
+    private func leave(moveFocusFirst: Bool) {
+        guard !leaving else { return }
+        leaving = true
+        Sound.sfx("sfx-select")
+        if moveFocusFirst {
+            homeFocused = true
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { leaving = false; onBack() }
+        } else {
+            leaving = false
+            onBack()
         }
     }
 }

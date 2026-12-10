@@ -130,8 +130,18 @@ struct WebBackground: View {
 }
 
 /// .screen-header: back button(s) and the screen title, then .screen-subtitle.
+/// 12.6: true inside ScreenTabs, which has its own Home button at the top.
+private struct HasHomeButtonKey: EnvironmentKey { static let defaultValue = false }
+extension EnvironmentValues {
+    var hasHomeButton: Bool {
+        get { self[HasHomeButtonKey.self] }
+        set { self[HasHomeButtonKey.self] = newValue }
+    }
+}
+
 struct ScreenHeader<Extra: View>: View {
     @EnvironmentObject var router: Router
+    @Environment(\.hasHomeButton) private var hasHomeButton
     let title: String
     var subtitle: String? = nil
     var backLabel = "← Menu"
@@ -142,9 +152,12 @@ struct ScreenHeader<Extra: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 8) {
-                Button(backLabel) { router.goTo(back) }
-                    .buttonStyle(BackButtonStyle())
-                    .accessibilityLabel(backHint)
+                // Inside ScreenTabs, Home at the top already does this.
+                if !(hasHomeButton && back == .menu) {
+                    Button(backLabel) { router.goTo(back) }
+                        .buttonStyle(BackButtonStyle())
+                        .accessibilityLabel(backHint)
+                }
                 extra()
             }
             if !title.isEmpty {
