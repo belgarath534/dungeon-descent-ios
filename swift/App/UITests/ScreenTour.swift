@@ -84,9 +84,7 @@ final class ScreenTour: XCTestCase {
 
     /// The tab bar's own button (Play, Modes, Multiplayer, More, Settings).
     private func openTab(_ tab: String) {
-        // 12.6: the game draws its own tab bar; find the tab by name either way.
-        var t = app.tabBars.buttons[tab]
-        if !t.exists { t = app.buttons[tab].firstMatch }
+        let t = app.tabBars.buttons[tab]
         if t.exists && t.isHittable { t.tap(); sleep(1) }
     }
 
