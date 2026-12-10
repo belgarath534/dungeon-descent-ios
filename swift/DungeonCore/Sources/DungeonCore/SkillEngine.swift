@@ -23,8 +23,11 @@ public enum Skills {
     }
 
     /// The skills this run has unlocked, in the order they were learned.
+    /// 12.6: each skill once. A skill listed twice gave two combat buttons
+    /// with the same identity, which SwiftUI can crash on.
     public static func unlocked(_ run: Run) -> [Skill] {
-        run.unlockedSkills.compactMap { skill($0, cls: run.cls) }
+        var seen = Set<String>()
+        return run.unlockedSkills.compactMap { seen.insert($0).inserted ? skill($0, cls: run.cls) : nil }
     }
 
     /// Skill Book (moveSkill): moves a learned skill up (-1) or down (+1) in
@@ -47,7 +50,8 @@ public enum Skills {
     public static func start(_ run: inout Run, dice: inout some Dice) {
         // Skills already known (Legacy Mode's saved ones, Street Rat's Smoke
         // Bomb) are kept and left out of the pool.
-        let kept = run.unlockedSkills
+        var seen = Set<String>()
+        let kept = run.unlockedSkills.filter { seen.insert($0).inserted }
         var pool = all(for: run.cls).map(\.effect)
         if let second = run.secondClass { pool += all(for: second).map(\.effect).filter { !pool.contains($0) } }
         for i in stride(from: pool.count - 1, to: 0, by: -1) {
@@ -88,7 +92,7 @@ public enum Skills {
     @discardableResult
     public static func pick(_ run: inout Run, _ effect: String) -> Skill? {
         guard run.skillChoices.contains(effect) else { return nil }
-        run.unlockedSkills.append(effect)
+        if !run.unlockedSkills.contains(effect) { run.unlockedSkills.append(effect) }
         run.skillPool.removeAll { run.skillChoices.contains($0) }
         run.skillChoices = []
         // 12.5: choosing forgotten skills again, the next one comes right away.

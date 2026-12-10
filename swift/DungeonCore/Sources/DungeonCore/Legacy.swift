@@ -25,7 +25,9 @@ public enum Legacy {
             if case .number(let x)? = ch.extra["persistXp"] { r.xp = max(0, Int(x)) }
             if case .array(let s)? = ch.extra["persistSkills"] {
                 let ids = s.compactMap { v -> String? in if case .string(let id) = v { return id }; return nil }
-                if !ids.isEmpty { r.unlockedSkills = ids }
+                var seen = Set<String>()
+                let unique = ids.filter { seen.insert($0).inserted }
+                if !unique.isEmpty { r.unlockedSkills = unique }
             }
             // 12.5: skills forgotten in the Character menu, to choose again.
             if case .number(let n)? = ch.extra["skillRepicks"], n > 0 {

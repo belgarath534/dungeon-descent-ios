@@ -348,7 +348,7 @@ public enum Subclasses {
             run.warlordAtk += 2
             log.append("👑 Warlord: +2 ATK from kill streak!")
         case "soul-reaper" where enemy.isElite || enemy.isBoss:
-            if let i = run.skillPool.firstIndex(where: { !run.unlockedSkills.contains($0) }) {
+            if let i = run.skillPool.firstIndex(where: { !run.unlockedSkills.contains($0) && !run.skillChoices.contains($0) }) {
                 let stolen = run.skillPool.remove(at: i)
                 run.unlockedSkills.append(stolen)
                 log.append("🌀 Soul Reaper: Stole \(Skills.skill(stolen, cls: run.cls)?.name ?? stolen)!")
