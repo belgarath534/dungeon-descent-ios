@@ -1,7 +1,7 @@
 import XCTest
 @testable import DungeonCore
 
-/// 13.0 Heist Mode: building a Lair, raiding one, and the vault.
+/// 12.6 Heist Mode: building a Lair, raiding one, and the vault.
 final class LairTests: XCTestCase {
     func hero(level: Int = 1, cls: String = "Warrior") -> Run {
         var r = Run(character: PlayerCharacter(name: "Leo", cls: cls, race: "Human", prof: "Blacksmith",

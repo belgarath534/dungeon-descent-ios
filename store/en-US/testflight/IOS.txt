@@ -1,3 +1,5 @@
-Thanks for testing Dungeon Descent 12.5.1!
+Thanks for testing Dungeon Descent 12.6, the Heist Update!
 
-New in this build: crash reports now ask what you were doing and list the screens you opened before the game closed. If the game closes by itself, please send the report and describe what you did.
+New: Heists, at the top of the Multiplayer tab. Build your Lair in the Build tab (monsters by dungeon, traps, events, a puzzle, and their order with Move Up and Move Down), save it to put it online, then raid other players' Lairs from the Raid tab.
+
+Please try: building and saving a Lair, collecting your vault, raiding a Lair to the end, falling in one, and the Order list with VoiceOver. Tell us anything that's confusing or broken.

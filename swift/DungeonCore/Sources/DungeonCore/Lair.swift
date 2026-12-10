@@ -1,6 +1,6 @@
 import Foundation
 
-/// 13.0 HEIST MODE: every player can build a Lair, a dungeon of their own
+/// 12.6 HEIST MODE: every player can build a Lair, a dungeon of their own
 /// guarding a vault of gold, and raid other players' Lairs while they're away.
 ///
 /// The owner picks up to 15 monsters (from the dungeons they've unlocked,

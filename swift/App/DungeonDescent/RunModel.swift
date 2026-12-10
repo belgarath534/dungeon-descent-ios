@@ -120,7 +120,7 @@ final class RunModel: ObservableObject {
     enum Challenge: Equatable { case gauntlet, daily, weekly
         /// 12.1: a community dungeon, played like a Challenge.
         case community(CommunityDungeons.Dungeon)
-        /// 13.0: a raid on another player's Lair (Heist Mode).
+        /// 12.6: a raid on another player's Lair (Heist Mode).
         case lair(Lair.Raid)
     }
     static var pendingChallenge: Challenge? = nil
@@ -632,7 +632,7 @@ final class RunModel: ObservableObject {
             }
         }
 
-        // 13.0 Heist Mode: the Lair's rooms come in the order its owner set.
+        // 12.6 Heist Mode: the Lair's rooms come in the order its owner set.
         if r.lairRaid != nil {
             enterLairRoom(&r, &d)
             return
@@ -2220,7 +2220,7 @@ final class RunModel: ObservableObject {
         if let e = r.enemy { Feedback.announce("Targeting \(e.name), \(e.hp) HP.") }
     }
 
-    // MARK: Heist Mode (13.0)
+    // MARK: Heist Mode (12.6)
 
     /// The name raiders are known by in a Lair's report.
     private var raiderName: String {

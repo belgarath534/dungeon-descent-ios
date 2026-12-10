@@ -1,7 +1,7 @@
 import SwiftUI
 import DungeonCore
 
-/// 13.0 Heist Mode: My Lair (the vault, raids on it), Build (monsters by
+/// 12.6 Heist Mode: My Lair (the vault, raids on it), Build (monsters by
 /// dungeon, traps, events, a puzzle, and their order) and Raid (find a
 /// Lair and break into it), on the screen's own tab bar.
 struct LairView: View {

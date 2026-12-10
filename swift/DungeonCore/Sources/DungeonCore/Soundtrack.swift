@@ -16,7 +16,7 @@ public enum Soundtrack {
     /// File name in the audio folder for a music track name ("floor1" → "music-floor1.mp3").
     public static func file(forTrack name: String) -> String? { tables.tracks[name] ?? extraTracks[name] }
 
-    /// 13.0: music added in the Swift version (Heist Mode).
+    /// 12.6: music added in the Swift version (Heist Mode).
     static let extraTracks: [String: String] = [
         Lair.sneakTrack: "music-heist-sneak.mp3",
         Lair.fightTrack: "music-heist-fight.mp3",

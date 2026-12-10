@@ -96,7 +96,7 @@ public struct Run: Codable, Sendable {
     public var sanity: Int? = nil
     /// 12.1: the community dungeon this run is playing, if any.
     public var communityDungeon: CommunityDungeons.Dungeon? = nil
-    /// 13.0: the Lair this run is raiding, if any (Heist Mode).
+    /// 12.6: the Lair this run is raiding, if any (Heist Mode).
     public var lairRaid: Lair.Raid? = nil
     /// The DDDI's Grand Overseer was beaten this run (he comes once a run at most).
     public var dddiDefeated: Bool? = nil

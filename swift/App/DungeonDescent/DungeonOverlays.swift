@@ -514,7 +514,7 @@ struct RunSummaryView: View {
     @Binding var choosingDungeon: Bool
     @EnvironmentObject var router: Router
 
-    /// 13.0: the end of a raid on a Lair.
+    /// 12.6: the end of a raid on a Lair.
     private var heist: Bool { model.run.lairRaid != nil }
 
     private var closing: String {

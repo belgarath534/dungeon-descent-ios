@@ -2,7 +2,7 @@ import SwiftUI
 import FirebaseDatabase
 import DungeonCore
 
-/// 13.0 Heist Mode online: every published Lair lives in the shared
+/// 12.6 Heist Mode online: every published Lair lives in the shared
 /// database the co-op rooms and community dungeons use ("pvp_rooms/<lair id>",
 /// kind "lair"), with the raids on it under "raids". The owner's device keeps
 /// the real vault (`Lair.Save`); the copy online is what raiders see, and

@@ -66,7 +66,7 @@ final class Router: ObservableObject {
         case communityDungeons
         /// 12.2: Guilds.
         case guilds
-        /// 13.0: Heist Mode (your Lair, and raiding others').
+        /// 12.6: Heist Mode (your Lair, and raiding others').
         case lair
     }
 
