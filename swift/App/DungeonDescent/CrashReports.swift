@@ -1,6 +1,9 @@
 import Foundation
 import MachO
-#if canImport(MetricKit) && os(iOS) && !targetEnvironment(macCatalyst)
+#if os(iOS) && !targetEnvironment(macCatalyst)
+import UIKit
+#endif
+#if canImport(MetricKit) && (os(iOS) || os(visionOS))
 import MetricKit
 #endif
 
@@ -24,7 +27,8 @@ enum ScreenTrail {
     }
 }
 
-/// 12.5: CRASH REPORTS, sent only when the player says yes.
+/// 12.5: CRASH REPORTS, sent only when the player says yes. 12.6: on the
+/// Mac and Vision Pro too, not only iPhone and iPad.
 ///
 /// A player's game closed twice in the Abyssal Deep and nothing told us why:
 /// the crash-logs workflow only sees TestFlight reports, and App Store
@@ -45,7 +49,7 @@ final class CrashReports: ObservableObject {
     private static let maxReports = 3
     private static let maxLength = 12_000
 
-    #if canImport(MetricKit) && os(iOS) && !targetEnvironment(macCatalyst)
+    #if canImport(MetricKit) && (os(iOS) || os(visionOS))
     private let receiver = Receiver()
     #endif
 
@@ -53,10 +57,21 @@ final class CrashReports: ObservableObject {
         waiting = (UserDefaults.standard.stringArray(forKey: key) ?? [])
     }
 
+    /// 12.6: which device family sent it (the Mac and Vision Pro report crashes too now).
+    static var platform: String {
+        #if targetEnvironment(macCatalyst)
+        return "mac-swift"
+        #elseif os(visionOS)
+        return "visionos-swift"
+        #else
+        return UIDevice.current.userInterfaceIdiom == .pad ? "ipad-swift" : "ios-swift"
+        #endif
+    }
+
     /// Called once at launch.
     func start() {
         _ = ScreenTrail.previous   // keep last launch's screens before this launch records its own
-        #if canImport(MetricKit) && os(iOS) && !targetEnvironment(macCatalyst)
+        #if canImport(MetricKit) && (os(iOS) || os(visionOS))
         MXMetricManager.shared.add(receiver)
         #endif
     }
@@ -78,7 +93,7 @@ final class CrashReports: ObservableObject {
         let said = note.trimmingCharacters(in: .whitespacesAndNewlines)
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "unknown"
         let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?"
-        let body: [String: String] = ["type": "Crash report", "platform": "ios-swift",
+        let body: [String: String] = ["type": "Crash report", "platform": Self.platform,
                                       "gameVersion": "\(version) (\(build))",
                                       "email": "no-reply@dungen-descent.org",
                                       "whatTheyWereDoing": said.isEmpty ? "(not given)" : String(said.prefix(1000)),
@@ -94,7 +109,7 @@ final class CrashReports: ObservableObject {
         return ok
     }
 
-    #if canImport(MetricKit) && os(iOS) && !targetEnvironment(macCatalyst)
+    #if canImport(MetricKit) && (os(iOS) || os(visionOS))
     /// MetricKit's deliveries come on a background queue.
     final class Receiver: NSObject, MXMetricManagerSubscriber {
         func didReceive(_ payloads: [MXDiagnosticPayload]) {
