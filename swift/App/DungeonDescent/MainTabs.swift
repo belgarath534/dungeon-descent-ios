@@ -60,23 +60,22 @@ struct MainTabsView: View {
     @AppStorage("swift_tabs_intro_seen") private var introSeen = false
 
     var body: some View {
-        TabView(selection: $tab) {
-            ForEach(MainTab.allCases, id: \.self) { t in
-                Group {
-                    if t == .settings {
-                        WebSettingsView { tab = MainTab.play.rawValue }
-                    } else {
-                        MainMenuView(tab: t)
-                    }
+        VStack(spacing: 0) {
+            Group {
+                if tab == MainTab.settings.rawValue {
+                    WebSettingsView { tab = MainTab.play.rawValue }
+                } else {
+                    MainMenuView(tab: MainTab(rawValue: tab) ?? .play)
                 }
-                .tabItem { Label(t.title, systemImage: t.icon) }
-                .tag(t.rawValue)
+            }
+            .id(tab)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            // 12.6: the game's own tab bar, not Apple's TabView (see GameTabBar).
+            GameTabBar(tabs: MainTab.allCases.map { .init(id: $0.rawValue, title: $0.title, icon: $0.icon) },
+                       selected: tab) { id in
+                if id != tab { tab = id }
             }
         }
-        .tint(Theme.gold)
-        .toolbarBackground(.visible, for: .tabBar)
-        .toolbarBackground(Color(hex: 0x0b0906), for: .tabBar)
-        .toolbarColorScheme(.dark, for: .tabBar)
         .onChange(of: tab) { new in
             Sound.sfx("sfx-select")
             if let t = MainTab(rawValue: new) { Feedback.announce(t.spoken, after: 0.3) }
