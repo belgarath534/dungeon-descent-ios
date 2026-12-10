@@ -22,6 +22,8 @@ struct ScreenTabs<Content: View>: View {
 
     private static var backTag: String { "__back" }
     @State private var last = ""
+    /// Back was chosen and the screen is about to close (one Back per tap).
+    @State private var leaving = false
 
     var body: some View {
         TabView(selection: $selection) {
@@ -38,12 +40,19 @@ struct ScreenTabs<Content: View>: View {
         .toolbarBackground(.visible, for: .tabBar)
         .toolbarBackground(Color(hex: 0x0b0906), for: .tabBar)
         .toolbarColorScheme(.dark, for: .tabBar)
-        .onAppear { last = selection }
+        .onAppear { last = selection; leaving = false }
         .onChange(of: selection) { new in
             if new == Self.backTag {
+                // 12.6 crash fix: tapping Back used to switch the tab back and
+                // tear the whole tab bar down in the same moment. VoiceOver was
+                // still reading the Back tab it had just selected, asked the
+                // vanished tab bar about it, and iOS 27.2 crashed inside Apple's
+                // code. Let the tab bar settle first, then leave the screen.
                 selection = last
+                guard !leaving else { return }
+                leaving = true
                 Sound.sfx("sfx-select")
-                onBack()
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { leaving = false; onBack() }
                 return
             }
             guard new != last else { return }
