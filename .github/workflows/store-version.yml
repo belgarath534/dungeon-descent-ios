@@ -19,7 +19,9 @@ on:
     # (the other two may already be in review).
     # store-submit-ios: iPhone only (a fix update while Mac and Vision Pro
     # are still in review).
-    branches: [store-version, store-submit, store-cancel, store-status, store-auto-release, store-submit-ios-mac, store-submit-vision, store-submit-ios, store-cancel-ios, store-cancel-ios-mac, store-cancel-vision]
+    # This task branch checks iPhone status on push. A commit starting with
+    # "Submit iOS 12.6 to App Review" submits it after the status check.
+    branches: [store-version, store-submit, store-cancel, store-status, store-auto-release, store-submit-ios-mac, store-submit-vision, store-submit-ios, store-cancel-ios, store-cancel-ios-mac, store-cancel-vision, coderabbit/submit-ios-app-review/79e09309]
   workflow_dispatch:
     inputs:
       operation:
@@ -69,13 +71,13 @@ jobs:
       - name: Make the versions
         # One platform still in review (Apple won't make its next version
         # yet) mustn't stop the others from being submitted.
-        continue-on-error: ${{ github.event_name != 'workflow_dispatch' }}
-        if: (github.event_name == 'push' && (github.ref_name == 'store-version' || startsWith(github.ref_name, 'store-submit')) && github.ref_name != 'store-submit-vision') || (github.event_name == 'workflow_dispatch' && inputs.operation == 'submit-ios')
+        continue-on-error: ${{ github.event_name != 'workflow_dispatch' && github.ref_name != 'coderabbit/submit-ios-app-review/79e09309' }}
+        if: (github.event_name == 'push' && (github.ref_name == 'store-version' || startsWith(github.ref_name, 'store-submit')) && github.ref_name != 'store-submit-vision') || (github.event_name == 'workflow_dispatch' && inputs.operation == 'submit-ios') || (github.event_name == 'push' && github.ref_name == 'coderabbit/submit-ios-app-review/79e09309' && startsWith(github.event.head_commit.message, 'Submit iOS 12.6 to App Review'))
         env:
-          VERSION: ${{ github.event_name == 'workflow_dispatch' && '12.6' || '12.5' }}
+          VERSION: ${{ (github.event_name == 'workflow_dispatch' || github.ref_name == 'coderabbit/submit-ios-app-review/79e09309') && '12.6' || '12.5' }}
         run: |
           pip install --quiet pyjwt cryptography requests
-          PLATFORMS="${{ (github.event_name == 'workflow_dispatch' || github.ref_name == 'store-submit-ios') && 'IOS' || github.ref_name == 'store-submit-ios-mac' && 'IOS MAC_OS' || 'IOS MAC_OS VISION_OS' }}" python3 tools/new-version.py
+          PLATFORMS="${{ (github.event_name == 'workflow_dispatch' || github.ref_name == 'coderabbit/submit-ios-app-review/79e09309' || github.ref_name == 'store-submit-ios') && 'IOS' || github.ref_name == 'store-submit-ios-mac' && 'IOS MAC_OS' || 'IOS MAC_OS VISION_OS' }}" python3 tools/new-version.py
 
       - name: Release the Game Center leaderboards and challenges
         continue-on-error: true
@@ -84,11 +86,11 @@ jobs:
 
       - name: Pick the builds (and submit, from store-submit)
         env:
-          VERSION: ${{ github.event_name == 'workflow_dispatch' && '12.6' || '12.5' }}
-          SUBMIT: ${{ (github.event_name == 'workflow_dispatch' && inputs.operation == 'submit-ios' || github.event_name != 'workflow_dispatch' && startsWith(github.ref_name, 'store-submit')) && 'yes' || '' }}
-          PLATFORMS: ${{ github.event_name == 'workflow_dispatch' && 'IOS' || github.ref_name == 'store-submit-ios-mac' && 'IOS MAC_OS' || (github.ref_name == 'store-submit-vision' || github.ref_name == 'store-cancel-vision') && 'VISION_OS' || (github.ref_name == 'store-submit-ios' || github.ref_name == 'store-cancel-ios') && 'IOS' || github.ref_name == 'store-cancel-ios-mac' && 'IOS MAC_OS' || 'IOS MAC_OS VISION_OS' }}
+          VERSION: ${{ (github.event_name == 'workflow_dispatch' || github.ref_name == 'coderabbit/submit-ios-app-review/79e09309') && '12.6' || '12.5' }}
+          SUBMIT: ${{ (github.event_name == 'workflow_dispatch' && inputs.operation == 'submit-ios' || github.event_name == 'push' && startsWith(github.ref_name, 'store-submit') || github.event_name == 'push' && github.ref_name == 'coderabbit/submit-ios-app-review/79e09309' && startsWith(github.event.head_commit.message, 'Submit iOS 12.6 to App Review')) && 'yes' || '' }}
+          PLATFORMS: ${{ (github.event_name == 'workflow_dispatch' || github.ref_name == 'coderabbit/submit-ios-app-review/79e09309') && 'IOS' || github.ref_name == 'store-submit-ios-mac' && 'IOS MAC_OS' || (github.ref_name == 'store-submit-vision' || github.ref_name == 'store-cancel-vision') && 'VISION_OS' || (github.ref_name == 'store-submit-ios' || github.ref_name == 'store-cancel-ios') && 'IOS' || github.ref_name == 'store-cancel-ios-mac' && 'IOS MAC_OS' || 'IOS MAC_OS VISION_OS' }}
           CANCEL: ${{ github.event_name == 'push' && startsWith(github.ref_name, 'store-cancel') && 'yes' || '' }}
-          STATUS: ${{ (github.event_name == 'workflow_dispatch' && inputs.operation == 'status' || github.event_name != 'workflow_dispatch' && github.ref_name == 'store-status') && 'yes' || '' }}
+          STATUS: ${{ (github.event_name == 'workflow_dispatch' && inputs.operation == 'status' || github.event_name == 'push' && github.ref_name == 'store-status' || github.event_name == 'push' && github.ref_name == 'coderabbit/submit-ios-app-review/79e09309' && !startsWith(github.event.head_commit.message, 'Submit iOS 12.6 to App Review')) && 'yes' || '' }}
           AUTO_RELEASE: ${{ github.event_name == 'push' && github.ref_name == 'store-auto-release' && 'yes' || '' }}
         run: |
           pip install --quiet pyjwt cryptography requests
