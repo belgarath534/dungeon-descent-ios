@@ -184,6 +184,20 @@ WHATS_NEW_12_2_1 = {
 • Corrigidas 25 habilidades que podiam ser usadas sem parar com uma arma Apocalipse para acumular esquivas, ataque, defesa, usos grátis ou dano sem fim. Esquivas e usos grátis agora se recarregam, e os outros bônus funcionam uma vez por luta.
 • Tudo da 12.2: Guildas com um Chefe semanal, cooperativo para cinco, uma Mina mais funda com um martelo lendário, quatro armas novas e mais.""",
 }
+WHATS_NEW_12_6 = {
+    "en-US": """New in 12.6, the Heist Update:
+• Build your own Lair with monsters, traps, events and a puzzle, then put them in the order you choose.
+• Raid other players' Lairs, navigate their defenses and crack their vaults for gold.
+• Collect gold from your own vault and protect it from raiders.
+• Enjoy new music for sneaking, fighting and the vault.
+• Improved crash reports, VoiceOver navigation and combat skill buttons.""",
+    "pt-BR": """Novidades da 12.6, a Atualização dos Assaltos:
+• Construa seu próprio Covil com monstros, armadilhas, eventos e um quebra-cabeça, na ordem que você escolher.
+• Invada os Covis de outros jogadores, enfrente suas defesas e abra os cofres para ganhar ouro.
+• Recolha o ouro do seu cofre e proteja-o dos invasores.
+• Ouça músicas novas para infiltração, combate e o cofre.
+• Melhorias nos relatórios de travamento, na navegação com VoiceOver e nos botões de habilidades em combate.""",
+}
 WHATS_NEW_12_5 = {
     "en-US": """New in 12.5, The Multiclass Update:
 • Multiclass, the D&D way: each class has its own level, and every level-up past the first few asks which class grows.
@@ -302,7 +316,7 @@ WHATS_NEW_12_3 = {
 • Vagas de personagem ilimitadas.
 • Música de chefe nova em todo lugar.""",
 }
-WHATS_NEW = {"12.5": WHATS_NEW_12_5, "12.4.2": WHATS_NEW_12_4_2, "12.4.1": WHATS_NEW_12_4_1, "12.4": WHATS_NEW_12_4, "12.3": WHATS_NEW_12_3, "12.2.1": WHATS_NEW_12_2_1, "12.2": WHATS_NEW_12_2, "12.1.1": WHATS_NEW_12_1_1, "12.1": WHATS_NEW_12_1, "12.0.2": WHATS_NEW_12_0_2, "12.0.1": WHATS_NEW_12_0_1}.get(VERSION, WHATS_NEW_12_0)
+WHATS_NEW = {"12.6": WHATS_NEW_12_6, "12.5": WHATS_NEW_12_5, "12.4.2": WHATS_NEW_12_4_2, "12.4.1": WHATS_NEW_12_4_1, "12.4": WHATS_NEW_12_4, "12.3": WHATS_NEW_12_3, "12.2.1": WHATS_NEW_12_2_1, "12.2": WHATS_NEW_12_2, "12.1.1": WHATS_NEW_12_1_1, "12.1": WHATS_NEW_12_1, "12.0.2": WHATS_NEW_12_0_2, "12.0.1": WHATS_NEW_12_0_1}.get(VERSION, WHATS_NEW_12_0)
 
 PROMO = {
     "en-US": "New in 12.5: multiclass like D&D, 10 new skills for every class, the graves of real fallen players, and the Echo Chamber.",
@@ -370,6 +384,10 @@ for platform in PLATFORMS:
         print(f"• {platform} {VERSION} is already there ({v['attributes'].get('appStoreState')})")
     elif unsent:
         old = unsent["attributes"].get("versionString")
+        if VERSION == "12.6":
+            problems.append(f"{platform} {old} is an existing unsent version; not renaming it to {VERSION}")
+            print("⚠️ " + problems[-1])
+            continue
         if call("PATCH", f"/appStoreVersions/{unsent['id']}", {"data": {"type": "appStoreVersions", "id": unsent["id"],
                 "attributes": {"versionString": VERSION}}}) is None:
             continue
@@ -384,15 +402,23 @@ for platform in PLATFORMS:
         v = made["data"]
         print(f"✅ Made {platform} {VERSION}")
     locs = call("GET", f"/appStoreVersions/{v['id']}/appStoreVersionLocalizations") or {"data": []}
+    if VERSION == "12.6" and not any(l["attributes"]["locale"] == "en-US" for l in locs["data"]):
+        problems.append(f"{platform} {VERSION} has no en-US localization")
+        print("⚠️ " + problems[-1])
+        continue
     for loc in locs["data"]:
         locale = loc["attributes"]["locale"]
+        if VERSION == "12.6" and not (locale.startswith("en") or locale.startswith("pt")):
+            continue
         key = "pt-BR" if locale.startswith("pt") else "en-US"
-        attrs = {"whatsNew": notes(platform, key), "promotionalText": PROMO[key]}
-        if key == "en-US":
+        attrs = {"whatsNew": notes(platform, key)}
+        if VERSION != "12.6":
+            attrs["promotionalText"] = PROMO[key]
+        if VERSION != "12.6" and key == "en-US":
             attrs["description"] = DESCRIPTION[platform]
         if call("PATCH", f"/appStoreVersionLocalizations/{loc['id']}", {"data": {
                 "type": "appStoreVersionLocalizations", "id": loc["id"], "attributes": attrs}}) is not None:
-            print(f"   What's New, promotional text{' and description' if 'description' in attrs else ''} set ({locale})")
+            print(f"   Updated {', '.join(attrs)} ({locale})")
 
 if problems:
     print(f"\n{len(problems)} step(s) didn't go through; see the ⚠️ lines above.")
