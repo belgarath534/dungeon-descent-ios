@@ -800,7 +800,18 @@
  },
  "whatsnew": [
   {
-   "num": "v12.6 — Latest",
+   "num": "v12.7 — Latest",
+   "date": "The Raid Stories Update",
+   "label": "Version 12.7",
+   "changes": [
+    "📻 Raid Stories: when someone raids your Lair, you can hear what happened, room by room. Open Heists, then My Lair, and tap a raid under Raids on Your Lair.",
+    "🗣 Lewis reads each story if you have the Lewis Voice Pack; otherwise your device's voice does. Use Back and Next to skip between rooms, or tap a room to play from there.",
+    "🎵 Pick the music that plays under the story: the heist tracks, a track from each dungeon, or the boss music. The music gets quieter while the story is read.",
+    "📜 Raids by players on 12.6 tell a short version of the story, until they update."
+   ]
+  },
+  {
+   "num": "v12.6",
    "date": "The Heist Update",
    "label": "Version 12.6",
    "changes": [

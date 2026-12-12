@@ -1,5 +1,5 @@
-Thanks for testing Dungeon Descent 12.6, the Heist Update!
+Thanks for testing Dungeon Descent 12.7, the Raid Stories Update!
 
-New: Heists, at the top of the Multiplayer tab. Build your Lair in the Build tab (monsters by dungeon, traps, events, a puzzle, and their order with Move Up and Move Down), save it to put it online, then raid other players' Lairs from the Raid tab.
+New: Raid Stories. In Heists, My Lair, every raid on your Lair is now a button. Tap it to hear the raid as a story, room by room: who came in, what your monsters and traps did to them, the puzzle, and how it ended. Lewis reads it if you have his Voice Pack; otherwise your device's voice does. Pick the music under it at the bottom of the story.
 
-Please try: building and saving a Lair, collecting your vault, raiding a Lair to the end, falling in one, and the Order list with VoiceOver. Tell us anything that's confusing or broken.
+Please try: raiding a Lair to the end and falling in one (on 12.7, so your raid keeps its story), then hearing those raids from the Lair owner's side; Play, Pause, Back and Next; tapping a scene; changing the music; and all of it with VoiceOver and with Lewis. Tell us anything that sounds wrong or confusing.
