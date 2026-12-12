@@ -445,6 +445,9 @@ public enum Lair {
         public var monstersBeaten = 0
         public var trapsDisarmed = 0
         public var trapsSprung = 0
+        /// 12.7: what happened, room by room, for the owner's raid story (`LairStory.swift`).
+        /// Optional so a raid saved by 12.6 still loads.
+        public var log: [Beat]? = nil
 
         public init(lairId: String, lairName: String, owner: String, theme: String, steps: [Step], vault: Int) {
             self.lairId = lairId; self.lairName = lairName; self.owner = owner; self.theme = theme
@@ -469,6 +472,7 @@ public enum Lair {
         run.upcomingRooms = []
         run.lives = 1
         run.maxLives = 1
+        note(&run, Beat(.start, n: "\(run.race) \(run.cls)", v: run.level, hp: run.hp, mx: run.maxHp, r: raid.steps.count))
     }
 
     public enum Room: Sendable {
@@ -493,6 +497,7 @@ public enum Lair {
             let m = step.monster ?? Monster(tier: "t1", dungeon: raid.theme, name: step.ref, icon: "👹", hp: 30, atkLo: 4, atkHi: 9)
             let e = enemy(m, for: run, alarm: raid.alarm)
             raid.alarm = false
+            raid.addBeat(Beat(e.isBoss ? .boss : .monster, n: e.name, v: e.hp, hp: run.hp, mx: run.maxHp, r: raid.index))
             return .monster(e)
         case .trap:
             return .event(trapEventId)
@@ -500,6 +505,7 @@ public enum Lair {
             raid.question = question(step.ref, dice: &dice)
             return .event(puzzleEventId)
         case .event:
+            raid.addBeat(Beat(.event, n: eventChoice(step.ref)?.name ?? step.ref, hp: run.hp, mx: run.maxHp, r: raid.index))
             if step.ref == "shadow-two-doors" { return .event("shadow-two-doors-\(dice.roll(0...(ShadowEvents.doors.count - 1)))") }
             return .event(step.ref)
         }
@@ -514,6 +520,8 @@ public enum Lair {
     /// A monster of the Lair fell.
     public static func monsterBeaten(_ run: inout Run) {
         run.lairRaid?.monstersBeaten += 1
+        let name = current(run)?.monster?.name ?? current(run)?.ref
+        note(&run, Beat(.beaten, n: name, hp: run.hp, mx: run.maxHp, r: roomNumber(run)))
     }
 
     /// The trap and puzzle rooms, as events.
@@ -551,21 +559,25 @@ public enum Lair {
             // The Frost Sprite and a Warding Bell find traps, as in any dungeon.
             if run.spirit == "frost-sprite" {
                 run.lairRaid?.trapsDisarmed += 1
+                note(&run, Beat(.trapSprite, n: t.name, hp: run.hp, mx: run.maxHp, r: roomNumber(run)))
                 return Encounters.Outcome(message: "❄️ Frost Sprite senses the \(t.name) and you step around it.")
             }
             if run.wardingBell > 0 {
                 run.wardingBell -= 1
                 run.lairRaid?.trapsDisarmed += 1
+                note(&run, Beat(.trapBell, n: t.name, hp: run.hp, mx: run.maxHp, r: roomNumber(run)))
                 return Encounters.Outcome(message: "🔔 The Warding Bell rings sharply. You find the \(t.name) and step around it.")
             }
             if choice == 0 {
                 if dice.chance(disarmChance(run)) {
                     run.lairRaid?.trapsDisarmed += 1
+                    note(&run, Beat(.trapDisarmed, n: t.name, hp: run.hp, mx: run.maxHp, r: roomNumber(run)))
                     return Encounters.Outcome(message: "You search slowly and find it: \(t.icon) \(t.name). You disarm it.")
                 }
                 return spring(t, &run, prefix: "You search, but miss it.")
             }
             if dice.chance(0.30) {
+                note(&run, Beat(.trapRushed, n: t.name, hp: run.hp, mx: run.maxHp, r: roomNumber(run)))
                 return Encounters.Outcome(message: "You sprint through. Something clicks behind you, too late. You made it.")
             }
             return spring(t, &run, prefix: "You rush in.")
@@ -573,10 +585,13 @@ public enum Lair {
             guard let q = run.lairRaid?.question else { return Encounters.Outcome(message: "") }
             run.lairRaid?.question = nil
             let step = current(run)
+            let pname = step.flatMap { puzzle($0.ref)?.name } ?? "puzzle"
             if choice == q.correct {
+                note(&run, Beat(.puzzleRight, n: pname, hp: run.hp, mx: run.maxHp, r: roomNumber(run)))
                 return Encounters.Outcome(message: "Correct. Something heavy unlocks deep in the Lair. The way to the vault is clear.")
             }
             run.lairRaid?.jammed = true
+            defer { note(&run, Beat(.puzzleWrong, n: pname, hp: run.hp, mx: run.maxHp, r: roomNumber(run))) }
             let right = q.answers.indices.contains(q.correct) ? q.answers[q.correct] : ""
             var msg = "Wrong. The answer was \(right). Deep in the Lair, the vault's lock jams: you'll only get half as much."
             if step?.ref == "rune-lock" {
@@ -607,6 +622,7 @@ public enum Lair {
         case "alarm": run.lairRaid?.alarm = true
         default: break
         }
+        note(&run, Beat(.trapSprung, n: t.name, v: t.damage, hp: run.hp, mx: run.maxHp, r: roomNumber(run)))
         return Encounters.Outcome(message: "\(prefix) Trap! \(t.icon) \(t.name): \(t.msg) HP: \(run.hp) of \(run.maxHp).",
                                   playerDied: run.isDead)
     }
@@ -639,9 +655,11 @@ public enum Lair {
         public var at: Double
         /// What stopped them, or how far they got.
         public var note: String
+        /// 12.7: the raid, room by room, for its story (nil from a game that doesn't keep one).
+        public var log: [Beat]? = nil
 
-        public init(id: String, raider: String, won: Bool, gold: Int, at: Double, note: String) {
-            self.id = id; self.raider = raider; self.won = won; self.gold = gold; self.at = at; self.note = note
+        public init(id: String, raider: String, won: Bool, gold: Int, at: Double, note: String, log: [Beat]? = nil) {
+            self.id = id; self.raider = raider; self.won = won; self.gold = gold; self.at = at; self.note = note; self.log = log
         }
 
         public var line: String {
@@ -774,6 +792,11 @@ public enum Lair {
     public static func report(_ raid: Raid, raider: String, won: Bool, killedBy: String?, id: String, now: Double) -> Report {
         let got = "\(raid.monstersBeaten) monster\(raid.monstersBeaten == 1 ? "" : "s") beaten, \(raid.trapsDisarmed) trap\(raid.trapsDisarmed == 1 ? "" : "s") disarmed."
         let note = won ? got : "Stopped by \(killedBy ?? "your Lair") after \(max(0, raid.index - 1)) of \(raid.steps.count) rooms."
-        return Report(id: id, raider: raider, won: won, gold: won ? raid.loot : entryFee, at: now, note: note)
+        var log = raid.log ?? []
+        if log.count < logLimit {
+            log.append(won ? Beat(.vault, v: raid.loot, r: raid.steps.count + 1, b: raid.jammed)
+                           : Beat(.fell, n: killedBy, hp: 0, r: max(1, raid.index)))
+        }
+        return Report(id: id, raider: raider, won: won, gold: won ? raid.loot : entryFee, at: now, note: note, log: log)
     }
 }

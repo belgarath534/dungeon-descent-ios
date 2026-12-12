@@ -20,6 +20,8 @@ struct LairView: View {
     @State private var askingTerms = false
     @State private var confirmRemove = false
     @State private var now = Date().timeIntervalSince1970
+    /// 12.7: the raid whose story is playing.
+    @State private var story: Lair.Report?
 
     private let lairColor = Color(hex: 0xc9a227)
     private static let mySource = "__mine"
@@ -62,11 +64,15 @@ struct LairView: View {
                 save = Lair.load(game.store)
                 now = Date().timeIntervalSince1970
                 if !fresh.isEmpty {
-                    Feedback.announce("While you were away: " + fresh.map(\.line).joined(separator: " "), after: 1.5)
+                    Feedback.announce("While you were away: " + fresh.map(\.line).joined(separator: " ")
+                                      + " Open a raid under Raids on your Lair to hear its story.", after: 1.5)
                 }
             }
             Sound.track(Lair.sneakTrack)
             Feedback.announce("Heists. Build your Lair to guard your gold, and raid other players' Lairs. " + vaultLine)
+        }
+        .fullScreenCover(item: $story) { r in
+            RaidStoryView(report: r) { story = nil }
         }
         .alert("Before you post", isPresented: $askingTerms) {
             Button("I agree") { GlobalChat(store: game.store).agree(); publish() }
@@ -154,9 +160,20 @@ struct LairView: View {
             if save.reports.isEmpty {
                 note("No one has raided your Lair yet.")
             } else {
+                note("Tap a raid to hear its story, room by room.")
                 ForEach(save.reports) { r in
-                    Text((r.won ? "💸 " : "🛡 ") + r.line + " " + Self.ago(r.at))
-                        .font(Theme.crimson(15)).foregroundStyle(r.won ? Theme.bloodBright : Theme.textPrimary)
+                    Button {
+                        story = r
+                    } label: {
+                        Text("📻 " + (r.won ? "💸 " : "🛡 ") + r.line + " " + Self.ago(r.at))
+                            .font(Theme.crimson(15)).foregroundStyle(r.won ? Theme.bloodBright : Theme.textPrimary)
+                            .multilineTextAlignment(.leading)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(8).background(Theme.bgDeep).overlay(Rectangle().stroke(Theme.borderDim))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel((r.won ? "Robbed. " : "Defended. ") + r.line + " " + Self.ago(r.at))
+                    .accessibilityHint("Double tap to hear the raid's story.")
                 }
             }
             header("RECORD")

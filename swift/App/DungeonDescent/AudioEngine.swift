@@ -18,6 +18,7 @@ enum Sound {
     static func ambient(_ key: String?) { AudioEngine.shared.playAmbient(key) }
     static func sfx(_ id: String) { AudioEngine.shared.playEffect(id) }
     static func settingsChanged() { AudioEngine.shared.applySettings() }
+    static func duck(_ on: Bool) { AudioEngine.shared.duck(on) }
 }
 
 @MainActor
@@ -139,6 +140,12 @@ final class AudioEngine {
         player.volume = Float(AppSettings.effectsVolume)
         player.currentTime = 0
         player.play()
+    }
+
+    /// 12.7: the music drops under a voice (the Raid Stories player) and comes back after.
+    func duck(_ on: Bool) {
+        let v = Float(AppSettings.musicVolume)
+        music?.setVolume(on ? v * 0.3 : v, fadeDuration: 0.5)
     }
 
     /// Called when audio settings change: starts or stops music and ambience, and sets volumes.

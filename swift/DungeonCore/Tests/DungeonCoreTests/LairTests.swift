@@ -285,4 +285,137 @@ final class LairTests: XCTestCase {
         let back = try JSONDecoder().decode(Run.self, from: JSONEncoder().encode(run))
         XCTAssertEqual(back.lairRaid, run.lairRaid)
     }
+
+    // MARK: 12.7 Raid stories
+
+    /// Plays the test plan to the end: every monster beaten, the trap rushed
+    /// or searched, the puzzle answered (right or wrong).
+    func playRaid(seed: UInt64, rightAnswer: Bool) -> Run {
+        var run = hero(level: 7)
+        let p = plan()
+        Lair.start(&run, Lair.Raid(lairId: "x", lairName: p.name, owner: "Mira", theme: p.theme, steps: p.steps, vault: 400))
+        var d = SeededDice(seed: seed)
+        let wallet = Wallet(store: MemoryStore())
+        while let room = Lair.enter(&run, dice: &d) {
+            switch room {
+            case .monster:
+                run.hp = max(1, run.hp - 5)
+                Lair.monsterBeaten(&run)
+            case .event(let id):
+                run.pendingEvent = id
+                let choice = id == Lair.puzzleEventId ? (rightAnswer ? run.lairRaid!.question!.correct : (run.lairRaid!.question!.correct + 1) % 3) : 0
+                _ = Encounters.choose(choice, &run, dice: &d, wallet: wallet)
+                run.pendingEvent = nil
+                run.hp = max(1, run.hp)
+            case .vault:
+                return run
+            }
+        }
+        return run
+    }
+
+    func testARaidKeepsALogRoomByRoom() {
+        let run = playRaid(seed: 5, rightAnswer: true)
+        let log = run.lairRaid?.log ?? []
+        XCTAssertEqual(log.first?.kind, .start)
+        XCTAssertEqual(log.first?.v, 7, "the raider's level")
+        XCTAssertEqual(log.first?.r, 5, "how many rooms")
+        XCTAssertEqual(log.first?.n, "Human Warrior")
+        XCTAssertEqual(log.filter { $0.kind == .monster }.count, 1)
+        XCTAssertEqual(log.filter { $0.kind == .boss }.count, 1)
+        XCTAssertEqual(log.filter { $0.kind == .beaten }.count, 2)
+        XCTAssertEqual(log.filter { $0.kind == .event }.first?.n, "⛩ Ancient Shrine")
+        XCTAssertEqual(log.filter { $0.kind == .puzzleRight }.first?.n, "Riddle Gate")
+        let trap: Set<Lair.Beat.Kind?> = [.trapSprung, .trapDisarmed, .trapRushed]
+        XCTAssertEqual(log.filter { trap.contains($0.kind) }.count, 1, "one trap, one outcome")
+        XCTAssertEqual(log.first { $0.kind == .monster }?.r, 1)
+        XCTAssertEqual(log.first { $0.kind == .boss }?.r, 5)
+        XCTAssertEqual(log.first { $0.kind == .puzzleRight }?.r, 4)
+    }
+
+    func testTheReportCarriesTheLogAndItsEnding() {
+        let won = Lair.report(playRaid(seed: 5, rightAnswer: false).lairRaid!, raider: "Rook", won: true, killedBy: nil, id: "r1", now: 9)
+        XCTAssertEqual(won.log?.last?.kind, .vault)
+        XCTAssertEqual(won.log?.last?.v, won.gold)
+        XCTAssertEqual(won.log?.last?.b, true, "the lock was jammed")
+        var raid = playRaid(seed: 5, rightAnswer: true).lairRaid!
+        raid.index = 2
+        let lost = Lair.report(raid, raider: "Rook", won: false, killedBy: "Swinging Blade", id: "r2", now: 9)
+        XCTAssertEqual(lost.log?.last?.kind, .fell)
+        XCTAssertEqual(lost.log?.last?.n, "Swinging Blade")
+        XCTAssertEqual(lost.log?.last?.r, 2)
+    }
+
+    func testTheStoryTellsTheRaidInOrder() {
+        let r = Lair.report(playRaid(seed: 5, rightAnswer: false).lairRaid!, raider: "Rook", won: true, killedBy: nil, id: "r1", now: 9)
+        let story = Lair.story(r)
+        XCTAssertEqual(story.map(\.title), ["The Raider", "Room 1", "Room 2", "Room 3", "Room 4", "Room 5", "The Vault"])
+        XCTAssertTrue(story[0].text.contains("Rook, a level 7 Human Warrior,"), story[0].text)
+        XCTAssertTrue(story[0].text.contains("5 rooms"))
+        XCTAssertTrue(story[0].text.contains("gate with \(r.log![0].hp!) HP."), story[0].text)
+        XCTAssertTrue(story[1].text.contains(skeleton.name))
+        XCTAssertTrue(story[3].text.contains("the Ancient Shrine"), story[3].text)
+        XCTAssertFalse(story[5].text.contains("the Malachar"), story[5].text)
+        XCTAssertFalse(story[3].text.contains("⛩"), "emoji aren't read aloud")
+        XCTAssertTrue(story[4].text.contains("got it wrong"))
+        XCTAssertTrue(story[5].text.contains("boss"))
+        XCTAssertTrue(story[6].text.contains("\(r.gold) gold"))
+        XCTAssertTrue(story[6].text.contains("only got half"))
+        XCTAssertEqual(story.map(\.id), Array(0..<7))
+        XCTAssertEqual(Lair.story(r), story, "the same words every time")
+    }
+
+    func testAFallenRaiderStoryEndsWithTheFee() {
+        var run = raidRun([.monster(skeleton), .trap("lair-ceiling")])
+        var d = SeededDice(seed: 2)
+        _ = Lair.enter(&run, dice: &d)
+        Lair.monsterBeaten(&run)
+        _ = Lair.enter(&run, dice: &d)
+        run.hp = 10
+        _ = Lair.spring(Lair.trap("lair-ceiling")!, &run, prefix: "")
+        XCTAssertTrue(run.isDead)
+        let r = Lair.report(run.lairRaid!, raider: "Rook", won: false, killedBy: "a trap in Mira's Lair", id: "r3", now: 9)
+        let story = Lair.story(r)
+        XCTAssertEqual(story.last?.title, "The End")
+        XCTAssertTrue(story.last!.text.contains("room 2 of 2"), story.last!.text)
+        XCTAssertTrue(story.last!.text.contains("\(Lair.entryFee) gold entry fee"))
+        XCTAssertTrue(story[2].text.contains("Crushing Ceiling caught them: 26 damage."), story[2].text)
+        XCTAssertFalse(story[2].text.contains("limped on"), "they didn't")
+    }
+
+    func testAReportWithoutALogStillTellsItsLine() {
+        let old = Lair.Report(id: "r9", raider: "Rook", won: false, gold: 25, at: 1, note: "Stopped by a Bone Spike after 2 of 5 rooms.")
+        XCTAssertEqual(Lair.story(old).map(\.text), [old.line])
+        // A 12.6 report saved on the phone (no "log" key) still loads.
+        let json = #"{"id":"r9","raider":"Rook","won":false,"gold":25,"at":1,"note":"x"}"#
+        XCTAssertNil(try JSONDecoder().decode(Lair.Report.self, from: Data(json.utf8)).log)
+        // So does a raid saved mid-run by 12.6.
+        let raid = #"{"lairId":"x","lairName":"L","owner":"M","theme":"Crypt of Malachar","steps":[],"index":0,"vault":5,"jammed":false,"alarm":false,"monstersBeaten":0,"trapsDisarmed":0,"trapsSprung":0}"#
+        XCTAssertNil(try JSONDecoder().decode(Lair.Raid.self, from: Data(raid.utf8)).log)
+    }
+
+    func testALogStaysSmall() throws {
+        var raid = Lair.Raid(lairId: "x", lairName: "L", owner: "M", theme: "Crypt of Malachar", steps: [], vault: 0)
+        for i in 0..<200 { raid.addBeat(Lair.Beat(.beaten, n: "Bone Golem", hp: 80, mx: 120, r: i)) }
+        XCTAssertEqual(raid.log?.count, Lair.logLimit)
+        let bytes = try JSONEncoder().encode(raid.log).count
+        XCTAssertLessThan(bytes, 6000, "a full log is a few kilobytes")
+    }
+
+    func testNamesLoseTheirEmojiOnly() {
+        XCTAssertEqual(Lair.plain("⛩ Ancient Shrine"), "Ancient Shrine")
+        XCTAssertEqual(Lair.plain("🧚 The Fairy's Bargain"), "The Fairy's Bargain")
+        XCTAssertEqual(Lair.plain("⚔️ Bone Golem 2"), "Bone Golem 2")
+        XCTAssertEqual(Lair.plain("Rook"), "Rook")
+        XCTAssertEqual(Lair.the("Ancient Shrine"), "the Ancient Shrine")
+        XCTAssertEqual(Lair.the("The Fairy's Bargain"), "The Fairy's Bargain")
+        XCTAssertEqual(Lair.the("A Familiar Stranger (Julio)"), "A Familiar Stranger (Julio)")
+    }
+
+    func testEveryStoryTrackHasMusic() {
+        for t in Lair.storyTracks { XCTAssertNotNil(Soundtrack.file(forTrack: t.id), t.id) }
+    }
 }
+
+
+

@@ -87,7 +87,8 @@ final class LairStore: ObservableObject {
                 guard let v = child.value as? [String: Any] else { continue }
                 reports.append(Lair.Report(id: child.key, raider: v["raider"] as? String ?? "Someone",
                                            won: v["won"] as? Bool ?? false, gold: (v["gold"] as? NSNumber)?.intValue ?? 0,
-                                           at: (v["at"] as? NSNumber)?.doubleValue ?? 0, note: v["note"] as? String ?? ""))
+                                           at: (v["at"] as? NSNumber)?.doubleValue ?? 0, note: v["note"] as? String ?? "",
+                                           log: Self.decodeLog(v["log"])))
             }
             Task { @MainActor in
                 guard let self else { return }
@@ -128,9 +129,18 @@ final class LairStore: ObservableObject {
         let id = "r" + String(UUID().uuidString.replacingOccurrences(of: "-", with: "").lowercased().prefix(14))
         let r = Lair.report(raid, raider: raider, won: won, killedBy: killedBy, id: id, now: Self.now)
         let lair = ref(raid.lairId)
-        lair.child("raids").child(id).setValue(["raider": r.raider, "won": r.won, "gold": r.gold, "at": r.at, "note": r.note])
+        var values: [String: Any] = ["raider": r.raider, "won": r.won, "gold": r.gold, "at": r.at, "note": r.note]
+        // 12.7: the raid, room by room, for the owner's Raid Story (a JSON string, like the plan).
+        if let log = r.log, let d = try? JSONEncoder().encode(log), let json = String(data: d, encoding: .utf8) { values["log"] = json }
+        lair.child("raids").child(id).setValue(values)
         var update: [String: Any] = ["stored": max(0, raid.vault + (won ? -r.gold : Lair.entryFee)), "since": r.at]
         if won { update["shieldUntil"] = r.at + Lair.shieldHours * 3600 }
         lair.updateChildValues(update)
+    }
+
+    /// A raid's log as it's stored online (a JSON string); nil when there's none or it doesn't read.
+    nonisolated static func decodeLog(_ value: Any?) -> [Lair.Beat]? {
+        guard let json = value as? String, let data = json.data(using: .utf8) else { return nil }
+        return try? JSONDecoder().decode([Lair.Beat].self, from: data)
     }
 }

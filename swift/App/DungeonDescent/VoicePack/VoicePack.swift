@@ -356,6 +356,9 @@ final class LiveVoice {
         }
     }
 
+    /// 12.7: still making or playing speech (the Raid Stories player waits for this).
+    var busy: Bool { playing || pending > 0 || !queue.isEmpty }
+
     func stop() {
         generation += 1
         queue = []
