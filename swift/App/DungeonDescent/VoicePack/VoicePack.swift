@@ -363,6 +363,7 @@ final class LiveVoice {
         generation += 1
         queue = []
         player?.stop()
+        AudioEngine.retire(player)
         player = nil
         playing = false
     }
@@ -389,6 +390,7 @@ final class LiveVoice {
         let (data, vol) = queue.removeFirst()
         guard let p = try? AVAudioPlayer(data: data) else { next(); return }
         p.volume = vol
+        AudioEngine.retire(player)
         player = p
         p.play()
         let gen = generation

@@ -192,6 +192,7 @@ final class AudioEngine {
 
     func stopLoop() {
         loop?.stop()
+        Self.retire(loop)
         loop = nil
     }
 
@@ -199,7 +200,11 @@ final class AudioEngine {
         guard AppSettings.effectsOn, let u = url(file), let p = Self.player(u) else { return }
         p.volume = Float(volume * AppSettings.effectsVolume)
         p.pan = Float(pan)
-        oneShots.removeAll { !$0.isPlaying }
+        oneShots.removeAll { p in
+            guard !p.isPlaying else { return false }
+            Self.retire(p)
+            return true
+        }
         oneShots.append(p)
         p.play()
     }
@@ -333,8 +338,26 @@ final class AudioEngine {
     }
 
     private func fadeOut(_ player: AVAudioPlayer?) {
-        guard let player, player.isPlaying else { return }
+        guard let player, player.isPlaying else { Self.retire(player); return }
         player.setVolume(0, fadeDuration: 0.6)
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { player.stop() }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { player.stop(); Self.retire(player) }
+    }
+
+    // MARK: Letting go of a player (12.7 crash fix)
+
+    /// Players the game is done with, kept a little longer. AVAudioPlayer says
+    /// it isn't playing a moment before it sends itself its own "finished
+    /// playing" message; a player let go in that moment is gone when the
+    /// message arrives, and the game closed ("-[CMDeviceMotion finishedPlaying:]:
+    /// unrecognized selector", 12.6 (151): the message landed on whatever the
+    /// shake detector had put in its place). Two seconds is long after any such message.
+    private static var retired: [AVAudioPlayer] = []
+
+    static func retire(_ player: AVAudioPlayer?) {
+        guard let player else { return }
+        retired.append(player)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+            retired.removeAll { $0 === player }
+        }
     }
 }

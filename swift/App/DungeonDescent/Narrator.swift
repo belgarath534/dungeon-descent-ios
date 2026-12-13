@@ -50,6 +50,7 @@ final class Narrator: NSObject, AVAudioPlayerDelegate {
     func stop() {
         queue = []
         player?.stop()
+        AudioEngine.retire(player)
         player = nil
         playing = false
     }
@@ -65,6 +66,7 @@ final class Narrator: NSObject, AVAudioPlayerDelegate {
         if !item.hasPrefix("text:"), AppSettings.effectsOn, let u = url(item), let p = try? AVAudioPlayer(contentsOf: u) {
             p.delegate = self
             p.volume = Float(AppSettings.narratorVolume)
+            AudioEngine.retire(player)
             player = p
             if p.play() { return }
         }

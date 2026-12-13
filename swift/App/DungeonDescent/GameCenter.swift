@@ -8,7 +8,28 @@ import DungeonCore
 enum GameCenter {
     private(set) static var isSignedIn = false
 
+    /// Waiting for the game to be opened before signing in.
+    private static var waitingToOpen: NSObjectProtocol?
+
     static func signIn() {
+        // 12.7 crash fix: iOS can start the game in the background (Endless
+        // Descent's refresh, a Live Activity) without anyone opening it. Signing
+        // in to Game Center then kept the game waiting past the 10 seconds iOS
+        // allows a background start, and iOS closed it (a crash report from an
+        // Endless run, 12.5.1 (148): "scene-create watchdog", in Game Center).
+        // In the background, sign in once the game is really opened.
+        if UIApplication.shared.applicationState == .background {
+            guard waitingToOpen == nil else { return }
+            waitingToOpen = NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification,
+                                                                   object: nil, queue: .main) { _ in
+                Task { @MainActor in
+                    if let o = waitingToOpen { NotificationCenter.default.removeObserver(o) }
+                    waitingToOpen = nil
+                    signIn()
+                }
+            }
+            return
+        }
         GKLocalPlayer.local.authenticateHandler = { viewController, _ in
             if let vc = viewController {
                 topViewController()?.present(vc, animated: true)
