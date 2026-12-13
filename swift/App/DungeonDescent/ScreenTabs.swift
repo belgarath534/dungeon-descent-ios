@@ -24,6 +24,8 @@ struct ScreenTabs<Content: View>: View {
     /// The screen is closing (one Home per tap).
     @State private var leaving = false
     @AccessibilityFocusState private var homeFocused: Bool
+    @EnvironmentObject private var router: Router
+    @State private var holdID = UUID()
 
     var body: some View {
         TabView(selection: $selection) {
@@ -42,7 +44,17 @@ struct ScreenTabs<Content: View>: View {
         // VoiceOver's two-finger scrub: if it's on a tab, move it to Home
         // first, so it isn't holding one of Apple's tabs when the screen closes.
         .accessibilityAction(.escape) { leave(moveFocusFirst: true) }
-        .onAppear { last = selection; leaving = false }
+        .onAppear {
+            last = selection
+            leaving = false
+            // 12.7: however the screen is left, VoiceOver is moved to Home first.
+            router.holdOwner = holdID
+            router.holdLeaving = { go in
+                homeFocused = true
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { go() }
+            }
+        }
+        .onDisappear { if router.holdOwner == holdID { router.holdLeaving = nil } }
         .onChange(of: selection) { new in
             guard new != last else { return }
             last = new
@@ -76,9 +88,11 @@ struct ScreenTabs<Content: View>: View {
         guard !leaving else { return }
         leaving = true
         Sound.sfx("sfx-select")
-        if moveFocusFirst {
+        // Leaving from here does its own focus move; the router mustn't wait again.
+        router.holdLeaving = nil
+        if moveFocusFirst || (UIAccessibility.isVoiceOverRunning && !homeFocused) {
             homeFocused = true
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { leaving = false; onBack() }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { leaving = false; onBack() }
         } else {
             leaving = false
             onBack()

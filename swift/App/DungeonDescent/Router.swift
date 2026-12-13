@@ -79,7 +79,24 @@ final class Router: ObservableObject {
     /// back after opening the wrong screen).
     private var history: [Screen] = []
 
+    /// 12.7: a screen with its own tab bar (Quests, Challenges…) sets this
+    /// while it's open. Leaving it any way at all (Home, the two-finger scrub,
+    /// a keyboard shortcut, a swipe) first moves VoiceOver off Apple's tabs,
+    /// then leaves: closing the tab bar under VoiceOver's finger crashed
+    /// inside Apple's code (players' crash reports, Quests → menu).
+    var holdLeaving: ((@escaping () -> Void) -> Void)?
+    /// Which screen set the hold (the next screen can open before the last one closes).
+    var holdOwner: UUID?
+
+    /// The hold, used once (so leaving after it can't wait again).
+    private func takeHold() -> ((@escaping () -> Void) -> Void)? {
+        guard UIAccessibility.isVoiceOverRunning, let h = holdLeaving else { return nil }
+        holdLeaving = nil
+        return h
+    }
+
     func goTo(_ s: Screen) {
+        if s != screen, let hold = takeHold() { hold { [weak self] in self?.goTo(s) }; return }
         if case .dungeon = s { runID += 1 }
         remember(screen, next: s)
         show(s)
@@ -98,6 +115,7 @@ final class Router: ObservableObject {
             Feedback.announce("You're on the main menu.")
             return
         }
+        if let hold = takeHold() { hold { [weak self] in self?.back() }; return }
         var target: Screen = .menu
         while let last = history.popLast() {
             if last != screen { target = last; break }
