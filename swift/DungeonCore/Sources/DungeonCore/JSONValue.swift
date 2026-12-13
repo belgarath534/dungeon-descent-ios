@@ -14,10 +14,21 @@ public enum JSONValue: Codable, Equatable, Sendable {
         let c = try decoder.singleValueContainer()
         if c.decodeNil() { self = .null }
         else if let b = try? c.decode(Bool.self) { self = .bool(b) }
-        else if let n = try? c.decode(Double.self) { self = .number(n) }
+        else if let n = try? c.decode(Double.self) { self = .number(Self.safe(n)) }
         else if let s = try? c.decode(String.self) { self = .string(s) }
         else if let a = try? c.decode([JSONValue].self) { self = .array(a) }
         else { self = .object(try c.decode([String: JSONValue].self)) }
+    }
+
+    /// 12.7: the biggest number a save can carry. The game reads saved
+    /// numbers as whole numbers, and Int() of anything bigger (or of
+    /// infinity) closes the app, so a save from the web version, iCloud or
+    /// an old bug can't hold one. Still far beyond any real gold or score.
+    public static let largest = 9e15
+
+    static func safe(_ n: Double) -> Double {
+        guard n.isFinite else { return 0 }
+        return min(max(n, -largest), largest)
     }
 
     public func encode(to encoder: Encoder) throws {

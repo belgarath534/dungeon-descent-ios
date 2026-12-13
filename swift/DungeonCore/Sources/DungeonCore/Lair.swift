@@ -241,6 +241,10 @@ public enum Lair {
                        atkLo: max(1, m.atk - 2), atkHi: m.atk + 3, desc: "Your own minion, guarding your vault.")
     }
 
+    /// The most HP and attack a Lair's monster can bring to a raid.
+    static let maxMonsterHp = 1_000_000
+    static let maxMonsterAtk = 100_000
+
     /// The floor whose strength a tier fights at.
     static func floor(for tier: String) -> Int {
         switch tier {
@@ -254,6 +258,12 @@ public enum Lair {
     /// The enemy a raider meets: game monsters at the raider's level, with
     /// their abilities; custom ones as they were made. An alarm makes it 25% tougher.
     public static func enemy(_ m: Monster, for run: Run, alarm: Bool) -> Enemy {
+        // A Lair comes from someone else's phone: numbers that big would
+        // overflow the fight's sums and close the raider's game.
+        var m = m
+        m.hp = min(max(m.hp, 1), maxMonsterHp)
+        m.atkLo = min(max(m.atkLo, 1), maxMonsterAtk)
+        m.atkHi = min(max(m.atkHi, m.atkLo), maxMonsterAtk)
         var e: Enemy
         let template = templates(m.dungeon, m.tier).first { $0.name == m.name }
             ?? EnemyTemplate(name: m.name, icon: m.icon, hp: m.hp, atk: m.atkLo...max(m.atkLo, m.atkHi), gold: 3...9, desc: m.desc)
@@ -451,7 +461,7 @@ public enum Lair {
 
         public init(lairId: String, lairName: String, owner: String, theme: String, steps: [Step], vault: Int) {
             self.lairId = lairId; self.lairName = lairName; self.owner = owner; self.theme = theme
-            self.steps = steps; self.vault = max(0, vault)
+            self.steps = steps; self.vault = min(max(0, vault), Lair.maxVault)
         }
 
         /// Rooms left before the vault (the vault counts as one).
@@ -638,10 +648,17 @@ public enum Lair {
 
     /// What's in the vault now: what was there, plus what it earned since (up to the cap).
     public static func vault(stored: Int, since: Double, now: Double, plan: Plan) -> Int {
-        let hours = max(0, now - since) / 3600
+        // Clamped: a Lair's numbers come from the network, and a broken time
+        // or a giant stored amount must not overflow the sum.
+        let stored = min(max(0, stored), maxVault)
+        let gap = now - since
+        let hours = gap.isFinite ? min(max(0, gap) / 3600, capHours) : 0
         let earned = Int((Double(rate(plan)) * hours).rounded(.down))
         return min(max(cap(plan), stored), stored + earned)
     }
+
+    /// The most gold a vault can hold, whatever the network says.
+    static let maxVault = 10_000_000
 
     // MARK: Your Lair (saved on this device, "dd_lair")
 
@@ -779,7 +796,11 @@ public enum Lair {
     /// level if none are near), richest first.
     public static func targets(_ all: [Listing], mine: String, level: Int, now: Double) -> [Listing] {
         let open = all.filter { $0.id != mine && $0.shieldUntil <= now && problem($0.plan) == nil }
-        let near = open.filter { abs($0.level - level) <= levelRange }
+        // Overflow-safe: a level read off the network can be anything.
+        let near = open.filter {
+            let gap = $0.level.subtractingReportingOverflow(level)
+            return !gap.overflow && gap.partialValue.magnitude <= UInt(levelRange)
+        }
         return (near.isEmpty ? open : near).sorted { $0.vault(now: now) > $1.vault(now: now) }
     }
 

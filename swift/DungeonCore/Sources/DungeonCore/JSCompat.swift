@@ -4,8 +4,17 @@ import Foundation
 // Swift version come out identical to the web version.
 
 /// JavaScript `Math.round`: halves round toward +infinity (-2.5 → -2, 2.5 → 3).
+/// Never crashes: Int() of NaN or infinity stops the app, so a sum that
+/// divided by zero (a max HP of 0, say) comes out as 0, and one too big for
+/// a whole number is held at the largest there is.
 @inline(__always)
-public func jsRound(_ x: Double) -> Int { Int((x + 0.5).rounded(.down)) }
+public func jsRound(_ x: Double) -> Int {
+    let v = (x + 0.5).rounded(.down)
+    guard v.isFinite else { return v.isNaN ? 0 : (v > 0 ? Int.max : Int.min) }
+    if v >= 9.2e18 { return Int.max }
+    if v <= -9.2e18 { return Int.min }
+    return Int(v)
+}
 
 /// JavaScript `parseInt(s)`: reads an optional sign and leading digits,
 /// ignores anything after them ("12abc" → 12). Returns nil where JS gives NaN.

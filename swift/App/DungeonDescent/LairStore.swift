@@ -46,8 +46,8 @@ final class LairStore: ObservableObject {
         guard v["kind"] as? String == kind, let json = v["plan"] as? String, let data = json.data(using: .utf8),
               let plan = try? JSONDecoder().decode(Lair.Plan.self, from: data) else { return nil }
         func n(_ k: String) -> Double { (v[k] as? NSNumber)?.doubleValue ?? 0 }
-        return Lair.Listing(id: id, owner: v["owner"] as? String ?? "Someone", level: Int(n("level")), plan: plan,
-                            stored: Int(n("stored")), since: n("since"), shieldUntil: n("shieldUntil"))
+        return Lair.Listing(id: id, owner: v["owner"] as? String ?? "Someone", level: jsRound(n("level")), plan: plan,
+                            stored: jsRound(n("stored")), since: n("since"), shieldUntil: n("shieldUntil"))
     }
 
     /// Lairs this player can raid: not from blocked players.
