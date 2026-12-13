@@ -10,7 +10,15 @@ import jwt, requests
 
 API = "https://api.appstoreconnect.apple.com/v1"
 BUNDLE = "com.dungeon.descent"
-VERSION = os.environ.get("VERSION", "12.5")
+def _project_version():
+    """MARKETING_VERSION from swift/App/project.yml: the version being built."""
+    import re
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "swift", "App", "project.yml")
+    m = re.search(r'^\s*MARKETING_VERSION:\s*"?([0-9.]+)"?', open(path, encoding="utf-8").read(), re.M)
+    return m.group(1) if m else "12.5"
+
+
+VERSION = os.environ.get("VERSION") or _project_version()
 # Only these platforms (store-submit-ios: "IOS").
 PLATFORMS = os.environ.get("PLATFORMS", "IOS MAC_OS VISION_OS").split()
 
@@ -184,6 +192,18 @@ WHATS_NEW_12_2_1 = {
 • Corrigidas 25 habilidades que podiam ser usadas sem parar com uma arma Apocalipse para acumular esquivas, ataque, defesa, usos grátis ou dano sem fim. Esquivas e usos grátis agora se recarregam, e os outros bônus funcionam uma vez por luta.
 • Tudo da 12.2: Guildas com um Chefe semanal, cooperativo para cinco, uma Mina mais funda com um martelo lendário, quatro armas novas e mais.""",
 }
+WHATS_NEW_12_7 = {
+    "en-US": """New in 12.7, The Raid Stories Update:
+• Raid Stories: when someone raids your Lair, hear what happened, room by room. Open Heists, then My Lair, and tap a raid.
+• Lewis reads each story if you have his Voice Pack; otherwise your device's voice does. Skip between rooms, or tap one to play from there.
+• Pick the music under the story: the heist tracks, a track from each dungeon, or the boss music.
+• Crash fixes: leaving Quests, Challenges and other screens with tabs while using VoiceOver, sounds ending, Game Center when the game opens in the background, and broken numbers in saves and Lairs.""",
+    "pt-BR": """Novo na 12.7, A Atualização das Histórias de Assalto:
+• Histórias de Assalto: quando alguém assalta o seu Covil, ouça o que aconteceu, sala por sala. Abra Assaltos, depois Meu Covil, e toque num assalto.
+• O Lewis lê cada história se você tiver o Pacote de Voz dele; senão, a voz do seu aparelho lê. Pule entre as salas, ou toque numa para tocar a partir dela.
+• Escolha a música por baixo da história: as faixas de assalto, uma faixa de cada masmorra, ou a música de chefe.
+• Correções de travamentos: ao sair de Missões, Desafios e outras telas com abas usando o VoiceOver, ao terminar sons, no Game Center quando o jogo abre em segundo plano, e com números quebrados em saves e Covis.""",
+}
 WHATS_NEW_12_5 = {
     "en-US": """New in 12.5, The Multiclass Update:
 • Multiclass, the D&D way: each class has its own level, and every level-up past the first few asks which class grows.
@@ -302,9 +322,12 @@ WHATS_NEW_12_3 = {
 • Vagas de personagem ilimitadas.
 • Música de chefe nova em todo lugar.""",
 }
-WHATS_NEW = {"12.5": WHATS_NEW_12_5, "12.4.2": WHATS_NEW_12_4_2, "12.4.1": WHATS_NEW_12_4_1, "12.4": WHATS_NEW_12_4, "12.3": WHATS_NEW_12_3, "12.2.1": WHATS_NEW_12_2_1, "12.2": WHATS_NEW_12_2, "12.1.1": WHATS_NEW_12_1_1, "12.1": WHATS_NEW_12_1, "12.0.2": WHATS_NEW_12_0_2, "12.0.1": WHATS_NEW_12_0_1}.get(VERSION, WHATS_NEW_12_0)
+WHATS_NEW = {"12.7": WHATS_NEW_12_7, "12.5": WHATS_NEW_12_5, "12.4.2": WHATS_NEW_12_4_2, "12.4.1": WHATS_NEW_12_4_1, "12.4": WHATS_NEW_12_4, "12.3": WHATS_NEW_12_3, "12.2.1": WHATS_NEW_12_2_1, "12.2": WHATS_NEW_12_2, "12.1.1": WHATS_NEW_12_1_1, "12.1": WHATS_NEW_12_1, "12.0.2": WHATS_NEW_12_0_2, "12.0.1": WHATS_NEW_12_0_1}.get(VERSION, WHATS_NEW_12_0)
 
 PROMO = {
+    "en-US": "New in 12.7: Raid Stories. Hear every raid on your Lair as a story, read by Lewis over the music you pick.",
+    "pt-BR": "Novo na 12.7: Histórias de Assalto. Ouça cada assalto ao seu Covil como uma história, lida pelo Lewis com a música que você escolher.",
+} if VERSION == "12.7" else {
     "en-US": "New in 12.5: multiclass like D&D, 10 new skills for every class, the graves of real fallen players, and the Echo Chamber.",
     "pt-BR": "Novo na 12.5: multiclasse como em D&D, 10 habilidades novas por classe, os túmulos de jogadores reais e a Câmara do Eco.",
 }

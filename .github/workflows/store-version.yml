@@ -57,6 +57,13 @@ jobs:
       - name: Find the key Apple accepts
         run: ruby scripts/check_asc_key.rb
 
+      - name: The version in this build
+        run: |
+          V=$(sed -n 's/^ *MARKETING_VERSION: *"\{0,1\}\([0-9.]*\)"\{0,1\}.*/\1/p' swift/App/project.yml | head -1)
+          [ -n "$V" ] || { echo "No MARKETING_VERSION in swift/App/project.yml"; exit 1; }
+          echo "VERSION=$V" >> "$GITHUB_ENV"
+          echo "Version $V"
+
       - name: Make the versions
         # One platform still in review (Apple won't make its next version
         # yet) mustn't stop the others from being submitted.
@@ -73,7 +80,6 @@ jobs:
 
       - name: Pick the builds (and submit, from store-submit)
         env:
-          VERSION: "12.5"
           SUBMIT: ${{ startsWith(github.ref_name, 'store-submit') && 'yes' || '' }}
           PLATFORMS: ${{ github.ref_name == 'store-submit-ios-mac' && 'IOS MAC_OS' || (github.ref_name == 'store-submit-vision' || github.ref_name == 'store-cancel-vision') && 'VISION_OS' || (github.ref_name == 'store-submit-ios' || github.ref_name == 'store-cancel-ios') && 'IOS' || github.ref_name == 'store-cancel-ios-mac' && 'IOS MAC_OS' || 'IOS MAC_OS VISION_OS' }}
           CANCEL: ${{ startsWith(github.ref_name, 'store-cancel') && 'yes' || '' }}
