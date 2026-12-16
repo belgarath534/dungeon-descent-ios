@@ -2374,7 +2374,8 @@ final class RunModel: ObservableObject {
             dropLine += " Spell scroll dropped! \(scroll.name). \(rarity) rarity. Check your inventory."
             Sound.sfx("sfx-loot")
         }
-        Sound.sfx("sfx-enemy-die")
+        // 12.8: a boss dies with its dungeon's own sound.
+        Sound.sfx(e.isBoss ? Soundtrack.bossDeath(dungeon: r.dungeon) : "sfx-enemy-die")
         achievements.record(.enemyKilled(e, run: r))
         if reward.gold > 0 { achievements.trackGlobal("totalGold", Double(reward.gold)) }
         game.checkLegends(r)

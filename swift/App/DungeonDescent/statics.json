@@ -800,7 +800,15 @@
  },
  "whatsnew": [
   {
-   "num": "v12.7 — Latest",
+   "num": "v12.8 — Latest",
+   "date": "The Boss Death Update",
+   "label": "Version 12.8",
+   "changes": [
+    "💀 Every dungeon's boss now dies with its own sound: bones collapsing in the crypts, fire dying out, ice shattering, a sea beast sinking, stone crashing down from the sky. Thanks to the player who asked for this!"
+   ]
+  },
+  {
+   "num": "v12.7",
    "date": "The Raid Stories Update",
    "label": "Version 12.7",
    "changes": [

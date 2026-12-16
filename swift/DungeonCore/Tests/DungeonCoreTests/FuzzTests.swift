@@ -247,3 +247,20 @@ extension CrashGuardTests {
         _ = Int(a); _ = Int(b)
     }
 }
+
+/// 12.8: every dungeon's boss has its own death sound, and the file is there.
+final class BossDeathSoundTests: XCTestCase {
+    func testEveryDungeonHasABossDeathSound() {
+        let audio = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .appendingPathComponent("../../../../www/audio").standardized
+        var seen = Set<String>()
+        for d in GameData.dungeons {
+            let id = Soundtrack.bossDeath(dungeon: d)
+            XCTAssertTrue(id.hasPrefix("sfx-boss-death-"), d)
+            XCTAssertTrue(FileManager.default.fileExists(atPath: audio.appendingPathComponent(id + ".mp3").path), "\(d): \(id).mp3 missing")
+            seen.insert(id)
+        }
+        XCTAssertGreaterThanOrEqual(seen.count, 10)
+        XCTAssertEqual(Soundtrack.bossDeath(dungeon: "Somewhere Unknown"), "sfx-boss-death-undead")
+    }
+}

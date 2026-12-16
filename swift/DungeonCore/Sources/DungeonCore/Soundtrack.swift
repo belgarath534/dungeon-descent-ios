@@ -90,4 +90,13 @@ public enum Soundtrack {
     public static func enemyCue(dungeon: String, boss: Bool) -> String {
         (boss ? tables.bossSfx[dungeon] : tables.enemySfx[dungeon]) ?? (boss ? "sfx-boss-undead" : "sfx-enemy-undead")
     }
+
+    /// 12.8: a boss's death, themed like its roar (a player asked why every
+    /// boss died with the same sound): its last cry, then bones, fire, ice,
+    /// water or stone, by dungeon. Built from CC0 sounds (audio-sources/boss-death).
+    public static func bossDeath(dungeon: String) -> String {
+        let roar = enemyCue(dungeon: dungeon, boss: true)
+        if roar == "sfx-boss-bloom-roar" { return "sfx-boss-death-sky" }
+        return roar.replacingOccurrences(of: "sfx-boss-", with: "sfx-boss-death-")
+    }
 }

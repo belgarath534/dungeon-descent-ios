@@ -4,3 +4,7 @@
 sky-ruins/*
 !sky-ruins/CREDITS.md
 !sky-ruins/SOURCES.tsv
+!boss-death/
+boss-death/*
+!boss-death/CREDITS.md
+!boss-death/make.py
