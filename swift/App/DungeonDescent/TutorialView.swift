@@ -106,8 +106,11 @@ struct TutorialView: View {
     @AccessibilityFocusState private var focus: Bool
 
     var body: some View {
-        let s = Tutorial.steps[step]
         let n = Tutorial.steps.count
+        // 12.9: a step past either end (Next or Back pressed twice by
+        // VoiceOver before the screen redrew) used to crash here (12.7 crash).
+        let step = min(max(0, self.step), n - 1)
+        let s = Tutorial.steps[step]
         ZStack {
             Color.black.opacity(0.95).ignoresSafeArea()
             ScrollView {
@@ -144,7 +147,7 @@ struct TutorialView: View {
     }
 
     private func go(_ i: Int) {
-        step = i
+        step = min(max(0, i), Tutorial.steps.count - 1)
         Sound.sfx("sfx-select")
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { focus = true }
     }

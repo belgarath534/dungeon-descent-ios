@@ -3725,6 +3725,8 @@ final class RunModel: ObservableObject {
     }
 
     private func learnScroll(at index: Int) {
+        // 12.9: a second tap after the scroll was used is ignored, not a crash.
+        guard run.inventory.indices.contains(index) else { return }
         let item = run.inventory[index]
         guard case .string(let id)? = item.extra["spellId"], let entry = Spells.entry(id) else { return }
         let ch = character
