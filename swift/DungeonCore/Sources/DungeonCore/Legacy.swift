@@ -22,6 +22,7 @@ public enum Legacy {
         let level = min(r.levelCap, max(1, ch.persistLevel ?? 1))
         if level > 1 {
             r.level = level
+            FriendGifts.release(&r)
             if case .number(let x)? = ch.extra["persistXp"] { r.xp = max(0, Int(x)) }
             if case .array(let s)? = ch.extra["persistSkills"] {
                 let ids = s.compactMap { v -> String? in if case .string(let id) = v { return id }; return nil }

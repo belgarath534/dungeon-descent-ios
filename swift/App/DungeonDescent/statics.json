@@ -800,7 +800,19 @@
  },
  "whatsnew": [
   {
-   "num": "v12.8 — Latest",
+   "num": "v12.9 — Latest",
+   "date": "The Friends Update",
+   "label": "Version 12.9",
+   "changes": [
+    "👥 Real friends: add anyone by their Dungeon Descent username, on iPhone, Android or the website. They get a friend request to accept. Your Game Center friends are still there, in the same list.",
+    "🟢 See which friends are online and what they're doing, and invite them to your co-op room.",
+    "🎁 Gifts: send a friend gold, Mystery Coins, an item, a gun or gun parts, up to 5 gifts a day. Spirits stay yours. Strong gear works near your friend's level at first, and grows back to full strength as they level up.",
+    "🚫 Remove or block a friend at any time. Blocked players can't send you requests or gifts.",
+    "💀 And from 12.8: every dungeon's boss dies with its own sound."
+   ]
+  },
+  {
+   "num": "v12.8",
    "date": "The Boss Death Update",
    "label": "Version 12.8",
    "changes": [

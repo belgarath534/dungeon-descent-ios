@@ -79,6 +79,86 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // 12.9 FRIENDS. Account friends, found by username: a request, then a
+    // friendship the other player creates by accepting it. Who's online, and
+    // gifts between friends (five a day: each gift's id is
+    // "<from>_<day>_<1..5>", and a gift is never deleted, only claimed).
+    function pairId(a, b) { return a < b ? a + '_' + b : b + '_' + a; }
+    function areFriends(a, b) { return exists(/databases/$(database)/documents/friendships/$(pairId(a, b))); }
+    function blockedBy(owner, other) { return exists(/databases/$(database)/documents/friendBlocks/$(owner)/blocked/$(other)); }
+    function shortName(v) { return v is string && v.size() >= 1 && v.size() <= 40; }
+
+    match /presence/{uid} {
+      allow read: if signedIn();
+      allow create, update: if isMe(uid)
+                    && request.resource.data.keys().hasOnly(['n', 'a', 't', 'off'])
+                    && shortName(request.resource.data.n)
+                    && request.resource.data.a is string && request.resource.data.a.size() <= 60
+                    && request.resource.data.t == request.time
+                    && request.resource.data.off is bool;
+      allow delete: if isMe(uid);
+    }
+
+    match /friendRequests/{rid} {
+      allow read: if signedIn() && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
+      allow create: if signedIn()
+                    && request.resource.data.keys().hasOnly(['from', 'to', 'fromName', 'toName', 't'])
+                    && request.resource.data.from == request.auth.uid
+                    && request.resource.data.to is string && request.resource.data.to.size() <= 128
+                    && request.resource.data.to != request.auth.uid
+                    && rid == request.auth.uid + '_' + request.resource.data.to
+                    && shortName(request.resource.data.fromName) && shortName(request.resource.data.toName)
+                    && request.resource.data.t == request.time
+                    && !areFriends(request.auth.uid, request.resource.data.to)
+                    && !blockedBy(request.resource.data.to, request.auth.uid);
+      allow delete: if signedIn() && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
+    }
+
+    match /friendships/{pid} {
+      allow read: if signedIn() && request.auth.uid in resource.data.members;
+      // Accepting: the other player asked you (friendRequests/<them>_<you>).
+      allow create: if signedIn()
+                    && request.resource.data.keys().hasOnly(['members', 'names', 'since'])
+                    && request.resource.data.members is list && request.resource.data.members.size() == 2
+                    && request.auth.uid in request.resource.data.members
+                    && request.resource.data.members[0] < request.resource.data.members[1]
+                    && pid == request.resource.data.members[0] + '_' + request.resource.data.members[1]
+                    && request.resource.data.names is map
+                    && request.resource.data.names.keys().hasOnly(request.resource.data.members)
+                    && request.resource.data.since == request.time
+                    && exists(/databases/$(database)/documents/friendRequests/$(
+                         (request.resource.data.members[0] == request.auth.uid ? request.resource.data.members[1] : request.resource.data.members[0])
+                         + '_' + request.auth.uid));
+      allow update: if false;
+      allow delete: if signedIn() && request.auth.uid in resource.data.members;
+    }
+
+    match /friendBlocks/{uid}/blocked/{other} {
+      allow read, write: if isMe(uid);
+    }
+
+    match /friendGifts/{gid} {
+      allow read: if signedIn() && (resource.data.to == request.auth.uid || resource.data.from == request.auth.uid);
+      allow create: if signedIn()
+                    && request.resource.data.keys().hasOnly(['from', 'to', 'fromName', 'gift', 'day', 'n', 't', 'claimed'])
+                    && request.resource.data.from == request.auth.uid
+                    && request.resource.data.to is string && request.resource.data.to != request.auth.uid
+                    && areFriends(request.auth.uid, request.resource.data.to)
+                    && shortName(request.resource.data.fromName)
+                    && request.resource.data.gift is string && request.resource.data.gift.size() <= 6000
+                    && request.resource.data.day == math.floor(request.time.toMillis() / 86400000)
+                    && request.resource.data.n is int && request.resource.data.n >= 1 && request.resource.data.n <= 5
+                    && gid == request.auth.uid + '_' + string(request.resource.data.day) + '_' + string(request.resource.data.n)
+                    && request.resource.data.t == request.time
+                    && request.resource.data.claimed == false;
+      allow update: if signedIn() && resource.data.to == request.auth.uid
+                    && onlyChanges(['claimed']) && request.resource.data.claimed == true;
+      // Either player may delete it from the next day on (Delete Account),
+      // so the day's five slots can't be reused.
+      allow delete: if signedIn() && (resource.data.to == request.auth.uid || resource.data.from == request.auth.uid)
+                    && resource.data.day < math.floor(request.time.toMillis() / 86400000);
+    }
+
     // Community enemies: anyone may create one, and anyone may add a kill (+1).
     // 12.2: whoever made one (signed in) may rename it, re-roll it within the
     // strongest type's limits, or take it out of the dungeons (approved off,

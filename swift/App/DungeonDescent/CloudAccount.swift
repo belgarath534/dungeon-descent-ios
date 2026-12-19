@@ -60,8 +60,13 @@ final class CloudAccount: NSObject, ObservableObject {
         game.onGraveGift = { [weak self] g in Task { await self?.sendGraveGift(g) } }
         guard authHandle == nil else { return }
         user = Auth.auth().currentUser
+        AccountFriends.shared.signedIn(user?.uid, game: game)
         authHandle = Auth.auth().addStateDidChangeListener { [weak self] _, user in
-            Task { @MainActor in self?.user = user }
+            Task { @MainActor in
+                self?.user = user
+                // 12.9: account friends follow whoever is signed in.
+                AccountFriends.shared.signedIn(user?.uid, game: self?.game)
+            }
         }
         // Opening the game: a newer save from another device comes down.
         // 12.5: then graves for the next runs, and gifts left at this

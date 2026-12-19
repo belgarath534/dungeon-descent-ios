@@ -7,6 +7,7 @@ struct CoopView: View {
     @EnvironmentObject var router: Router
     @StateObject private var model = CoopModel()
     @ObservedObject private var friends = Friends.shared
+    @ObservedObject private var accountFriends = AccountFriends.shared
     /// 12.1: say your move.
     @StateObject private var voice = VoiceCommand()
     @State private var charIndex = 0
@@ -132,13 +133,22 @@ struct CoopView: View {
                 .buttonStyle(WebButtonStyle(kind: .ghost)).frame(maxWidth: .infinity)
                 .accessibilityLabel("Buy a potion for \(Coop.potionPrice) gold. You have \(m.potions) and \(game.wallet.gold) gold." as String)
         }
-        if model.isHost, let code = model.code, friends.access == .ok, model.party.count < model.roomMax {
+        // 12.9: account friends too.
+        if model.isHost, let code = model.code, friends.access == .ok || accountFriends.uid != nil, model.party.count < model.roomMax {
             header("INVITE A FRIEND")
-            if friends.online.isEmpty {
-                Text("None of your Game Center friends are online right now.")
+            let gc = friends.access == .ok ? friends.online : []
+            let names = Set(accountFriends.friends.map { $0.name.lowercased() })
+            let gcOnly = gc.filter { $0.username.isEmpty || !names.contains($0.username.lowercased()) }
+            let acc = accountFriends.friends.filter(\.online)
+            if gcOnly.isEmpty && acc.isEmpty {
+                Text("None of your friends are online right now.")
                     .font(Theme.crimson(14, italic: true)).foregroundStyle(Theme.textDim)
             }
-            ForEach(friends.online) { f in
+            ForEach(acc) { f in
+                Button("📨 Invite \(f.name)" as String) { accountFriends.invite(f, code: code) }
+                    .buttonStyle(WebButtonStyle(kind: .ghost)).frame(maxWidth: .infinity)
+            }
+            ForEach(gcOnly) { f in
                 Button("📨 Invite \(f.name)" as String) { friends.invite(f, code: code) }
                     .buttonStyle(WebButtonStyle(kind: .ghost)).frame(maxWidth: .infinity)
             }

@@ -18,6 +18,8 @@ final class Friends: ObservableObject {
         var lastSeen: Double = 0
         /// What they're doing ("in co-op", "on floor 6 of Crypt of Malachar").
         var activity = ""
+        /// 12.9: their Dungeon Descent username, if they shared one.
+        var username = ""
         var online: Bool { Date().timeIntervalSince1970 * 1000 - lastSeen < 300_000 }
     }
 
@@ -26,6 +28,8 @@ final class Friends: ObservableObject {
         let from: String
         let fromId: String
         let code: String
+        /// 12.9: from an account friend (their inbox is acf_, not gcf_).
+        var account = false
     }
 
     enum Access: Equatable { case signedOut, asking, denied, ok }
@@ -44,8 +48,10 @@ final class Friends: ObservableObject {
     private var seenInvites = Set<String>()
 
     private static var root: DatabaseReference { Database.database().reference(withPath: "pvp_rooms") }
-    static func key(_ id: String) -> String {
-        "gcf_" + String(id.unicodeScalars.map { CharacterSet.alphanumerics.contains($0) ? Character($0) : "_" })
+    static func key(_ id: String) -> String { "gcf_" + safe(id) }
+    /// An id with only letters and digits, for a database key.
+    static func safe(_ id: String) -> String {
+        String(id.unicodeScalars.map { CharacterSet.alphanumerics.contains($0) ? Character($0) : "_" })
     }
     private static var now: Double { (Date().timeIntervalSince1970 * 1000).rounded() }
 
@@ -58,12 +64,17 @@ final class Friends: ObservableObject {
         started = true
         access = .ok
         let ref = Self.root.child(Self.key(me))
-        func beat() { ref.updateChildValues(["kind": "friend", "n": myName, "t": Self.now, "a": activity]) }
+        func beat() {
+            // 12.9: your Dungeon Descent username too, so a Game Center friend
+            // can add you as an account friend (and send gifts) in one tap.
+            let u = CloudAccount.shared.signedIn ? (CloudAccount.shared.game?.store.getItem("dd_username") ?? "") : ""
+            ref.updateChildValues(["kind": "friend", "n": myName, "t": Self.now, "a": activity, "u": String(u.prefix(40))])
+        }
         beat()
         timer = Timer.scheduledTimer(withTimeInterval: 120, repeats: true) { _ in Task { @MainActor in beat() } }
         ref.child("inv").observe(.value) { [weak self] snap in
             let v = snap.value as? [String: Any]
-            Task { @MainActor in self?.received(v) }
+            Task { @MainActor in self?.receivedInvite(v, accountFriend: false) }
         }
     }
 
@@ -75,6 +86,7 @@ final class Friends: ObservableObject {
     func doing(_ what: String) {
         guard what != activity else { return }
         activity = what
+        AccountFriends.shared.doing(what)
         guard started, let me = myId else { return }
         Self.root.child(Self.key(me)).updateChildValues(["a": what, "t": Self.now])
     }
@@ -159,6 +171,13 @@ final class Friends: ObservableObject {
                     self.friends[i].activity = a
                 }
             }
+            ref.child("u").observeSingleEvent(of: .value) { [weak self] snap in
+                let u = String((snap.value as? String ?? "").prefix(40))
+                Task { @MainActor in
+                    guard let self, let i = self.friends.firstIndex(where: { $0.id == f.id }) else { return }
+                    self.friends[i].username = u
+                }
+            }
         }
     }
 
@@ -227,23 +246,26 @@ final class Friends: ObservableObject {
         Sound.sfx("sfx-confirm")
     }
 
-    private func received(_ v: [String: Any]?) {
+    func receivedInvite(_ v: [String: Any]?, accountFriend: Bool) {
         guard let v, let from = v["from"] as? String, let fromId = v["fromId"] as? String,
               let code = v["code"] as? String, code.count == 4,
               let t = (v["t"] as? NSNumber)?.doubleValue else { return }
         let id = "\(fromId)-\(Int(t))"
         // Only fresh invites, once, and never from someone you blocked.
         guard Self.now - t < 600_000, !seenInvites.contains(id), !isBlocked(fromId) else { return }
+        // 12.9: account invites only from account friends.
+        if accountFriend && !AccountFriends.shared.friends.contains(where: { $0.id == fromId }) { return }
         seenInvites.insert(id)
-        invite = Invite(id: id, from: String(from.prefix(40)), fromId: fromId, code: code.uppercased())
+        invite = Invite(id: id, from: String(from.prefix(40)), fromId: fromId, code: code.uppercased(), account: accountFriend)
         Sound.sfx("sfx-ach-silver")
         Feedback.success()
     }
 
     /// Answering an invite clears it, so it isn't shown again.
     func answered() {
+        if invite?.account == true { AccountFriends.shared.clearInvite() }
+        else if let me = myId { Self.root.child(Self.key(me)).child("inv").removeValue() }
         invite = nil
-        if let me = myId { Self.root.child(Self.key(me)).child("inv").removeValue() }
     }
 
     // MARK: Block and report

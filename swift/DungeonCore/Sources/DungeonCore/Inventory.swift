@@ -578,6 +578,8 @@ public struct GlobalInventory {
         run.inventory = Self.dedupedGear(items)
         run.equippedWeapon = equippedWeapon
         run.equippedArmor = equippedArmor
+        // 12.9: gear from a friend works near this hero's level.
+        FriendGifts.release(&run)
     }
 
     // MARK: 12.1 co-op potions are real
