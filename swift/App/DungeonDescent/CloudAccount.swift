@@ -64,7 +64,7 @@ final class CloudAccount: NSObject, ObservableObject {
         authHandle = Auth.auth().addStateDidChangeListener { [weak self] _, user in
             Task { @MainActor in
                 self?.user = user
-                // 12.9: account friends follow whoever is signed in.
+                // 12.8: account friends follow whoever is signed in.
                 AccountFriends.shared.signedIn(user?.uid, game: self?.game)
             }
         }

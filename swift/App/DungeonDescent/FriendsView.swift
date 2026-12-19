@@ -3,7 +3,7 @@ import DungeonCore
 
 /// 12.1: Friends and Rankings, with their own tab bar. Each friend is one
 /// button that opens their page; co-op invites are sent from a co-op room.
-/// 12.9: friends from Dungeon Descent accounts too (added by username, on
+/// 12.8: friends from Dungeon Descent accounts too (added by username, on
 /// every platform), friend requests, and gifts between account friends.
 struct FriendsView: View {
     @EnvironmentObject var router: Router
@@ -113,7 +113,7 @@ struct FriendsView: View {
 
     private func seen(_ f: AccountFriends.Friend) -> String {
         if f.online { return f.activity.isEmpty ? "online now" : "online, \(f.activity)" }
-        guard f.lastSeen > 0 else { return "hasn't opened 12.9 yet" }
+        guard f.lastSeen > 0 else { return "hasn't opened 12.8 yet" }
         let mins = Int((Date().timeIntervalSince1970 * 1000 - f.lastSeen) / 60_000)
         if mins < 1 { return "just left" }
         if mins < 60 { return "seen \(mins) minute\(mins == 1 ? "" : "s") ago" }

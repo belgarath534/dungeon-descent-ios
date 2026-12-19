@@ -3,14 +3,14 @@ import FirebaseFirestore
 import FirebaseDatabase
 import DungeonCore
 
-/// 12.9: friends from Dungeon Descent accounts, found by username, next to
+/// 12.8: friends from Dungeon Descent accounts, found by username, next to
 /// the Game Center ones. A request, then a friendship the other player
 /// creates by accepting; who's online ("presence/{uid}", stamped every two
 /// minutes and marked off when the app goes to the background); co-op
 /// invites through the same Realtime Database inbox the Game Center friends
 /// use ("pvp_rooms/acf_<uid>"); and gifts (FriendGifts), five a day, that
 /// wait in "friendGifts" until the friend opens them on the Friends screen.
-/// The server rules check every step (firebase/firestore.rules, 12.9 FRIENDS).
+/// The server rules check every step (firebase/firestore.rules, 12.8 FRIENDS).
 @MainActor
 final class AccountFriends: ObservableObject {
     static let shared = AccountFriends()

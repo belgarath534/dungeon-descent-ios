@@ -578,7 +578,7 @@ public struct GlobalInventory {
         run.inventory = Self.dedupedGear(items)
         run.equippedWeapon = equippedWeapon
         run.equippedArmor = equippedArmor
-        // 12.9: gear from a friend works near this hero's level.
+        // 12.8: gear from a friend works near this hero's level.
         FriendGifts.release(&run)
     }
 

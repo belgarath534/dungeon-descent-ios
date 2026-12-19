@@ -109,7 +109,7 @@ struct DungeonDescentApp: App {
             if phase == .active { AudioEngine.shared.enterForeground(); PlaytimeClock.shared.start(game) }
             // Back in the app: a newer save from another device, if nothing changed here.
             if phase == .active { Task { await CloudAccount.shared.checkCloud(launch: false) } }
-            // 12.9: account friends see you go offline, and back.
+            // 12.8: account friends see you go offline, and back.
             if phase == .background { AccountFriends.shared.wentToBackground() }
             if phase == .active { AccountFriends.shared.cameBack() }
             if phase != .active {

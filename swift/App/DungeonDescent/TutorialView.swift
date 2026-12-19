@@ -107,7 +107,7 @@ struct TutorialView: View {
 
     var body: some View {
         let n = Tutorial.steps.count
-        // 12.9: a step past either end (Next or Back pressed twice by
+        // 12.8: a step past either end (Next or Back pressed twice by
         // VoiceOver before the screen redrew) used to crash here (12.7 crash).
         let step = min(max(0, self.step), n - 1)
         let s = Tutorial.steps[step]

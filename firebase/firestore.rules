@@ -79,7 +79,7 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    // 12.9 FRIENDS. Account friends, found by username: a request, then a
+    // 12.8 FRIENDS. Account friends, found by username: a request, then a
     // friendship the other player creates by accepting it. Who's online, and
     // gifts between friends (five a day: each gift's id is
     // "<from>_<day>_<1..5>", and a gift is never deleted, only claimed).

@@ -133,7 +133,7 @@ struct CoopView: View {
                 .buttonStyle(WebButtonStyle(kind: .ghost)).frame(maxWidth: .infinity)
                 .accessibilityLabel("Buy a potion for \(Coop.potionPrice) gold. You have \(m.potions) and \(game.wallet.gold) gold." as String)
         }
-        // 12.9: account friends too.
+        // 12.8: account friends too.
         if model.isHost, let code = model.code, friends.access == .ok || accountFriends.uid != nil, model.party.count < model.roomMax {
             header("INVITE A FRIEND")
             let gc = friends.access == .ok ? friends.online : []

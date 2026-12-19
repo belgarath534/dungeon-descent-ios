@@ -1,6 +1,6 @@
 import Foundation
 
-/// 12.9: GIFTS BETWEEN FRIENDS. A signed-in player can send a friend gold,
+/// 12.8: GIFTS BETWEEN FRIENDS. A signed-in player can send a friend gold,
 /// Mystery Coins, an item from their saved items, a gun or a gun part, five
 /// gifts a day. Spirits stay with their owner, and so do levels, skills,
 /// prestige stars, achievements and boss relics: those are earned, not owned.

@@ -18,7 +18,7 @@ final class Friends: ObservableObject {
         var lastSeen: Double = 0
         /// What they're doing ("in co-op", "on floor 6 of Crypt of Malachar").
         var activity = ""
-        /// 12.9: their Dungeon Descent username, if they shared one.
+        /// 12.8: their Dungeon Descent username, if they shared one.
         var username = ""
         var online: Bool { Date().timeIntervalSince1970 * 1000 - lastSeen < 300_000 }
     }
@@ -28,7 +28,7 @@ final class Friends: ObservableObject {
         let from: String
         let fromId: String
         let code: String
-        /// 12.9: from an account friend (their inbox is acf_, not gcf_).
+        /// 12.8: from an account friend (their inbox is acf_, not gcf_).
         var account = false
     }
 
@@ -65,7 +65,7 @@ final class Friends: ObservableObject {
         access = .ok
         let ref = Self.root.child(Self.key(me))
         func beat() {
-            // 12.9: your Dungeon Descent username too, so a Game Center friend
+            // 12.8: your Dungeon Descent username too, so a Game Center friend
             // can add you as an account friend (and send gifts) in one tap.
             let u = CloudAccount.shared.signedIn ? (CloudAccount.shared.game?.store.getItem("dd_username") ?? "") : ""
             ref.updateChildValues(["kind": "friend", "n": myName, "t": Self.now, "a": activity, "u": String(u.prefix(40))])
@@ -253,7 +253,7 @@ final class Friends: ObservableObject {
         let id = "\(fromId)-\(Int(t))"
         // Only fresh invites, once, and never from someone you blocked.
         guard Self.now - t < 600_000, !seenInvites.contains(id), !isBlocked(fromId) else { return }
-        // 12.9: account invites only from account friends.
+        // 12.8: account invites only from account friends.
         if accountFriend && !AccountFriends.shared.friends.contains(where: { $0.id == fromId }) { return }
         seenInvites.insert(id)
         invite = Invite(id: id, from: String(from.prefix(40)), fromId: fromId, code: code.uppercased(), account: accountFriend)
