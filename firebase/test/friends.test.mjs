@@ -57,10 +57,16 @@ await t('erin can\'t read dave\'s blocks', getDoc(doc(db('erin'), 'friendBlocks/
 // Gifts
 const gift = (from, to, n, extra = {}) => setDoc(doc(db(from), `friendGifts/${from}_${day}_${n}`),
   { from, to, fromName: from, gift: '{"gold":10}', day, n, t: now, claimed: false, ...extra });
+await env.withSecurityRulesDisabled(async c => {
+  const f = c.firestore();
+  await setDoc(doc(f, 'presence/carol'), { n: 'Carol', a: '', t: 1, off: false });
+  await setDoc(doc(f, 'presence/bob'), { n: 'Bob', a: '', t: 1, off: false });
+});
 await t('gift to a friend', gift('alice', 'bob', 1), true);
-await t('gift to a stranger', gift('alice', 'carol', 2), false);
+await t('gift to a player who never opened 12.8', gift('alice', 'frank', 2), false);
 await t('reuse a slot', gift('alice', 'bob', 1), false);
-for (let n = 2; n <= 5; n++) await t(`gift ${n}`, gift('alice', 'bob', n), true);
+await t('gift to any player (not a friend)', gift('alice', 'carol', 2), true);
+for (let n = 3; n <= 5; n++) await t(`gift ${n}`, gift('alice', 'bob', n), true);
 await t('a sixth gift', gift('alice', 'bob', 6), false);
 await t('slot with the wrong day', setDoc(doc(db('bob'), `friendGifts/bob_${day - 1}_1`), { from: 'bob', to: 'alice', fromName: 'b', gift: '{}', day: day - 1, n: 1, t: now, claimed: false }), false);
 await t('gift already claimed', gift('bob', 'alice', 1, { claimed: true }), false);
@@ -79,7 +85,12 @@ await t('delete an old gift', deleteDoc(doc(db('bob'), `friendGifts/alice_${day 
 // Unfriending
 await t('carol unfriends them', deleteDoc(doc(db('carol'), 'friendships/alice_bob')), false);
 await t('alice unfriends bob', deleteDoc(doc(db('alice'), 'friendships/alice_bob')), true);
-await t('no gifts after', setDoc(doc(db('bob'), `friendGifts/bob_${day}_3`), { from: 'bob', to: 'alice', fromName: 'b', gift: '{}', day, n: 3, t: now, claimed: false }), false);
+await env.withSecurityRulesDisabled(async c => {
+  await setDoc(doc(c.firestore(), 'presence/dave'), { n: 'Dave', a: '', t: 1, off: false });
+});
+await t('blocked player can\'t gift', setDoc(doc(db('erin'), `friendGifts/erin_${day}_1`), { from: 'erin', to: 'dave', fromName: 'e', gift: '{}', day, n: 1, t: now, claimed: false }), false);
+await t('others still can', setDoc(doc(db('bob'), `friendGifts/bob_${day}_3`), { from: 'bob', to: 'dave', fromName: 'b', gift: '{}', day, n: 3, t: now, claimed: false }), true);
+await t('list who\'s online', getDocs(query(collection(db('bob'), 'presence'), where('t', '>=', new Date(0)))), true);
 
 console.log(`friends: ${pass} passed, ${fail} failed`);
 await env.cleanup();

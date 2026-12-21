@@ -31,28 +31,42 @@ struct FriendsView: View {
     @State private var giftPart: String?
     @State private var giftNote = ""
     @State private var confirmGift = false
+    @State private var profile: AccountFriends.Profile?
+    /// Report and Remove from the VoiceOver actions on a list row.
+    @State private var actionReport: Pal?
+    @State private var actionRemove: AccountFriends.Friend?
     private let teal = Color(hex: 0x66ddcc)
 
     /// A friend from either list.
     enum Pal: Identifiable, Equatable {
         case gameCenter(Friends.Friend)
         case account(AccountFriends.Friend)
+        /// 12.8: someone from Who's Online who isn't your friend (yet).
+        case player(AccountFriends.Friend)
         var id: String {
             switch self {
             case .gameCenter(let f): return "gc-" + f.id
             case .account(let f): return "ac-" + f.id
+            case .player(let f): return "pl-" + f.id
             }
         }
         var name: String {
             switch self {
             case .gameCenter(let f): return f.name
-            case .account(let f): return f.name
+            case .account(let f), .player(let f): return f.name
             }
         }
         var online: Bool {
             switch self {
             case .gameCenter(let f): return f.online
-            case .account(let f): return f.online
+            case .account(let f), .player(let f): return f.online
+            }
+        }
+        /// The account behind it (nil for Game Center friends).
+        var account: AccountFriends.Friend? {
+            switch self {
+            case .gameCenter: return nil
+            case .account(let f), .player(let f): return f
             }
         }
     }
@@ -78,9 +92,21 @@ struct FriendsView: View {
             }
         }
         // Who's online and what they're doing, every 30 seconds while this is open.
-        .onReceive(Timer.publish(every: 30, on: .main, in: .common).autoconnect()) { _ in friends.refreshOnline() }
+        .onReceive(Timer.publish(every: 30, on: .main, in: .common).autoconnect()) { _ in
+            friends.refreshOnline()
+            Task { await accounts.loadOnline() }
+        }
+        .alert("Report \(actionReport?.name ?? "")?" as String, isPresented: Binding(get: { actionReport != nil }, set: { if !$0 { actionReport = nil } })) {
+            Button("Report and Block", role: .destructive) { if let p = actionReport { report(p) }; actionReport = nil }
+            Button("Cancel", role: .cancel) { actionReport = nil }
+        } message: { Text("The developer reviews reports within 24 hours. They're also blocked for you.") }
+        .alert("Remove \(actionRemove?.name ?? "")?" as String, isPresented: Binding(get: { actionRemove != nil }, set: { if !$0 { actionRemove = nil } })) {
+            Button("Remove", role: .destructive) { if let f = actionRemove { Task { await accounts.remove(f) } }; actionRemove = nil }
+            Button("Cancel", role: .cancel) { actionRemove = nil }
+        } message: { Text("You can add each other again later.") }
         .onAppear {
             friends.load()
+            Task { await accounts.loadOnline() }
             let waiting = accounts.waiting.count
             Feedback.announce("Friends." + (accounts.incoming.isEmpty ? "" : " \(accounts.incoming.count) friend request\(accounts.incoming.count == 1 ? "" : "s").")
                               + (waiting == 0 ? "" : " \(waiting) gift\(waiting == 1 ? "" : "s") waiting."))
@@ -107,8 +133,25 @@ struct FriendsView: View {
     private func status(_ p: Pal) -> String {
         switch p {
         case .gameCenter(let f): return friends.seenText(f)
-        case .account(let f): return seen(f)
+        case .account(let f), .player(let f): return seen(f)
         }
+    }
+
+    // MARK: VoiceOver actions (swipe up or down on a player)
+
+    private func rowActions<V: View>(_ v: V, _ p: Pal) -> some View {
+        v.accessibilityAction(named: "Profile") { openPage(p) }
+            .accessibilityActions {
+                if let f = p.account, accounts.uid != nil {
+                    if accounts.isFriend(f.id) {
+                        Button("Remove Friend") { actionRemove = f }
+                    } else if !accounts.asked(f.id) {
+                        Button("Add Friend") { Task { await accounts.add(f) } }
+                    }
+                    Button("Send Gift") { open = p; startGift(f) }
+                }
+                Button("Report") { actionReport = p }
+            }
     }
 
     private func seen(_ f: AccountFriends.Friend) -> String {
@@ -177,11 +220,30 @@ struct FriendsView: View {
             note(on == 0 ? "No friends online right now." : on == 1 ? "1 friend online." : "\(on) friends online.")
             ForEach(all) { p in
                 let tag: String = { if case .gameCenter = p { return " (Game Center)" } else { return "" } }()
-                Button("\(p.online ? "🟢" : "⚪️") \(p.name)\(tag), \(status(p))" as String) { openPage(p) }
+                rowActions(Button("\(p.online ? "🟢" : "⚪️") \(p.name)\(tag), \(status(p))" as String) { openPage(p) }
                     .buttonStyle(WebButtonStyle(kind: p.online ? .gold : .ghost)).frame(maxWidth: .infinity)
-                    .accessibilityLabel("\(p.name)\(tag), \(status(p))" as String)
+                    .accessibilityLabel("\(p.name)\(tag), \(status(p))" as String), p)
             }
             Button("🔄 Refresh") { friends.load(); Feedback.announce("Refreshed.") }
+                .buttonStyle(WebButtonStyle(kind: .ghost)).frame(maxWidth: .infinity)
+        }
+        if accounts.uid != nil {
+            header("WHO'S ONLINE")
+            if !accounts.onlineLoaded {
+                note("Looking…")
+            } else if accounts.online.isEmpty {
+                note("No one else is online right now (players show up here once they're on 12.8 and signed in).")
+            } else {
+                note("\(accounts.online.count) player\(accounts.online.count == 1 ? "" : "s") online. Open one for their profile, or with VoiceOver swipe up or down for Add Friend, Send Gift and Report." as String)
+                ForEach(accounts.online) { f in
+                    let p: Pal = accounts.isFriend(f.id) ? .account(f) : .player(f)
+                    let tag = accounts.isFriend(f.id) ? " (friend)" : ""
+                    rowActions(Button("🟢 \(f.name)\(tag), \(f.activity.isEmpty ? "online" : f.activity)" as String) { openPage(p) }
+                        .buttonStyle(WebButtonStyle(kind: .ghost)).frame(maxWidth: .infinity)
+                        .accessibilityLabel("\(f.name)\(tag), \(f.activity.isEmpty ? "online" : f.activity)" as String), p)
+                }
+            }
+            Button("🔄 Refresh Who's Online") { Task { await accounts.loadOnline(); Feedback.announce("\(accounts.online.count) online.") } }
                 .buttonStyle(WebButtonStyle(kind: .ghost)).frame(maxWidth: .infinity)
         }
         header("ADD A FRIEND")
@@ -220,7 +282,9 @@ struct FriendsView: View {
         open = p
         scores = []
         Feedback.announce("\(p.name), \(status(p)).")
+        profile = nil
         if case .gameCenter(let f) = p { Task { scores = await friends.scores(of: f) } }
+        if let f = p.account { Task { profile = await accounts.profile(f.id) } }
     }
 
     /// The live copy of an open friend (their status changes while it's open).
@@ -228,6 +292,10 @@ struct FriendsView: View {
         switch p {
         case .gameCenter(let f): return friends.friends.first { $0.id == f.id }.map(Pal.gameCenter) ?? p
         case .account(let f): return accounts.friends.first { $0.id == f.id }.map(Pal.account) ?? p
+        case .player(let f):
+            // Became a friend while the page was open.
+            if let mine = accounts.friends.first(where: { $0.id == f.id }) { return .account(mine) }
+            return accounts.online.first { $0.id == f.id }.map(Pal.player) ?? p
         }
     }
 
@@ -239,6 +307,18 @@ struct FriendsView: View {
             .buttonStyle(WebButtonStyle(kind: .ghost)).accessibilityLabel("Back to all friends")
         Text(p.name).font(Theme.decorative(22)).foregroundStyle(teal).accessibilityAddTraits(.isHeader)
         note("Status: \(status(p))." as String)
+        if p.account != nil {
+            header("PROFILE")
+            if let pr = profile {
+                if !pr.favoriteClass.isEmpty { note("Favorite class: \(pr.favoriteClass)." as String) }
+                if !pr.about.isEmpty { note("About: \(pr.about)" as String) }
+                if pr.about.isEmpty && pr.favoriteClass.isEmpty {
+                    note(pr.inChat ? "They haven't written an About Me in DD Chat yet." : "No profile yet. Profiles come from DD Chat.")
+                }
+            } else {
+                note("Loading…")
+            }
+        }
         switch p {
         case .gameCenter(let f):
             header("BEST SCORES")
@@ -260,6 +340,22 @@ struct FriendsView: View {
                         .accessibilityHint("Account friends can send each other gifts.")
                 }
             }
+        case .player(let f):
+            header("FRIENDS")
+            if accounts.asked(f.id) {
+                note("Friend request sent. Waiting for \(f.name) to answer." as String)
+            } else {
+                Button("➕ Add Friend") { Task { await accounts.add(f) } }
+                    .buttonStyle(WebButtonStyle(kind: .gold)).frame(maxWidth: .infinity)
+                    .accessibilityLabel("Send \(f.name) a friend request" as String)
+            }
+            header("GIFTS")
+            let left = accounts.leftToday()
+            note(left == 0 ? "You've sent \(FriendGifts.perDay) gifts today. You can send more tomorrow."
+                           : "You can send \(left) more gift\(left == 1 ? "" : "s") today." as String)
+            Button("🎁 Send a Gift") { startGift(f) }
+                .buttonStyle(WebButtonStyle(kind: .gold)).frame(maxWidth: .infinity).disabled(left == 0)
+                .accessibilityLabel("Send \(f.name) a gift" as String)
         case .account(let f):
             header("GIFTS")
             let left = accounts.leftToday()
@@ -301,17 +397,17 @@ struct FriendsView: View {
     private func block(_ p: Pal) {
         switch p {
         case .gameCenter(let f): friends.block(f)
-        case .account(let f): Task { await accounts.block(id: f.id, name: f.name) }
+        case .account(let f), .player(let f): Task { await accounts.block(id: f.id, name: f.name) }
         }
     }
 
     private func report(_ p: Pal) {
         switch p {
         case .gameCenter(let f): friends.report(f)
-        case .account(let f):
+        case .account(let f), .player(let f):
             Task {
                 await accounts.block(id: f.id, name: f.name)
-                await GlobalChat.sendReport(kind: "player", id: f.id, author: f.name, content: "Account friend",
+                await GlobalChat.sendReport(kind: "player", id: f.id, author: f.name, content: "Player (Friends screen)",
                                             reason: "", reporter: cloud.displayName)
             }
         }
@@ -355,7 +451,7 @@ struct FriendsView: View {
         Button("← \(f.name)" as String) { giving = nil }
             .buttonStyle(WebButtonStyle(kind: .ghost)).accessibilityLabel("Back to \(f.name)" as String)
         Text("🎁 A Gift for \(f.name)" as String).font(Theme.decorative(20)).foregroundStyle(teal).accessibilityAddTraits(.isHeader)
-        note("Everything but spirits can be given. Gear that's much stronger than \(f.name) works near their level at first, and grows back as they level up." as String)
+        note("Anyone can receive a gift. Everything but spirits can be given. Gear that's much stronger than \(f.name) works near their level at first, and grows back as they level up." as String)
         header("WHAT TO SEND")
         kindButton("gold", "💰 Gold")
         kindButton("coins", "🪙 Mystery Coins")

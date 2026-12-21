@@ -42,6 +42,9 @@ final class AccountFriends: ObservableObject {
     @Published private(set) var incoming: [Request] = []
     @Published private(set) var outgoing: [Request] = []
     @Published private(set) var waiting: [WaitingGift] = []
+    /// Everyone signed in and online right now (Who's Online), not you.
+    @Published private(set) var online: [Friend] = []
+    @Published private(set) var onlineLoaded = false
     @Published private(set) var busy = false
     /// The line under Add Friend and Send Gift.
     @Published var message = ""
@@ -108,6 +111,8 @@ final class AccountFriends: ObservableObject {
         timer?.invalidate()
         timer = nil
         friends = []
+        online = []
+        onlineLoaded = false
         incoming = []
         outgoing = []
         waiting = []
@@ -207,6 +212,61 @@ final class AccountFriends: ObservableObject {
         Sound.sfx("sfx-ach-silver")
         Feedback.announce(fresh.count == 1 ? "\(fresh[0].gift.from) sent you a gift. Open Friends to open it."
                                            : "You have \(waiting.count) gifts from friends. Open Friends to open them.")
+    }
+
+    // MARK: Who's online (12.8)
+
+    func isFriend(_ id: String) -> Bool { friends.contains { $0.id == id } }
+    func asked(_ id: String) -> Bool { outgoing.contains { $0.to == id } }
+
+    /// Everyone who stamped their presence in the last five minutes.
+    func loadOnline() async {
+        guard let me = uid else { return }
+        let since = Timestamp(date: Date().addingTimeInterval(-300))
+        guard let snap = try? await db.collection("presence").whereField("t", isGreaterThanOrEqualTo: since)
+            .limit(to: 100).getDocuments() else { onlineLoaded = true; return }
+        let blocked = blockedIds
+        online = snap.documents.compactMap { d -> Friend? in
+            let x = d.data()
+            guard d.documentID != me, !blocked.contains(d.documentID), (x["off"] as? Bool) == false else { return nil }
+            var f = Friend(id: d.documentID, name: String((x["n"] as? String ?? "Player").prefix(40)))
+            f.lastSeen = ((x["t"] as? Timestamp)?.dateValue().timeIntervalSince1970 ?? 0) * 1000
+            f.off = false
+            f.activity = String((x["a"] as? String ?? "").prefix(60))
+            return f
+        }.sorted { $0.name.lowercased() < $1.name.lowercased() }
+        onlineLoaded = true
+    }
+
+    struct Profile {
+        var about = ""
+        var favoriteClass = ""
+        var inChat = false
+    }
+
+    /// Their DD Chat profile (about me, favorite class), if they have one.
+    func profile(_ id: String) async -> Profile {
+        guard let d = try? await db.collection("chat_members").document(id).getDocument(), d.exists else { return Profile() }
+        let x = d.data() ?? [:]
+        return Profile(about: String((x["bio"] as? String ?? "").prefix(160)),
+                       favoriteClass: x["favClass"] as? String ?? "", inChat: true)
+    }
+
+    /// A friend request to a player from Who's Online (or accepts theirs).
+    func add(_ p: Friend) async {
+        guard let me = uid else { return say("Sign in to your Dungeon Descent account first.") }
+        if isFriend(p.id) { return say("\(p.name) is already your friend.") }
+        if let theirs = incoming.first(where: { $0.from == p.id }) { await accept(theirs); return }
+        do {
+            try await db.collection("friendRequests").document("\(me)_\(p.id)").setData([
+                "from": me, "to": p.id, "fromName": String(myName.prefix(40)), "toName": String(p.name.prefix(40)),
+                "t": FieldValue.serverTimestamp(),
+            ])
+            Sound.sfx("sfx-confirm")
+            say("Friend request sent to \(p.name).", good: true)
+        } catch {
+            say("Couldn't send the request. Check your connection.")
+        }
     }
 
     // MARK: Requests

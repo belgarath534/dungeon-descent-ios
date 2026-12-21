@@ -81,7 +81,7 @@ service cloud.firestore {
 
     // 12.8 FRIENDS. Account friends, found by username: a request, then a
     // friendship the other player creates by accepting it. Who's online, and
-    // gifts between friends (five a day: each gift's id is
+    // gifts to any player (five a day: each gift's id is
     // "<from>_<day>_<1..5>", and a gift is never deleted, only claimed).
     function pairId(a, b) { return a < b ? a + '_' + b : b + '_' + a; }
     function areFriends(a, b) { return exists(/databases/$(database)/documents/friendships/$(pairId(a, b))); }
@@ -143,7 +143,10 @@ service cloud.firestore {
                     && request.resource.data.keys().hasOnly(['from', 'to', 'fromName', 'gift', 'day', 'n', 't', 'claimed'])
                     && request.resource.data.from == request.auth.uid
                     && request.resource.data.to is string && request.resource.data.to != request.auth.uid
-                    && areFriends(request.auth.uid, request.resource.data.to)
+                    // To any player who has opened 12.8 (has a presence entry)
+                    // and hasn't blocked you.
+                    && exists(/databases/$(database)/documents/presence/$(request.resource.data.to))
+                    && !blockedBy(request.resource.data.to, request.auth.uid)
                     && shortName(request.resource.data.fromName)
                     && request.resource.data.gift is string && request.resource.data.gift.size() <= 6000
                     && request.resource.data.day == math.floor(request.time.toMillis() / 86400000)
