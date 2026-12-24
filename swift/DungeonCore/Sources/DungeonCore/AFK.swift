@@ -384,7 +384,8 @@ public struct AFKRun: Codable, Sendable {
             }
             if floor > 1 && floor % 10 == 0 {
                 hp = maxHp
-                potions = min(potions + 3, 10)
+                // 12.8: up to 10, never down (a player with 25 lost 15 here).
+                potions = max(potions, min(potions + 3, 10))
                 add("✨ Floor \(floor) cleared. Full heal granted. Potions restocked. The descent deepens.", 0x44ff88)
                 s.spoken.append("Floor \(floor) milestone. Full heal! HP restored. Potions refilled to \(potions).")
             } else if floor % 10 == 1 && floor > 1 {

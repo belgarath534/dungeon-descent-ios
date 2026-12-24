@@ -245,7 +245,7 @@ struct MainMenuView: View {
         .webImportAlerts(webImport, game: game)
         // 12.5: the game closed unexpectedly: send iOS's report to Leo?
         .alert("The game closed unexpectedly", isPresented: Binding(
-            get: { !crashes.waiting.isEmpty && !crashAsked && game.graveGiftNotes.isEmpty },
+            get: { !crashes.waiting.isEmpty && !crashAsked && game.graveGiftNotes.isEmpty && game.holidayNotes.isEmpty },
             set: { if !$0 { crashAsked = true } }
         )) {
             TextField("What were you doing? (required)", text: $crashNote, axis: .vertical)
@@ -273,6 +273,15 @@ struct MainMenuView: View {
             Button("Thank them", role: .cancel) { game.graveGiftNotes = [] }
         } message: {
             Text(game.graveGiftNotes.joined(separator: "\n"))
+        }
+        // 12.8: Leo's holiday gift.
+        .alert("🎄 A holiday gift", isPresented: Binding(
+            get: { !game.holidayNotes.isEmpty && game.graveGiftNotes.isEmpty },
+            set: { if !$0 { game.holidayNotes = [] } }
+        )) {
+            Button("Thank you, Leo!", role: .cancel) { game.holidayNotes = []; Sound.sfx("sfx-unlock") }
+        } message: {
+            Text(game.holidayNotes.joined(separator: "\n"))
         }
     }
 

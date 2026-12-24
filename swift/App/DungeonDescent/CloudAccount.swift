@@ -75,6 +75,13 @@ final class CloudAccount: NSObject, ObservableObject {
             if self?.user != nil { await self?.checkCloud(launch: true) }
             await self?.loadGraves()
             await self?.collectGraveGifts()
+            // 12.8: the holiday gift, after the cloud save (which would replace it).
+            await MainActor.run {
+                guard let self, let game = self.game, !self.choosingSave,
+                      let lines = HolidayGift.claim(game.store, wallet: game.wallet) else { return }
+                game.holidayNotes = lines
+                game.objectWillChange.send()
+            }
         }
     }
 

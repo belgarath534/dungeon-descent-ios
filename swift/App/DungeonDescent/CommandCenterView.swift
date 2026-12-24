@@ -195,11 +195,15 @@ final class VoiceCommand: ObservableObject {
     private var done: ((String?) -> Void)?
 
     private var seconds = 6.0
+    /// 12.8: automatic listening in fights says "Listening" with a soft tick
+    /// instead of words, so it doesn't talk over the fight every turn.
+    private var quiet = false
 
     /// `seconds`: how long it listens (a fight's command is short).
-    func start(seconds: Double = 6, _ done: @escaping (String?) -> Void) {
+    func start(seconds: Double = 6, quiet: Bool = false, _ done: @escaping (String?) -> Void) {
         guard !listening, self.done == nil else { return }
         self.seconds = seconds
+        self.quiet = quiet
         SFSpeechRecognizer.requestAuthorization { status in
             Task { @MainActor in
                 guard status == .authorized else {
@@ -263,7 +267,7 @@ final class VoiceCommand: ObservableObject {
             return
         }
         listening = true
-        Feedback.announce("Listening. Speak your command.")
+        if quiet { Sound.sfx("sfx-select") } else { Feedback.announce("Listening. Speak your command.") }
         task = recognizer.recognitionTask(with: req) { [weak self] result, error in
             Task { @MainActor in
                 guard let self else { return }

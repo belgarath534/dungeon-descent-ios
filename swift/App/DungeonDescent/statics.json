@@ -92,7 +92,7 @@
      },
      {
       "title": "The Whispering Forest — Dungeon 6",
-      "body": "A village killed a witch named Seraphine three years ago. Her dying curse consumes everything inside the forest. Unlock by completing The Hollow.Corruption Bar — a green bar fills as you descend. It increases passively over time AND when enemies hit you. Reach 100% corruption and you die instantly regardless of HP or difficulty.Music Box Item — drops every 3 floors. Go to your inventory and activate it manually to clear all corruption and play the melody. Plan ahead — if you miss a Music Box you may not survive.Potions — in the Whispering Forest potions restore HP AND reduce corruption by 30%. Every potion decision matters more here.Final Boss — Seraphine the Undying or The Corrupter. The game picks randomly each run. You never know which one is waiting on floor 10.The Corrupted Chimera — guaranteed on floor 9 your first visit. Three corrupted parts each with unique mechanics."
+      "body": "A village killed a witch named Seraphine three years ago. Her dying curse consumes everything inside the forest. Unlock by completing The Hollow.Corruption Bar — a green bar fills as you descend. It grows a little with every room you walk into AND when enemies hit you, so take your time and listen: standing still costs nothing. Reach 100% corruption and you die instantly regardless of HP or difficulty.Music Box Item — drops every 3 floors. Go to your inventory and activate it manually to clear all corruption and play the melody. Plan ahead — if you miss a Music Box you may not survive.Potions — in the Whispering Forest potions restore HP AND reduce corruption by 30%. Every potion decision matters more here.Final Boss — Seraphine the Undying or The Corrupter. The game picks randomly each run. You never know which one is waiting on floor 10.The Corrupted Chimera — guaranteed on floor 9 your first visit. Three corrupted parts each with unique mechanics."
      },
      {
       "title": "The Infernal Descent — Dungeon 7",
@@ -809,6 +809,16 @@
     "🟢 Who's Online: see every player who's online right now and what they're doing. Open a player for their profile, or with VoiceOver swipe up or down for Add Friend, Send Gift and Report. Invite friends to your co-op room.",
     "🎁 Gifts: send any player gold, Mystery Coins, an item, a gun or gun parts, up to 5 gifts a day. Spirits stay yours. Strong gear works near their level at first, and grows back to full strength as they level up.",
     "🚫 Remove or block a friend at any time. Blocked players can't send you requests or gifts.",
+    "🎄 A holiday gift from Leo: open the game before January 8 for 10 Mystery Coins, 2,500 gold, 10 diamonds and a Frostlight Lantern.",
+    "🎙 Automatic voice commands: in fights, the game can listen for your move after every turn, no Speak button needed. It asks once in your first fight; change it any time in Settings, Accessibility.",
+    "🛡 Upgrade your armor's rarity at the Blacksmith, like weapons, all the way to Mythic.",
+    "🔫 Guns: upgrade a gun's rarity with diamonds for more damage, or sell back a gun you don't use for half its price.",
+    "🌲 The Whispering Forest's corruption now grows with each room you walk into, not every few seconds, so you can take your time and listen.",
+    "⚔ The Blacksmith's inventory shows only weapons and armor, and changing difficulty in the Character menu tells you what each one means.",
+    "🏹 When the Hunter catches you, you fight it instead of losing a life on the spot, so Undying and Sanctuary gear can save you.",
+    "🧪 Endless Descent no longer throws away potions above 10 on every 10th floor.",
+    "✨ Levels gained in Endless Descent now give their skills: you choose the missing ones at the start of your next run.",
+    "☠ Corruption lowered by your spirit's Purifying Song is now saved, so the next run doesn't start at the old level.",
     "🛠 Fixed a crash in the first-time tutorial with VoiceOver."
    ]
   },

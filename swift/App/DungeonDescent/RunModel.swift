@@ -232,6 +232,11 @@ final class RunModel: ObservableObject {
         // 12.5: each class's level (multiclass).
         Multiclass.start(&r, game.characters[index])
         Skills.start(&r, dice: &d)
+        // 12.8: skills missed while leveling in Endless Descent.
+        let missed = Skills.catchUp(&r)
+        if missed > 0 {
+            r.startNotes.append("✨ You leveled up \(missed) time\(missed == 1 ? "" : "s") without choosing a skill. Choose \(missed == 1 ? "it" : "them") now.")
+        }
         // 12.5: skills forgotten in the Character menu are chosen again first.
         Skills.offerRepick(&r, dice: &d)
         if r.floor >= Challenges.bossFloor(r) && r.difficulty != .endless { r.floorRoomsNeeded = 1 }
@@ -610,6 +615,22 @@ final class RunModel: ObservableObject {
             let line = "🌡️ \(w.name) — minus \(w.roomHpLoss) HP from the conditions."
             add(line)
             spoken += " " + line
+        }
+
+        // 12.8: the Whispering Forest's corruption grows a little each room
+        // (it used to grow every 8 seconds, so listening cost you).
+        if WhisperingForest.here(r) {
+            let lines = WhisperingForest.corrupt(&r, WhisperingForest.perRoom)
+            lines.forEach { add($0) }
+            if !lines.isEmpty {
+                spoken += " " + lines.joined(separator: " ")
+                Sound.sfx(r.forestCorruption >= 75 ? "sfx-sanity-critical" : "sfx-sanity-warning")
+            }
+            if r.hp <= 0 {
+                run = r; dice = d
+                playerDied(killedBy: "the forest's corruption", spoken: spoken)
+                return
+            }
         }
 
         // 12.3: Sky Ruins poison wears off as you walk (never below 1 HP).
@@ -1789,13 +1810,16 @@ final class RunModel: ObservableObject {
     // MARK: The Whispering Forest
 
     private var forestTimer: Timer?
+    private static let forestUsesClock = false
 
     /// startCorruptionSystem: 1% every 8 seconds spent exploring the forest.
     /// It waits while a fight, an event, the shop or a choice is open.
+    /// 12.8: no longer started; the forest's corruption grows per room
+    /// (enterRoom), so taking your time to listen costs nothing.
     private func startForest() {
         forestTimer?.invalidate()
         forestTimer = nil
-        guard WhisperingForest.here(run) else { return }
+        guard WhisperingForest.here(run), Self.forestUsesClock else { return }
         forestTimer = Timer.scheduledTimer(withTimeInterval: WhisperingForest.tickSeconds, repeats: true) { [weak self] t in
             Task { @MainActor in
                 guard let self, self.phase != .victory, self.phase != .defeat else { t.invalidate(); return }
@@ -1963,7 +1987,9 @@ final class RunModel: ObservableObject {
         run = r
         switch step {
         case .caught:
-            hunterCaught(prefix)
+            // 12.8 (The Big Guy): it catches you and you fight, instead of an
+            // instant death that skipped Undying and Sanctuary gear.
+            startHunterFight(caught: true, prefix: prefix)
             return false
         case .closer(let dist, let line), .choose(let dist, let line):
             add(line)
@@ -2017,18 +2043,23 @@ final class RunModel: ObservableObject {
     /// hunterFight: stand your ground. The Hunter is a boss; there's no fleeing.
     func hunterFight() {
         guard hunterChoice else { return }
+        startHunterFight(caught: false)
+    }
+
+    private func startHunterFight(caught: Bool, prefix: String = "") {
         hunterChoice = false
         stopHeartbeat()
         var r = run
         let e = Hunter.enemy(level: r.level)
         r.hunter = nil
         Combat.begin(&r, against: e).forEach { add($0) }
-        let msg = "🏹 THE HUNTER attacks! HP: \(e.hp). ATK: \(e.atk.lowerBound)-\(e.atk.upperBound). This is the fight of your life."
+        let msg = (caught ? "🏹 The hunter catches you. There's nowhere left to run: fight! " : "🏹 ")
+            + "THE HUNTER attacks! HP: \(e.hp). ATK: \(e.atk.lowerBound)-\(e.atk.upperBound). This is the fight of your life."
         add(msg)
         setEvent(msg, tone: "danger")
-        SpatialAudio.shared.hunterScare(close: false)
+        SpatialAudio.shared.hunterScare(close: caught)
         hunterLine = ""
-        finish(r, dice, phase: .fighting, spoken: msg)
+        finish(r, dice, phase: .fighting, spoken: (prefix.isEmpty ? "" : prefix + " ") + msg)
         playMusic()
     }
 
@@ -4089,7 +4120,12 @@ final class RunModel: ObservableObject {
         var d = dice
         r.floor += 1
         r.roomsOnFloor = 0
-        if let song = CustomSpirits.newFloor(&r) { add(song) }
+        if let song = CustomSpirits.newFloor(&r) {
+            add(song)
+            // 12.8 (The Big Guy): the lower corruption is saved on the hero, so
+            // the next run doesn't start back at the old level.
+            if let c = r.corruption { game.updateCharacter(characterIndex) { $0.corruption = c } }
+        }
         SkyRuins.newFloor(&r).forEach { add($0) }
         r.floorRoomsNeeded = RunModifiers.rooms(Rooms.roomsNeeded(floor: r.floor, difficulty: r.difficulty, bossFloor: Challenges.bossFloor(r), dice: &d), r)
         r.upcomingRooms = []

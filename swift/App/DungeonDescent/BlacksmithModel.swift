@@ -76,6 +76,12 @@ final class BlacksmithModel: ObservableObject {
         done(Blacksmith.raiseRarity(&forge, wallet: game.wallet, dice: &d))
     }
 
+    /// 12.8: armor rarity goes up too.
+    func raiseArmorRarity() {
+        var d = SystemDice()
+        done(Blacksmith.raiseArmorRarity(&forge, wallet: game.wallet, dice: &d))
+    }
+
     func equip(_ index: Int) {
         let msg = Blacksmith.equip(at: index, &forge, sp: &sp, maxSp: maxSp)
         done((true, msg), sound: "sfx-select")

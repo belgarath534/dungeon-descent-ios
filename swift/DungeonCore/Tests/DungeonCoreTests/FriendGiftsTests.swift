@@ -131,3 +131,73 @@ final class FriendGiftsTests: XCTestCase {
         XCTAssertEqual(FriendGifts.fullLevel(back.item!), 40)
     }
 }
+
+/// 12.8 additions: the holiday gift, gun rarity and selling, armor rarity,
+/// Endless potions, the skill catch-up and difficulty descriptions.
+final class Update128Tests: XCTestCase {
+    func hero() -> PlayerCharacter {
+        PlayerCharacter(name: "T", cls: "Warrior", race: "Human", prof: "Thief", dungeon: "Crypt of Malachar", difficulty: .wanderer)
+    }
+
+    func testHolidayGiftOnceAndOnlyUntilJanuary() {
+        let s = MemoryStore(); let w = Wallet(store: s)
+        let dec = Date(timeIntervalSince1970: 1_798_200_000)  // 25 Dec 2026
+        XCTAssertNotNil(HolidayGift.claim(s, wallet: w, now: dec))
+        XCTAssertEqual(CoinShop.coins(s), HolidayGift.coins)
+        XCTAssertEqual(w.gold, HolidayGift.gold)
+        XCTAssertEqual(w.diamonds, HolidayGift.diamonds)
+        XCTAssertTrue(GlobalInventory(store: s).items.contains { $0.name == "Frostlight Lantern" })
+        XCTAssertNil(HolidayGift.claim(s, wallet: w, now: dec), "once")
+        let late = MemoryStore()
+        XCTAssertNil(HolidayGift.claim(late, wallet: Wallet(store: late), now: HolidayGift.until.addingTimeInterval(1)))
+    }
+
+    func testLanternWorksAsARune() {
+        var r = Run(character: hero())
+        let hp = r.maxHp
+        r.inventory = [HolidayGift.lantern]
+        let out = Inventory.use(&r, at: 0)
+        XCTAssertTrue(out.used)
+        XCTAssertEqual(r.maxHp, hp + 20)
+    }
+
+    func testGunRarityAndSellBack() {
+        let s = MemoryStore(); let w = Wallet(store: s)
+        guard let g = Guns.gun("revolver") else { return XCTFail() }
+        Guns.addOwned(g.id, s)
+        w.setDiamonds(1000)
+        let cost = Guns.rarityUpCost(g, s)!
+        _ = Guns.raiseRarity(g.id, wallet: w, store: s)
+        XCTAssertEqual(w.diamonds, 1000 - cost)
+        XCTAssertEqual(Guns.rarity(g.id, s), 1)
+        let up = Guns.atRarity(g, s)
+        XCTAssertGreaterThan(up.damage.upperBound, g.damage.upperBound)
+        Guns.equip(g.id, store: s)
+        XCTAssertEqual(Guns.equipped(s)?.damage, up.damage, "the equipped gun hits at its rarity")
+        XCTAssertTrue(Guns.sell(g.id, wallet: w, store: s).contains("Unequip"))
+        Guns.equip(nil, store: s)
+        let before = w.diamonds
+        _ = Guns.sell(g.id, wallet: w, store: s)
+        XCTAssertEqual(w.diamonds, before + Guns.sellPrice(g))
+        XCTAssertFalse(Guns.owned(s).contains(g.id))
+        XCTAssertEqual(Guns.rarity(g.id, s), 0, "its rarity goes with it")
+    }
+
+    func testDifficultiesAreDescribed() {
+        for d in CharacterTuning.difficulties { XCTAssertFalse(CharacterTuning.describe(d).isEmpty, d.rawValue) }
+    }
+
+    func testSkillCatchUpForEndlessLevels() {
+        var r = Run(character: hero())
+        var d = SystemDice()
+        Skills.start(&r, dice: &d)
+        r.level = 30
+        let owed = Skills.catchUp(&r)
+        XCTAssertGreaterThan(owed, 0)
+        XCTAssertEqual(r.skillRepicks, owed)
+        XCTAssertEqual(Skills.catchUp(&r), 0, "not counted twice")
+        var fresh = Run(character: hero())
+        Skills.start(&fresh, dice: &d)
+        XCTAssertEqual(Skills.catchUp(&fresh), 0, "level 1 owes nothing")
+    }
+}

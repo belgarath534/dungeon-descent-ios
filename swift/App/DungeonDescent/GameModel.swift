@@ -259,6 +259,8 @@ final class GameModel: ObservableObject {
     func sendGraveGift(_ gift: Graves.Gift) { onGraveGift?(gift) }
     /// Gifts other players left at this player's graves, for the main menu's pop-up.
     @Published var graveGiftNotes: [String] = []
+    /// 12.8: Leo's holiday gift, shown once.
+    @Published var holidayNotes: [String] = []
 
     /// Endless Descent and The Spire post each new milestone once (every 25
     /// and every 10 floors), remembered on this device.

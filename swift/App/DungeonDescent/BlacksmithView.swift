@@ -262,14 +262,19 @@ struct BlacksmithView: View {
                     empty("No \(slot == .weapon ? "weapon" : "armor") equipped")
                 }
             }
-            Text("INVENTORY (\(f.bag.count) items)" as String).font(Theme.cinzel(10.4)).tracking(2).foregroundStyle(Theme.goldDim).padding(.top, 6)
-            if f.bag.isEmpty { empty("Inventory empty. Buy weapons and armor from the other tabs.") }
-            ForEach(Array(f.bag.enumerated()), id: \.offset) { i, item in
-                if item.isWeapon || item.isArmor {
-                    itemRow(item, button: "Equip", label: "Equip \(item.name)") { model.equip(i) }
-                } else {
-                    itemRow(item, button: nil, label: "") {}
-                }
+            // 12.8 (The Big Guy): only weapons and armor here, weapons first,
+            // so changing gear doesn't mean scrolling past every potion.
+            let gear = Array(f.bag.enumerated()).filter { $0.element.isWeapon || $0.element.isArmor }
+                .sorted { ($0.element.isWeapon ? 0 : 1, $0.offset) < ($1.element.isWeapon ? 0 : 1, $1.offset) }
+            let others = f.bag.count - gear.count
+            Text("WEAPONS AND ARMOR (\(gear.count))" as String).font(Theme.cinzel(10.4)).tracking(2).foregroundStyle(Theme.goldDim).padding(.top, 6)
+                .accessibilityAddTraits(.isHeader)
+            if gear.isEmpty { empty("No spare weapons or armor. Buy them from the other tabs.") }
+            ForEach(gear, id: \.offset) { i, item in
+                itemRow(item, button: "Equip", label: "Equip \(item.name)") { model.equip(i) }
+            }
+            if others > 0 {
+                empty("\(others) other item\(others == 1 ? "" : "s") (potions, scrolls and more) \(others == 1 ? "is" : "are") in your inventory, and in the Sell tab.")
             }
         }
     }
@@ -325,6 +330,24 @@ struct BlacksmithView: View {
                 }
             } else {
                 empty("No weapon equipped. Equip a weapon from the Inventory tab first.")
+            }
+            // 12.8 (Pinkalicious): armor goes up a rarity too.
+            Text("🛡 Armor").font(Theme.cinzel(12)).foregroundStyle(Theme.gold).padding(.top, 8)
+                .accessibilityAddTraits(.isHeader)
+            if let a = f.armor {
+                let tier = Rarity.tiers[Blacksmith.rarityIndex(a)]
+                Text("\(a.icon) \(a.name), defense plus \(a.armorDefense)" as String).font(Theme.cinzel(12)).foregroundStyle(Color(hex: 0xe0c080))
+                Text("Current rarity: \(tier.symbol) \(tier.label)" as String).font(Theme.cinzel(10.4)).foregroundStyle(Color(hex: 0x888888))
+                if let up = Blacksmith.rarityUpCost(a) {
+                    let next = Rarity.tiers[Blacksmith.rarityIndex(a) + 1]
+                    Button("⬆ Upgrade Armor to \(next.label) — \(up)g" as String) { model.raiseArmorRarity() }
+                        .buttonStyle(WebButtonStyle(kind: .gold)).frame(maxWidth: .infinity)
+                        .accessibilityLabel("Upgrade your armor to \(next.label) for \(up) gold" as String)
+                } else {
+                    empty("Your armor is Mythic, the highest rarity.")
+                }
+            } else {
+                empty("No armor equipped. Equip armor from the Inventory tab first.")
             }
         }
     }

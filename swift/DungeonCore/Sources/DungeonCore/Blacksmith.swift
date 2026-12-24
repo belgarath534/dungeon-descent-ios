@@ -292,13 +292,19 @@ public enum Blacksmith {
         } else if let atk = item.atkBase {
             b.atkBase = atk.map { jsRound(Double($0) / tier.multiplier) }
         }
+        // 12.8: armor's defense, the same way.
+        if case .number(let n)? = item.extra["baseDef"] {
+            b.defBase = Int(n)
+        } else if let d = item.defBase {
+            b.defBase = jsRound(Double(d) / tier.multiplier)
+        }
         if b.name.hasPrefix(tier.label + " ") { b.name = String(b.name.dropFirst(tier.label.count + 1)) }
         if let r = b.desc.range(of: "] "), b.desc.hasPrefix("["),
            case .string(let en)? = item.extra["rarityEffectName"], case .string(let ed)? = item.extra["rarityEffectDesc"] {
             let prefix = "[\(tier.label)] \(en) — \(ed) "
             if b.desc.hasPrefix(prefix) { b.desc = String(b.desc.dropFirst(prefix.count)) } else { b.desc = String(b.desc[r.upperBound...]) }
         }
-        for k in ["rarity", "rarityLabel", "raritySymbol", "rarityEffect", "rarityEffectName", "rarityEffectDesc", "baseAtk"] { b.extra[k] = nil }
+        for k in ["rarity", "rarityLabel", "raritySymbol", "rarityEffect", "rarityEffectName", "rarityEffectDesc", "baseAtk", "baseDef"] { b.extra[k] = nil }
         return b
     }
 
@@ -307,6 +313,7 @@ public enum Blacksmith {
         guard tier.id != "common" else { return b }
         var out = Rarity.apply(tier, to: b, dice: &dice)
         if let atk = b.atkBase { out.extra["baseAtk"] = .array(atk.map { .number(Double($0)) }) }
+        if b.isArmor, let d = b.defBase { out.extra["baseDef"] = .number(Double(d)) }
         return out
     }
 
@@ -329,6 +336,19 @@ public enum Blacksmith {
         let tier = Rarity.tiers[rarityIndex(wpn) + 1]
         forge.weapon = withRarity(tier, wpn, dice: &dice)
         return (true, "Weapon upgraded to \(tier.label)! \(tier.symbol) \(tier.label).")
+    }
+
+    /// 12.8 (Pinkalicious): armor goes up a rarity too, like weapons, with
+    /// the same prices. Its defense grows and it gets the new tier's effect.
+    public static func raiseArmorRarity(_ forge: inout Forge, wallet: Wallet, dice: inout some Dice) -> (ok: Bool, message: String) {
+        guard let arm = forge.armor else { return (false, "No armor equipped.") }
+        guard let cost = rarityUpCost(arm) else { return (false, "Your armor is already Mythic.") }
+        guard forge.gold >= cost, wallet.spendGold(cost) else { return (false, "Not enough gold. Need \(cost) gold.") }
+        forge.gold -= cost
+        let tier = Rarity.tiers[rarityIndex(arm) + 1]
+        forge.armor = withRarity(tier, arm, dice: &dice)
+        let def = forge.armor?.armorDefense ?? 0
+        return (true, "Armor upgraded to \(tier.label)! \(tier.symbol) Defense plus \(def).")
     }
 
     // MARK: Durability

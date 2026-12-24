@@ -34,6 +34,8 @@ struct DungeonView: View {
     @State private var casting = false
     /// 12.1: say your move.
     @StateObject private var voice = VoiceCommand()
+    @State private var askAutoVoice = false
+    @State private var autoVoiceToken = 0
     @State private var choosingPath = false
     @State private var choosingDungeon = false
     @State private var invTab = "all"
@@ -99,6 +101,26 @@ struct DungeonView: View {
         .onReceive(Gamepad.shared.pressed) { padPressed($0) }
         .onChange(of: run.enemy?.isBoss == true ? run.enemy?.name : nil) { boss in
             if boss != nil { Feedback.boss() }
+        }
+        // 12.8: automatic voice commands, if chosen: a fight starts, and after
+        // each turn (anyone's HP changed) it listens again.
+        .onChange(of: model.phase == .fighting) { fighting in
+            if fighting { fightStarted() } else { autoVoiceToken += 1; if voice.listening { voice.stop() } }
+        }
+        .onChange(of: "\(run.hp)-\(run.enemy?.hp ?? -1)") { _ in
+            if model.phase == .fighting && !voice.listening { armAutoVoice() }
+        }
+        .alert("Voice commands in fights", isPresented: $askAutoVoice) {
+            Button("Yes, listen automatically") {
+                UserDefaults.standard.set(true, forKey: Self.autoVoiceKey)
+                Feedback.announce("Automatic voice commands are on. After each turn, a soft tick means I'm listening. Say attack, heavy, defend, potion, or a skill. Turn it off in Settings, Accessibility.")
+                armAutoVoice(after: 4)
+            }
+            Button("No, I'll press Speak", role: .cancel) {
+                Feedback.announce("OK. Press Speak when you want to talk. You can turn on automatic voice commands in Settings, Accessibility.")
+            }
+        } message: {
+            Text("Want me to listen for your move after every turn, so you don't have to press Speak? You can change this any time in Settings, Accessibility.")
         }
         .onAppear {
             let m = model
@@ -682,12 +704,45 @@ struct DungeonView: View {
     }
 
     /// 12.1 voice commands: listens for one move and makes it.
-    private func speakCommand() {
+    // MARK: 12.8 automatic voice commands (Settings, off unless chosen)
+
+    static let autoVoiceKey = "swift_auto_voice"
+    static let autoVoiceAskedKey = "swift_auto_voice_asked"
+    static var autoVoice: Bool { UserDefaults.standard.bool(forKey: autoVoiceKey) }
+
+    /// Each fight: ask once whether to listen automatically; then, if it's on,
+    /// listen for a move a moment after each turn (when the turn's been read).
+    private func fightStarted() {
+        guard voice.available else { return }
+        if !UserDefaults.standard.bool(forKey: Self.autoVoiceAskedKey) {
+            UserDefaults.standard.set(true, forKey: Self.autoVoiceAskedKey)
+            askAutoVoice = true
+            return
+        }
+        armAutoVoice()
+    }
+
+    private func armAutoVoice(after delay: Double = 2.5) {
+        guard Self.autoVoice, voice.available else { return }
+        autoVoiceToken += 1
+        let t = autoVoiceToken
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+            guard t == autoVoiceToken, Self.autoVoice, model.phase == .fighting, !voice.listening else { return }
+            speakCommand(auto: true)
+        }
+    }
+
+    private func speakCommand(auto: Bool = false) {
         guard voice.available else { Feedback.announce("Voice commands aren't available on this device."); return }
         if voice.listening { voice.stop(); return }
-        voice.start(seconds: 4) { heard in
+        voice.start(seconds: auto ? 5 : 4, quiet: auto) { heard in
             guard model.phase == .fighting else { return }
-            guard let heard else { Feedback.announce("I didn't catch that. Try again."); return }
+            // Automatic: silence just means listen again after a moment.
+            defer { if Self.autoVoice { armAutoVoice(after: heard == nil ? 1.0 : 3.0) } }
+            guard let heard else {
+                if !auto { Feedback.announce("I didn't catch that. Try again.") }
+                return
+            }
             var opts = model.skills.map { VoiceCommands.Option($0.name, "skill:" + $0.effect) }
             opts += [.init("flee", "flee"), .init("run away", "flee"), .init("escape", "flee"),
                      .init("examine", "examine"), .init("purge", "purge")]

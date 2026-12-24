@@ -19,6 +19,8 @@ struct WebSettingsView: View {
     @AppStorage("swift_haptics") private var haptics = true
     @AppStorage("swift_class_traits") private var classTraits = true
     @AppStorage("swift_shake") private var shakeAttack = false
+    /// 12.8: listen for a move after every turn in fights (off unless chosen).
+    @AppStorage("swift_auto_voice") private var autoVoice = false
     @AppStorage("swift_music_on") private var musicOn = true
     @AppStorage("swift_sfx_on") private var sfxOn = true
     @AppStorage("swift_ambient_on") private var ambientOn = true
@@ -301,6 +303,9 @@ struct WebSettingsView: View {
                    label: "Verbose descriptions")
             option("Combat Announcements", "Announce every hit and miss in combat.", isOn: $combatAnnouncements,
                    label: "Combat announcements")
+            option("Automatic Voice Commands", "In fights, listen for your move after every turn, so you don't have to press Speak. A soft tick means it's listening. Say attack, heavy, defend, potion, or a skill's name.",
+                   isOn: Binding(get: { autoVoice }, set: { autoVoice = $0; UserDefaults.standard.set(true, forKey: "swift_auto_voice_asked") }),
+                   label: "Automatic voice commands in fights")
             option("Short Combat Lines", "Read each exchange in a few words: Hit 12. Took 5. HP 40 of 90. Skeleton 22.", isOn: $briefCombat,
                    label: "Short combat lines")
             option("High Contrast", "Brighter box outlines and text, and bold letters, for low vision. Also on when Bold Text or Increase Contrast is on in the iPhone's settings.",

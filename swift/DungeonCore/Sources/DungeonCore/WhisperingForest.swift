@@ -8,6 +8,11 @@ import Foundation
 public enum WhisperingForest {
     public static let name = "The Whispering Forest"
     public static let tickSeconds = 8.0
+    /// 12.8 (The Big Guy, Pinkalicious): the meter climbs per room walked
+    /// into, not per second, so a player can listen to the narrator without
+    /// being punished for it. 3% a room is about what 8 seconds a tick cost
+    /// at a normal pace.
+    public static let perRoom = 3
     /// How much a healing potion pushes the meter back.
     public static let potionCleanse = 10
 

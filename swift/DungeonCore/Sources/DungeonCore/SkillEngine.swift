@@ -114,6 +114,23 @@ public enum Skills {
         if run.skillChoices.isEmpty { run.skillRepicks = nil }
     }
 
+    /// 12.8 (The Big Guy): levels gained in Endless Descent never offered
+    /// skills, so a level 50 hero could have 7. A hero gets about one skill
+    /// per level (their first, then one each level-up); the ones missing are
+    /// chosen at the start of the next run, like forgotten skills. Returns
+    /// how many were added.
+    @discardableResult
+    public static func catchUp(_ run: inout Run) -> Int {
+        guard run.level > 1 else { return 0 }
+        let offerable = run.skillPool.filter { Multiclass.offerable(run, $0, tier: skill($0, cls: run.cls)?.tier) }.count
+        let have = run.unlockedSkills.count + (run.skillChoices.isEmpty ? 0 : 1) + (run.skillRepicks ?? 0)
+        let expected = min(run.level, run.unlockedSkills.count + offerable)
+        let owed = max(0, expected - have)
+        guard owed > 0 else { return 0 }
+        run.skillRepicks = (run.skillRepicks ?? 0) + owed
+        return owed
+    }
+
     /// SP a skill costs right now, after discounts.
     public static func cost(_ s: Skill, _ run: Run) -> Int {
         if run.freeSkills > 0 || run.weaponEffect == "apocalypse" { return 0 }

@@ -155,6 +155,9 @@ public enum FriendGifts {
         } else if let id = g.gun {
             let left = Guns.owned(store).filter { $0 != id }
             if let d = try? JSONEncoder().encode(left), let s = String(data: d, encoding: .utf8) { store.setItem("dd_owned_guns", s) }
+            var r = Guns.rarities(store)
+            r[id] = nil
+            Guns.saveRarities(r, store)
         } else if let p = g.part {
             var counts = Guns.partCounts(store)
             counts[p] = max(0, counts[p, default: 0] - g.parts)

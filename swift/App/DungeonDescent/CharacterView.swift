@@ -202,7 +202,11 @@ private struct CharacterScreen: View {
                     .padding(10).background(Theme.bgPanel).overlay(Rectangle().stroke(here ? Theme.gold : Theme.borderDim))
                 }
                 .disabled(busy || here || ch.difficultyLevel == .endless)
-                .accessibilityLabel("\(d.rawValue), \(d.lives) \(d.lives == 1 ? "life" : "lives")." + (here ? " Current difficulty." : " Press to switch to it."))
+                .accessibilityLabel("\(d.rawValue)." + (here ? " Current difficulty. " : " ") + CharacterTuning.describe(d))
+                .accessibilityHint(here ? "" : "Switches to it.")
+                // 12.8: what it means, on screen too.
+                Text(CharacterTuning.describe(d)).font(Theme.crimson(12.5, italic: true)).foregroundStyle(Theme.textDim)
+                    .accessibilityHidden(true)
             }
 
             // Second class

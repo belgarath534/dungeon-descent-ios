@@ -151,7 +151,80 @@ public enum Guns {
         if let d = try? JSONEncoder().encode(o), let s = String(data: d, encoding: .utf8) { store.setItem("dd_owned_guns", s) }
     }
 
-    public static func equipped(_ store: GameStore) -> Gun? { store.getItem("dd_equipped_gun").flatMap(gun) }
+    /// The equipped gun, at its rarity (12.8).
+    public static func equipped(_ store: GameStore) -> Gun? {
+        store.getItem("dd_equipped_gun").flatMap(gun).map { atRarity($0, store) }
+    }
+
+    // MARK: 12.8 rarity and selling back (Pinkalicious)
+
+    static let rarityKey = "swift_gun_rarity"
+
+    public static func rarities(_ store: GameStore) -> [String: Int] {
+        guard let s = store.getItem(rarityKey), let d = s.data(using: .utf8),
+              let v = try? JSONDecoder().decode([String: Int].self, from: d) else { return [:] }
+        return v
+    }
+
+    static func saveRarities(_ r: [String: Int], _ store: GameStore) {
+        if let d = try? JSONEncoder().encode(r), let s = String(data: d, encoding: .utf8) { store.setItem(rarityKey, s) }
+    }
+
+    /// The gun's rarity tier (0 Common … 5 Mythic).
+    public static func rarity(_ id: String, _ store: GameStore) -> Int {
+        min(max(0, rarities(store)[id] ?? 0), Rarity.tiers.count - 1)
+    }
+
+    /// The gun with its rarity's damage boost (the same multipliers as weapons).
+    public static func atRarity(_ g: Gun, _ store: GameStore) -> Gun {
+        let i = rarity(g.id, store)
+        guard i > 0 else { return g }
+        let t = Rarity.tiers[i]
+        let lo = jsRound(Double(g.damage.lowerBound) * t.multiplier)
+        let hi = max(lo, jsRound(Double(g.damage.upperBound) * t.multiplier))
+        var out = Gun(id: g.id, name: "\(t.label) \(g.name)", icon: g.icon, tier: g.tier, damage: lo...hi, shots: g.shots,
+                      cooldown: g.cooldown, desc: g.desc, diamondCost: g.diamondCost, parts: g.parts)
+        out.effect = g.effect
+        return out
+    }
+
+    /// Diamonds for the next rarity, nil at Mythic.
+    public static func rarityUpCost(_ g: Gun, _ store: GameStore) -> Int? {
+        let i = rarity(g.id, store)
+        guard i < Rarity.tiers.count - 1 else { return nil }
+        return max(3, g.diamondCost / 2) * (i + 1)
+    }
+
+    /// Raises an owned gun one rarity, for diamonds.
+    public static func raiseRarity(_ id: String, wallet: Wallet, store: GameStore) -> String {
+        guard let g = gun(id), owned(store).contains(id) else { return "You don't own that gun." }
+        guard let cost = rarityUpCost(g, store) else { return "The \(g.name) is already Mythic." }
+        guard wallet.spendDiamonds(cost) else { return "Not enough diamonds. You need \(cost) to upgrade the \(g.name)." }
+        var r = rarities(store)
+        let next = rarity(id, store) + 1
+        r[id] = next
+        saveRarities(r, store)
+        let now = atRarity(g, store)
+        return "You upgraded the \(g.name) to \(Rarity.tiers[next].label)! It now hits for \(now.damage.lowerBound) to \(now.damage.upperBound)."
+    }
+
+    /// What selling a gun back gives: half its diamond price.
+    public static func sellPrice(_ g: Gun) -> Int { max(1, g.diamondCost / 2) }
+
+    /// Sells a gun you own (not the equipped one) for half its diamond price.
+    /// Its rarity goes with it.
+    public static func sell(_ id: String, wallet: Wallet, store: GameStore) -> String {
+        guard let g = gun(id), owned(store).contains(id) else { return "You don't own that gun." }
+        if equipped(store)?.id == id { return "Unequip the \(g.name) before selling it." }
+        let left = owned(store).filter { $0 != id }
+        if let d = try? JSONEncoder().encode(left), let s = String(data: d, encoding: .utf8) { store.setItem("dd_owned_guns", s) }
+        var r = rarities(store)
+        r[id] = nil
+        saveRarities(r, store)
+        let price = sellPrice(g)
+        wallet.addDiamonds(price)
+        return "You sold the \(g.name) for \(price) diamonds."
+    }
 
     public static func equip(_ id: String?, store: GameStore) {
         if let id, owned(store).contains(id) { store.setItem("dd_equipped_gun", id) } else { store.removeItem("dd_equipped_gun") }

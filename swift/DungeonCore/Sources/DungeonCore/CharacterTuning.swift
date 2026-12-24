@@ -94,6 +94,21 @@ public enum CharacterTuning {
     /// The difficulties a character can be moved between (Endless is a mode).
     public static let difficulties: [GameData.Difficulty] = [.wanderer, .ironblood, .condemned, .forsaken, .nightmare, .insane, .impossible]
 
+    /// 12.8 (The Big Guy): what each difficulty means, said when you change
+    /// it in the Character menu (the same words as character creation).
+    public static func describe(_ d: GameData.Difficulty) -> String {
+        switch d {
+        case .wanderer: return "3 lives, normal enemy damage. Recommended for new players."
+        case .ironblood: return "1 life, 10 percent more enemy damage."
+        case .condemned: return "1 life, 25 percent more enemy damage."
+        case .forsaken: return "1 life, 50 percent more enemy damage. Most never return."
+        case .nightmare: return "1 life, 75 percent more damage, and enemies found nowhere else in the game."
+        case .insane: return "A sanity bar drains as you descend; at zero the dungeon ends. New enemies and a corrupted screen. Not recommended."
+        case .impossible: return "One life, no revives. Enemies have 120 percent more health and hit 2.2 times as hard. No potions in a fight, and potions heal half. No merchant on floors 4 to 6. Double gold and experience."
+        default: return ""
+        }
+    }
+
     public static func setDifficulty(_ ch: inout PlayerCharacter, _ d: GameData.Difficulty) -> Outcome {
         if hasSavedRun(ch) { return Outcome(ok: false, message: busy) }
         guard difficulties.contains(d) else { return Outcome(ok: false, message: "\(d.rawValue) is a mode, not a difficulty.") }

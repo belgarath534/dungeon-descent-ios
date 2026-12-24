@@ -95,6 +95,7 @@ struct GunWorkshop: View {
     let store: GameStore
     let wallet: Wallet
     @State private var tick = 0
+    @State private var selling: Gun?
 
     var body: some View {
         // Redrawn by reading the counter, not by .id(): a new .id rebuilt the
@@ -107,6 +108,12 @@ struct GunWorkshop: View {
             Text(mode == .craft ? "🔫 Gun Workshop" : "🔫 Gun Shop").font(Theme.cinzel(12)).foregroundStyle(Theme.gold)
                 .accessibilityAddTraits(.isHeader)
             Text("💎 Diamonds: \(wallet.diamonds)" as String).font(Theme.cinzel(11)).foregroundStyle(Color(hex: 0x88ddff))
+                .alert("Sell the \(selling?.name ?? "gun")?" as String, isPresented: confirmSell()) {
+                    Button("Sell", role: .destructive) { if let g = selling { act(Guns.sell(g.id, wallet: wallet, store: store)) }; selling = nil }
+                    Button("Cancel", role: .cancel) { selling = nil }
+                } message: {
+                    Text("You get \(selling.map(Guns.sellPrice) ?? 0) diamonds, half its price. Any rarity upgrades on it are lost." as String)
+                }
             if mode == .craft {
                 if Guns.parts.allSatisfy({ parts[$0.id, default: 0] == 0 }) {
                     Text("No parts yet. Defeat enemies in dungeons (8% drop chance) or dig in the Mine to find gun parts.")
@@ -121,8 +128,10 @@ struct GunWorkshop: View {
                 Text("No guns yet. Craft them at Home or buy them from the Blacksmith.").font(Theme.cinzel(10.4)).foregroundStyle(Theme.textDim)
             }
             ForEach(owned, id: \.self) { id in
-                if let g = Guns.gun(id) {
+                if let base = Guns.gun(id) {
+                    let g = Guns.atRarity(base, store)
                     let on = equipped?.id == id
+                    VStack(alignment: .leading, spacing: 6) {
                     HStack {
                         Text("\(g.icon) \(g.name)\(on ? " ✓" : "")" as String).font(Theme.cinzel(11)).foregroundStyle(on ? Color(hex: 0xff6622) : Color(hex: 0xffaa00))
                         Spacer()
@@ -134,6 +143,24 @@ struct GunWorkshop: View {
                         }
                         .buttonStyle(WebButtonStyle(kind: .ghost))
                         .accessibilityLabel(on ? "Unequip \(g.name)" : "Equip \(g.name). \(g.damage.lowerBound) to \(g.damage.upperBound) damage, \(g.shots) shot\(g.shots == 1 ? "" : "s"), \(g.cooldown) second reload")
+                    }
+                    // 12.8 (Pinkalicious): upgrade a gun's rarity, or sell back one you don't use.
+                    HStack {
+                        if let up = Guns.rarityUpCost(base, store) {
+                            let next = Rarity.tiers[Guns.rarity(id, store) + 1]
+                            Button("⬆ \(next.label) — 💎\(up)" as String) { act(Guns.raiseRarity(id, wallet: wallet, store: store)) }
+                                .buttonStyle(WebButtonStyle(kind: wallet.diamonds >= up ? .gold : .ghost))
+                                .accessibilityLabel("Upgrade \(g.name) to \(next.label) for \(up) diamonds. More damage." as String)
+                        } else {
+                            Text("🔴 Mythic").font(Theme.cinzel(10)).foregroundStyle(Color(hex: 0xff6666))
+                        }
+                        Spacer()
+                        if !on {
+                            Button("Sell — 💎\(Guns.sellPrice(base))" as String) { selling = base }
+                                .buttonStyle(WebButtonStyle(kind: .ghost))
+                                .accessibilityLabel("Sell \(g.name) for \(Guns.sellPrice(base)) diamonds" as String)
+                        }
+                    }
                     }
                     .padding(8).overlay(Rectangle().stroke(on ? Color(hex: 0xff6622) : Color(hex: 0x333333)))
                 }
@@ -167,6 +194,10 @@ struct GunWorkshop: View {
                     .font(Theme.cinzel(9.6)).foregroundStyle(Color(hex: 0x909090))
             }
         }
+    }
+
+    private func confirmSell() -> Binding<Bool> {
+        Binding(get: { selling != nil }, set: { if !$0 { selling = nil } })
     }
 
     private func act(_ msg: String) {
