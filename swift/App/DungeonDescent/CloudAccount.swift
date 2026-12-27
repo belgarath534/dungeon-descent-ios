@@ -827,7 +827,16 @@ final class CloudAccount: NSObject, ObservableObject {
     /// 12.3: a big moment for Dungeon Descent Chat's #hall-of-legends. The
     /// chat's server checks the sign-in and writes a fixed sentence; it only
     /// posts for chat members who haven't turned it off, at most every 10 min.
+    /// 12.8: players choose whether their big moments go to DD Chat's
+    /// #hall-of-legends (Settings, Privacy). On unless turned off.
+    static var shareLegends: Bool {
+        get { UserDefaults.standard.object(forKey: "swift_share_legends") as? Bool ?? true }
+        set { UserDefaults.standard.set(newValue, forKey: "swift_share_legends") }
+    }
+
     func postLegend(_ event: String, _ info: [String: Any]) async {
+        // Co-op rooms and the Void Reaper are shared moments, not yours alone.
+        guard Self.shareLegends || event == "coop" || event == "voidreaper" else { return }
         guard let u = Auth.auth().currentUser, let token = try? await u.getIDToken(),
               let url = URL(string: "https://us-central1-dungeon-descent-fbaf2.cloudfunctions.net/chatPush/legend") else { return }
         var req = URLRequest(url: url)

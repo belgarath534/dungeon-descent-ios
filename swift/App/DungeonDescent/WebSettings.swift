@@ -510,6 +510,11 @@ struct WebSettingsView: View {
     private var general: some View {
         VStack(alignment: .leading, spacing: 16) {
             title("⚙️ General")
+            // 12.8: privacy. Big moments (a conquered dungeon, Endless and
+            // Spire milestones) go to DD Chat's #hall-of-legends unless off.
+            option("Share My Big Moments in DD Chat", "When you conquer a dungeon or reach an Endless Descent or Spire milestone, #hall-of-legends in DD Chat posts it. Turn this off to keep them to yourself.",
+                   isOn: Binding(get: { CloudAccount.shareLegends }, set: { CloudAccount.shareLegends = $0; refreshCommandCenter.toggle() }),
+                   label: "Share my big moments in DD Chat")
             VStack(alignment: .leading, spacing: 4) {
                 Text("Game Version").font(Theme.cinzel(11.2)).tracking(2).foregroundStyle(Theme.goldDim)
                 Text("Dungeon Descent v\(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "") · Build \(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "")" as String)

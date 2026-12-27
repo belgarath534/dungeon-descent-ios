@@ -1,4 +1,5 @@
 import SwiftUI
+import FirebaseAuth
 import FirebaseFirestore
 import FirebaseDatabase
 import DungeonCore
@@ -264,6 +265,7 @@ final class AccountFriends: ObservableObject {
             ])
             Sound.sfx("sfx-confirm")
             say("Friend request sent to \(p.name).", good: true)
+            notifyChat("friend", ["to": p.id])
         } catch {
             say("Couldn't send the request. Check your connection.")
         }
@@ -294,6 +296,7 @@ final class AccountFriends: ObservableObject {
             ])
             Sound.sfx("sfx-confirm")
             say("Friend request sent to \(theirName).", good: true)
+            notifyChat("friend", ["to": them])
         } catch {
             say("Couldn't send the request. They may have blocked requests, or check your connection.")
         }
@@ -315,6 +318,7 @@ final class AccountFriends: ObservableObject {
             try await batch.commit()
             Sound.sfx("sfx-unlock")
             say("You and \(r.fromName) are friends now.", good: true)
+            notifyChat("friend", ["to": r.from])
         } catch {
             say("Couldn't accept. Check your connection.")
         }
@@ -395,6 +399,7 @@ final class AccountFriends: ObservableObject {
                     "day": day, "n": slot, "t": FieldValue.serverTimestamp(), "claimed": false,
                 ])
                 if slot != FriendGifts.sentToday(game.store) { game.store.setItem("swift_friend_gifts_sent", "\(day):\(slot)") }
+                notifyChat("gift", ["id": "\(me)_\(day)_\(slot)"])
                 Sound.sfx("sfx-loot")
                 say("Sent \(g.spoken) to \(f.name). \(leftToday()) gift\(leftToday() == 1 ? "" : "s") left today.", good: true)
                 await CloudAccount.shared.sync(silent: true)
@@ -422,6 +427,22 @@ final class AccountFriends: ObservableObject {
             await CloudAccount.shared.sync(silent: true)
         }
         return lines
+    }
+
+    /// DD Chat 1.2: tells the chat server about a friend request or gift, so
+    /// the other player gets a notification from DD Chat. The server reads
+    /// the request or gift itself; this only says where to look.
+    private func notifyChat(_ path: String, _ body: [String: Any]) {
+        Task {
+            guard let u = Auth.auth().currentUser, let token = try? await u.getIDToken(),
+                  let url = URL(string: "https://us-central1-dungeon-descent-fbaf2.cloudfunctions.net/chatPush/" + path) else { return }
+            var req = URLRequest(url: url)
+            req.httpMethod = "POST"
+            req.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+            req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            req.httpBody = try? JSONSerialization.data(withJSONObject: body)
+            _ = try? await URLSession.shared.data(for: req)
+        }
     }
 
     private func say(_ text: String, good: Bool = false) {
