@@ -16,7 +16,7 @@ jobs:
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       CLEAN_CERTS_TOKEN: ${{ secrets.CERTS_REPO_TOKEN }}
-      VERSION: "1.1"
+      VERSION: "1.2"
     steps:
       - uses: actions/checkout@v4
       - name: Get key files from ios-certificates
