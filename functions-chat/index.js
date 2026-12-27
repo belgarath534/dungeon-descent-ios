@@ -89,6 +89,8 @@ http('chatPush', async (req, res) => {
     const route = (req.path || '').replace(/\/+$/, '');
     if (route.endsWith('/legend')) return await legend(uid, req.body || {}, res);
     if (route.endsWith('/react')) return await reaction(uid, req.body || {}, res);
+    if (route.endsWith('/friend')) return await friendPush(uid, req.body || {}, res);
+    if (route.endsWith('/gift')) return await giftPush(uid, req.body || {}, res);
     const { kind, room } = req.body || {};
     if (!['channel', 'dm', 'group'].includes(kind) || typeof room !== 'string' || !/^[\w-]{1,128}$/.test(room)) {
       res.status(400).json({ error: 'Bad room' }); return;
@@ -175,7 +177,9 @@ http('chatPush', async (req, res) => {
       if (seen && typeof seen.toMillis === 'function' && Date.now() - seen.toMillis() < ACTIVE_MS) return;
       const body = kind === 'dm' ? text : from + ': ' + text;
       const where = whereName;
-      const heading = isReply && kind !== 'dm' ? from + ' replied to you in ' + where : isMention ? from + ' mentioned you in ' + where : title;
+      // 1.2: say where it is ("New message in #general"), not only "#general".
+      const heading = isReply && kind !== 'dm' ? from + ' replied to you in ' + where : isMention ? from + ' mentioned you in ' + where
+        : kind === 'dm' ? 'Message from ' + from : 'New message in ' + title;
       const payload = { aps: { alert: { title: heading, body },
                                sound: soundFor(p, key), 'thread-id': kind + ':' + room },
                         kind, room, mid: msg.id };
@@ -330,6 +334,59 @@ async function voidReaper(uid, b, res) {
     if (out.status === 200) sent++;
   }));
   res.json({ posted: true, sent });
+}
+
+// ── 1.2: friend requests and gifts from the game ──
+//
+// After sending a friend request or a gift, the game calls /friend { to } or
+// /gift { id }. The request or gift is read from the database, so nobody can
+// make it say something that didn't happen; each one notifies once
+// (chat_push_once), and only players with DD Chat who haven't turned it off
+// (private/push: friends false, gifts false) or blocked the sender.
+async function notifyOnce(key) {
+  try { await db.doc('chat_push_once/' + key).create({ at: admin.firestore.FieldValue.serverTimestamp() }); return true; }
+  catch (e) { return false; }
+}
+
+async function pushTo(to, from, flag, title, body, res) {
+  if ((await db.doc('friendBlocks/' + to + '/blocked/' + from).get()).exists) { res.json({ sent: 0, note: 'blocked' }); return; }
+  const p = (await db.doc('chat_members/' + to + '/private/push').get()).data() || {};
+  if (!p.token || p[flag] === false) { res.json({ sent: 0, note: 'no DD Chat notifications' }); return; }
+  const payload = { aps: { alert: { title, body }, sound: soundFor(p, 'friends'), 'thread-id': 'friends' }, kind: 'friends' };
+  const out = await push(p.token, payload, p.env === 'sandbox', null);
+  res.json({ sent: out.status === 200 ? 1 : 0 });
+}
+
+const fresh = (t) => t && typeof t.toMillis === 'function' && Date.now() - t.toMillis() < 5 * 60 * 1000;
+
+async function friendPush(uid, b, res) {
+  const to = b.to;
+  if (typeof to !== 'string' || !/^[\w-]{1,128}$/.test(to)) { res.status(400).json({ error: 'Bad player' }); return; }
+  // A new request, or their request just accepted (a friendship you're in).
+  const reqDoc = await db.doc('friendRequests/' + uid + '_' + to).get();
+  const pair = [uid, to].sort().join('_');
+  const fr = reqDoc.exists ? null : await db.doc('friendships/' + pair).get();
+  if (reqDoc.exists && fresh(reqDoc.get('t'))) {
+    if (!(await notifyOnce('friend-' + reqDoc.id + '-' + reqDoc.get('t').toMillis()))) { res.json({ sent: 0, note: 'already sent' }); return; }
+    const name = String(reqDoc.get('fromName') || 'Someone').slice(0, 40);
+    return await pushTo(to, uid, 'friends', '👥 Friend request', name + ' wants to be friends in Dungeon Descent. Open Friends in the game to answer.', res);
+  }
+  if (fr && fr.exists && fresh(fr.get('since'))) {
+    if (!(await notifyOnce('friendship-' + pair))) { res.json({ sent: 0, note: 'already sent' }); return; }
+    const name = String((fr.get('names') || {})[uid] || 'Someone').slice(0, 40);
+    return await pushTo(to, uid, 'friends', '👥 New friend', name + ' accepted your friend request.', res);
+  }
+  res.json({ sent: 0, note: 'nothing new' });
+}
+
+async function giftPush(uid, b, res) {
+  const id = b.id;
+  if (typeof id !== 'string' || !/^[\w-]{1,200}$/.test(id)) { res.status(400).json({ error: 'Bad gift' }); return; }
+  const g = await db.doc('friendGifts/' + id).get();
+  if (!g.exists || g.get('from') !== uid || g.get('claimed') === true || !fresh(g.get('t'))) { res.json({ sent: 0, note: 'no such new gift' }); return; }
+  if (!(await notifyOnce('gift-' + id))) { res.json({ sent: 0, note: 'already sent' }); return; }
+  const name = String(g.get('fromName') || 'Someone').slice(0, 40);
+  return await pushTo(g.get('to'), uid, 'gifts', '🎁 You got a gift', name + ' sent you a gift. Open Friends in Dungeon Descent to open it.', res);
 }
 
 // ── Reactions: "Sebastian reacted 🔥 to your message" ──

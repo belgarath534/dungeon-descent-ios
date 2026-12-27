@@ -16,6 +16,11 @@ struct ChatMessage: Identifiable, Equatable {
     /// 1.1: a voice message (base64 AAC) and its length in seconds.
     var voice: String? = nil
     var voiceSecs: Int? = nil
+    /// 1.2: the game's own accounts (DD Assistant, Hall of Legends) are bots.
+    static let botUIDs: Set<String> = ["dd-assistant", "hall-of-legends"]
+    var isBot: Bool { Self.botUIDs.contains(uid) }
+    /// The name as shown and read: "DD Assistant, bot".
+    var shownName: String { isBot ? username + " (bot)" : username }
 
     /// "2 👍, 1 🔥", most first.
     var reactionSummary: String {
@@ -628,6 +633,9 @@ final class ChatService: ObservableObject {
     }
 
     private var lastSent = Date.distantPast
+    /// 1.2 (The Big Guy's report): a message on its way. Send could be tapped
+    /// again during the 2-second wait, and each tap sent its own copy.
+    @Published private(set) var sending = false
 
     /// Sends a message; returns why not, in plain words, when it can't.
     func send(_ raw: String, in room: Room, replyTo: String? = nil, voice: (data: String, secs: Int)? = nil) async -> String? {
@@ -638,6 +646,9 @@ final class ChatService: ObservableObject {
         if text.count > most { return "That's too long. Messages can have up to \(most.formatted()) characters." }
         if Self.hasBadWord(text) { return "That message has a word that isn't allowed here. Change it and try again." }
         if banned { return "You've been banned from chat, so you can't send messages." }
+        guard !sending else { return nil }
+        sending = true
+        defer { sending = false }
         // At most a message every 2 seconds, counted from your last post (or
         // from joining): wait out what's left instead of failing.
         let wait = 2.3 - Date().timeIntervalSince(max(lastSent, me.lastPostAt ?? .distantPast))

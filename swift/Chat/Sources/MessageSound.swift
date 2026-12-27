@@ -8,7 +8,10 @@ import AudioToolbox
 enum MessageSound {
     static let choices: [(id: String, name: String)] = [
         ("pop", "Pop"), ("chime", "Chime"), ("sparkle", "Sparkle"), ("knock", "Knock"),
-        ("marimba", "Marimba"), ("bell", "Bell"), ("off", "Off"),
+        ("marimba", "Marimba"), ("bell", "Bell"),
+        // 1.2: a few from the game.
+        ("dd-glass", "Shattering Flask"), ("dd-spore", "Spore Pop"), ("dd-crit", "Critical Hit"),
+        ("dd-gun-charge", "Gun Charge"), ("dd-sky-roar", "Sky Ruins Roar"), ("off", "Off"),
     ]
 
     static var current: String {
@@ -28,7 +31,7 @@ enum MessageSound {
             guard Date().timeIntervalSince(lastPlayed) > 1.5 else { return }
             lastPlayed = Date()
         }
-        if ids[name] == nil, let url = Bundle.main.url(forResource: "msg-\(name)", withExtension: "caf") {
+        if ids[name] == nil, let url = Bundle.main.url(forResource: name.hasPrefix("dd-") ? name : "msg-\(name)", withExtension: "caf") {
             var sid: SystemSoundID = 0
             if AudioServicesCreateSystemSoundID(url as CFURL, &sid) == noErr { ids[name] = sid }
         }

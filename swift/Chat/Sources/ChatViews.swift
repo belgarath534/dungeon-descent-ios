@@ -89,6 +89,13 @@ struct ChannelsView: View {
                     }
                     .accessibilityLabel("Your guild, \(guild.name). The same chat as Guild Chat in the game.")
                 }
+                // 1.2: your friends from the game.
+                NavigationLink {
+                    FriendsView()
+                } label: {
+                    Label("👥 Friends", systemImage: "person.2.fill")
+                }
+                .accessibilityLabel("Friends. The same friends as in the game: who's online, requests, add by username.")
                 if chat.banned {
                     Text("You've been banned from chat. You can still read, but not post.").foregroundStyle(.orange)
                 }
@@ -350,7 +357,7 @@ struct ConversationView: View {
                 for m in new where m.uid != myUID && chat.blocked[m.uid] == nil {
                     let mentioned = chat.member.map { m.mentions($0.username) } ?? false
                     if mentioned { Speech.say("\(m.username) mentioned you: \(m.text)") }
-                    else if chat.readAloud { Speech.say("\(m.username): \(m.text)") }
+                    else if chat.readAloud { Speech.say("\(m.shownName): \(m.text)") }
                 }
             }
             first = false
@@ -380,6 +387,11 @@ struct ConversationView: View {
             if let reply { Text("↪ \(reply.username): \(reply.text)").font(.caption).foregroundStyle(.secondary).lineLimit(1) }
             HStack {
                 Text(m.username).font(.subheadline.bold())
+                if m.isBot {
+                    Text("BOT").font(.caption2.bold()).padding(.horizontal, 5).padding(.vertical, 1)
+                        .overlay(RoundedRectangle(cornerRadius: 4).stroke(.secondary)).foregroundStyle(.secondary)
+                        .accessibilityHidden(true)
+                }
                 Text(m.date.formatted(.relative(presentation: .numeric, unitsStyle: .abbreviated))).font(.caption).foregroundStyle(.secondary)
             }
             Text(m.text).fontWeight(mentionsMe(m) ? .bold : .regular)
@@ -396,7 +408,7 @@ struct ConversationView: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel((reply.map { "Replying to \($0.username). " } ?? "") + "\(m.username): \(m.text)"
+        .accessibilityLabel((reply.map { "Replying to \($0.username). " } ?? "") + "\(m.shownName): \(m.text)"
                             + (mentionsMe(m) ? ". Mentions you" : "")
                             + (m.reactions.isEmpty ? "" : ". Reactions: " + readable(m.reactions))
                             + (m.pinned ? ". Pinned" : ""))
@@ -415,13 +427,13 @@ struct ConversationView: View {
         if let link = GameLink.of(m) { Button(link.title) { GameLink.open(link.url, with: openURL) } }
         if room.canPost && !chat.banned { Button("Reply") { replyTo = m; typing = true } }
         if !chat.banned { Button("React") { reacting = m } }
-        if m.uid != "hall-of-legends" { Button("View \(m.uid == myUID ? "your" : m.username + "'s") profile") { profileUID = ProfileTarget(id: m.uid) } }
+        if !m.isBot { Button("View \(m.uid == myUID ? "your" : m.username + "'s") profile") { profileUID = ProfileTarget(id: m.uid) } }
         if chat.isMod && room.kind == .channel {
             Button(m.pinned ? "Unpin message" : "Pin message") {
                 Task { Speech.say(await chat.pin(m, in: room, !m.pinned) ? (m.pinned ? "Unpinned." : "Pinned.") : "Couldn't change the pin."); await loadPinned() }
             }
         }
-        if m.uid != myUID && m.uid != "hall-of-legends" {
+        if m.uid != myUID && !m.isBot {
             if room.kind != .dm {
                 Button("Message \(m.username) privately") {
                     Task {
@@ -513,7 +525,8 @@ struct ConversationView: View {
                         }
                     }
                 }
-                .disabled(draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                .disabled(draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || chat.sending)
+                .accessibilityLabel(chat.sending ? "Sending" : "Send")
             }
         }
         .padding(8)

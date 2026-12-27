@@ -6,6 +6,9 @@ struct SettingsView: View {
     @EnvironmentObject var push: Push
     @State private var confirmChatDelete = false
     @State private var confirmAccountDelete = false
+    @AppStorage("chat.boldText") private var boldText = false
+    @AppStorage("chat.textSize") private var textSize = 0
+    @AppStorage("chat.highContrast") private var highContrast = false
 
     var body: some View {
             Form {
@@ -30,6 +33,20 @@ struct SettingsView: View {
                     }
                 } header: { Text("Sounds") } footer: {
                     Text("Plays while you're in the app when someone messages the conversation you're reading, or sends you a private or group message. Choosing one plays it.")
+                }
+                // 1.2: display choices, on top of the iPhone's own settings.
+                Section {
+                    Toggle("Bold text", isOn: $boldText)
+                    Picker("Text size", selection: $textSize) {
+                        Text("Same as my iPhone").tag(0)
+                        Text("Large").tag(1)
+                        Text("Larger").tag(2)
+                        Text("Largest").tag(3)
+                    }
+                    Toggle("High contrast", isOn: $highContrast)
+                        .accessibilityHint("Plain black background and brighter text.")
+                } header: { Text("Display") } footer: {
+                    Text("VoiceOver, Bold Text and text size in the iPhone's Settings work here too.")
                 }
                 Section("Privacy") {
                     Toggle("Accept private messages", isOn: Binding(get: { chat.member?.dmOff != true },

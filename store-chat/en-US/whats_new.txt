@@ -1,6 +1,8 @@
-New in 1.1:
-• Voice messages: tap the microphone, talk for up to 60 seconds, then tap Send voice. Play them right from the message.
-• Your guild from the game is at the top of Channels: the same chat as Guild Chat in the game.
-• Void Reaper and co-op room posts open the game: fight the Reaper or join the room in one tap.
-• A sound for new messages while you're in the app. Pick Pop, Chime, Sparkle, Knock, Marimba or Bell in Settings, or turn it off.
-• Change your username in Settings, once every 7 days, and use spaces like "Dark Knight".
+New in 1.2:
+• Friends: your Dungeon Descent friends are in the chat too. See who's online and what they're playing, answer friend requests, and add friends by username.
+• Notifications for friend requests and gifts from the game. Turn them on or off in Settings, Notifications.
+• Notifications say where a message is: "New message in #general".
+• 18 more notification sounds from the game: roars, frost, fire, shattering glass, a revolver and more. Plus 5 more sounds for new messages in the app.
+• Display settings: bold text, bigger text and high contrast.
+• DD Assistant, the game's helper, is marked as a bot.
+• Fixed: tapping Send twice could send a message two or three times.

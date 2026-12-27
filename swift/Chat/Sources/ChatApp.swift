@@ -46,6 +46,10 @@ struct DungeonDescentChatApp: App {
     @StateObject private var chat = ChatService()
     @StateObject private var push = Push.shared
     @Environment(\.scenePhase) private var scenePhase
+    // 1.2: Settings → Display, on top of the iPhone's own text settings.
+    @AppStorage("chat.boldText") private var boldText = false
+    @AppStorage("chat.textSize") private var textSize = 0
+    @AppStorage("chat.highContrast") private var highContrast = false
 
     var body: some Scene {
         WindowGroup {
@@ -60,7 +64,10 @@ struct DungeonDescentChatApp: App {
                 }
                 .onChange(of: scenePhase) { _, phase in chat.presence(active: phase == .active) }
                 .preferredColorScheme(.dark)
-                .tint(Color(red: 0.96, green: 0.78, blue: 0.31))
+                .tint(highContrast ? Color.yellow : Color(red: 0.96, green: 0.78, blue: 0.31))
+                .environment(\.legibilityWeight, boldText ? .bold : nil)
+                .modifier(TextSizeChoice(step: textSize))
+                .modifier(HighContrastChoice(on: highContrast))
         }
     }
 }
@@ -88,5 +95,32 @@ struct RootView: View {
             }
         }
         .animation(.default, value: chat.member)
+    }
+}
+
+
+/// 1.2: Bigger text from Settings (0: follow the iPhone; 1-3: larger).
+struct TextSizeChoice: ViewModifier {
+    let step: Int
+    func body(content: Content) -> some View {
+        switch step {
+        case 1: content.dynamicTypeSize(.xLarge ... .accessibility5)
+        case 2: content.dynamicTypeSize(.xxxLarge ... .accessibility5)
+        case 3: content.dynamicTypeSize(.accessibility2 ... .accessibility5)
+        default: content
+        }
+    }
+}
+
+/// 1.2: High contrast from Settings: plain black behind brighter text.
+struct HighContrastChoice: ViewModifier {
+    let on: Bool
+    func body(content: Content) -> some View {
+        if on {
+            content.foregroundStyle(.white).background(Color.black.ignoresSafeArea())
+                .scrollContentBackground(.hidden)
+        } else {
+            content
+        }
     }
 }

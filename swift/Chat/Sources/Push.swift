@@ -30,6 +30,25 @@ final class Push: ObservableObject {
         Sound(id: "dd-firework", name: "Firework"),
         Sound(id: "dd-victory", name: "Victory"),
         Sound(id: "dd-unlock", name: "Unlock"),
+        // 1.2: more from the game.
+        Sound(id: "dd-crit", name: "Critical Hit"),
+        Sound(id: "dd-glass", name: "Shattering Flask"),
+        Sound(id: "dd-spore", name: "Spore Pop"),
+        Sound(id: "dd-gun-charge", name: "Gun Charge"),
+        Sound(id: "dd-revolver", name: "Revolver"),
+        Sound(id: "dd-frost", name: "Frost"),
+        Sound(id: "dd-fire", name: "Fire"),
+        Sound(id: "dd-wings", name: "Wings"),
+        Sound(id: "dd-leaves", name: "Rustling Leaves"),
+        Sound(id: "dd-steam", name: "Steam Vent"),
+        Sound(id: "dd-bubbles", name: "Bubbling Poison"),
+        Sound(id: "dd-trap", name: "Trap"),
+        Sound(id: "dd-sky-roar", name: "Sky Ruins Roar"),
+        Sound(id: "dd-beast-roar", name: "Beast Roar"),
+        Sound(id: "dd-shadow", name: "Shadow Boss"),
+        Sound(id: "dd-bones", name: "Collapsing Bones"),
+        Sound(id: "dd-shatter", name: "Ice Shatter"),
+        Sound(id: "dd-splash", name: "Sea Beast Splash"),
     ]
 
     /// Which channels notify you (by channel id), and private messages and groups.
@@ -45,6 +64,9 @@ final class Push: ObservableObject {
     @Published var legends = true
     /// A push when someone reacts to your message.
     @Published var reactions = true
+    /// 1.2: a push for a friend request (or one accepted) and for a gift, from the game.
+    @Published var friends = true
+    @Published var gifts = true
     @Published private(set) var loaded = false
     @Published private(set) var chosen = false
     private var token: String?
@@ -65,6 +87,8 @@ final class Push: ObservableObject {
             perChannelSounds = d["custom"] as? Bool ?? false
             legends = d["legends"] as? Bool ?? true
             reactions = d["reactions"] as? Bool ?? true
+            friends = d["friends"] as? Bool ?? true
+            gifts = d["gifts"] as? Bool ?? true
             chosen = d["chosen"] as? Bool ?? false
         }
         loaded = true
@@ -72,7 +96,7 @@ final class Push: ObservableObject {
 
     func save() async {
         guard let ref = ref() else { return }
-        var data: [String: Any] = ["channels": Array(channels), "dms": dms, "groups": groups, "sounds": soundFor, "custom": perChannelSounds, "legends": legends, "reactions": reactions,
+        var data: [String: Any] = ["channels": Array(channels), "dms": dms, "groups": groups, "sounds": soundFor, "custom": perChannelSounds, "legends": legends, "reactions": reactions, "friends": friends, "gifts": gifts,
                                    "chosen": true, "updatedAt": FieldValue.serverTimestamp()]
         if let token { data["token"] = token; data["env"] = Self.apnsEnvironment }
         try? await ref.setData(data, merge: true)

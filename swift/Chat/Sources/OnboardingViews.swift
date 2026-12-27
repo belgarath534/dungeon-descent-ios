@@ -146,6 +146,11 @@ struct NotificationSetupView: View {
             }
             Section {
                 Toggle("Reactions to my messages", isOn: $push.reactions)
+                // 1.2: from the game.
+                Toggle("Friend requests", isOn: $push.friends)
+                    .accessibilityHint("When someone sends you a friend request in the game, or accepts yours.")
+                Toggle("Gifts", isOn: $push.gifts)
+                    .accessibilityHint("When someone sends you a gift in the game.")
                 if push.perChannelSounds && push.reactions { SoundPicker(key: "reactions", title: "Sound for reactions", allowDefault: true) }
             } header: { Text("Activity") } footer: {
                 Text("Mentions of you and replies to you always notify you, even in channels you don't follow.")
