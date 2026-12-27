@@ -1,0 +1,144 @@
+{
+ "com.hallway24.Hallway24": {
+  "devices": [
+   "IPHONE",
+   "IPAD"
+  ],
+  "features": [
+   "supportsVoiceover",
+   "supportsDarkInterface",
+   "supportsDifferentiateWithoutColorAlone",
+   "supportsReducedMotion",
+   "supportsCaptions"
+  ],
+  "note": "Leo's drafts, as filled in"
+ },
+ "com.accessibletrucksim.TruckSim": {
+  "devices": [
+   "IPAD"
+  ],
+  "features": [
+   "supportsVoiceover",
+   "supportsVoiceControl",
+   "supportsLargerText",
+   "supportsDarkInterface",
+   "supportsDifferentiateWithoutColorAlone",
+   "supportsSufficientContrast",
+   "supportsReducedMotion",
+   "supportsCaptions"
+  ],
+  "note": "Leo's iPad draft, the same as the published iPhone label"
+ },
+ "com.dungeon.descent.chat": {
+  "devices": [
+   "IPHONE",
+   "IPAD"
+  ],
+  "features": [
+   "supportsVoiceover",
+   "supportsLargerText",
+   "supportsDarkInterface"
+  ],
+  "note": "SwiftUI, Dynamic Type and a text size setting, always dark"
+ },
+ "com.accessible.townsimulator": {
+  "devices": [
+   "IPHONE",
+   "IPAD"
+  ],
+  "features": [
+   "supportsVoiceover"
+  ],
+  "note": "built for VoiceOver; more can be added once checked"
+ },
+ "com.accessiblegameroom.app": {
+  "devices": [
+   "IPHONE",
+   "IPAD"
+  ],
+  "features": [
+   "supportsVoiceover"
+  ],
+  "note": "built for VoiceOver; more can be added once checked"
+ },
+ "com.accessibleflightsim.FlightSim": {
+  "devices": [
+   "IPHONE",
+   "IPAD"
+  ],
+  "features": [
+   "supportsVoiceover"
+  ],
+  "note": "built for VoiceOver; more can be added once checked"
+ },
+ "com.beatbyear.BeatByEar": {
+  "devices": [
+   "IPHONE",
+   "IPAD"
+  ],
+  "features": [
+   "supportsVoiceover"
+  ],
+  "note": "built for VoiceOver; more can be added once checked"
+ },
+ "com.echoes.enlisted": {
+  "devices": [
+   "IPHONE",
+   "IPAD"
+  ],
+  "features": [
+   "supportsVoiceover"
+  ],
+  "note": "built for VoiceOver; more can be added once checked"
+ },
+ "com.leoproductions.findway": {
+  "devices": [
+   "IPHONE",
+   "IPAD"
+  ],
+  "features": [
+   "supportsVoiceover"
+  ],
+  "note": "built for VoiceOver; more can be added once checked"
+ },
+ "com.hollowmanor.HollowManor": {
+  "devices": [
+   "IPHONE",
+   "IPAD"
+  ],
+  "features": [
+   "supportsVoiceover"
+  ],
+  "note": "built for VoiceOver; more can be added once checked"
+ },
+ "com.leoproductions.monsterecho": {
+  "devices": [
+   "IPHONE",
+   "IPAD"
+  ],
+  "features": [
+   "supportsVoiceover"
+  ],
+  "note": "built for VoiceOver; more can be added once checked"
+ },
+ "com.leoproductions.outbreak97": {
+  "devices": [
+   "IPHONE",
+   "IPAD"
+  ],
+  "features": [
+   "supportsVoiceover"
+  ],
+  "note": "built for VoiceOver; more can be added once checked"
+ },
+ "com.solecho.game": {
+  "devices": [
+   "IPHONE",
+   "IPAD"
+  ],
+  "features": [
+   "supportsVoiceover"
+  ],
+  "note": "built for VoiceOver; more can be added once checked"
+ }
+}

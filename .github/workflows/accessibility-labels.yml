@@ -5,7 +5,9 @@ name: Accessibility labels
 
 on:
   push:
-    branches: [store-accessibility]
+    # store-accessibility: the audit. store-accessibility-publish: publish
+    # store/accessibility-labels.json, then audit again.
+    branches: [store-accessibility, store-accessibility-publish]
   workflow_dispatch:
     inputs:
       mode:
@@ -49,7 +51,11 @@ jobs:
           export APP_STORE_CONNECT_PRIVATE_KEY="@file:$ASC_KEY_PATH"
           export APP_STORE_CONNECT_ISSUER_ID="$ASC_ISSUER_ID"
           export APP_STORE_CONNECT_KEY_IDENTIFIER="$GOOD_KEY_ID"
-          MODE="${{ inputs.mode || 'audit' }}" python3 store/accessibility_labels.py
+          if [ "${{ github.ref_name }}" = "store-accessibility-publish" ] || [ "${{ inputs.mode }}" = "publish" ]; then
+            MODE=publish python3 store/accessibility_labels.py
+            echo; echo "=== After publishing ==="
+          fi
+          MODE=audit python3 store/accessibility_labels.py
       - name: Remove keys
         if: always()
         run: rm -rf "$HOME/.asc"
