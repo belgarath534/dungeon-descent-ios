@@ -252,6 +252,12 @@ final class RunModel: ObservableObject {
     }
 
     private func begin() {
+        // 12.8: a new run's journal goes on from the character's (it started
+        // empty and replaced it, so the backstory's first entry and every
+        // earlier run's lines were lost).
+        if run.journalLog.isEmpty, game.characters.indices.contains(characterIndex) {
+            run.journalLog = JournalEntry.list(game.characters[characterIndex].extra["journal"])
+        }
         journal("Descended into \(run.dungeon) on \(run.difficulty.rawValue) difficulty.")
         let r = run
         roomTitle = Rooms.floorName(r.floor, dungeon: r.dungeon)
@@ -4529,6 +4535,7 @@ final class RunModel: ObservableObject {
     private func journal(_ text: String, in r: inout Run) {
         let c = Calendar.current.dateComponents([.month, .day], from: Date())
         r.journalLog.append(JournalEntry(time: "\(c.month ?? 1)/\(c.day ?? 1) Floor \(r.floor)", text: text))
+        r.journalLog = JournalEntry.trimmed(r.journalLog)
         let entries: [JSONValue] = r.journalLog.map { .object(["time": .string($0.time), "text": .string($0.text)]) }
         game.updateCharacter(characterIndex) { $0.extra["journal"] = .array(entries) }
     }

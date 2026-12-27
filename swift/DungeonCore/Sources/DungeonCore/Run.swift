@@ -415,6 +415,33 @@ public struct JournalEntry: Codable, Sendable, Equatable {
     public var time: String
     public var text: String
     public init(time: String, text: String) { self.time = time; self.text = text }
+
+    /// The entries a character's saved "journal" holds (an array of
+    /// {time, text}, or the web version's single string).
+    public static func list(_ v: JSONValue?) -> [JournalEntry] {
+        switch v {
+        case .array(let a)?:
+            return a.compactMap { e in
+                guard case .object(let o) = e, case .string(let t)? = o["text"], !t.isEmpty else { return nil }
+                if case .string(let time)? = o["time"] { return JournalEntry(time: time, text: t) }
+                return JournalEntry(time: "", text: t)
+            }
+        case .string(let t)?: return t.isEmpty ? [] : [JournalEntry(time: "", text: t)]
+        case .object(let o)?:
+            if case .string(let t)? = o["text"], !t.isEmpty { return [JournalEntry(time: "", text: t)] }
+            return []
+        default: return []
+        }
+    }
+
+    /// The most a character's journal keeps (the oldest go first, except the
+    /// very first entry: the backstory).
+    public static let keep = 300
+
+    public static func trimmed(_ list: [JournalEntry]) -> [JournalEntry] {
+        guard list.count > keep, let first = list.first else { return list }
+        return [first] + list.suffix(keep - 1)
+    }
 }
 
 /// What happened on the current floor (showFloorCompleteScreen).
