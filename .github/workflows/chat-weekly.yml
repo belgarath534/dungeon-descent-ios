@@ -1,0 +1,22 @@
+# DD Chat's weekly round-up for Leo (tools/chat-weekly.py): this week's
+# public-channel messages, sent to him privately in DD Chat by DD Assistant.
+# Fridays at 20:20 UTC (3:20 PM Eastern in winter), or by hand.
+name: Chat weekly round-up
+
+on:
+  schedule:
+    - cron: "20 20 * * 5"
+  workflow_dispatch:
+
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send Leo this week's DD Chat
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          pip install --quiet google-auth requests cryptography
+          python3 tools/chat-weekly.py
