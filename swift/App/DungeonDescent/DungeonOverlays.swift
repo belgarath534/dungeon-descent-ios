@@ -408,8 +408,11 @@ struct StatsOverlay: View {
                 Text("Empty satchel.").font(Theme.crimson(12.5, italic: true)).foregroundStyle(Theme.textDim)
             } else {
                 FlowRow(spacing: 6) {
-                    ForEach(Array(run.inventory.enumerated()), id: \.offset) { _, i in
-                        Text("\(i.icon) \(i.name)" as String).font(Theme.cinzel(10.4)).foregroundStyle(Theme.ash)
+                    // 12.8 (FightFireWithFire): the same item once, with how many.
+                    ForEach(ShopOverlay.stacks(run.inventory), id: \.index) { st in
+                        let i = st.item
+                        Text("\(i.icon) \(i.name)\(st.count > 1 ? " ×\(st.count)" : "")" as String).font(Theme.cinzel(10.4)).foregroundStyle(Theme.ash)
+                            .accessibilityLabel(st.count > 1 ? "\(i.name), \(st.count) of them" : i.name)
                             .padding(.vertical, 4).padding(.horizontal, 10)
                             .background(Theme.bgStone).overlay(Rectangle().stroke(Theme.borderDim))
                     }

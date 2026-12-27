@@ -417,6 +417,9 @@ public enum Blacksmith {
     /// sellItem: same prices as the Wandering Merchant (getSellPrice).
     public static func sell(at index: Int, _ forge: inout Forge, wallet: Wallet, store: GameStore) -> (ok: Bool, message: String) {
         guard forge.bag.indices.contains(index) else { return (false, "That item is gone.") }
+        // 12.8: legendary weapons (the Mountainbreaker) can't be sold: there
+        // is only one, and players sold theirs by accident.
+        if GlobalInventory.isLegendary(forge.bag[index]) { return (false, "The \(forge.bag[index].name) is legendary. There is only one, so it can't be sold.") }
         let item = forge.bag.remove(at: index)
         let price = Inventory.sellPrice(item)
         forge.gold += price

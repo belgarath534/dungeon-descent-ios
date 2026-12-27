@@ -656,8 +656,15 @@ struct DungeonView: View {
                     .accessibilityLabel("Open inventory during combat")
                 Button("💬 Ask \(Guide.name(model.game.store))") { openGuide() }.buttonStyle(DungeonButtonStyle(kind: .skill))
                     .accessibilityLabel("Ask your guide about this fight")
-                SkillTabBar(effects: model.skills.map(\.effect), cls: run.cls, tab: $skillTab)
-                ForEach(Array(model.skills.enumerated()).filter { skillTab == nil || SkillTabs.tab($0.element.effect, cls: run.cls) == skillTab },
+                // 12.8 (FightFireWithFire): silenced, the skills go away for
+                // the turn instead of buttons that only say no.
+                if HollowAbyssal.silenced(run) {
+                    Text("🤐 Your skills are silenced this turn. Attack, defend, or use an item.")
+                        .font(Theme.crimson(13, italic: true)).foregroundStyle(Theme.bloodBright)
+                } else {
+                    SkillTabBar(effects: model.skills.map(\.effect), cls: run.cls, tab: $skillTab)
+                }
+                ForEach(Array(model.skills.enumerated()).filter { !HollowAbyssal.silenced(run) && (skillTab == nil || SkillTabs.tab($0.element.effect, cls: run.cls) == skillTab) },
                         id: \.element.effect) { i, s in
                     let cost = model.skillCost(s)
                     Button("\(s.icon) \(s.name) (\(cost))" as String) { model.useSkill(s.effect) }

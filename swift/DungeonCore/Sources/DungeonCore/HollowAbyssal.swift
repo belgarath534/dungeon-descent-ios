@@ -52,7 +52,7 @@ enum HollowAbyssal {
         if s > 0 { set(&e, "silenced", s - 1); run.enemy = e }
     }
 
-    static func silenced(_ run: Run) -> Bool {
+    public static func silenced(_ run: Run) -> Bool {
         guard let e = run.enemy else { return false }
         return count(e, "silenced") > 0
     }

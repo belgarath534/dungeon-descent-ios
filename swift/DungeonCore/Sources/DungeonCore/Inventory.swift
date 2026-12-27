@@ -385,6 +385,8 @@ public enum Inventory {
     @discardableResult
     public static func sell(_ run: inout Run, at index: Int, wallet: Wallet, store: GameStore) -> Int? {
         guard run.inventory.indices.contains(index) else { return nil }
+        // 12.8: legendary weapons can't be sold (there is only one).
+        guard !GlobalInventory.isLegendary(run.inventory[index]) else { return nil }
         let item = run.inventory.remove(at: index)
         let price = sellPrice(item)
         run.gold += price

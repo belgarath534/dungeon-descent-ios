@@ -4319,7 +4319,10 @@ final class RunModel: ObservableObject {
         guard phase == .shopping, run.inventory.indices.contains(index) else { return }
         var r = run
         let name = r.inventory[index].name
-        guard let price = Inventory.sell(&r, at: index, wallet: game.wallet, store: game.store) else { return }
+        guard let price = Inventory.sell(&r, at: index, wallet: game.wallet, store: game.store) else {
+            Feedback.announce("\(name) is legendary. There is only one, so it can't be sold.")
+            return
+        }
         run = r
         achievements.check()
         persist()
