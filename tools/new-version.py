@@ -192,6 +192,28 @@ WHATS_NEW_12_2_1 = {
 • Corrigidas 25 habilidades que podiam ser usadas sem parar com uma arma Apocalipse para acumular esquivas, ataque, defesa, usos grátis ou dano sem fim. Esquivas e usos grátis agora se recarregam, e os outros bônus funcionam uma vez por luta.
 • Tudo da 12.2: Guildas com um Chefe semanal, cooperativo para cinco, uma Mina mais funda com um martelo lendário, quatro armas novas e mais.""",
 }
+WHATS_NEW_12_8 = {
+    "en-US": """New in 12.8, The Friends Update:
+• Friends: add anyone by their Dungeon Descent username. Your Game Center friends are in the same list.
+• Who's Online: see who's playing right now and what they're doing. Open a player for their profile, Add Friend, Send Gift or Report.
+• Gifts: send any player gold, Mystery Coins, items, guns or gun parts, 5 a day. Spirits stay yours. Strong gear works near their level at first and grows back as they level up.
+• A holiday gift from Leo: open the game before January 8 for Mystery Coins, gold, diamonds and a Frostlight Lantern.
+• Every dungeon's boss dies with its own sound.
+• Automatic voice commands in fights, if you turn them on.
+• Upgrade armor and gun rarity, and sell back guns you don't use.
+• The Whispering Forest's corruption grows per room, not per second, so you can take your time and listen.
+• Fixes: Endless potions, skills from Endless levels, corruption from Purifying Song, the Hunter now fights you, your journal keeps every entry, real stats on champion cards, familiars say what they do, and a tutorial crash with VoiceOver.""",
+    "pt-BR": """Novo na 12.8, A Atualização dos Amigos:
+• Amigos: adicione qualquer pessoa pelo nome de usuário do Dungeon Descent. Os seus amigos do Game Center estão na mesma lista.
+• Quem Está Online: veja quem está jogando agora e o que está fazendo. Abra um jogador para ver o perfil, Adicionar Amigo, Enviar Presente ou Denunciar.
+• Presentes: envie a qualquer jogador ouro, Moedas Misteriosas, itens, armas de fogo ou peças, 5 por dia. Os espíritos continuam seus. Equipamentos fortes funcionam perto do nível da pessoa e voltam a crescer conforme ela sobe de nível.
+• Um presente de fim de ano do Leo: abra o jogo antes de 8 de janeiro para ganhar Moedas Misteriosas, ouro, diamantes e uma Lanterna da Geada.
+• O chefe de cada masmorra morre com o seu próprio som.
+• Comandos de voz automáticos nas lutas, se você ativar.
+• Melhore a raridade de armaduras e armas de fogo, e venda de volta as armas que não usa.
+• A corrupção da Floresta Sussurrante cresce por sala, não por segundo, então você pode ouvir com calma.
+• Correções: poções no Descenso Infinito, habilidades dos níveis do Infinito, corrupção da Canção Purificadora, o Caçador agora luta com você, o diário guarda todas as entradas, status reais nos cartões dos campeões, os familiares dizem o que fazem, e um travamento no tutorial com o VoiceOver.""",
+}
 WHATS_NEW_12_7 = {
     "en-US": """New in 12.7, The Raid Stories Update:
 • Raid Stories: when someone raids your Lair, hear what happened, room by room. Open Heists, then My Lair, and tap a raid.
@@ -322,9 +344,12 @@ WHATS_NEW_12_3 = {
 • Vagas de personagem ilimitadas.
 • Música de chefe nova em todo lugar.""",
 }
-WHATS_NEW = {"12.7": WHATS_NEW_12_7, "12.5": WHATS_NEW_12_5, "12.4.2": WHATS_NEW_12_4_2, "12.4.1": WHATS_NEW_12_4_1, "12.4": WHATS_NEW_12_4, "12.3": WHATS_NEW_12_3, "12.2.1": WHATS_NEW_12_2_1, "12.2": WHATS_NEW_12_2, "12.1.1": WHATS_NEW_12_1_1, "12.1": WHATS_NEW_12_1, "12.0.2": WHATS_NEW_12_0_2, "12.0.1": WHATS_NEW_12_0_1}.get(VERSION, WHATS_NEW_12_0)
+WHATS_NEW = {"12.8": WHATS_NEW_12_8, "12.7": WHATS_NEW_12_7, "12.5": WHATS_NEW_12_5, "12.4.2": WHATS_NEW_12_4_2, "12.4.1": WHATS_NEW_12_4_1, "12.4": WHATS_NEW_12_4, "12.3": WHATS_NEW_12_3, "12.2.1": WHATS_NEW_12_2_1, "12.2": WHATS_NEW_12_2, "12.1.1": WHATS_NEW_12_1_1, "12.1": WHATS_NEW_12_1, "12.0.2": WHATS_NEW_12_0_2, "12.0.1": WHATS_NEW_12_0_1}.get(VERSION, WHATS_NEW_12_0)
 
 PROMO = {
+    "en-US": "New in 12.8: Friends and gifts. Add friends by username, see who's online, and send gifts to any player. Plus a holiday gift from Leo.",
+    "pt-BR": "Novo na 12.8: Amigos e presentes. Adicione amigos pelo nome, veja quem está online e envie presentes. E um presente de fim de ano do Leo.",
+} if VERSION == "12.8" else {
     "en-US": "New in 12.7: Raid Stories. Hear every raid on your Lair as a story, read by Lewis over the music you pick.",
     "pt-BR": "Novo na 12.7: Histórias de Assalto. Ouça cada assalto ao seu Covil como uma história, lida pelo Lewis com a música que você escolher.",
 } if VERSION == "12.7" else {
