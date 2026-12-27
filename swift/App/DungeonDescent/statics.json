@@ -819,6 +819,10 @@
     "🧪 Endless Descent no longer throws away potions above 10 on every 10th floor.",
     "✨ Levels gained in Endless Descent now give their skills: you choose the missing ones at the start of your next run.",
     "☠ Corruption lowered by your spirit's Purifying Song is now saved, so the next run doesn't start at the old level.",
+    "📖 Your journal keeps every entry now, from your backstory on (each new run used to wipe it). Find it in Chronicles, Journal.",
+    "📊 Your Champions shows each hero's real HP, attack and defense, and Stats shows their skills and saved items even with no run in progress.",
+    "🐦‍⬛ Each familiar says what it does after a win: the Raven brings SP, the Wisp heals, the Imp finds gold, the Spectral Cat a little of both.",
+    "🤐 When your skills are silenced, the skill buttons go away for the turn. Items stack on the Stats page. Legendary weapons like the Mountainbreaker can't be sold by accident.",
     "🛠 Fixed a crash in the first-time tutorial with VoiceOver."
    ]
   },

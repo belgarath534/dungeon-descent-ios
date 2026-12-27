@@ -759,7 +759,10 @@ struct FamiliarOverlay: View {
             } label: {
                 HStack(spacing: 10) {
                     Text(sp.icon).font(.system(size: 20))
-                    Text(sp.label + (active ? " (active)" : "")).font(Theme.cinzel(11)).foregroundStyle(Color(hex: 0xaaddff))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(sp.label + (active ? " (active)" : "")).font(Theme.cinzel(11)).foregroundStyle(Color(hex: 0xaaddff))
+                        Text(Familiar.helps(sp.id)).font(Theme.crimson(12, italic: true)).foregroundStyle(Theme.textSecondary)
+                    }
                     Spacer()
                 }
                 .padding(.vertical, 8).padding(.horizontal, 12)
@@ -767,7 +770,7 @@ struct FamiliarOverlay: View {
                 .overlay(Rectangle().stroke(Color(hex: active ? 0x4488aa : 0x222222)))
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(active ? "\(sp.label), currently active" : "Choose \(sp.label) as your familiar")
+            .accessibilityLabel((active ? "\(sp.label), currently active. " : "Choose \(sp.label) as your familiar. ") + Familiar.helps(sp.id))
         } else {
             HStack(spacing: 10) {
                 Text("🔒").font(.system(size: 20))

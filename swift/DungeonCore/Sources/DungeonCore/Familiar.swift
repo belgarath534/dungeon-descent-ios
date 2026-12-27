@@ -12,6 +12,18 @@ public enum Familiar {
         let deepLines: [String]
     }
 
+    /// 12.8 (a player couldn't tell them apart): what each one does after
+    /// every fight you win. It grows a little every 5 bond levels.
+    public static func helps(_ id: String) -> String {
+        switch id {
+        case "raven": return "After each win, brings you a little SP."
+        case "wisp": return "After each win, heals a little HP."
+        case "imp": return "After each win, finds you a little gold."
+        case "cat": return "After each win, a little HP and SP."
+        default: return ""
+        }
+    }
+
     public static let species: [Species] = [
         Species(id: "raven", label: "Raven", name: "your Raven", icon: "🐦‍⬛", unlock: "Defeat the Void Reaper", lines: [
             "The raven circles once, then settles on your shoulder.",

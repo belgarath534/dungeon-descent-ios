@@ -124,7 +124,7 @@ struct CharacterListView: View {
             if let i = statsFor, game.characters.indices.contains(i) {
                 // viewCharStats: the saved run if there is one, else a fresh look at the character.
                 let ch = game.characters[i]
-                StatsOverlay(run: game.savedRun(for: i) ?? Run(character: ch), deaths: ch.deaths) { statsFor = nil }
+                StatsOverlay(run: preview(i) ?? Run(character: ch), deaths: ch.deaths) { statsFor = nil }
             }
         }
         .onAppear {
@@ -304,8 +304,29 @@ struct CharacterListView: View {
         }
     }
 
+    /// 12.8 (FightFireWithFire): what the card and the Stats page show. The
+    /// saved run if there is one; else the hero as a new run would start:
+    /// their Legacy level and skills, prestige stars and the shared saved
+    /// items. The card used to show the class's level 1 numbers (ATK 8-16)
+    /// next to a Stats page at 122-138, and a hero with no run in progress
+    /// showed no skills and an empty bag.
+    private func preview(_ i: Int) -> Run? {
+        guard game.characters.indices.contains(i) else { return nil }
+        if let r = game.savedRun(for: i) { return r }
+        let ch = game.characters[i]
+        var r = Run(character: ch)
+        game.globalInventory.load(into: &r)
+        _ = Legacy.start(&r, ch)
+        _ = Prestige.start(&r, ch)
+        return r
+    }
+
     private func card(_ ch: PlayerCharacter, _ i: Int) -> some View {
-        let info = GameData.classInfo(ch.cls)
+        let base = GameData.classInfo(ch.cls)
+        let shown = preview(i)
+        let info = (maxHp: shown?.maxHp ?? base.maxHp,
+                    atk: shown.map { ($0.atk.lowerBound + $0.totalAtkBonus)...($0.atk.upperBound + $0.totalAtkBonus) } ?? base.atk,
+                    def: shown?.totalDef ?? base.def)
         // A run in progress shows the level it's at (the saved level only
         // changes when the run ends, so a level-4 run looked like level 1).
         let level = max(ch.persistLevel ?? 1, (!ch.completed ? game.savedRun(for: i)?.level : nil) ?? 1)
