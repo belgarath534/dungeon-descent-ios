@@ -52,7 +52,7 @@ enum HollowAbyssal {
         if s > 0 { set(&e, "silenced", s - 1); run.enemy = e }
     }
 
-    public static func silenced(_ run: Run) -> Bool {
+    static func silenced(_ run: Run) -> Bool {
         guard let e = run.enemy else { return false }
         return count(e, "silenced") > 0
     }
@@ -194,4 +194,9 @@ enum HollowAbyssal {
         run.enemy = e
         return "🧟 \(e.name) falls — then rises again at 20 percent HP. It will not stay down."
     }
+}
+
+extension Run {
+    /// 12.8: your skills are silenced this turn (the app hides them).
+    public var skillsSilenced: Bool { HollowAbyssal.silenced(self) }
 }

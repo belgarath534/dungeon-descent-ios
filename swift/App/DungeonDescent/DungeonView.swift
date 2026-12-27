@@ -658,13 +658,13 @@ struct DungeonView: View {
                     .accessibilityLabel("Ask your guide about this fight")
                 // 12.8 (FightFireWithFire): silenced, the skills go away for
                 // the turn instead of buttons that only say no.
-                if HollowAbyssal.silenced(run) {
+                if run.skillsSilenced {
                     Text("🤐 Your skills are silenced this turn. Attack, defend, or use an item.")
                         .font(Theme.crimson(13, italic: true)).foregroundStyle(Theme.bloodBright)
                 } else {
                     SkillTabBar(effects: model.skills.map(\.effect), cls: run.cls, tab: $skillTab)
                 }
-                ForEach(Array(model.skills.enumerated()).filter { !HollowAbyssal.silenced(run) && (skillTab == nil || SkillTabs.tab($0.element.effect, cls: run.cls) == skillTab) },
+                ForEach(shownSkills,
                         id: \.element.effect) { i, s in
                     let cost = model.skillCost(s)
                     Button("\(s.icon) \(s.name) (\(cost))" as String) { model.useSkill(s.effect) }
@@ -711,6 +711,13 @@ struct DungeonView: View {
     }
 
     /// 12.1 voice commands: listens for one move and makes it.
+    /// The skill buttons on the current tab (none while silenced).
+    private var shownSkills: [(offset: Int, element: Skill)] {
+        guard !run.skillsSilenced else { return [] }
+        return Array(model.skills.enumerated()).filter { skillTab == nil || SkillTabs.tab($0.element.effect, cls: run.cls) == skillTab }
+            .map { (offset: $0.offset, element: $0.element) }
+    }
+
     // MARK: 12.8 automatic voice commands (Settings, off unless chosen)
 
     static let autoVoiceKey = "swift_auto_voice"
