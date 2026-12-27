@@ -39,3 +39,13 @@ for c in chans:
         print(f"{val(f.get('ts'))[:16]} {val(f.get('username')) or '?'}: {text}")
     total += len(rows)
 print(f"\n{total} messages in {len(chans) - len(SKIP)} channels.")
+
+# The ban list (chat_bans), read only: who, when, by whom and why.
+bans = s.get(f"{root}/chat_bans", params={"pageSize": 300}).json().get("documents", [])
+print(f"\n######## BANS: {len(bans)}")
+for b in bans:
+    uid = b["name"].rsplit("/", 1)[1]
+    f = b.get("fields", {})
+    m = s.get(f"{root}/chat_members/{uid}").json().get("fields", {})
+    by = s.get(f"{root}/chat_members/{val(f.get('by'))}").json().get("fields", {}) if val(f.get("by")) else {}
+    print(f"{val(m.get('username')) or '(no chat name)'} | banned {val(f.get('at'))[:16]} by {val(by.get('username')) or '?'} | reason: {val(f.get('reason')) or '(none)'}")
