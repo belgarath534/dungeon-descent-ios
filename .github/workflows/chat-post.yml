@@ -11,6 +11,10 @@ on:
       channel:
         description: Channel id (announcements, general, ...)
         default: announcements
+      replace:
+        description: Take down DD Assistant's last post there first
+        type: boolean
+        default: false
 
 jobs:
   post:
@@ -22,6 +26,7 @@ jobs:
         env:
           SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           CHANNEL: ${{ inputs.channel }}
+          REPLACE: ${{ inputs.replace && '1' || '' }}
         run: |
           pip install --quiet google-auth requests
           python3 tools/chat-post.py
