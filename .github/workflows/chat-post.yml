@@ -1,0 +1,27 @@
+# Posts tools/chat-post.txt in a DD Chat channel as DD Assistant
+# (tools/chat-post.py). It writes to the live chat, so it runs only when
+# pushed to the chat-post branch (or by hand).
+name: Chat post
+
+on:
+  push:
+    branches: [chat-post]
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Channel id (announcements, general, ...)
+        default: announcements
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Post as DD Assistant
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          CHANNEL: ${{ inputs.channel }}
+        run: |
+          pip install --quiet google-auth requests
+          python3 tools/chat-post.py
