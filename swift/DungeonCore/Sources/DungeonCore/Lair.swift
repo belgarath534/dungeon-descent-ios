@@ -458,6 +458,8 @@ public enum Lair {
         /// 12.7: what happened, room by room, for the owner's raid story (`LairStory.swift`).
         /// Optional so a raid saved by 12.6 still loads.
         public var log: [Beat]? = nil
+        /// 12.9: the raider is a Locksmith (more gold, a jammed lock gives 75%).
+        public var locksmith: Bool? = nil
 
         public init(lairId: String, lairName: String, owner: String, theme: String, steps: [Step], vault: Int) {
             self.lairId = lairId; self.lairName = lairName; self.owner = owner; self.theme = theme
@@ -467,12 +469,18 @@ public enum Lair {
         /// Rooms left before the vault (the vault counts as one).
         public var roomsLeft: Int { max(0, steps.count - index) + 1 }
         /// The gold the vault gives when reached.
-        public var loot: Int { Int((Double(vault) * Lair.stealShare * (jammed ? Lair.jammedShare : 1)).rounded(.down)) }
+        public var loot: Int {
+            let lock = locksmith == true
+            let share = Lair.stealShare * (lock ? 1.15 : 1) * (jammed ? (lock ? 0.75 : Lair.jammedShare) : 1)
+            return Int((Double(vault) * share).rounded(.down))
+        }
     }
 
     /// A run set up for the raid: the Lair's look, one floor of rooms ending
     /// at the vault, one life.
     public static func start(_ run: inout Run, _ raid: Raid) {
+        var raid = raid
+        if run.prof == "Locksmith" { raid.locksmith = true }
         run.lairRaid = raid
         run.dungeon = raid.theme
         run.floor = 1

@@ -87,6 +87,14 @@ public enum GameData {
         Option(id: "Thief", desc: "Hidden Loot Discovery"),
         Option(id: "Pilgrim", desc: "Holy Relic · +15% XP"),
         Option(id: "Grave Robber", desc: "Start with 50g · Bonus loot"),
+        // 12.9: seven new professions.
+        Option(id: "Bard", desc: "+2 attack · Heal 5 HP after each win"),
+        Option(id: "Hunter", desc: "+20% damage to beasts · The Hunter starts farther away"),
+        Option(id: "Alchemist", desc: "A free Health Potion every floor"),
+        Option(id: "Enchanter", desc: "Enchanted gear hits 10% harder · A free Enchanted Tome every 3 floors"),
+        Option(id: "Sailor", desc: "+2 attack and +3 defense in the Sunken Archives and the Abyssal Deep"),
+        Option(id: "Locksmith", desc: "15% more Heist vault gold · Jammed locks give 75%"),
+        Option(id: "Cartographer", desc: "Hears each floor's layout · +10% flee chance"),
     ]
 
     public enum Difficulty: String, CaseIterable, Codable, Sendable {

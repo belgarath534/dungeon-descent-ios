@@ -2182,6 +2182,195 @@
        "color": ""
       }
      ]
+    },
+    {
+     "id": "",
+     "kind": "prof-card",
+     "key": "Bard",
+     "label": "Bard profession. Plus 2 attack. Your victory song heals 5 HP after each win.",
+     "disabled": false,
+     "parts": [
+      {
+       "cls": "prof-icon",
+       "text": "🎵",
+       "hidden": true,
+       "color": ""
+      },
+      {
+       "cls": "prof-name",
+       "text": "Bard",
+       "hidden": false,
+       "color": ""
+      },
+      {
+       "cls": "prof-trait",
+       "text": "+2 ATK · Heal after wins",
+       "hidden": false,
+       "color": ""
+      }
+     ]
+    },
+    {
+     "id": "",
+     "kind": "prof-card",
+     "key": "Hunter",
+     "label": "Hunter profession. 20 percent more damage to beasts. In Hunter Mode, the Hunter starts 3 rooms farther away.",
+     "disabled": false,
+     "parts": [
+      {
+       "cls": "prof-icon",
+       "text": "🏹",
+       "hidden": true,
+       "color": ""
+      },
+      {
+       "cls": "prof-name",
+       "text": "Hunter",
+       "hidden": false,
+       "color": ""
+      },
+      {
+       "cls": "prof-trait",
+       "text": "+20% vs beasts",
+       "hidden": false,
+       "color": ""
+      }
+     ]
+    },
+    {
+     "id": "",
+     "kind": "prof-card",
+     "key": "Alchemist",
+     "label": "Alchemist profession. Brews a free Health Potion at the start of every floor.",
+     "disabled": false,
+     "parts": [
+      {
+       "cls": "prof-icon",
+       "text": "⚗️",
+       "hidden": true,
+       "color": ""
+      },
+      {
+       "cls": "prof-name",
+       "text": "Alchemist",
+       "hidden": false,
+       "color": ""
+      },
+      {
+       "cls": "prof-trait",
+       "text": "Free potion every floor",
+       "hidden": false,
+       "color": ""
+      }
+     ]
+    },
+    {
+     "id": "",
+     "kind": "prof-card",
+     "key": "Enchanter",
+     "label": "Enchanter profession. 10 percent more damage with an enchanted weapon, and a free Enchanted Tome every 3 floors.",
+     "disabled": false,
+     "parts": [
+      {
+       "cls": "prof-icon",
+       "text": "🔮",
+       "hidden": true,
+       "color": ""
+      },
+      {
+       "cls": "prof-name",
+       "text": "Enchanter",
+       "hidden": false,
+       "color": ""
+      },
+      {
+       "cls": "prof-trait",
+       "text": "+10% enchanted · Free tomes",
+       "hidden": false,
+       "color": ""
+      }
+     ]
+    },
+    {
+     "id": "",
+     "kind": "prof-card",
+     "key": "Sailor",
+     "label": "Sailor profession. Plus 2 attack and plus 3 defense in the Sunken Archives and the Abyssal Deep.",
+     "disabled": false,
+     "parts": [
+      {
+       "cls": "prof-icon",
+       "text": "⚓",
+       "hidden": true,
+       "color": ""
+      },
+      {
+       "cls": "prof-name",
+       "text": "Sailor",
+       "hidden": false,
+       "color": ""
+      },
+      {
+       "cls": "prof-trait",
+       "text": "Strong in the deep waters",
+       "hidden": false,
+       "color": ""
+      }
+     ]
+    },
+    {
+     "id": "",
+     "kind": "prof-card",
+     "key": "Locksmith",
+     "label": "Locksmith profession. 15 percent more gold from Heist vaults, and a jammed lock still gives 75 percent.",
+     "disabled": false,
+     "parts": [
+      {
+       "cls": "prof-icon",
+       "text": "🗝️",
+       "hidden": true,
+       "color": ""
+      },
+      {
+       "cls": "prof-name",
+       "text": "Locksmith",
+       "hidden": false,
+       "color": ""
+      },
+      {
+       "cls": "prof-trait",
+       "text": "+15% vault gold",
+       "hidden": false,
+       "color": ""
+      }
+     ]
+    },
+    {
+     "id": "",
+     "kind": "prof-card",
+     "key": "Cartographer",
+     "label": "Cartographer profession. Hears how many rooms each floor has and which special rooms are coming. Plus 10 percent flee chance.",
+     "disabled": false,
+     "parts": [
+      {
+       "cls": "prof-icon",
+       "text": "🗺️",
+       "hidden": true,
+       "color": ""
+      },
+      {
+       "cls": "prof-name",
+       "text": "Cartographer",
+       "hidden": false,
+       "color": ""
+      },
+      {
+       "cls": "prof-trait",
+       "text": "Floor maps · +10% flee",
+       "hidden": false,
+       "color": ""
+      }
+     ]
     }
    ],
    "extras": [
@@ -3364,7 +3553,14 @@
     "Gravedigger",
     "Thief",
     "Pilgrim",
-    "Grave Robber"
+    "Grave Robber",
+    "Bard",
+    "Hunter",
+    "Alchemist",
+    "Enchanter",
+    "Sailor",
+    "Locksmith",
+    "Cartographer"
    ],
    "descs": {
     "Blacksmith": "Armor and Weapon Durability",
@@ -3377,7 +3573,14 @@
     "Grave Robber": "Start with 50g · Bonus loot",
     "Street Rat": "Free Smoke Bomb · +20% Flee Chance",
     "Warden": "+3 Defense · Debuff Immunity",
-    "Tinkerer": "2 Free Potions · Skills Cost 2 Less SP"
+    "Tinkerer": "2 Free Potions · Skills Cost 2 Less SP",
+    "Bard": "+2 attack. Heal 5 HP after each win.",
+    "Hunter": "+20% damage to beasts. The Hunter starts farther away.",
+    "Alchemist": "A free Health Potion every floor.",
+    "Enchanter": "Enchanted gear hits 10% harder. A free Enchanted Tome every 3 floors.",
+    "Sailor": "+2 attack and +3 defense in the Sunken Archives and the Abyssal Deep.",
+    "Locksmith": "15% more Heist vault gold. Jammed locks give 75%.",
+    "Cartographer": "Hears each floor's layout. +10% flee chance."
    }
   }
  },

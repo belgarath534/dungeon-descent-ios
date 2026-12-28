@@ -349,13 +349,21 @@ public struct Run: Codable, Sendable {
         // Mercenary's starting blade (the 15 starting gold is in applyStartBonuses).
         if ch.prof == "Mercenary" { atkBonus += 3 }
         if ch.prof == "Warden" { defBonus += 3 }
+        // 12.9 professions.
+        if ch.prof == "Bard" { atkBonus += 2 }
+        if ch.prof == "Sailor", Professions.sailorWaters.contains(ch.dungeon) { atkBonus += 2; defBonus += 3 }
+        if ch.prof == "Cartographer" { fleeBonus += 0.10 }
         if ch.race == "Halfling" {
             luckBonus += 0.15
             atk = max(1, atk.lowerBound - 2)...max(2, atk.upperBound - 2)
         }
         self.gold = max(0, gold)
         hardcore = ch.hardcoreMode
-        if ch.hunterMode { hunter = Hunter.State() }
+        if ch.hunterMode {
+            hunter = Hunter.State()
+            // 12.9: a Hunter by trade keeps it farther behind.
+            if ch.prof == "Hunter" { hunter?.dist += Professions.hunterHeadStart }
+        }
         if ch.corruptionMode { corruption = min(100, max(0, ch.corruption)) }
         if ch.guideEnabled { guide = ch.guidePersonality }
         ngPlus = ch.ngPlusActive

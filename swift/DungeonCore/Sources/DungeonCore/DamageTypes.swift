@@ -225,6 +225,7 @@ public enum DamageTypes {
         if bonus != 1 { d = jsRound(Double(d) * bonus) }
         if m != 1 { d = max(1, jsRound(Double(d) * m)) }
         d = Races.jinnDealt(run, d, type, against: e)
+        d = Professions.dealt(run, d, against: e)
         if type == .corruption {
             CorruptionDamage.onHit(&run, enemy: &e, dealt: d, sp: sp, veryWeak: m >= veryWeak, log: &log)
         }

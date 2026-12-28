@@ -241,6 +241,8 @@ final class RunModel: ObservableObject {
         Skills.offerRepick(&r, dice: &d)
         if r.floor >= Challenges.bossFloor(r) && r.difficulty != .endless { r.floorRoomsNeeded = 1 }
         Encounters.planFloor(&r, dice: &d)
+        // 12.9: the professions' first-floor gifts (the Alchemist's potion, the Cartographer's map).
+        r.startNotes += Professions.onFloor(&r)
         if ThreeDMode.isOn(game.store) { r.roomGraph = RoomGraph(roomsNeeded: r.floorRoomsNeeded, dice: &d) }
         // 12.5: other players' graves this run might find.
         r.graves = Graves.forRun(dungeon: r.dungeon, store: game.store)
@@ -4184,6 +4186,8 @@ final class RunModel: ObservableObject {
         r.hpAtFloorStart = r.hp
         r.floorStats = FloorStats(goldStart: r.gold)
         Encounters.planFloor(&r, dice: &d)
+        // 12.9: the professions' gifts for the new floor, said with the floor.
+        let profLines = Professions.onFloor(&r)
         r.roomGraph = threeD ? RoomGraph(roomsNeeded: r.floorRoomsNeeded, dice: &d) : nil
         if threeD { SpatialAudio.shared.descent() }
         let floor = r.floor
@@ -4191,11 +4195,13 @@ final class RunModel: ObservableObject {
         shop = withMusicPlayer(Inventory.shopStock(for: r, dice: &d), r)
         roomTitle = Rooms.floorName(floor, dungeon: r.dungeon)
         add("You descend to floor \(floor): \(roomTitle).")
+        profLines.forEach { add($0) }
         achievements.record(.floorReached(floor))
         achievements.setGlobalMax("bestFloor", Double(floor))
         journal("Descended to floor \(r.floor). Kills so far: \(r.kills). HP: \(r.hp)/\(r.maxHp).", in: &r)
         let questLine = milestone + questDone(&r, game.dailyQuests.reachedFloor(floor, usedPotion: r.usedPotion))
             + bounty(.floor(floor, dungeon: r.dungeon, diedThisRun: r.diedThisRun)) + hunterFloor
+            + profLines.map { " " + $0 }.joined()
         Sound.sfx("sfx-stairs")
         Sound.track(CommunityDungeons.music(r) ?? Soundtrack.exploreTrack(dungeon: r.dungeon, floor: floor))
         // Daily Dungeon's Stripped, and Impossible on floors 4 to 6: no merchant on the stairs.

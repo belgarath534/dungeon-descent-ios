@@ -196,8 +196,9 @@ public enum Progression {
         if fest.gold > 0 { run.gold += fest.gold; wallet.addGold(fest.gold); g += fest.gold }
         xp += fest.xp
         let levels = gainXP(&run, xp)
+        let song = Professions.afterWin(&run)
         return KillReward(gold: g, xp: xp, levelsGained: levels,
-                          message: "\(enemy.name) is defeated! You gain \(g) gold and \(xp) XP.\(luckNote)\(drain)\(fest.note)",
+                          message: "\(enemy.name) is defeated! You gain \(g) gold and \(xp) XP.\(luckNote)\(drain)\(fest.note)\(song)",
                           mysteryCoins: fest.mysteryCoin ? 1 : 0)
     }
 
