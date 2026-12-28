@@ -19,6 +19,8 @@ final class SpatialAudio {
     /// Which sound each voice is playing now (see play()).
     private var voiceGen = [Int](repeating: 0, count: 32)
     private var loop: AVAudioPlayerNode?
+    /// The voices playing the hunter's steps and growl, with their sound (voiceGen).
+    private var hunterVoices: [(Int, Int)] = []
     private var buffers: [String: AVAudioPCMBuffer] = [:]
     /// The engine sleeps when nothing is playing. It used to start with the
     /// first gunshot or trap ping and run for the rest of the session: 32
@@ -471,5 +473,52 @@ final class SpatialAudio {
     /// It caught you (or turned to fight): the scream right behind you.
     func hunterScare(close: Bool) {
         sound("hunter-jumpscare.mp3", at: Self.point(.south, close ? 0.3 : 1.5))
+    }
+
+    /// He walks: slow, faint steps far away, fast ones right behind you, and
+    /// a growl from two rooms.
+    func hunterSteps(_ dist: Int, from d: Compass) {
+        stopHunterSteps()
+        let count = dist >= 8 ? 2 : dist >= 5 ? 3 : dist >= 3 ? 4 : 6
+        let gap: Double = dist >= 8 ? 1.3 : dist >= 5 ? 1.0 : dist >= 3 ? 0.65 : 0.42
+        // Closer than hunterPoint, where a step ten rooms off can't be heard.
+        let p = Self.point(d, 1 + Float(max(1, dist)) * 0.35)
+        for i in 0..<count {
+            // The file holds separate steps; these two start at 0.6 and 1.9 seconds.
+            hunterVoice(clip("monster-footstep.mp3", from: i % 2 == 0 ? 0.6 : 1.9, seconds: 0.95), at: p, volume: 1, delay: 0.3 + Double(i) * gap)
+        }
+        if dist <= 2 {
+            hunterVoice(clip("monster-growl.mp3", from: 3.1, seconds: 4), at: p, volume: dist <= 1 ? 1 : 0.7, delay: 0.6)
+        }
+    }
+
+    /// Steps still to come are dropped (a fight, a pause, or his next move).
+    func stopHunterSteps() {
+        for (i, gen) in hunterVoices where voiceGen[i] == gen { voices[i].stop() }
+        hunterVoices.removeAll()
+    }
+
+    private func hunterVoice(_ b: AVAudioPCMBuffer?, at p: AVAudio3DPoint, volume: Float, delay: Double) {
+        let i = nextVoice
+        let before = voiceGen[i]
+        play(b, at: p, volume: volume, delay: delay)
+        // play() does nothing with sound effects off or a missing file.
+        if voiceGen[i] != before { hunterVoices.append((i, voiceGen[i])) }
+    }
+
+    /// Part of a sound file, fading out over its last fifth.
+    private func clip(_ file: String, from start: Double, seconds: Double) -> AVAudioPCMBuffer? {
+        let key = "clip-\(file)-\(start)-\(seconds)"
+        if let b = buffers[key] { return b }
+        guard let whole = buffer(file), let ch = whole.floatChannelData else { return nil }
+        let first = Int(start * format.sampleRate)
+        let count = min(Int(seconds * format.sampleRate), Int(whole.frameLength) - first)
+        guard count > 0 else { return nil }
+        let fade = max(1, count / 5)
+        var s = [Float](repeating: 0, count: count)
+        for i in 0..<count { s[i] = ch[0][first + i] * min(1, Float(count - i) / Float(fade)) }
+        let b = pcm(s)
+        buffers[key] = b
+        return b
     }
 }

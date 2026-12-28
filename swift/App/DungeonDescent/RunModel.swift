@@ -95,7 +95,7 @@ final class RunModel: ObservableObject {
             startSanity()
             loadCommunity()
             if let h = saved.hunter {
-                add(Hunter.line(h.dist))
+                if !AppSettings.hunterEarsOnly { add(Hunter.line(h.dist)) }
                 startHeartbeat(h.dist)
                 hunterChoice = h.dist <= 2 && phase != .fighting
             }
@@ -1998,8 +1998,10 @@ final class RunModel: ObservableObject {
             startHunterFight(caught: true, prefix: prefix)
             return false
         case .closer(let dist, let line), .choose(let dist, let line):
-            add(line)
-            hunterLine = line
+            // Ears Only: no number, only his sounds, until you must choose.
+            let heard = !AppSettings.hunterEarsOnly ? line : dist <= 2 ? "🏹 The hunter has found you. Fight or run." : ""
+            if !heard.isEmpty { add(heard) }
+            hunterLine = heard
             hunterAsk = dist <= 2
             if dist == 3 { hunterLine += guideSays(.hunterClose, r) }
             hunterSounds(dist)
@@ -2021,7 +2023,8 @@ final class RunModel: ObservableObject {
 
     private func hunterSounds(_ dist: Int) {
         SpatialAudio.shared.hunterPulse(dist, from: hunterFrom)
-        if dist <= 2 { WatchBridge.shared.alert(.hunter, "The hunter is \(dist) room\(dist == 1 ? "" : "s") away!") }
+        SpatialAudio.shared.hunterSteps(dist, from: hunterFrom)
+        if dist <= 2 { WatchBridge.shared.alert(.hunter, AppSettings.hunterEarsOnly ? "The hunter has found you!" : "The hunter is \(dist) room\(dist == 1 ? "" : "s") away!") }
         if dist <= 2 { Feedback.warning() } else { Feedback.tap() }
         startHeartbeat(dist)
         if dist <= 3 && phase != .fighting { Sound.track("hunter-theme") }
@@ -2044,6 +2047,7 @@ final class RunModel: ObservableObject {
     private func stopHeartbeat() {
         heartbeatTimer?.invalidate()
         heartbeatTimer = nil
+        SpatialAudio.shared.stopHunterSteps()
     }
 
     /// hunterFight: stand your ground. The Hunter is a boss; there's no fleeing.
@@ -2200,6 +2204,14 @@ final class RunModel: ObservableObject {
         playMusic()
         Feedback.announce(on ? "Hunter Mode enabled. Something stirs in the dark. It is 10 rooms behind you."
                              : "Hunter Mode disabled. The dungeon is silent again.")
+    }
+
+    /// Hunter Ears Only: hide his distance, or announce it again.
+    static func toggleHunterEars() {
+        let on = !UserDefaults.standard.bool(forKey: AppSettings.hunterEarsKey)
+        UserDefaults.standard.set(on, forKey: AppSettings.hunterEarsKey)
+        Feedback.announce(on ? "Ears Only on. The hunter's distance is hidden. Listen for his footsteps." + (AppSettings.hunterEarsOnly ? "" : " Sound effects are off, so the distance is still announced for now.")
+                             : "Ears Only off. The hunter's distance is announced.")
     }
 
     // MARK: Corruption Mode
@@ -4164,7 +4176,8 @@ final class RunModel: ObservableObject {
             add(line)
             hunterFloor += " " + line
         }
-        if let line = Hunter.newFloor(&r) {
+        if var line = Hunter.newFloor(&r) {
+            if AppSettings.hunterEarsOnly { line = "🏹 New floor. The hunter falls behind." }
             add(line)
             hunterFloor = " " + line
             hunterSounds(r.hunter?.dist ?? 10)

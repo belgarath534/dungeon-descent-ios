@@ -102,6 +102,7 @@ struct CreateCharacterView: View {
     @State private var corruption = false
     @State private var hardcore = false
     @State private var hunter = false
+    @AppStorage(AppSettings.hunterEarsKey) private var hunterEars = false
     @State private var guidePersonality = "encouraging"
     @State private var companionName = ""
     @State private var backstory: String?
@@ -263,6 +264,9 @@ struct CreateCharacterView: View {
                 Feedback.announce(hunter ? "Hunter Mode ON. Something will hunt you through the dungeon. Every move you make, it moves too."
                                   : "Hunter Mode OFF. No hunter.")
             }
+            Button("👂 Hunter Ears Only: \(hunterEars ? "ON" : "OFF")" as String) { RunModel.toggleHunterEars() }
+                .buttonStyle(WebButtonStyle(kind: .ghost))
+                .accessibilityLabel("Hunter Ears Only, hides his distance: \(hunterEars ? "on" : "off")." as String)
             buttons(back: "← Back", next: "Next →", nextHint: "Continue to companion guide step", backHint: "Back to corruption step")
         case 11: guideStep(s)
         default: originStep(s)
