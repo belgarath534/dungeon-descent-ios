@@ -1,29 +1,9 @@
-📢 Dungeon Descent 12.8 — The Friends Update is coming!
-It's in testing now and goes to Apple soon. Here's what's in it:
+🎉 Dungeon Descent 12.8 is out!
 
-👥 Friends & Gifts
-• Add anyone by their Dungeon Descent username. Your Game Center friends are still there in the same list.
-• Who's Online: see who's playing right now and what they're doing. Open a player for their profile, or with VoiceOver swipe up or down for Add Friend, Send Gift and Report.
-• Gifts: send any player gold, Mystery Coins, items, guns or gun parts, 5 a day. Spirits stay yours. Strong gear works near the receiver's level and grows back to full power as they level up.
+📱 iPhone and Apple Watch: live on the App Store now.
+🌐 Website: live now at dungen-descent.org.
+🤖 Android: sent to Google Play, live once Google finishes its review.
+💻 Mac and Vision Pro: still in Apple's review, coming soon.
+💬 DD Chat 1.2 is out too, with friends, gift notifications and new sounds.
 
-🎄 Holiday gift: open the game before January 8 for 10 Mystery Coins, 2,500 gold, 10 diamonds and a Frostlight Lantern.
-
-✨ New
-• 💀 Every dungeon's boss dies with its own sound.
-• 🎙 Automatic voice commands in fights (optional, in Settings → Accessibility).
-• 🛡 Upgrade armor rarity at the Blacksmith. 🔫 Upgrade gun rarity, or sell back guns you don't use.
-• 🐦‍⬛ Familiars now say what they do after a win.
-
-🛠 Fixed (thank you for the reports!)
-• Endless Descent no longer throws away potions above 10.
-• Levels gained in Endless now give their skills.
-• Corruption lowered by Purifying Song is saved.
-• When the Hunter catches you, you fight it, so Undying and Sanctuary gear can save you.
-• The Whispering Forest's corruption grows per room, not per second, so you can take your time and listen.
-• Your journal keeps every entry, from your backstory on.
-• Champion cards show your real stats, and Stats shows skills and items.
-• Skills hide when you're silenced, items stack on the Stats page, and legendary weapons can't be sold by accident.
-• The Blacksmith shows only weapons and armor, and difficulties are explained.
-• A crash in the first-time tutorial with VoiceOver.
-
-Thank you all for playing and reporting! ❤️ — Leo
+Friends and gifts work across iPhone, Android and the website, so add your friends by username! And don't forget Leo's holiday gift: open the game before January 8. Thanks for playing! 🏮
