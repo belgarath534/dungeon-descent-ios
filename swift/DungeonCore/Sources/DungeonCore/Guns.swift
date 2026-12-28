@@ -284,6 +284,8 @@ public enum Guns {
             return Combat.finishTurn(&run, r, skipEnemy: false, dice: &dice, options: options)
         }
         var dmg = Prestige.hit(run, damage(g, atkBonus: run.atkBonus, dice: &dice))
+        // 12.9: a Gunslinger's Quick Draw.
+        if run.classTraits && run.cls == "Gunslinger" { dmg = jsRound(Double(dmg) * 1.25) }
         // 12.2: the Tesla Coil builds charge with every shot in a row.
         if g.effect == "chain" {
             let n = min(4, run.fight.teslaShots ?? 0)

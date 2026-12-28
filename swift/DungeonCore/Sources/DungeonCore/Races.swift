@@ -151,6 +151,11 @@ public enum Races {
             log.append("💨 You turn to smoke, and \(enemy.name)'s attack passes through you!")
             return true
         }
+        // 12.9: an Illusionist's Mirror Image takes the hit.
+        if run.classTraits && run.cls == "Illusionist" && dice.chance(0.15) {
+            log.append("🪞 \(enemy.name) strikes your mirror image. It shatters, and you're unharmed.")
+            return true
+        }
         // 12.9: a Fairy flits out of the way.
         if trait(run, "Fairy") {
             guard dice.chance(0.12) else { return false }

@@ -17645,6 +17645,1016 @@
     "tier": "legendary",
     "effect": "ar-chain-reaction"
    }
+  ],
+  "Gunslinger": [
+   {
+    "name": "Quick Shot",
+    "icon": "🔫",
+    "desc": "1.2x damage. Fast and clean.",
+    "spCost": 6,
+    "tier": "common",
+    "effect": "gs-quick-shot"
+   },
+   {
+    "name": "Fan the Hammer",
+    "icon": "💥",
+    "desc": "Three quick shots, 0.5x damage each.",
+    "spCost": 9,
+    "tier": "common",
+    "effect": "gs-fan-hammer"
+   },
+   {
+    "name": "Trick Shot",
+    "icon": "🎯",
+    "desc": "1x damage, and your next hit is a guaranteed critical.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "gs-trick-shot"
+   },
+   {
+    "name": "Take Cover",
+    "icon": "🛢️",
+    "desc": "Duck behind cover: the enemy's next 2 attacks are 40% weaker.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "gs-take-cover"
+   },
+   {
+    "name": "Kneecap",
+    "icon": "🦵",
+    "desc": "0.8x damage, and the enemy hits 3 less for the rest of the fight.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "gs-kneecap"
+   },
+   {
+    "name": "Steady Reload",
+    "icon": "🔄",
+    "desc": "12 SP back, and +2 attack for 3 turns.",
+    "spCost": 5,
+    "tier": "common",
+    "effect": "gs-reload"
+   },
+   {
+    "name": "Ricochet",
+    "icon": "↩️",
+    "desc": "Two bounces, 0.7x damage each.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "gs-ricochet"
+   },
+   {
+    "name": "Flash Powder",
+    "icon": "✨",
+    "desc": "Blind the enemy: its next attack will probably miss.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "gs-flash-powder"
+   },
+   {
+    "name": "Gut Shot",
+    "icon": "🩸",
+    "desc": "0.9x damage, and the enemy bleeds 5 a turn for 3 turns.",
+    "spCost": 9,
+    "tier": "common",
+    "effect": "gs-gut-shot"
+   },
+   {
+    "name": "Dead Eye",
+    "icon": "👁️",
+    "desc": "2x damage. Slow, but it never wobbles.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "gs-dead-eye"
+   },
+   {
+    "name": "Incendiary Rounds",
+    "icon": "🔥",
+    "desc": "1.4x damage, and the enemy burns for 7 a turn for 3 turns.",
+    "spCost": 15,
+    "tier": "rare",
+    "effect": "gs-incendiary"
+   },
+   {
+    "name": "Showdown",
+    "icon": "🤠",
+    "desc": "2.2x damage while the enemy is above 70% HP, 1.2x otherwise.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "gs-showdown"
+   },
+   {
+    "name": "Bullet Time",
+    "icon": "⏱️",
+    "desc": "Dodge the next 2 attacks.",
+    "spCost": 12,
+    "tier": "rare",
+    "effect": "gs-bullet-time"
+   },
+   {
+    "name": "Armor Piercing",
+    "icon": "🔩",
+    "desc": "1.6x damage, and the enemy takes 25% more damage for 2 turns.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "gs-armor-piercing"
+   },
+   {
+    "name": "Double Tap",
+    "icon": "✌️",
+    "desc": "Two shots, 1x damage each.",
+    "spCost": 13,
+    "tier": "rare",
+    "effect": "gs-double-tap"
+   },
+   {
+    "name": "Lucky Coin",
+    "icon": "🪙",
+    "desc": "Flip it: +5 attack and +5 defense for the rest of the fight. Once per fight.",
+    "spCost": 12,
+    "tier": "rare",
+    "effect": "gs-lucky-coin"
+   },
+   {
+    "name": "Pin Down",
+    "icon": "📌",
+    "desc": "1x damage, and the enemy is stunned for a turn.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "gs-pin-down"
+   },
+   {
+    "name": "High Noon",
+    "icon": "☀️",
+    "desc": "4x damage. Once per run.",
+    "spCost": 25,
+    "tier": "legendary",
+    "effect": "gs-high-noon"
+   },
+   {
+    "name": "Six Shooter",
+    "icon": "🔫",
+    "desc": "Six shots, 0.6x damage each.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "gs-six-shooter"
+   },
+   {
+    "name": "Last Bullet",
+    "icon": "⚰️",
+    "desc": "1.5x damage, or 4x if the enemy is below 30% HP.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "gs-last-bullet"
+   },
+   {
+    "name": "Gunsmoke",
+    "icon": "🌫️",
+    "desc": "Your next 2 attacks deal double.",
+    "spCost": 20,
+    "tier": "legendary",
+    "effect": "gs-gunsmoke"
+   },
+   {
+    "name": "Bounty Hunter",
+    "icon": "💰",
+    "desc": "2x damage, plus 30% of the HP the enemy has already lost.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "gs-bounty"
+   },
+   {
+    "name": "Living Legend",
+    "icon": "🌟",
+    "desc": "All your skills deal 40% more for the rest of the run. Once per run.",
+    "spCost": 20,
+    "tier": "legendary",
+    "effect": "gs-living-legend"
+   },
+   {
+    "name": "Dynamite",
+    "icon": "🧨",
+    "desc": "3.5x damage. Costs you 12 HP from the blast.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "gs-dynamite"
+   },
+   {
+    "name": "Quickdraw Duel",
+    "icon": "⚡",
+    "desc": "2.5x damage, and stuns for a turn.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "gs-quickdraw-duel"
+   }
+  ],
+  "Beastmaster": [
+   {
+    "name": "Claw Swipe",
+    "icon": "🐾",
+    "desc": "1.2x damage plus 2.",
+    "spCost": 6,
+    "tier": "common",
+    "effect": "bm-claw"
+   },
+   {
+    "name": "Sic 'Em",
+    "icon": "🐺",
+    "desc": "Your beast lunges: two hits, 0.6x damage each.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "bm-sic-em"
+   },
+   {
+    "name": "Pack Howl",
+    "icon": "🌕",
+    "desc": "+3 attack for 3 turns.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "bm-howl"
+   },
+   {
+    "name": "Thick Hide",
+    "icon": "🐻",
+    "desc": "+5 defense for 3 turns.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "bm-thick-hide"
+   },
+   {
+    "name": "Lick Wounds",
+    "icon": "🩹",
+    "desc": "Heal 18 HP.",
+    "spCost": 9,
+    "tier": "common",
+    "effect": "bm-lick-wounds"
+   },
+   {
+    "name": "Snare",
+    "icon": "🪤",
+    "desc": "0.6x damage, and the enemy's next attack will probably miss.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "bm-snare"
+   },
+   {
+    "name": "Venom Fang",
+    "icon": "🐍",
+    "desc": "1x damage, and poison for 5 a turn for 3 turns.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "bm-venom-fang"
+   },
+   {
+    "name": "Hawk Dive",
+    "icon": "🦅",
+    "desc": "1.4x damage.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "bm-hawk-dive"
+   },
+   {
+    "name": "Scent of Blood",
+    "icon": "👃",
+    "desc": "12 SP back, and your next hit is a guaranteed critical.",
+    "spCost": 6,
+    "tier": "common",
+    "effect": "bm-scent"
+   },
+   {
+    "name": "Bear Maul",
+    "icon": "🐻",
+    "desc": "2x damage, and stuns for a turn.",
+    "spCost": 15,
+    "tier": "rare",
+    "effect": "bm-maul"
+   },
+   {
+    "name": "Pack Hunt",
+    "icon": "🐺",
+    "desc": "Four wolves, 0.55x damage each.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "bm-pack-hunt"
+   },
+   {
+    "name": "Stampede",
+    "icon": "🐗",
+    "desc": "1.8x damage, and the enemy takes 20% more damage for 2 turns.",
+    "spCost": 15,
+    "tier": "rare",
+    "effect": "bm-stampede"
+   },
+   {
+    "name": "Primal Roar",
+    "icon": "🦁",
+    "desc": "The enemy is frightened: it hits 25% softer for the rest of the fight.",
+    "spCost": 12,
+    "tier": "rare",
+    "effect": "bm-primal-roar"
+   },
+   {
+    "name": "Unbreakable Bond",
+    "icon": "💞",
+    "desc": "Heal 30% of your max HP.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "bm-bond"
+   },
+   {
+    "name": "Gore",
+    "icon": "🦬",
+    "desc": "1.5x damage, and the enemy bleeds 8 a turn for 3 turns.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "bm-gore"
+   },
+   {
+    "name": "Camouflage",
+    "icon": "🍃",
+    "desc": "Dodge the next 2 attacks.",
+    "spCost": 12,
+    "tier": "rare",
+    "effect": "bm-camouflage"
+   },
+   {
+    "name": "Blood Frenzy",
+    "icon": "🩸",
+    "desc": "1.6x damage, and you heal half of what you deal.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "bm-blood-frenzy"
+   },
+   {
+    "name": "Call of the Alpha",
+    "icon": "🐺",
+    "desc": "Your pack fights beside you: 15 damage a turn for 4 turns.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "bm-alpha"
+   },
+   {
+    "name": "Chimera",
+    "icon": "🐉",
+    "desc": "4x damage. Once per run.",
+    "spCost": 25,
+    "tier": "legendary",
+    "effect": "bm-chimera"
+   },
+   {
+    "name": "The Wild Hunt",
+    "icon": "🏹",
+    "desc": "Six strikes, 0.6x damage each.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "bm-wild-hunt"
+   },
+   {
+    "name": "Apex Predator",
+    "icon": "🦈",
+    "desc": "1.5x damage, or 4x if the enemy is below 30% HP.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "bm-apex"
+   },
+   {
+    "name": "Spirit Beast",
+    "icon": "👻",
+    "desc": "Your next 2 attacks deal double.",
+    "spCost": 20,
+    "tier": "legendary",
+    "effect": "bm-spirit-beast"
+   },
+   {
+    "name": "Feral Heart",
+    "icon": "❤️‍🔥",
+    "desc": "+8 attack and +8 defense for the rest of the fight.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "bm-feral-heart"
+   },
+   {
+    "name": "Lord of Beasts",
+    "icon": "👑",
+    "desc": "All your skills deal 40% more for the rest of the run. Once per run.",
+    "spCost": 20,
+    "tier": "legendary",
+    "effect": "bm-lord-of-beasts"
+   },
+   {
+    "name": "Devour",
+    "icon": "🦖",
+    "desc": "2x damage, plus 30% of the HP the enemy has already lost, and you heal 20.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "bm-devour"
+   }
+  ],
+  "RuneKnight": [
+   {
+    "name": "Rune Strike",
+    "icon": "🔷",
+    "desc": "1.2x damage plus 3.",
+    "spCost": 6,
+    "tier": "common",
+    "effect": "rk-rune-strike"
+   },
+   {
+    "name": "Ward Rune",
+    "icon": "🛡️",
+    "desc": "A rune shield absorbs up to 20 damage.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "rk-ward"
+   },
+   {
+    "name": "Fire Rune",
+    "icon": "🔥",
+    "desc": "1x damage, and the enemy burns for 5 a turn for 3 turns.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "rk-fire-rune"
+   },
+   {
+    "name": "Frost Rune",
+    "icon": "❄️",
+    "desc": "1x damage, 30% chance to freeze the enemy for a turn.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "rk-frost-rune"
+   },
+   {
+    "name": "Stone Rune",
+    "icon": "🪨",
+    "desc": "+5 defense for 3 turns.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "rk-stone-rune"
+   },
+   {
+    "name": "Runic Cleave",
+    "icon": "⚔️",
+    "desc": "Two swings, 0.65x damage each.",
+    "spCost": 9,
+    "tier": "common",
+    "effect": "rk-runic-cleave"
+   },
+   {
+    "name": "Mending Rune",
+    "icon": "💚",
+    "desc": "Heal 16 HP, and 6 more a turn for 3 turns.",
+    "spCost": 9,
+    "tier": "common",
+    "effect": "rk-mending-rune"
+   },
+   {
+    "name": "Sapping Rune",
+    "icon": "🌀",
+    "desc": "0.8x damage, and the enemy hits 3 less for the rest of the fight.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "rk-sapping-rune"
+   },
+   {
+    "name": "Runic Focus",
+    "icon": "🔮",
+    "desc": "12 SP back, and +2 attack for 3 turns.",
+    "spCost": 5,
+    "tier": "common",
+    "effect": "rk-focus"
+   },
+   {
+    "name": "Thunder Rune",
+    "icon": "⚡",
+    "desc": "2x damage, and stuns for a turn.",
+    "spCost": 15,
+    "tier": "rare",
+    "effect": "rk-thunder-rune"
+   },
+   {
+    "name": "Bulwark",
+    "icon": "🏰",
+    "desc": "+10 defense for 3 turns.",
+    "spCost": 12,
+    "tier": "rare",
+    "effect": "rk-bulwark"
+   },
+   {
+    "name": "Rune of Thorns",
+    "icon": "🌹",
+    "desc": "Enemies that hit you take 30% of the damage back for the rest of the fight.",
+    "spCost": 12,
+    "tier": "rare",
+    "effect": "rk-thorns"
+   },
+   {
+    "name": "Shatter Rune",
+    "icon": "💎",
+    "desc": "1.6x damage, and the enemy takes 25% more damage for 2 turns.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "rk-shatter"
+   },
+   {
+    "name": "Runeblade",
+    "icon": "🗡️",
+    "desc": "1.8x damage, and you heal a third of it.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "rk-runeblade"
+   },
+   {
+    "name": "Binding Rune",
+    "icon": "⛓️",
+    "desc": "The enemy's next 2 attacks are 40% weaker.",
+    "spCost": 13,
+    "tier": "rare",
+    "effect": "rk-binding"
+   },
+   {
+    "name": "Giant's Rune",
+    "icon": "🗿",
+    "desc": "+4 attack and +8 defense for 3 turns.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "rk-giants-rune"
+   },
+   {
+    "name": "Rune Burst",
+    "icon": "💥",
+    "desc": "Three runes explode, 0.6x damage each.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "rk-rune-burst"
+   },
+   {
+    "name": "Runic Avatar",
+    "icon": "🌟",
+    "desc": "+8 attack and +8 defense for the rest of the fight.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "rk-runic-avatar"
+   },
+   {
+    "name": "World Rune",
+    "icon": "🌍",
+    "desc": "5x damage. Once per run.",
+    "spCost": 25,
+    "tier": "legendary",
+    "effect": "rk-world-rune"
+   },
+   {
+    "name": "Unbreakable Rune",
+    "icon": "🛡️",
+    "desc": "For 3 turns, no hit can take more than 10 HP.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "rk-unbreakable"
+   },
+   {
+    "name": "Rune Storm",
+    "icon": "🌪️",
+    "desc": "Six runes, 0.6x damage each.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "rk-rune-storm"
+   },
+   {
+    "name": "Eternal Rune",
+    "icon": "♾️",
+    "desc": "If you fall this run, you rise again. Once per run.",
+    "spCost": 20,
+    "tier": "legendary",
+    "effect": "rk-eternal"
+   },
+   {
+    "name": "Rune Overload",
+    "icon": "🔆",
+    "desc": "Your next 2 attacks deal double.",
+    "spCost": 20,
+    "tier": "legendary",
+    "effect": "rk-overload"
+   },
+   {
+    "name": "Master Carver",
+    "icon": "🪓",
+    "desc": "All your skills deal 40% more for the rest of the run. Once per run.",
+    "spCost": 20,
+    "tier": "legendary",
+    "effect": "rk-master-carver"
+   },
+   {
+    "name": "Rune of Judgement",
+    "icon": "⚖️",
+    "desc": "1.5x damage, or 4x if the enemy is below 30% HP.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "rk-judgement"
+   }
+  ],
+  "Illusionist": [
+   {
+    "name": "Phantom Blade",
+    "icon": "🗡️",
+    "desc": "1.2x damage. It isn't really there, until it is.",
+    "spCost": 6,
+    "tier": "common",
+    "effect": "il-phantom-blade"
+   },
+   {
+    "name": "Mirror Image",
+    "icon": "🪞",
+    "desc": "Dodge the next attack.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "il-mirror-image"
+   },
+   {
+    "name": "Dazzle",
+    "icon": "✨",
+    "desc": "Blind the enemy: its next attack will probably miss.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "il-dazzle"
+   },
+   {
+    "name": "Befuddle",
+    "icon": "😵",
+    "desc": "Confuse the enemy: for 2 turns it has a 40% chance to hit itself.",
+    "spCost": 9,
+    "tier": "common",
+    "effect": "il-befuddle"
+   },
+   {
+    "name": "Mind Spike",
+    "icon": "🧠",
+    "desc": "1x damage, and the enemy hits 3 less for the rest of the fight.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "il-mind-spike"
+   },
+   {
+    "name": "False Wall",
+    "icon": "🧱",
+    "desc": "An illusory wall absorbs up to 20 damage.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "il-false-wall"
+   },
+   {
+    "name": "Shadow Puppets",
+    "icon": "🎭",
+    "desc": "Two puppets strike, 0.65x damage each.",
+    "spCost": 9,
+    "tier": "common",
+    "effect": "il-shadow-puppets"
+   },
+   {
+    "name": "Glamour",
+    "icon": "💫",
+    "desc": "12 SP back, and your next hit is a guaranteed critical.",
+    "spCost": 5,
+    "tier": "common",
+    "effect": "il-glamour"
+   },
+   {
+    "name": "Waking Nightmare",
+    "icon": "😱",
+    "desc": "0.8x damage, and the enemy takes 5 a turn for 3 turns.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "il-waking-nightmare"
+   },
+   {
+    "name": "Hall of Mirrors",
+    "icon": "🪞",
+    "desc": "Dodge the next 2 attacks, and 15 SP back.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "il-hall-of-mirrors"
+   },
+   {
+    "name": "Mass Confusion",
+    "icon": "🌀",
+    "desc": "Confuse the enemy: for 3 turns it has a 50% chance to hit itself.",
+    "spCost": 15,
+    "tier": "rare",
+    "effect": "il-mass-confusion"
+   },
+   {
+    "name": "Psychic Scream",
+    "icon": "🗯️",
+    "desc": "2x damage, and stuns for a turn.",
+    "spCost": 15,
+    "tier": "rare",
+    "effect": "il-psychic-scream"
+   },
+   {
+    "name": "Doppelgänger",
+    "icon": "👥",
+    "desc": "Your double attacks too: two hits, 1x damage each.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "il-doppelganger"
+   },
+   {
+    "name": "Terror",
+    "icon": "👁️",
+    "desc": "The enemy is terrified: it hits 25% softer for the rest of the fight.",
+    "spCost": 12,
+    "tier": "rare",
+    "effect": "il-terror"
+   },
+   {
+    "name": "Veil of Shadows",
+    "icon": "🌑",
+    "desc": "For 3 turns, you take 40% less damage.",
+    "spCost": 12,
+    "tier": "rare",
+    "effect": "il-veil"
+   },
+   {
+    "name": "Mind Leech",
+    "icon": "🧛",
+    "desc": "1.5x damage, the enemy's SP drained, and you heal half of what you deal.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "il-mind-leech"
+   },
+   {
+    "name": "Unravel",
+    "icon": "🧵",
+    "desc": "1.6x damage, and the enemy takes 25% more damage for 2 turns.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "il-unravel"
+   },
+   {
+    "name": "Grand Illusion",
+    "icon": "🎪",
+    "desc": "The enemy fights its own reflection: 4x damage. Once per run.",
+    "spCost": 25,
+    "tier": "legendary",
+    "effect": "il-grand-illusion"
+   },
+   {
+    "name": "Mindbreak",
+    "icon": "💔",
+    "desc": "1.5x damage, or 4x if the enemy is below 30% HP.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "il-mindbreak"
+   },
+   {
+    "name": "Infinite Mirrors",
+    "icon": "♾️",
+    "desc": "Six reflections strike, 0.6x damage each.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "il-infinite-mirrors"
+   },
+   {
+    "name": "Dream Eater",
+    "icon": "🌙",
+    "desc": "2x damage, plus 30% of the HP the enemy has already lost.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "il-dream-eater"
+   },
+   {
+    "name": "Master of Lies",
+    "icon": "🃏",
+    "desc": "All your skills deal 40% more for the rest of the run. Once per run.",
+    "spCost": 20,
+    "tier": "legendary",
+    "effect": "il-master-of-lies"
+   },
+   {
+    "name": "Phantasmal Army",
+    "icon": "👻",
+    "desc": "Phantoms fight beside you: 15 damage a turn for 4 turns.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "il-phantasmal-army"
+   },
+   {
+    "name": "It Was Never There",
+    "icon": "🫥",
+    "desc": "Dodge the next 3 attacks.",
+    "spCost": 20,
+    "tier": "legendary",
+    "effect": "il-never-there"
+   },
+   {
+    "name": "Reality Fracture",
+    "icon": "🔮",
+    "desc": "Your next 2 attacks deal double.",
+    "spCost": 20,
+    "tier": "legendary",
+    "effect": "il-reality-fracture"
+   }
+  ],
+  "Samurai": [
+   {
+    "name": "Iaijutsu",
+    "icon": "⚔️",
+    "desc": "A lightning draw: 1.3x damage.",
+    "spCost": 6,
+    "tier": "common",
+    "effect": "sm-iaijutsu"
+   },
+   {
+    "name": "Focus",
+    "icon": "🧘",
+    "desc": "12 SP back, and +2 attack for 3 turns.",
+    "spCost": 5,
+    "tier": "common",
+    "effect": "sm-focus"
+   },
+   {
+    "name": "Parry",
+    "icon": "🛡️",
+    "desc": "The enemy's next 2 attacks are 40% weaker.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "sm-parry"
+   },
+   {
+    "name": "Twin Cut",
+    "icon": "✂️",
+    "desc": "Two cuts, 0.7x damage each.",
+    "spCost": 9,
+    "tier": "common",
+    "effect": "sm-twin-cut"
+   },
+   {
+    "name": "Kiai Shout",
+    "icon": "📣",
+    "desc": "1x damage, 30% chance to stun.",
+    "spCost": 8,
+    "tier": "common",
+    "effect": "sm-kiai"
+   },
+   {
+    "name": "Bleeding Edge",
+    "icon": "🩸",
+    "desc": "0.9x damage, and the enemy bleeds 6 a turn for 3 turns.",
+    "spCost": 9,
+    "tier": "common",
+    "effect": "sm-bleeding-edge"
+   },
+   {
+    "name": "Meditation",
+    "icon": "🍵",
+    "desc": "Heal 18 HP.",
+    "spCost": 9,
+    "tier": "common",
+    "effect": "sm-meditation"
+   },
+   {
+    "name": "Iron Stance",
+    "icon": "🗻",
+    "desc": "+5 defense for 3 turns.",
+    "spCost": 7,
+    "tier": "common",
+    "effect": "sm-iron-stance"
+   },
+   {
+    "name": "Quick Step",
+    "icon": "💨",
+    "desc": "1x damage plus 4.",
+    "spCost": 6,
+    "tier": "common",
+    "effect": "sm-quick-step"
+   },
+   {
+    "name": "Crescent Moon Slash",
+    "icon": "🌙",
+    "desc": "2x damage.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "sm-crescent"
+   },
+   {
+    "name": "Counter Stance",
+    "icon": "↩️",
+    "desc": "For the rest of the fight, each time you're hit you strike back for 8.",
+    "spCost": 12,
+    "tier": "rare",
+    "effect": "sm-counter"
+   },
+   {
+    "name": "Wind Cut",
+    "icon": "🌬️",
+    "desc": "Three slashes, 0.6x damage each.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "sm-wind-cut"
+   },
+   {
+    "name": "Honor's Edge",
+    "icon": "🎌",
+    "desc": "1.6x damage, and the enemy takes 25% more damage for 2 turns.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "sm-honors-edge"
+   },
+   {
+    "name": "Zen Mind",
+    "icon": "☯️",
+    "desc": "Heal 30% of your max HP.",
+    "spCost": 12,
+    "tier": "rare",
+    "effect": "sm-zen"
+   },
+   {
+    "name": "Pressure Point",
+    "icon": "👆",
+    "desc": "1.2x damage, and stuns for a turn.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "sm-pressure-point"
+   },
+   {
+    "name": "Blade Dance",
+    "icon": "💃",
+    "desc": "Dodge the next attack, and strike for 1.2x damage.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "sm-blade-dance"
+   },
+   {
+    "name": "Way of the Sword",
+    "icon": "🗡️",
+    "desc": "+5 attack and +3 defense for the rest of the fight. Once per fight.",
+    "spCost": 14,
+    "tier": "rare",
+    "effect": "sm-way-of-sword"
+   },
+   {
+    "name": "Thousand Cuts",
+    "icon": "🌸",
+    "desc": "Six cuts, 0.6x damage each.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "sm-thousand-cuts"
+   },
+   {
+    "name": "One Perfect Strike",
+    "icon": "⚡",
+    "desc": "5x damage. Once per run.",
+    "spCost": 25,
+    "tier": "legendary",
+    "effect": "sm-perfect-strike"
+   },
+   {
+    "name": "Death Poem",
+    "icon": "📜",
+    "desc": "1.5x damage, or 4x if the enemy is below 30% HP.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "sm-death-poem"
+   },
+   {
+    "name": "Dragon Fang",
+    "icon": "🐉",
+    "desc": "2.5x damage, and stuns for a turn.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "sm-dragon-fang"
+   },
+   {
+    "name": "Unbowed",
+    "icon": "🔥",
+    "desc": "For 3 turns, you cannot fall below 1 HP.",
+    "spCost": 22,
+    "tier": "legendary",
+    "effect": "sm-unbowed"
+   },
+   {
+    "name": "Sword Saint",
+    "icon": "🏯",
+    "desc": "All your skills deal 40% more for the rest of the run. Once per run.",
+    "spCost": 20,
+    "tier": "legendary",
+    "effect": "sm-sword-saint"
+   },
+   {
+    "name": "Cherry Blossom Storm",
+    "icon": "🌸",
+    "desc": "Your next 2 attacks deal double.",
+    "spCost": 20,
+    "tier": "legendary",
+    "effect": "sm-cherry-blossom"
+   },
+   {
+    "name": "Shadowless Strike",
+    "icon": "🌑",
+    "desc": "2x damage, plus 30% of the HP the enemy has already lost.",
+    "spCost": 24,
+    "tier": "legendary",
+    "effect": "sm-shadowless"
+   }
   ]
  },
  "startingSkills": {
@@ -17661,7 +18671,12 @@
   "Sentinel": "sentinel-strike",
   "Dragonborn": "flame-breath",
   "PlagueDoctor": "pd-toxic-flask",
-  "Artificer": "ar-turret"
+  "Artificer": "ar-turret",
+  "Gunslinger": "gs-quick-shot",
+  "Beastmaster": "bm-sic-em",
+  "RuneKnight": "rk-rune-strike",
+  "Illusionist": "il-phantom-blade",
+  "Samurai": "sm-iaijutsu"
  },
  "audio": {
   "tracks": {

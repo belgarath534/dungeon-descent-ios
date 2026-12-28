@@ -486,6 +486,8 @@ public enum Combat {
     static func minionAttack(_ run: inout Run, dice: inout some Dice, log: inout [String]) {
         guard let m = run.minion, var e = run.enemy, !e.isDead else { return }
         var dmg = m.atk + dice.roll(0...3)
+        // 12.9: a Beastmaster's Pack Bond.
+        if run.classTraits && run.cls == "Beastmaster" { dmg = jsRound(Double(dmg) * 1.5) }
         // 12.9 (hyper warrior's review): a captured monster uses its own special move for you.
         if let s = MinionPowers.special(m), dice.chance(MinionPowers.chance) {
             dmg = MinionPowers.use(s, m, dmg, &run, &e, log: &log)

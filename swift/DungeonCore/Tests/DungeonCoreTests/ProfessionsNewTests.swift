@@ -10,7 +10,7 @@ final class ProfessionsNewTests: XCTestCase {
     }
 
     func testListed() {
-        for p in ["Songweaver", "Hunter", "Brewmaster", "Enchanter", "Sailor", "Locksmith", "Cartographer"] {
+        for p in ["Songweaver", "Hunter", "Moonbrewer", "Enchanter", "Sailor", "Locksmith", "Cartographer"] {
             XCTAssertTrue(GameData.professions.contains { $0.id == p }, p)
         }
     }
@@ -50,7 +50,7 @@ final class ProfessionsNewTests: XCTestCase {
     }
 
     func testFloorGifts() {
-        var a = hero("Brewmaster")
+        var a = hero("Moonbrewer")
         let before = a.inventory.count
         XCTAssertEqual(Professions.onFloor(&a).count, 1)
         XCTAssertEqual(a.inventory.count, before + 1)

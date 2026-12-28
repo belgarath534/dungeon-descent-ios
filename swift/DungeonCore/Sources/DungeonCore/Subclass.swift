@@ -170,6 +170,37 @@ public enum Subclasses {
             s("demolitionist", "Demolitionist", "💣", "+4 attack. Everything you build explodes eventually.",
               "Blast Radius — your gadgets hit harder.", [(.strength, 2), (.agility, 1)], "💣 Demolitionist path chosen. Things go boom."),
         ],
+        // 12.9
+        "Gunslinger": [
+            s("deadeye", "Deadeye", "🎯", "+10% critical chance. Every shot finds its mark.",
+              "Steady Hand — you never miss what matters.", [(.agility, 2), (.luck, 1)], "🎯 Deadeye path chosen. Every shot finds its mark."),
+            s("pistolero", "Pistolero", "🔫", "+4 attack. Faster and louder.",
+              "Hot Barrel — more bullets, more damage.", [(.strength, 2), (.agility, 1)], "🔫 Pistolero path chosen. Faster and louder."),
+        ],
+        "Beastmaster": [
+            s("packleader", "Packleader", "🐺", "+4 defense. The pack guards its leader.",
+              "Alpha — the pack has your back.", [(.stamina, 2), (.strength, 1)], "🐺 Packleader path chosen. The pack guards you."),
+            s("wildheart", "Wildheart", "🐾", "+4 attack. You fight like the beasts you love.",
+              "Feral — tooth and claw.", [(.strength, 2), (.agility, 1)], "🐾 Wildheart path chosen. Tooth and claw."),
+        ],
+        "RuneKnight": [
+            s("runesmith", "Runesmith", "🛡️", "+4 defense. Your armor is covered in wards.",
+              "Warded — runes on every plate.", [(.stamina, 2), (.defense, 1)], "🛡️ Runesmith path chosen. Warded steel."),
+            s("runeblade", "Runeblade", "🗡️", "+4 attack. Your sword hums with power.",
+              "Humming Steel — your blade burns with runes.", [(.strength, 2), (.intelligence, 1)], "🗡️ Runeblade path chosen. Your blade hums."),
+        ],
+        "Illusionist": [
+            s("mirage", "Mirage", "🌫️", "+10% critical chance and +10% flee. Never quite where they aim.",
+              "Shimmer — the eye slides off you.", [(.agility, 2), (.luck, 1)], "🌫️ Mirage path chosen. Never where they aim."),
+            s("phantasm", "Phantasm", "👻", "+4 attack. Your illusions cut real flesh.",
+              "Real Enough — your phantoms bite.", [(.intelligence, 2), (.strength, 1)], "👻 Phantasm path chosen. Your illusions bite."),
+        ],
+        "Samurai": [
+            s("ronin", "Ronin", "🔥", "+4 attack. No master, no mercy.",
+              "Masterless — you answer to your blade alone.", [(.strength, 2), (.agility, 1)], "🔥 Ronin path chosen. No master, no mercy."),
+            s("kensei", "Kensei", "🏯", "+4 defense. The sword saint's calm.",
+              "Sword Saint — perfect calm, perfect guard.", [(.stamina, 2), (.defense, 1)], "🏯 Kensei path chosen. Perfect calm."),
+        ],
     ]
 
     /// Passives that work through spells (see Spells.swift).
@@ -225,7 +256,10 @@ public enum Subclasses {
         case "gladiator": run.critBonus += 0.20
         case "wind-walker": run.critBonus += 0.10
         case "crusader", "engineer": run.defBonus += 4
-        case "demolitionist": run.atkBonus += 4
+        case "demolitionist", "pistolero", "wildheart", "runeblade", "phantasm", "ronin": run.atkBonus += 4
+        case "packleader", "runesmith", "kensei": run.defBonus += 4
+        case "deadeye": run.critBonus += 0.10
+        case "mirage": run.critBonus += 0.10; run.fleeBonus += 0.10
         case "apothecary": run.potionMult *= 1.5
         case "archmage": run.maxSp += 15; run.sp = min(run.maxSp, run.sp + 15)
         case "pact-keeper": run.atkBonus += 5; run.defBonus += 5

@@ -62,7 +62,7 @@ public enum Professions {
         }
     }
 
-    /// A new floor: the Brewmaster's potion, the Enchanter's tome, the Cartographer's map.
+    /// A new floor: the Moonbrewer's potion, the Enchanter's tome, the Cartographer's map.
     public static func onFloor(_ run: inout Run) -> [String] {
         // 12.9: a Minotaur's labyrinth sense (not twice for a Minotaur Cartographer).
         let sense = run.prof == "Cartographer" ? [] : Races.onFloor(run)
@@ -71,9 +71,9 @@ public enum Professions {
 
     static func profession(_ run: inout Run) -> [String] {
         switch run.prof {
-        case "Brewmaster":
+        case "Moonbrewer":
             run.inventory.append(Item(name: "Health Potion", icon: "🧪", type: "potion", desc: "Restores 40 HP.", heal: 40))
-            return ["🍺 Brewmaster — you brew a Health Potion for this floor."]
+            return ["🌙 Moonbrewer — under a sliver of moonlight, you brew a Health Potion for this floor."]
         case "Enchanter" where run.floor % 3 == 0:
             run.inventory.append(Enchantments.tome)
             return ["🔮 Enchanter — an Enchanted Tome takes shape in your hands. Take it to the Sanctum."]

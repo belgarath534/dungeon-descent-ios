@@ -49,6 +49,12 @@ public enum GameData {
         // 12.3
         c("PlagueDoctor", "The Cure Is Worse", 95, 7...14, 2),
         c("Artificer", "Built, Not Born", 100, 6...12, 3),
+        // 12.9
+        c("Gunslinger", "Quick Draw", 90, 9...16, 1),
+        c("Beastmaster", "Pack Bond", 100, 7...14, 2),
+        c("RuneKnight", "Runic Ward", 115, 8...15, 4),
+        c("Illusionist", "Mirror Image", 75, 10...18, 0),
+        c("Samurai", "Bushido", 105, 9...17, 3),
     ]
 
     public static func classInfo(_ id: String) -> ClassInfo {
@@ -97,7 +103,7 @@ public enum GameData {
         // 12.9: seven new professions.
         Option(id: "Songweaver", desc: "+2 attack · Heal 5 HP after each win"),
         Option(id: "Hunter", desc: "+20% damage to beasts · The Hunter starts farther away"),
-        Option(id: "Brewmaster", desc: "A free Health Potion every floor"),
+        Option(id: "Moonbrewer", desc: "A free Health Potion every floor"),
         Option(id: "Enchanter", desc: "Enchanted gear hits 10% harder · A free Enchanted Tome every 3 floors"),
         Option(id: "Sailor", desc: "+2 attack and +3 defense in the Sunken Archives and the Abyssal Deep"),
         Option(id: "Locksmith", desc: "15% more Heist vault gold · Jammed locks give 75%"),

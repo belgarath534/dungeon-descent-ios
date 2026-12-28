@@ -44,6 +44,12 @@ public enum ClassTraits {
         // 12.3
         "PlagueDoctor": Trait(name: "Bird Mask", desc: "Poison does half damage to you and spore clouds can't reach you. Enemies you've poisoned deal 15% less damage."),
         "Artificer": Trait(name: "Tinkerer", desc: "Strangling Ivy can't hold you. Your Flamethrower burns roots, bark and regrowth."),
+        // 12.9
+        "Gunslinger": Trait(name: "Quick Draw", desc: "Your guns hit 25% harder, and your attacks are 10% more likely to be critical."),
+        "Beastmaster": Trait(name: "Pack Bond", desc: "Your minion hits 50% harder. With no minion, a Loyal Wolf fights beside you."),
+        "RuneKnight": Trait(name: "Runic Ward", desc: "+3 defense. Every 3 floors your runes grow: +1 attack and +1 defense."),
+        "Illusionist": Trait(name: "Mirror Image", desc: "15% of enemy attacks hit an illusion instead of you."),
+        "Samurai": Trait(name: "Bushido", desc: "20% more damage while you're above 80% HP, and 5% more critical hits."),
         "Dragonborn": Trait(name: "Dragon's Fury", desc: "+15% damage on every attack, growing 5% a floor from floor 4."),
     ]
 
@@ -85,6 +91,12 @@ public enum ClassTraits {
             if outdoors.contains(run.dungeon) { run.defBonus += 4 }
         case "Arcanist": hp(0.78)
         case "Alchemist": run.potionMult *= 2; potion(); potion()
+        // 12.9
+        case "Gunslinger": run.critBonus += 0.10
+        case "RuneKnight": run.defBonus += 3
+        case "Samurai": run.critBonus += 0.05
+        case "Beastmaster" where run.minion == nil:
+            run.minion = Minion(id: "loyal_wolf", name: "Loyal Wolf", icon: "🐺", atk: 5 + run.level, tier: "common", capturedOn: 0)
         case "Cleric": run.potionMult *= 3
         case "Berserker": run.atkBonus += 3; run.defBonus = max(0, run.defBonus - 1)
         case "Ranger": run.fleeBonus += 0.15
@@ -161,6 +173,8 @@ public enum ClassTraits {
             d = jsRound(Double(d) * 1.75)
             log.append("🏹 Ranger's Opening Shot — +75% first hit damage!")
         }
+        // 12.9: Bushido, calm and unhurt.
+        if run.cls == "Samurai", run.maxHp > 0, run.hp * 5 >= run.maxHp * 4 { d = jsRound(Double(d) * 1.2) }
         switch run.cls {
         case "Sentinel": d = jsRound(Double(d) * 0.80)
         case "Assassin" where !e.isBoss && dice.chance(0.15):
@@ -247,6 +261,10 @@ public enum ClassTraits {
         case "Warrior" where run.floor % 3 == 0:
             run.atkBonus += 1
             lines.append("⚔ Battle Hardened — +1 attack.")
+        case "RuneKnight" where run.floor % 3 == 0:
+            run.atkBonus += 1
+            run.defBonus += 1
+            lines.append("🔷 Runic Ward — your runes grow. +1 attack and +1 defense.")
         case "BloodKnight":
             run.hp = max(1, run.hp - 2)
             lines.append("🩸 Blood Harvest — minus 2 HP this floor.")
