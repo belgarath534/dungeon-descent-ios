@@ -26,10 +26,6 @@ def wait(url, op):
         op = s.get(url + op["name"], timeout=60).json()
     print("   finished" if op.get("done") and "error" not in op else f"   {json.dumps(op)[:500]}")
 
-r = call("Turn on the APIs", "POST", f"https://serviceusage.googleapis.com/v1/projects/{P}/services:batchEnable",
-         json={"serviceIds": ["firestore.googleapis.com", "identitytoolkit.googleapis.com", "firebaserules.googleapis.com"]})
-if r.ok: wait("https://serviceusage.googleapis.com/v1/", r.json())
-
 # The database. Its location can't be changed later.
 db = f"https://firestore.googleapis.com/v1/projects/{P}/databases"
 r = s.get(f"{db}/(default)", timeout=60)
@@ -39,15 +35,13 @@ else:
     r = call("Make the database", "POST", f"{db}?databaseId=(default)", json={"type": "FIRESTORE_NATIVE", "locationId": "us-central1"})
     if r.ok: wait("https://firestore.googleapis.com/v1/", r.json())
 
-# Everything locked until the real rules are ready.
+# The rules, from Monster Echo's own repo (tested there: firebase/test).
 rules = "https://firebaserules.googleapis.com/v1/projects/" + P
-if s.get(rules + "/releases/cloud.firestore", timeout=60).status_code == 404:
-    src = "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{db}/documents {\n    match /{doc=**} { allow read, write: if false; }\n  }\n}\n"
-    r = call("Make locked rules", "POST", rules + "/rulesets", json={"source": {"files": [{"name": "firestore.rules", "content": src}]}})
-    if r.ok:
-        call("Publish them", "POST", rules + "/releases", json={"name": f"projects/{P}/releases/cloud.firestore", "rulesetName": r.json()["name"]})
-else:
-    print("✅ Rules are already published")
+src = open("monster-echo/firebase/firestore.rules").read()
+r = call("Check the rules", "POST", rules + "/rulesets", json={"source": {"files": [{"name": "firestore.rules", "content": src}]}})
+if r.ok:
+    name = f"projects/{P}/releases/cloud.firestore"
+    call("Publish the rules", "PATCH", f"{rules}/releases/cloud.firestore", json={"release": {"name": name, "rulesetName": r.json()["name"]}})
 
 # Sign-in.
 idt = "https://identitytoolkit.googleapis.com"
@@ -66,4 +60,20 @@ else:
         call("Turn on Apple sign-in", "PATCH", f"{apple}/apple.com?updateMask=enabled,clientId,appleSignInConfig", json=body)
     else:
         call("Turn on Apple sign-in", "POST", f"{apple}?idpId=apple.com", json=body)
+
+# Echo Assistant: a real account, marked as a bot in the app. Made once, with its first post.
+docs = f"{db}/(default)/documents"
+now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+def once(path, fields):
+    r = s.patch(f"{docs}/{path}", params={"currentDocument.exists": "false"}, json={"fields": fields}, timeout=60)
+    if r.ok: print("✅ Made", path)
+    elif r.status_code in (400, 409, 412) and s.get(f"{docs}/{path}", timeout=60).ok: print("✅ Already there:", path)
+    else:
+        print("❌", path, r.status_code, r.text[:500]); failed.append(path)
+BOT, NAME = {"stringValue": "echo-assistant"}, {"stringValue": "Echo Assistant"}
+ts = {"timestampValue": now}
+once("names/echo assistant", {"uid": BOT, "name": NAME})
+once("members/echo-assistant", {"name": NAME, "createdAt": ts, "lastPostAt": ts, "agreedAt": ts})
+once("channels/announcements/messages/welcome", {"uid": BOT, "name": NAME, "ts": ts, "text": {"stringValue":
+    "Welcome to Monster Echo chat. I'm Echo Assistant, and I post news about the game here. Ask questions in Help, and tell us what broke in Bug Reports."}})
 sys.exit("Not finished: " + ", ".join(failed) if failed else 0)
