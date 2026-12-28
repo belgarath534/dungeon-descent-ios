@@ -10,26 +10,26 @@ final class ProfessionsNewTests: XCTestCase {
     }
 
     func testListed() {
-        for p in ["Bard", "Hunter", "Alchemist", "Enchanter", "Sailor", "Locksmith", "Cartographer"] {
+        for p in ["Songweaver", "Hunter", "Brewmaster", "Enchanter", "Sailor", "Locksmith", "Cartographer"] {
             XCTAssertTrue(GameData.professions.contains { $0.id == p }, p)
         }
     }
 
     func testStartBonuses() {
-        XCTAssertEqual(hero("Bard").atkBonus, hero("Blacksmith").atkBonus + 2)
+        XCTAssertEqual(hero("Songweaver").atkBonus, hero("Blacksmith").atkBonus + 2)
         let sea = hero("Sailor", dungeon: "The Sunken Archives"), land = hero("Sailor")
         XCTAssertEqual(sea.atkBonus, land.atkBonus + 2)
         XCTAssertEqual(sea.defBonus, land.defBonus + 3)
         XCTAssertEqual(hero("Cartographer").fleeBonus, hero("Blacksmith").fleeBonus + 0.10, accuracy: 0.0001)
-        XCTAssertEqual(hero("Hunter", hunter: true).hunter?.dist, (hero("Bard", hunter: true).hunter?.dist ?? 0) + 3)
+        XCTAssertEqual(hero("Hunter", hunter: true).hunter?.dist, (hero("Songweaver", hunter: true).hunter?.dist ?? 0) + 3)
     }
 
-    func testBardHealsAfterWin() {
-        var r = hero("Bard")
+    func testSongweaverHealsAfterWin() {
+        var r = hero("Songweaver")
         r.hp = r.maxHp - 20
         XCTAssertTrue(Professions.afterWin(&r).contains("5 HP"))
         XCTAssertEqual(r.hp, r.maxHp - 15)
-        var full = hero("Bard")
+        var full = hero("Songweaver")
         XCTAssertEqual(Professions.afterWin(&full), "")
     }
 
@@ -50,7 +50,7 @@ final class ProfessionsNewTests: XCTestCase {
     }
 
     func testFloorGifts() {
-        var a = hero("Alchemist")
+        var a = hero("Brewmaster")
         let before = a.inventory.count
         XCTAssertEqual(Professions.onFloor(&a).count, 1)
         XCTAssertEqual(a.inventory.count, before + 1)

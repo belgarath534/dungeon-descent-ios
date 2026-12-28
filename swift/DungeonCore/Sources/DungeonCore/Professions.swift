@@ -38,9 +38,9 @@ public enum Professions {
     /// Rooms the Hunter Mode's hunter starts farther away for a Hunter.
     public static let hunterHeadStart = 3
 
-    /// Bard: a song after every win, 5 HP back.
+    /// Songweaver: a song after every win, 5 HP back.
     static func afterWin(_ run: inout Run) -> String {
-        guard run.prof == "Bard", run.hp > 0, run.hp < run.maxHp else { return "" }
+        guard run.prof == "Songweaver", run.hp > 0, run.hp < run.maxHp else { return "" }
         let h = min(5, run.maxHp - run.hp)
         run.hp += h
         return " 🎵 Your victory song heals \(h) HP."
@@ -62,12 +62,12 @@ public enum Professions {
         }
     }
 
-    /// A new floor: the Alchemist's potion, the Enchanter's tome, the Cartographer's map.
+    /// A new floor: the Brewmaster's potion, the Enchanter's tome, the Cartographer's map.
     public static func onFloor(_ run: inout Run) -> [String] {
         switch run.prof {
-        case "Alchemist":
+        case "Brewmaster":
             run.inventory.append(Item(name: "Health Potion", icon: "🧪", type: "potion", desc: "Restores 40 HP.", heal: 40))
-            return ["⚗️ Alchemist — you brew a Health Potion for this floor."]
+            return ["🍺 Brewmaster — you brew a Health Potion for this floor."]
         case "Enchanter" where run.floor % 3 == 0:
             run.inventory.append(Enchantments.tome)
             return ["🔮 Enchanter — an Enchanted Tome takes shape in your hands. Take it to the Sanctum."]

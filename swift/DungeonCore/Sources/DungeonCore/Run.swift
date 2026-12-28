@@ -350,7 +350,7 @@ public struct Run: Codable, Sendable {
         if ch.prof == "Mercenary" { atkBonus += 3 }
         if ch.prof == "Warden" { defBonus += 3 }
         // 12.9 professions.
-        if ch.prof == "Bard" { atkBonus += 2 }
+        if ch.prof == "Songweaver" { atkBonus += 2 }
         if ch.prof == "Sailor", Professions.sailorWaters.contains(ch.dungeon) { atkBonus += 2; defBonus += 3 }
         if ch.prof == "Cartographer" { fleeBonus += 0.10 }
         if ch.race == "Halfling" {
