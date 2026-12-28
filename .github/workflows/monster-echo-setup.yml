@@ -1,0 +1,25 @@
+# Sets up Monster Echo's own Firebase project (monster-echo) with this repo's
+# Firebase service account, which was invited to that project. Only touches
+# monster-echo. Safe to run again: anything that's already there is left alone.
+name: Monster Echo Firebase setup
+
+on:
+  push:
+    branches: [claude/vibrant-edison-2718pk]
+    paths: ['.github/workflows/monster-echo-setup.yml', 'tools/monster-echo-setup.py']
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Database and sign-in
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          pip install --quiet google-auth requests
+          python3 tools/monster-echo-setup.py
