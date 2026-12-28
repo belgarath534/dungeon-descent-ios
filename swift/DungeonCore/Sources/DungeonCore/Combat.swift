@@ -486,7 +486,10 @@ public enum Combat {
     static func minionAttack(_ run: inout Run, dice: inout some Dice, log: inout [String]) {
         guard let m = run.minion, var e = run.enemy, !e.isDead else { return }
         var dmg = m.atk + dice.roll(0...3)
-        if m.tier == "elite" && dice.chance(0.10) {
+        // 12.9 (hyper warrior's review): a captured monster uses its own special move for you.
+        if let s = MinionPowers.special(m), dice.chance(MinionPowers.chance) {
+            dmg = MinionPowers.use(s, m, dmg, &run, &e, log: &log)
+        } else if m.tier == "elite" && dice.chance(0.10) {
             dmg *= 2
             log.append("⭐ \(m.name) lands a devastating critical for \(dmg) damage!")
         } else {

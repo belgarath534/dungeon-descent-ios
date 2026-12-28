@@ -267,9 +267,13 @@ struct HomeOverlay: View {
                         }
                         .font(Theme.cinzel(11.5))
                         Text("ATK: \(m.atk) per round" as String).font(Theme.cinzel(9.6)).foregroundStyle(Color(hex: 0x909090))
+                        // 12.9: its own special move, used for you.
+                        if let p = MinionPowers.describe(m) {
+                            Text("✨ " + p).font(Theme.crimson(12, italic: true)).foregroundStyle(Theme.textSecondary)
+                        }
                     }
                     .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("\(m.tier == "elite" ? "Elite " : "")\(m.name)\(on ? ", active" : ""). Attack \(m.atk) per round." as String)
+                    .accessibilityLabel("\(m.tier == "elite" ? "Elite " : "")\(m.name)\(on ? ", active" : ""). Attack \(m.atk) per round." + (MinionPowers.describe(m).map { " Special move, \($0)" } ?? ""))
                     Spacer()
                     Button(on ? "Deactivate" : "Activate") { minionMsg = model.toggleMinion(m); refreshed() }
                         .font(Theme.cinzel(9.9)).foregroundStyle(on ? Color(hex: 0x44ff88) : Color(hex: 0x888888))
