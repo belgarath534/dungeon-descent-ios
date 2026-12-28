@@ -51,7 +51,7 @@ public final class FileStore: GameStore {
     private var scheduled = false
     private let delay: TimeInterval
 
-    public init(url: URL, delay: TimeInterval = 0.4) {
+    public init(url: URL, delay: TimeInterval = 3.0) {
         self.url = url
         self.delay = delay
         if let data = try? Data(contentsOf: url),

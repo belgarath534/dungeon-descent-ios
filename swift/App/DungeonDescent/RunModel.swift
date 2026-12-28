@@ -935,6 +935,7 @@ final class RunModel: ObservableObject {
         }
         if r.level > levelBefore {
             Sound.sfx("sfx-levelup")
+            Feedback.success()  // 12.9: a level up, felt
             add("Level up! You are now level \(r.level). You have \(r.levelPoints) level points to spend.")
             if r.level >= r.levelCap { add(r.levelCap >= 50 ? "⭐ Level \(r.level) is the highest level. Prestige from Your Champions, on this character's card, to start over at level 1 for a permanent star." : "⭐ Level \(r.level) is the highest level for this run.") }
             if r.skillChoices.isEmpty { Skills.offer(&r, dice: &d) }
@@ -2455,6 +2456,7 @@ final class RunModel: ObservableObject {
             add("Level up! You are now level \(r.level). You have \(r.levelPoints) level points to spend.")
             if r.level >= r.levelCap { add(r.levelCap >= 50 ? "⭐ Level \(r.level) is the highest level. Prestige from Your Champions, on this character's card, to start over at level 1 for a permanent star." : "⭐ Level \(r.level) is the highest level for this run.") }
             Sound.sfx("sfx-levelup")
+            Feedback.success()  // 12.9: a level up, felt
             said += " Level up! You are now level \(r.level). You have \(r.levelPoints) Level Points. Spend them to increase your stats. Unspent points carry over."
             said += guideSays(.levelUp, r)
             if r.skillChoices.isEmpty { Skills.offer(&r, dice: &d) }
@@ -4203,6 +4205,7 @@ final class RunModel: ObservableObject {
             + bounty(.floor(floor, dungeon: r.dungeon, diedThisRun: r.diedThisRun)) + hunterFloor
             + profLines.map { " " + $0 }.joined()
         Sound.sfx("sfx-stairs")
+        Feedback.success()  // 12.9: a new floor, felt
         Sound.track(CommunityDungeons.music(r) ?? Soundtrack.exploreTrack(dungeon: r.dungeon, floor: floor))
         // Daily Dungeon's Stripped, and Impossible on floors 4 to 6: no merchant on the stairs.
         if Challenges.has(r, "no-shop") || Impossible.noMerchant(r, floor: floor) {

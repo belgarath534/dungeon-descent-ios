@@ -51,6 +51,7 @@ final class GunBelt: ObservableObject {
         timer?.invalidate()
         timer = nil
         Sound.sfx("sfx-unlock")
+        Feedback.tap()  // 12.9: you feel it's ready too
         Feedback.announce("Gun ready. You can charge again.")
     }
 

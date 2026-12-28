@@ -1149,7 +1149,7 @@ final class RunModeTests: XCTestCase {
 final class FileStoreTests: XCTestCase {
     func testBatchedWritesReachDisk() {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("dd_test_\(UUID().uuidString).json")
-        let s = FileStore(url: url)
+        let s = FileStore(url: url, delay: 0.4)
         for i in 0..<100 { s.setItem("dd_global_gold", String(i)) }
         s.flushNow()
         XCTAssertEqual(FileStore(url: url).getItem("dd_global_gold"), "99")
