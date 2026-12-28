@@ -3724,7 +3724,7 @@ final class RaceTests: XCTestCase {
     }
 
     func testEveryRaceOnTheCardIsHandled() {
-        XCTAssertEqual(GameData.races.count, 18) // 12.3: Aarakocra and Goliath; 12.5: Jinn
+        XCTAssertEqual(GameData.races.count, 24) // 12.3: Aarakocra and Goliath; 12.5: Jinn; 12.9: six more
     }
 
     func testStatLines() {

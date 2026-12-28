@@ -1867,6 +1867,168 @@
        "color": ""
       }
      ]
+    },
+    {
+     "id": "",
+     "kind": "race-card",
+     "key": "Catfolk",
+     "label": "Catfolk, quick and lucky, plus agility twice, Nine Lives: once each floor a deadly hit leaves you at 1 HP",
+     "disabled": false,
+     "parts": [
+      {
+       "cls": "race-icon",
+       "text": "🐈",
+       "hidden": true,
+       "color": ""
+      },
+      {
+       "cls": "race-name",
+       "text": "Catfolk",
+       "hidden": false,
+       "color": ""
+      },
+      {
+       "cls": "race-trait",
+       "text": "+AGI +AGI · Nine Lives: survive one deadly hit each floor",
+       "hidden": false,
+       "color": ""
+      }
+     ]
+    },
+    {
+     "id": "",
+     "kind": "race-card",
+     "key": "Lizardfolk",
+     "label": "Lizardfolk, scaled and tough, plus 3 defense, heals 3 HP on every kill",
+     "disabled": false,
+     "parts": [
+      {
+       "cls": "race-icon",
+       "text": "🦎",
+       "hidden": true,
+       "color": ""
+      },
+      {
+       "cls": "race-name",
+       "text": "Lizardfolk",
+       "hidden": false,
+       "color": ""
+      },
+      {
+       "cls": "race-trait",
+       "text": "+3 defense · Heal 3 HP on every kill",
+       "hidden": false,
+       "color": ""
+      }
+     ]
+    },
+    {
+     "id": "",
+     "kind": "race-card",
+     "key": "Centaur",
+     "label": "Centaur, swift hooves, plus 10 percent flee chance, Charge: your first hit in each fight lands 50 percent harder",
+     "disabled": false,
+     "parts": [
+      {
+       "cls": "race-icon",
+       "text": "🐎",
+       "hidden": true,
+       "color": ""
+      },
+      {
+       "cls": "race-name",
+       "text": "Centaur",
+       "hidden": false,
+       "color": ""
+      },
+      {
+       "cls": "race-trait",
+       "text": "+10% flee · Charge: your first hit each fight +50%",
+       "hidden": false,
+       "color": ""
+      }
+     ]
+    },
+    {
+     "id": "",
+     "kind": "race-card",
+     "key": "Fairy",
+     "label": "Fairy, tiny and magical, plus intelligence and 5 SP, dodges 12 percent of attacks, but 15 percent less HP",
+     "disabled": false,
+     "parts": [
+      {
+       "cls": "race-icon",
+       "text": "🧚",
+       "hidden": true,
+       "color": ""
+      },
+      {
+       "cls": "race-name",
+       "text": "Fairy",
+       "hidden": false,
+       "color": ""
+      },
+      {
+       "cls": "race-trait",
+       "text": "+INT · 12% dodge · +5 SP · −15% HP",
+       "hidden": false,
+       "color": ""
+      }
+     ]
+    },
+    {
+     "id": "",
+     "kind": "race-card",
+     "key": "Minotaur",
+     "label": "Minotaur, born of the labyrinth, plus strength and 10 percent HP, hears how many rooms each floor has and what's coming",
+     "disabled": false,
+     "parts": [
+      {
+       "cls": "race-icon",
+       "text": "🐂",
+       "hidden": true,
+       "color": ""
+      },
+      {
+       "cls": "race-name",
+       "text": "Minotaur",
+       "hidden": false,
+       "color": ""
+      },
+      {
+       "cls": "race-trait",
+       "text": "+STR · +10% HP · Labyrinth sense: hears each floor's rooms",
+       "hidden": false,
+       "color": ""
+      }
+     ]
+    },
+    {
+     "id": "",
+     "kind": "race-card",
+     "key": "Werewolf",
+     "label": "Werewolf, cursed by the moon, 20 percent more damage at night on your own clock, and beast form below 30 percent HP for 25 percent more",
+     "disabled": false,
+     "parts": [
+      {
+       "cls": "race-icon",
+       "text": "🐺",
+       "hidden": true,
+       "color": ""
+      },
+      {
+       "cls": "race-name",
+       "text": "Werewolf",
+       "hidden": false,
+       "color": ""
+      },
+      {
+       "cls": "race-trait",
+       "text": "+20% damage at night · Beast form below 30% HP",
+       "hidden": false,
+       "color": ""
+      }
+     ]
     }
    ],
    "extras": [
@@ -3521,7 +3683,14 @@
     "Gnome",
     "Merfolk",
     "Aarakocra",
-    "Goliath"
+    "Goliath",
+    "Jinn",
+    "Catfolk",
+    "Lizardfolk",
+    "Centaur",
+    "Fairy",
+    "Minotaur",
+    "Werewolf"
    ],
    "descs": {
     "Human": "Adaptable · +All Stats",
@@ -3541,7 +3710,13 @@
     "Merfolk": "+AGI · Bonus in Sunken Archives · Potions +heal",
     "Aarakocra": "Glide · +8% dodge · −10% HP",
     "Goliath": "+15% HP · Stone's Endurance",
-    "Jinn": "+INT · Fire and wind +20% · Turns to smoke"
+    "Jinn": "+INT · Fire and wind +20% · Turns to smoke",
+    "Catfolk": "+AGI +AGI · Nine Lives: survive one deadly hit each floor",
+    "Lizardfolk": "+3 defense · Heal 3 HP on every kill",
+    "Centaur": "+10% flee · Charge: your first hit each fight +50%",
+    "Fairy": "+INT · 12% dodge · +5 SP · −15% HP",
+    "Minotaur": "+STR · +10% HP · Labyrinth sense: hears each floor's rooms",
+    "Werewolf": "+20% damage at night · Beast form below 30% HP"
    }
   },
   "prof": {

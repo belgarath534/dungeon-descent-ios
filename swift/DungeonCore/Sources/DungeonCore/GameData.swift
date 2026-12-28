@@ -76,6 +76,13 @@ public enum GameData {
         Option(id: "Goliath", desc: "+15% HP · Stone's Endurance"),
         // 12.5: an idea from The Big Guy.
         Option(id: "Jinn", desc: "+INT · Fire and wind +20% · Turns to smoke"),
+        // 12.9: six new races.
+        Option(id: "Catfolk", desc: "+AGI +AGI · Nine Lives: survive one deadly hit each floor"),
+        Option(id: "Lizardfolk", desc: "+3 defense · Heal 3 HP on every kill"),
+        Option(id: "Centaur", desc: "+10% flee · Charge: your first hit each fight +50%"),
+        Option(id: "Fairy", desc: "+INT · 12% dodge · +5 SP · −15% HP"),
+        Option(id: "Minotaur", desc: "+STR · +10% HP · Labyrinth sense: hears each floor's rooms"),
+        Option(id: "Werewolf", desc: "+20% damage at night · Beast form below 30% HP"),
     ]
 
     public static let professions: [Option] = [

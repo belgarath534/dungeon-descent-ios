@@ -42,6 +42,16 @@ public enum Races {
         case "Goliath":
             run.maxHp = jsRound(Double(run.maxHp) * 1.15); run.hp = run.maxHp
         case "Jinn": intelligence(&run)
+        // 12.9 races: the stat lines.
+        case "Catfolk": agility(&run); agility(&run)
+        case "Lizardfolk": run.defBonus += 3
+        case "Centaur": run.fleeBonus += 0.10
+        case "Fairy":
+            intelligence(&run)
+            run.maxHp = max(1, jsRound(Double(run.maxHp) * 0.85)); run.hp = run.maxHp
+        case "Minotaur":
+            strength(&run)
+            run.maxHp = jsRound(Double(run.maxHp) * 1.10); run.hp = run.maxHp
         case "Goblin":
             run.gold += 30
             wallet.addGold(30)
@@ -59,6 +69,7 @@ public enum Races {
             run.maxLives += 1
         case "Demon": run.atkBonus += 2
         case "Gnome": run.maxSp += 10; run.sp += 10
+        case "Fairy": run.maxSp += 5; run.sp += 5
         case "Merfolk" where run.dungeon == "The Sunken Archives":
             run.maxHp = jsRound(Double(run.maxHp) * 1.10)
             run.hp = run.maxHp
@@ -88,7 +99,43 @@ public enum Races {
             log.append("🔥 Dragon Blood ignites — +\(burn) burn damage!")
         }
         if trait(run, "Demon") { d = jsRound(Double(d) * 1.15) }
+        // 12.9: a Centaur's charge, the first hit of a fight.
+        if trait(run, "Centaur"), run.enemy?.hitsTaken == 0 {
+            d = jsRound(Double(d) * 1.5)
+            log.append("🐎 You charge! The first hit lands 50% harder.")
+        }
+        // 12.9: a Werewolf hunts best at night, and turns when cornered.
+        if trait(run, "Werewolf") {
+            if isNight() { d = jsRound(Double(d) * 1.2) }
+            if run.maxHp > 0, run.hp * 10 <= run.maxHp * 3 {
+                d = jsRound(Double(d) * 1.25)
+                log.append("🐺 The beast takes over. Your claws tear 25% deeper.")
+            }
+        }
         return d
+    }
+
+    // MARK: 12.9 races
+
+    /// The hour now, on the player's clock (a test can set it).
+    nonisolated(unsafe) public static var hourNow: () -> Int = { Calendar.current.component(.hour, from: Date()) }
+    /// Night for a Werewolf: 8 PM to 6 AM on your own clock.
+    public static func isNight() -> Bool { let h = hourNow(); return h >= 20 || h < 6 }
+
+    /// A Catfolk lands on their feet: once a floor, a deadly hit leaves them at 1 HP.
+    @discardableResult
+    static func nineLives(_ run: inout Run, log: inout [String]) -> Bool {
+        guard run.hp <= 0, trait(run, "Catfolk"), run.catFloor != run.floor else { return false }
+        run.catFloor = run.floor
+        run.hp = 1
+        log.append("🐈 Nine Lives! You twist in the air and land on your feet with 1 HP. (Once a floor.)")
+        return true
+    }
+
+    /// A Minotaur never gets lost: at each floor they sense its rooms.
+    public static func onFloor(_ run: Run) -> [String] {
+        guard trait(run, "Minotaur") else { return [] }
+        return [Professions.map(run).replacingOccurrences(of: "📜 Cartographer", with: "🐂 Labyrinth sense")]
     }
 
     /// Demons take 15% more.
@@ -102,6 +149,12 @@ public enum Races {
         if trait(run, "Jinn") {
             guard dice.chance(run.dungeon == "The Sky Ruins" ? 0.15 : 0.10) else { return false }
             log.append("💨 You turn to smoke, and \(enemy.name)'s attack passes through you!")
+            return true
+        }
+        // 12.9: a Fairy flits out of the way.
+        if trait(run, "Fairy") {
+            guard dice.chance(0.12) else { return false }
+            log.append("🧚 You flit aside, and \(enemy.name)'s attack misses!")
             return true
         }
         guard trait(run, "Halfling"), dice.chance(0.15) else { return false }
@@ -152,6 +205,12 @@ public enum Races {
 
     /// Vampires drain 5 HP from every kill. Returns a note for the kill message.
     static func onKill(_ run: inout Run) -> String {
+        // 12.9: a Lizardfolk's body knits itself back together.
+        if trait(run, "Lizardfolk"), run.hp > 0, run.hp < run.maxHp {
+            let h = min(3, run.maxHp - run.hp)
+            run.hp += h
+            return " 🦎 Your scales knit: +\(h) HP."
+        }
         guard trait(run, "Vampire"), run.hp > 0, run.hp < run.maxHp else { return "" }
         let healed = min(5, run.maxHp - run.hp)
         run.hp += healed

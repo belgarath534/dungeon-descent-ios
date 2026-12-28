@@ -221,6 +221,8 @@ public struct Run: Codable, Sendable {
     public var prestige: Int? = nil
     /// The floor the Warden last shrugged off a debuff on.
     public var wardenFloor = 0
+    /// 12.9: the floor a Catfolk last used Nine Lives on.
+    public var catFloor: Int? = nil
     /// The floor a forged spirit's Floor Blessing last healed on.
     public var spiritHealFloor = 0
     /// Malachar's Crown Fragment has refused death this run.
