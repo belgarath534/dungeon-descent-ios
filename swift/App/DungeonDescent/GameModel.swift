@@ -396,6 +396,10 @@ enum AppSettings {
     static var briefCombat: Bool { flag("swift_brief_combat", false) }
     /// Short sounds for low HP and an elite appearing, heard before VoiceOver speaks.
     static var earcons: Bool { flag("swift_earcons") }
+    /// Hunter Ears Only: his distance isn't spoken or shown, only heard.
+    /// Ignored while sound effects are off (there would be nothing to go by).
+    static let hunterEarsKey = "swift_hunter_ears"
+    static var hunterEarsOnly: Bool { flag(hunterEarsKey, false) && effectsOn && effectsVolume > 0 }
 }
 
 /// Says VoiceOver lines one at a time and makes sure each is heard. iOS drops
