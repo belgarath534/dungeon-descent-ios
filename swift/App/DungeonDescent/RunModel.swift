@@ -1410,13 +1410,14 @@ final class RunModel: ObservableObject {
     var canEaglesCry: Bool { phase == .fighting && Festival.canEaglesCry(run) }
 
     func eaglesCry() {
+        let already = run.fight.softenHits > 0
         var r = run
         let msg = Festival.eaglesCry(&r)
         guard !msg.isEmpty else { return }
         run = r
         add(msg)
         persist()
-        Sound.sfx("sfx-confirm")
+        Sound.sfx(already ? "sfx-confirm" : "sfx-eagle-cry")
         Feedback.announce(msg)
     }
 
